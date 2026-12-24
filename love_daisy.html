@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#c8eeee">
+<title>I Love You Forever - L ♥ N</title>
+<!-- Romantic Fonts from Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #1a091a;
+  }
+
+  /* =========================================
+     TRANSITION LAYERS (TikTok Vibe Flash/Glow)
+     ========================================= */
+  .scene-wrapper {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100svh;
+    overflow: hidden;
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.9s ease;
+  }
+
+  #flashOverlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #ffe6f0 0%, #ff8fab 45%, #c9184a 100%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999;
+    transition: opacity 0.55s ease;
+  }
+
+  #flashOverlay.active {
+    opacity: 0.92;
+  }
+
+  /* =========================================
+     SCENE 1: I LOVE YOU FOREVER (Hanging)
+     ========================================= */
+  #scene1 {
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif;
+    background:
+      radial-gradient(ellipse at 73% 8%, rgba(255,248,190,.50) 0 8%, transparent 22%),
+      radial-gradient(ellipse at 15% 58%, rgba(255,255,255,.20) 0 10%, transparent 27%),
+      radial-gradient(ellipse at 75% 72%, rgba(255,250,202,.35) 0 7%, transparent 23%),
+      linear-gradient(145deg, #c6eeee, #d5f1ed 52%, #c7e9ee);
+  }
+
+  #scene1.exit {
+    opacity: 0;
+    transform: scale(1.22);
+    filter: blur(12px);
+    pointer-events: none;
+  }
+
+  .scene {
+    position: relative;
+    width: min(100vw, 520px);
+    height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+  }
+
+  .string-item {
+    position: absolute;
+    top: 0;
+    color: #ed087c;
+    opacity: 0;
+    transform: translateY(-115%);
+    animation: drop-in 1.35s cubic-bezier(.2,.75,.25,1.15) forwards;
+    filter: drop-shadow(0 2px 1px rgba(160, 0, 75, .08));
+  }
+
+  .string {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 2px;
+    height: var(--line);
+    background: rgba(221, 105, 151, .65);
+    transform: translateX(-50%);
+    transform-origin: top;
+  }
+
+  .hanging {
+    position: absolute;
+    top: var(--line);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: var(--size);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -1.5px;
+    text-shadow: 0 1px 0 rgba(255,255,255,.22);
+    animation: hanging-sway 2.6s ease-in-out 1.6s infinite;
+  }
+
+  .heart-letter {
+    display: inline-block;
+    color: #ed087c;
+    font-size: 1.08em;
+    vertical-align: -0.055em;
+    margin: 0 -.025em;
+  }
+
+  .item-i { left: 35%; --line: 190px; --size: 47px; animation-delay: .25s; }
+  .item-love { left: 28%; --line: 315px; --size: 53px; animation-delay: 1.15s; }
+  .item-you { left: 72%; --line: 405px; --size: 55px; animation-delay: 2.05s; }
+  .item-forever { left: 64%; --line: 535px; --size: clamp(42px, 10vw, 59px); animation-delay: 2.95s; }
+
+  .big-heart {
+    position: absolute;
+    left: 0%;
+    top: 61%;
+    width: clamp(130px, 32vw, 190px);
+    aspect-ratio: 1;
+    background: #ed087c;
+    border-radius: 0;
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-45deg) scale(.45);
+    animation: heart-show .9s ease-out 4s forwards;
+    filter: drop-shadow(0 4px 2px rgba(174,0,84,.10));
+  }
+
+  .big-heart::before,
+  .big-heart::after {
+    content: "";
+    position: absolute;
+    width: 80%;
+    height: 100%;
+    background: #ed087c;
+    border-radius: 50%;
+  }
+
+  .big-heart::before { top: -50%; left: 0; }
+  .big-heart::after { top: 0; left: 50%; }
+
+  .signature {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 9%;
+    display: flex;
+    justify-content: center;
+    gap: clamp(18px, 6vw, 34px);
+    color: #ed087c;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(48px, 13vw, 76px);
+    font-weight: 700;
+    letter-spacing: 5px;
+    opacity: 0;
+    transform: translateY(35px) scale(.82);
+    animation: signature-in 1.5s cubic-bezier(.16,1,.3,1) 5.2s forwards;
+    text-shadow: 0 3px 0 rgba(255,255,255,.38), 0 7px 16px rgba(180,0,90,.12);
+  }
+
+  .signature span { display: inline-block; }
+  .signature span:nth-child(1) { animation: letter-float 2.6s ease-in-out 6.7s infinite; }
+  .signature span:nth-child(2) { animation: letter-float 2.6s ease-in-out 6.9s infinite; }
+  .signature span:nth-child(3) { animation: letter-float 2.6s ease-in-out 7.1s infinite; }
+
+  .skip-btn {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    background: rgba(237, 8, 124, 0.85);
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-family: "Trebuchet MS", sans-serif;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(237, 8, 124, 0.35);
+    backdrop-filter: blur(6px);
+    animation: pulse-btn 1.8s ease-in-out infinite;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .skip-btn:hover {
+    background: #ed087c;
+    transform: translateX(-50%) scale(1.06);
+  }
+
+  @keyframes pulse-btn {
+    0%, 100% { box-shadow: 0 4px 14px rgba(237, 8, 124, 0.35); }
+    50% { box-shadow: 0 6px 22px rgba(237, 8, 124, 0.65); }
+  }
+
+  @keyframes drop-in {
+    0% { opacity: 0; transform: translateY(-115%); }
+    65% { opacity: 1; transform: translateY(8px); }
+    82% { transform: translateY(-5px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes heart-show {
+    from { opacity: 0; transform: scale(.45); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes signature-in {
+    0% { opacity: 0; transform: translateY(35px) scale(.82); filter: blur(8px); }
+    65% { opacity: 1; transform: translateY(-7px) scale(1.06); filter: blur(0); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+
+  @keyframes letter-float {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-8px) rotate(-3deg); }
+  }
+
+  @keyframes hanging-sway {
+    0%, 100% { transform: translate(-50%, 0) rotate(0); }
+    50% { transform: translate(-50%, -8px) rotate(-3deg); }
+  }
+
+  @media (max-height: 650px) {
+    .item-love { --line: 260px; }
+    .item-you { --line: 330px; }
+    .item-forever { --line: 425px; }
+    .signature { bottom: 10%; }
+  }
+
+  /* =========================================
+     SCENE 2: DAISY V2 (L ♥ N Music Player)
+     ========================================= */
+#scene2 {
+  z-index: 1;
+  background: linear-gradient(135deg, #2b102f 0%, #5e1d3a 50%, #9b365a 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 72px 16px 24px;
+  font-family: 'Padauk', sans-serif;
+  opacity: 0;
+  transform: scale(0.86) translateY(30px);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+  #scene2.active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+    pointer-events: auto;
+    z-index: 3;
+  }
+
+  .floating-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .heart-particle {
+    position: absolute;
+    bottom: -30px;
+    color: rgba(255, 182, 193, 0.35);
+    font-size: 20px;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    15% { opacity: 0.7; }
+    85% { opacity: 0.4; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .player-container {
+    width: 360px;
+    max-width: 92vw;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 28px 24px 26px;
+    border-radius: 30px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(255, 192, 203, 0.15);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header {
+    font-family: 'Great Vibes', cursive;
+    font-size: 56px;
+    line-height: 1;
+    margin-bottom: 18px;
+    background: linear-gradient(45deg, #ffe3ec, #ff8fab, #ffc2d1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 10px rgba(255, 105, 150, 0.55));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    letter-spacing: 2px;
+  }
+
+  .header-heart {
+    font-size: 28px;
+    -webkit-text-fill-color: #ff4d79;
+    animation: heartbeat 1.4s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.25); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.18); }
+    60% { transform: scale(1); }
+  }
+
+  .album-wrapper {
+    position: relative;
+    width: 225px;
+    height: 225px;
+    margin: 0 auto 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .side-heart {
+    position: absolute;
+    font-size: 26px;
+    color: rgba(255, 179, 198, 0.85);
+    cursor: pointer;
+    transition: transform 0.25s ease, color 0.25s ease;
+    user-select: none;
+  }
+
+  .side-heart.left { left: -34px; }
+  .side-heart.right { right: -34px; }
+  .side-heart:hover { transform: scale(1.25); color: #ff4d79; }
+  .side-heart.liked { color: #ff4d79; text-shadow: 0 0 12px rgba(255, 77, 121, 0.8); }
+
+  .album-art {
+    width: 220px;
+    height: 220px;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .album-art.playing {
+    box-shadow: 0 0 28px rgba(255, 117, 151, 0.7), 0 12px 30px rgba(0, 0, 0, 0.4);
+    animation: softPulse 2.8s ease-in-out infinite;
+  }
+
+  @keyframes softPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+
+  .album-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lyrics-box {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    padding: 0 6px;
+  }
+
+  .lyrics {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff5f8;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    line-height: 1.5;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .lyrics.fade {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  .progress-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #ffd6e0;
+    margin-bottom: 22px;
+    gap: 10px;
+  }
+
+  .progress-bar {
+    flex-grow: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+    overflow: visible;
+  }
+
+  .progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff8fab, #ff4d79, #ffe3ec);
+    border-radius: 10px;
+    position: relative;
+    transition: width 0.1s linear;
+  }
+
+  .progress::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff4d79;
+  }
+
+  .main-controls {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+
+  .main-controls button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #ffe3ec;
+    font-size: 20px;
+    outline: none;
+    transition: transform 0.2s ease, color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .main-controls button:hover {
+    transform: scale(1.15);
+    color: #ff8fab;
+  }
+
+  .main-controls button.active {
+    color: #ff4d79;
+    text-shadow: 0 0 10px rgba(255, 77, 121, 0.8);
+  }
+
+  .play-pause {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff4d79, #c9184a) !important;
+    color: #ffffff !important;
+    font-size: 22px !important;
+    box-shadow: 0 8px 22px rgba(255, 77, 121, 0.55);
+    padding-left: 3px;
+  }
+
+  .play-pause.is-playing { padding-left: 0; }
+  .play-pause:hover {
+    transform: scale(1.08) !important;
+    box-shadow: 0 10px 26px rgba(255, 77, 121, 0.75);
+  }
+  /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+.action-bar {
+  width: 360px;
+  max-width: 92vw;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+}
+
+.action-bar .action-btn {
+  flex: 0 0 auto;
+  min-width: 190px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  font-family: 'Padauk', sans-serif;
+}
+@media (max-height: 760px) {
+  #scene2 {
+    gap: 10px;
+    padding: 64px 14px 18px;
+  }
+
+  .player-container {
+    padding: 20px 20px 18px;
+  }
+
+  .album-wrapper {
+    width: 190px;
+    height: 190px;
+    margin-bottom: 14px;
+  }
+
+  .album-art {
+    width: 186px;
+    height: 186px;
+  }
+}
+ .btn-claim {
+    background: linear-gradient(135deg, #ff5c9d, #c9184a);
+    box-shadow: 0 6px 18px rgba(201, 24, 74, 0.4);
+  }
+</style>
+</head>
+<body>
+<!-- 🔙 Back -->
+<a href="index.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+  <!-- Pink Glow Flash Overlay for TikTok-style Transition -->
+  <div id="flashOverlay"></div>
+
+  <!-- SCENE 1: I Love You Forever -->
+  <section id="scene1" class="scene-wrapper">
+    <main class="scene" aria-label="I Love You Forever animation">
+      <div class="string-item item-i">
+        <span class="string"></span><span class="hanging">I</span>
+      </div>
+      <div class="string-item item-love">
+        <span class="string"></span><span class="hanging">L<span class="heart-letter">♥</span>ve</span>
+      </div>
+      <div class="string-item item-you">
+        <span class="string"></span><span class="hanging">Y<span class="heart-letter">♥</span>u</span>
+      </div>
+      <div class="string-item item-forever">
+        <span class="string"></span><span class="hanging">F<span class="heart-letter">♥</span>rever</span>
+      </div>
+      <div class="big-heart" aria-hidden="true"></div>
+      <div class="signature" aria-label="K Z S"><span>K</span><span>Z</span><span>S</span></div>
+    </main>
+    <button class="skip-btn" id="toScene2Btn">Tap to Continue ♥</button>
+  </section>
+
+  <!-- SCENE 2: Daisy V2 (L ♥ N Music Player) -->
+  <section id="scene2" class="scene-wrapper">
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <div class="player-container">
+      <div class="header">
+        <span>L</span>
+        <span class="header-heart">♥</span>
+        <span>N</span>
+      </div>
+
+      <div class="album-wrapper">
+        <span class="side-heart left" id="heartLeft" title="Love">♡</span>
+        <div class="album-art" id="albumArt">
+          <img src="https://res.cloudinary.com/qlyp20qb/image/upload/v1797951115/Screenshot_2026-12-22-21-17-44-255_org.telegram.messenger-edit.jpg" alt="Album Art">
+        </div>
+        <span class="side-heart right" id="heartRight" title="Love">♡</span>
+      </div>
+
+      <div class="lyrics-box">
+        <div class="lyrics" id="lyricsDisplay">ဒါ အချစ်တဲ့လား...</div>
+      </div>
+
+      <div class="progress-container">
+        <span id="currentTime">0:00</span>
+        <div class="progress-bar" id="progressBar">
+          <div class="progress" id="progress"></div>
+        </div>
+        <span id="duration">0:00</span>
+      </div>
+
+      <div class="main-controls">
+        <button id="shuffleBtn" title="Shuffle">⇄</button>
+        <button id="prevBtn" title="Restart">⏮</button>
+        <button class="play-pause" id="playBtn" title="Play / Pause">▶</button>
+        <button id="nextBtn" title="Forward 5s">⏭</button>
+        <button id="repeatBtn" title="Repeat">↻</button>
+      </div>
+
+      <audio id="audio" preload="metadata" src="https://res.cloudinary.com/qlyp20qb/video/upload/v1797951116/7584263765705755925.mp3"></audio>
+    </div>
+    <div class="action-bar">
+      <button type="button" class="action-btn btn-claim" onclick="window.location.href='love_daisy11.html'">Customize</button>
+    </div>
+  </section>
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Relationship";
+  const MINI_TITLE = "Surprise Gift";
+  const TEMPLATE_NO = 4; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+  </script>
+<script>
+  // --- SCENE TRANSITION LOGIC (TikTok Style) ---
+  const scene1 = document.getElementById('scene1');
+  const scene2 = document.getElementById('scene2');
+  const flashOverlay = document.getElementById('flashOverlay');
+  const toScene2Btn = document.getElementById('toScene2Btn');
+  let hasTransitioned = false;
+
+  function goToScene2(userInitiated = false) {
+    if (hasTransitioned) return;
+    hasTransitioned = true;
+
+    // Trigger TikTok-style zoom/blur exit + pink glow flash
+    flashOverlay.classList.add('active');
+    scene1.classList.add('exit');
+
+    setTimeout(() => {
+      scene2.classList.add('active');
+      flashOverlay.classList.remove('active');
+
+      // Attempt auto-play when transitioning
+      if (userInitiated) {
+        audio.play().then(() => {
+          playBtn.textContent = '⏸';
+          playBtn.classList.add('is-playing');
+          albumArt.classList.add('playing');
+        }).catch(() => {});
+      }
+    }, 480);
+  }
+
+  // Auto-transition after 8 seconds (after signature finishes animating)
+  const autoTimer = setTimeout(() => {
+    goToScene2(false);
+  }, 8000);
+
+  // Manual click on "Tap to Continue ♥"
+  toScene2Btn.addEventListener('click', () => {
+    clearTimeout(autoTimer);
+    goToScene2(true);
+  });
+
+  // --- DAISY V2 MUSIC PLAYER LOGIC ---
+  const playBtn = document.getElementById('playBtn');
+  const audio = document.getElementById('audio');
+  const progress = document.getElementById('progress');
+  const progressBar = document.getElementById('progressBar');
+  const currentTimeEl = document.getElementById('currentTime');
+  const durationEl = document.getElementById('duration');
+  const lyricsDisplay = document.getElementById('lyricsDisplay');
+  const albumArt = document.getElementById('albumArt');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const repeatBtn = document.getElementById('repeatBtn');
+  const shuffleBtn = document.getElementById('shuffleBtn');
+  const heartLeft = document.getElementById('heartLeft');
+  const heartRight = document.getElementById('heartRight');
+  const floatingHearts = document.getElementById('floatingHearts');
+
+  // Create floating heart particles
+  for (let i = 0; i < 16; i++) {
+    const heart = document.createElement('span');
+    heart.className = 'heart-particle';
+    heart.textContent = i % 2 === 0 ? '♥' : '♡';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (14 + Math.random() * 18) + 'px';
+    heart.style.animationDuration = (7 + Math.random() * 8) + 's';
+    heart.style.animationDelay = (Math.random() * 6) + 's';
+    floatingHearts.appendChild(heart);
+  }
+
+  // Toggle hearts
+  [heartLeft, heartRight].forEach(heart => {
+    heart.addEventListener('click', () => {
+      heart.classList.toggle('liked');
+      heart.textContent = heart.classList.contains('liked') ? '♥' : '♡';
+    });
+  });
+
+  // Lyrics synced with time
+  const lyrics = [
+    { time: 0, text: "ဒါ အချစ်တဲ့လား..." },
+    { time: 4, text: "လက်ကလေးတွဲလိုထားရင်" },
+    { time: 9, text: "စေတသိက် လမ်းမပေါ်" },
+    { time: 11, text: "လိပ်ပြာတွေဝေနေ" },
+    { time: 15, text: "ဪ အိပ်မက်တဲ့လားးးး" },
+    { time: 19, text: "ဗဟေဠိတစ်ခုလိုပဲကွယ်" },
+    { time: 24, text: "မပိုင်ဆိုင်ရမှာထက်" },
+    { time: 27, text: "ဆုံးရှုံးမှာပို....ကြောက်တယ်" },
+    { time: 30, text: "သူ ဒေစီပန်းလေး" },
+    { time: 32, text: "တစ်ပွင့်ဆိုရင်" },
+    { time: 34, text: "နေရောင်ခြည်လေးဖြစ်ခွင့်ရချင်မိ....." },
+    { time: 38, text: "လေပြေလေး တိုးဝှေ့သွားချိန်" },
+    { time: 41, text: "မွေ့ပျော် ယိမ်းနွဲ့နေဟန်လေးကို" },
+    { time: 45, text: "အဝေးကနေ တိတ်တိတ်ကလေးပါပဲ" },
+    { time: 49, text: "ရှုစားရရုံ အမောပြေ" },
+    { time: 53, text: "ကိုယ့်ရဲ့အချစ်ဆုံးရေ..." },
+    { time: 57, text: "ကိုယ်လောင်ကျွမ်းရင်း မင်းရှင်သန်စေ" },
+  ];
+
+  let lastLyricText = lyrics[0].text;
+
+  function formatTime(seconds) {
+    if (isNaN(seconds)) return '0:00';
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+  }
+
+  audio.addEventListener('loadedmetadata', () => {
+    durationEl.textContent = formatTime(audio.duration);
+  });
+
+  playBtn.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play();
+      playBtn.textContent = '⏸';
+      playBtn.classList.add('is-playing');
+      albumArt.classList.add('playing');
+    } else {
+      audio.pause();
+      playBtn.textContent = '▶';
+      playBtn.classList.remove('is-playing');
+      albumArt.classList.remove('playing');
+    }
+  });
+
+  audio.addEventListener('ended', () => {
+    if (!audio.loop) {
+      playBtn.textContent = '▶';
+      playBtn.classList.remove('is-playing');
+      albumArt.classList.remove('playing');
+    }
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    currentTimeEl.textContent = formatTime(audio.currentTime);
+    if (audio.duration) {
+      const percent = (audio.currentTime / audio.duration) * 100;
+      progress.style.width = `${percent}%`;
+    }
+
+    const currentLyric = [...lyrics].reverse().find(l => audio.currentTime >= l.time);
+    if (currentLyric && currentLyric.text !== lastLyricText) {
+      lastLyricText = currentLyric.text;
+      lyricsDisplay.classList.add('fade');
+      setTimeout(() => {
+        lyricsDisplay.textContent = currentLyric.text;
+        lyricsDisplay.classList.remove('fade');
+      }, 180);
+    }
+  });
+
+  progressBar.addEventListener('click', (e) => {
+    if (!audio.duration) return;
+    const rect = progressBar.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    audio.currentTime = (clickX / rect.width) * audio.duration;
+  });
+
+  prevBtn.addEventListener('click', () => {
+    audio.currentTime = 0;
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (audio.duration) {
+      audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+    }
+  });
+
+  repeatBtn.addEventListener('click', () => {
+    audio.loop = !audio.loop;
+    repeatBtn.classList.toggle('active', audio.loop);
+  });
+
+  shuffleBtn.addEventListener('click', () => {
+    shuffleBtn.classList.toggle('active');
+  });
+</script>
+</body>
+</html>

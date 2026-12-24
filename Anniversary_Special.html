@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anniversary Website Generator ♡</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --pink: #e94f78;
+    --deep: #a83255;
+    --soft: #fff5f7;
+    --ink: #8f4058;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Noto Sans Myanmar', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(ellipse at 50% 35%, #fffafd 0%, #ffeaf1 58%, #f8dce7 100%);
+    color: var(--ink);
+    padding: 24px 14px 48px;
+    overflow-x: hidden;
+  }
+
+  /* Romantic Preview Window Styles (Exact Replica) */
+  .romantic-font {
+    font-family: Georgia, 'Times New Roman', 'Noto Sans Myanmar', serif;
+  }
+
+  .window {
+    width: min(100%, 1160px);
+    min-height: min(85vh, 880px);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .95);
+    border-radius: 34px;
+    background: rgba(255, 251, 252, .9);
+    box-shadow: 0 24px 65px rgba(183, 91, 123, .19), inset 0 0 35px rgba(255, 255, 255, .8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 22px 48px;
+    margin: 0 auto;
+  }
+
+  .topbar {
+    height: 54px;
+    width: 100%;
+    flex-shrink: 0;
+    border-bottom: 1px solid #f1dfe5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 24px;
+    margin-bottom: 26px;
+  }
+
+  .dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    box-shadow: inset 0 1px 2px #ffffff88;
+  }
+
+  .red { background: #df7779; }
+  .yellow { background: #e9c15e; }
+  .green { background: #72c783; }
+
+  .content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .photo-wrap {
+    width: min(320px, 66vw);
+    height: min(330px, 68vw);
+    position: relative;
+    margin: 6px auto 22px;
+    animation: float 5s ease-in-out infinite;
+  }
+
+  .photo-frame {
+    width: 100%;
+    height: 100%;
+    padding: 9px;
+    border-radius: 72px 72px 48px 48px;
+    background: linear-gradient(145deg, #fff, #f9dce6);
+    box-shadow: 0 13px 30px #d987a044, 0 0 0 1px #fff;
+    transform: rotate(-1deg);
+    overflow: hidden;
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 62px 62px 40px 40px;
+    display: block;
+  }
+
+  .deco {
+    position: absolute;
+    font-size: 36px;
+    filter: drop-shadow(0 5px 7px #e69ab366);
+    animation: bob 3s ease-in-out infinite;
+    user-select: none;
+  }
+
+  .flower1 { left: -26px; top: 0; }
+  .heart1 { right: -26px; top: 8px; font-size: 30px; animation-delay: .7s; }
+  .flower2 { left: -12px; bottom: -10px; font-size: 42px; animation-delay: 1s; }
+  .heart2 { right: -30px; bottom: 24px; font-size: 38px; animation-delay: 1.4s; }
+  .leaf { position: absolute; right: -8px; bottom: -22px; font-size: 44px; transform: rotate(-25deg); user-select: none; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border-radius: 40px;
+    background: #fff0f4;
+    border: 1px solid #f6d9e2;
+    color: #b86a80;
+    font: 600 12px/1.2 Arial, sans-serif;
+    letter-spacing: 2px;
+    margin: 0 0 20px;
+    text-transform: uppercase;
+  }
+
+  .preview-h1 {
+    font-size: clamp(38px, 6.8vw, 86px);
+    line-height: 1.05;
+    font-weight: 400;
+    letter-spacing: -2.5px;
+    color: #a83b5c;
+    margin: 0 0 16px;
+    text-shadow: 0 2px 0 #fff;
+  }
+
+  .preview-h1 em {
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .preview-h1 sup {
+    font-size: .43em;
+    vertical-align: super;
+    letter-spacing: 0;
+  }
+
+  .subtitle {
+    font-size: clamp(16px, 2vw, 22px);
+    font-style: italic;
+    color: #80636b;
+    margin: 0 auto 28px;
+    max-width: 760px;
+    line-height: 1.65;
+  }
+
+  .cta {
+    border: 0;
+    border-radius: 50px;
+    padding: 16px 40px;
+    background: linear-gradient(135deg, #f36d91, #d83e68);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 9px 22px #dc5b7c55, inset 0 1px 0 #ffffff66;
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s;
+    animation: pulse 2.4s infinite;
+  }
+
+  .cta:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 14px 28px #dc5b7c66;
+  }
+
+  .signature {
+    font-style: italic;
+    font-size: 19px;
+    color: #b87589;
+    margin: 18px 0 0;
+  }
+
+  .cloud {
+    position: absolute;
+    border-radius: 50%;
+    background: #f9dce8;
+    filter: blur(23px);
+    opacity: .65;
+    pointer-events: none;
+  }
+
+  .cloud.a { width: 220px; height: 130px; right: -70px; bottom: -50px; }
+  .cloud.b { width: 180px; height: 120px; left: -85px; bottom: -50px; }
+
+  .floating {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    animation: drift linear infinite;
+    opacity: .68;
+  }
+
+  /* Modal Toast inside Preview */
+  .toast {
+    position: fixed;
+    inset: 0;
+    background: #5b273b77;
+    display: none;
+    place-items: center;
+    z-index: 50;
+    padding: 20px;
+    backdrop-filter: blur(5px);
+  }
+
+  .toast.show {
+    display: grid;
+    animation: fade .35s;
+  }
+
+  .message {
+    background: #fff8fa;
+    border: 1px solid white;
+    border-radius: 28px;
+    padding: 36px 26px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px #5b273b44;
+    animation: pop .5s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .message .big {
+    font-size: 52px;
+    margin-bottom: 10px;
+  }
+
+  .message h2 {
+    font-size: 28px;
+    color: #ad3d60;
+    font-weight: 500;
+    margin: 0 0 12px;
+  }
+
+  .message p {
+    font-size: 16px;
+    line-height: 1.85;
+    color: #7b5461;
+    margin: 0 0 22px;
+    white-space: pre-line;
+  }
+
+  .close-btn {
+    border: 0;
+    background: #fce1e9;
+    color: #a83b5c;
+    border-radius: 30px;
+    padding: 12px 26px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+  }
+
+  .close-btn:hover {
+    background: #f8cdd9;
+  }
+
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-9px) rotate(8deg); } }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 9px 22px #dc5b7c55, 0 0 0 0 #e85b7d33; } 50% { box-shadow: 0 9px 22px #dc5b7c55, 0 0 0 12px #e85b7d00; } }
+  @keyframes drift { from { transform: translateY(30px) rotate(0); opacity: 0; } 15% { opacity: .7; } to { transform: translateY(-105vh) rotate(35deg); opacity: 0; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pop { from { transform: scale(.8) translateY(15px); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  @media (max-width: 560px) {
+    .window { border-radius: 25px; padding: 0 14px 36px; min-height: auto; }
+    .topbar { height: 46px; margin-bottom: 18px; padding: 0 12px; }
+    .preview-h1 { letter-spacing: -1.5px; }
+  }
+  .music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff69a6, #ff3d7f);
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(255, 80, 140, 0.35);
+    cursor: pointer;
+}
+
+.music-btn.playing {
+    animation: musicPulse 1.2s infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+/* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+</style>
+</head>
+<body>
+  <!-- 🔙 Back -->
+<a href="index.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop playsinline>
+    <source src="Compressed_Audio_2026_11_25_18_59_27_20261125_190258.m4a" type="audio/mpeg">
+</audio>
+
+<!-- Music Button -->
+<button id="musicBtn" class="music-btn" onclick="toggleMusic()">
+    🎵 Music On
+</button>
+  <!-- Top Input / Editor Panel -->
+  <section id="editor-panel" class="w-full max-w-[760px] mx-auto bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border border-pink-100 p-5 sm:p-7 mb-7">
+    <div class="flex items-center justify-between border-b border-pink-100 pb-3.5 mb-5">
+      <div class="flex items-center gap-2.5">
+        <span class="text-xl">💝</span>
+        <h2 class="text-base sm:text-lg font-bold text-[#a83255]">
+          Anniversary Website အချက်အလက် ပြင်ဆင်ရန်
+        </h2>
+      </div>
+      <button type="button" onclick="toggleEditor()" class="text-xs font-medium text-[#a83255] bg-pink-50 hover:bg-pink-100 px-3 py-1.5 rounded-xl transition cursor-pointer">
+        ပိတ်မည် ✕
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+      <!-- Photo Upload Input -->
+      <div class="sm:col-span-2 bg-pink-50/60 border border-dashed border-pink-300 rounded-2xl p-3.5">
+        <label class="block text-xs font-semibold text-[#a83255] mb-1.5">
+          📷 အမှတ်တရ ဓာတ်ပုံရွေးချယ်ရန် (Photo Upload)
+        </label>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <input type="file" id="input-photo" accept="image/*"
+            class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#e94f78] file:text-white hover:file:bg-[#d83e68] cursor-pointer"
+            onchange="handlePhotoUpload(event)">
+          <button type="button" onclick="resetDefaultPhoto()" class="text-xs text-pink-600 hover:underline whitespace-nowrap text-left sm:text-right">
+            မူလပုံ ပြန်ထားမည်
+          </button>
+        </div>
+      </div>
+
+      <!-- Anniversary Year Number (Auto st, nd, rd, th) -->
+      <div>
+        <label class="block text-xs font-semibold text-[#8f4058] mb-1">
+          နှစ်ပတ်လည် အကြိမ်ရေ (1st, 2nd, 3rd, 4th...)
+        </label>
+        <div class="flex items-center gap-2">
+          <input type="number" id="input-year" min="1" max="999" value="1"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 focus:outline-none focus:border-[#e94f78] focus:ring-1 focus:ring-[#e94f78] text-slate-800 font-semibold"
+            oninput="updatePreview()">
+          <span id="suffix-badge" class="px-3.5 py-2.5 rounded-xl bg-pink-100 text-[#a83255] font-bold text-sm min-w-[54px] text-center">
+            1st
+          </span>
+        </div>
+      </div>
+
+      <!-- Signature Input -->
+      <div>
+        <label class="block text-xs font-semibold text-[#8f4058] mb-1">
+          အောက်ဆုံး အမှတ်တရစာသား (Signature)
+        </label>
+        <input type="text" id="input-signature" value="You & Me. Always. 💗"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 focus:outline-none focus:border-[#e94f78] text-slate-800"
+          oninput="updatePreview()">
+      </div>
+
+      <!-- Main Subtitle -->
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-semibold text-[#8f4058] mb-1">
+          ခေါင်းစဉ်အောက် စာသား (Subtitle)
+        </label>
+        <input type="text" id="input-subtitle" value="One year down, forever to go. Thank you for being my everything. 💗"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 focus:outline-none focus:border-[#e94f78] text-slate-800"
+          oninput="updatePreview()">
+      </div>
+
+      <!-- Popup Modal Title -->
+      <div>
+        <label class="block text-xs font-semibold text-[#8f4058] mb-1">
+          "Yes, Always" နှိပ်လျှင် ပေါ်မည့် ခေါင်းစဉ်
+        </label>
+        <input type="text" id="input-modal-title" value="ထာဝရအစဟာ မင်းနဲ့အတူ 💞"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 focus:outline-none focus:border-[#e94f78] text-slate-800"
+          oninput="updatePreview()">
+      </div>
+
+      <!-- Popup Modal Close Button Text -->
+      <div>
+        <label class="block text-xs font-semibold text-[#8f4058] mb-1">
+          Popup ပိတ်မည့် ခလုတ်စာသား
+        </label>
+        <input type="text" id="input-modal-btn" value="အရမ်းချစ်တယ် ♡"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 focus:outline-none focus:border-[#e94f78] text-slate-800"
+          oninput="updatePreview()">
+      </div>
+
+      <!-- Popup Message Textarea (Burmese) -->
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-semibold text-[#8f4058] mb-1">
+          "Yes, Always" နှိပ်လျှင် ပေါ်လာမည့် စာသား (မြန်မာလို ပြင်ဆင်နိုင်ပါသည်)
+        </label>
+        <textarea id="input-modal-message" rows="4"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 focus:outline-none focus:border-[#e94f78] text-slate-800 leading-relaxed"
+          oninput="updatePreview()">မင်းနဲ့အတူ ဖြတ်သန်းရတဲ့ အခိုက်အတန့်လေးတိုင်းက ကိုယ့်အတွက် အလှပဆုံး အမှတ်တရလေးတွေပါပဲ။ နောက်ဘဝတွေမှာ ထပ်ပြီး ရွေးချယ်ခွင့်ရမယ်ဆိုရင်လည်း မင်းတစ်ယောက်တည်းကိုပဲ ထပ်ရွေးချယ်နေဦးမှာပါ။ ဒီနေ့ကစပြီး ထာဝရတိုင်အောင် တို့နှစ်ယောက်အတူတူ ရှိသွားကြမယ်နော်။ ❤️</textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Preview Label -->
+<div id="preview-label" class="w-full max-w-[1160px] mx-auto flex items-center justify-between px-2 mb-2.5">    <span class="text-xs font-semibold uppercase tracking-wider text-[#a83255]/80">
+      ✨ Live Preview (အစမ်းကြည့်ရှုရန်)
+    </span>
+    <span class="text-xs text-[#8f4058]/80">
+      "Yes, Always" ခလုတ်ကို နှိပ်စမ်းကြည့်နိုင်ပါသည်
+    </span>
+  </div>
+
+  <!-- Live Preview Area (Exact Replica of anniversary_romantic_website.html) -->
+  <main class="window romantic-font" aria-label="Anniversary greeting">
+    <div class="topbar">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+    </div>
+    <div class="cloud a"></div>
+    <div class="cloud b"></div>
+
+    <div class="content">
+      <div class="photo-wrap">
+        <div class="photo-frame">
+          <img id="preview-photo" alt="Anniversary couple photo">
+        </div>
+        <span class="deco flower1">🌸</span>
+        <span class="deco heart1">💗</span>
+        <span class="deco flower2">🌼</span>
+        <span class="deco heart2">💗</span>
+        <span class="leaf">🌿</span>
+      </div>
+
+      <div class="eyebrow" id="preview-eyebrow">🌸 &nbsp; OUR 1ST ANNIVERSARY &nbsp; 🌸</div>
+
+      <h1 class="preview-h1" id="preview-heading">
+        Happy 1<sup>st</sup> <em>Anniversary</em>
+      </h1>
+
+      <p class="subtitle" id="preview-subtitle">
+        One year down, forever to go. Thank you for being my everything. 💗
+      </p>
+
+      <button class="cta" id="yesButton" type="button">✨ &nbsp; Yes, Always</button>
+
+      <p class="signature" id="preview-signature">You &amp; Me. Always. 💗</p>
+    </div>
+
+    <div id="floaties"></div>
+  </main>
+
+  <!-- Romantic Popup Modal -->
+  <div class="toast romantic-font" id="surprise" role="dialog" aria-modal="true" aria-label="A little love note">
+    <div class="message">
+      <div class="big">💞</div>
+      <h2 id="preview-modal-title">ထာဝရအစဟာ မင်းနဲ့အတူ 💞</h2>
+      <p id="preview-modal-message">မင်းနဲ့အတူ ဖြတ်သန်းရတဲ့ အခိုက်အတန့်လေးတိုင်းက ကိုယ့်အတွက် အလှပဆုံး အမှတ်တရလေးတွေပါပဲ။ နောက်ဘဝတွေမှာ ထပ်ပြီး ရွေးချယ်ခွင့်ရမယ်ဆိုရင်လည်း မင်းတစ်ယောက်တည်းကိုပဲ ထပ်ရွေးချယ်နေဦးမှာပါ။ ဒီနေ့ကစပြီး ထာဝရတိုင်အောင် တို့နှစ်ယောက်အတူတူ ရှိသွားကြမယ်နော်။ ❤️</p>
+      <button class="close-btn" id="closeButton" type="button">အရမ်းချစ်တယ် ♡</button>
+    </div>
+  </div>
+
+  <!-- Bottom Action Buttons ("ပြင်ဆင်မယ်" & "Download File") -->
+<div id="bottom-actions" class="w-full max-w-[540px] mx-auto mt-7 grid grid-cols-2 gap-3.5 px-1">    
+  <button type="button" onclick="openAndScrollToEditor()"
+      class="flex items-center justify-center gap-2 bg-white hover:bg-pink-50 active:scale-[0.99] text-[#a83255] font-bold py-3.5 px-4 rounded-2xl shadow-lg border border-pink-200 transition cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+      </svg>
+      <span>ပြင်ဆင်မယ်</span>
+    </button>
+
+    <button type="button" onclick="downloadStandaloneHTML()"
+      class="flex items-center justify-center gap-2 bg-gradient-to-r from-[#f36d91] to-[#d83e68] hover:opacity-95 active:scale-[0.99] text-white font-bold py-3.5 px-4 rounded-2xl shadow-lg transition cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+      </svg>
+      <span>Claim Website</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification (No alert() used) -->
+  <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#a83255] text-white text-xs font-medium px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    HTML ဖိုင် ဒေါင်းလုဒ်ဆွဲပြီးပါပြီ!
+  </div>
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Relationship";
+  const MINI_TITLE = "Anniversary";
+  const TEMPLATE_NO = 3; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+<script>
+  // Original Base64 Photo from attached file
+  const DEFAULT_PHOTO = "data:image/jpeg;base64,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";
+
+  let currentPhotoDataUrl = DEFAULT_PHOTO;
+
+  // Compute English ordinal suffix (1st, 2nd, 3rd, 4th, 11th, 12th, 13th, 21st...)
+  function getOrdinalSuffix(n) {
+    const num = Math.abs(parseInt(n, 10));
+    if (isNaN(num)) return "th";
+    const mod100 = num % 100;
+    if (mod100 >= 11 && mod100 <= 13) return "th";
+    switch (num % 10) {
+      case 1: return "st";
+      case 2: return "nd";
+      case 3: return "rd";
+      default: return "th";
+    }
+  }
+
+  // Handle Photo File Upload & convert to Base64 Data URL
+  function handlePhotoUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      currentPhotoDataUrl = e.target.result;
+      document.getElementById("preview-photo").src = currentPhotoDataUrl;
+      showToast("ဓာတ်ပုံ ပြောင်းလဲပြီးပါပြီ! 📷");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Reset to original default photo
+  function resetDefaultPhoto() {
+    currentPhotoDataUrl = DEFAULT_PHOTO;
+    document.getElementById("preview-photo").src = DEFAULT_PHOTO;
+    document.getElementById("input-photo").value = "";
+    showToast("မူလပုံ ပြန်ထားပြီးပါပြီ!");
+  }
+
+  // Live update preview elements
+  function updatePreview() {
+    const rawYear = document.getElementById("input-year").value;
+    const yearNum = Math.max(1, parseInt(rawYear, 10) || 1);
+    const suffix = getOrdinalSuffix(yearNum);
+
+    const subtitleVal = document.getElementById("input-subtitle").value;
+    const signatureVal = document.getElementById("input-signature").value;
+    const modalTitleVal = document.getElementById("input-modal-title").value;
+    const modalMessageVal = document.getElementById("input-modal-message").value;
+    const modalBtnVal = document.getElementById("input-modal-btn").value;
+
+    // Update badge in input panel
+    document.getElementById("suffix-badge").textContent = `${yearNum}${suffix}`;
+
+    // Update Eyebrow & Main Heading
+    document.getElementById("preview-eyebrow").innerHTML = `🌸 &nbsp; OUR ${yearNum}${suffix.toUpperCase()} ANNIVERSARY &nbsp; 🌸`;
+    document.getElementById("preview-heading").innerHTML = `Happy ${yearNum}<sup>${suffix}</sup> <em>Anniversary</em>`;
+
+    // Update Texts
+    document.getElementById("preview-subtitle").textContent = subtitleVal;
+    document.getElementById("preview-signature").textContent = signatureVal;
+    document.getElementById("preview-modal-title").textContent = modalTitleVal;
+    document.getElementById("preview-modal-message").textContent = modalMessageVal;
+    document.getElementById("closeButton").textContent = modalBtnVal;
+  }
+
+  // Toggle Editor Panel
+  function toggleEditor() {
+    document.getElementById("editor-panel").classList.toggle("hidden");
+  }
+
+  // Open Editor and smoothly scroll up
+  function openAndScrollToEditor() {
+    const panel = document.getElementById("editor-panel");
+    panel.classList.remove("hidden");
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("input-year").focus();
+  }
+
+  // Toast Notification
+  function showToast(msg) {
+    const toast = document.getElementById("toast-notification");
+    toast.textContent = msg;
+    toast.classList.remove("opacity-0");
+    setTimeout(() => {
+      toast.classList.add("opacity-0");
+    }, 2600);
+  }
+
+  // Escape HTML special characters safely for standalone export
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // Cloudinary settings (unsigned upload preset)
+  const CLOUDINARY_CLOUD_NAME = "ho26csck";
+  const CLOUDINARY_UPLOAD_PRESET = "Love website upload";
+
+  function dataURLToFile(dataUrl, filename = "anniversary-photo.jpg") {
+    const parts = dataUrl.split(",");
+    const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/jpeg";
+    const binary = atob(parts[1]);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new File([bytes], filename, { type: mime });
+  }
+
+  async function getActivePhotoFile() {
+    const selectedFile = document.getElementById("input-photo").files[0];
+    if (selectedFile) return selectedFile;
+
+    if (currentPhotoDataUrl.startsWith("data:")) {
+      return dataURLToFile(currentPhotoDataUrl);
+    }
+
+    // A share-link visitor may have a Cloudinary URL instead of a local file.
+    const response = await fetch(currentPhotoDataUrl);
+    if (!response.ok) throw new Error("Share link ထဲက ဓာတ်ပုံကို ရယူမရပါ။");
+    const blob = await response.blob();
+    return new File([blob], "anniversary-photo", { type: blob.type || "image/jpeg" });
+  }
+
+  async function compressImage(file) {
+    const objectUrl = URL.createObjectURL(file);
+    try {
+      const image = await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error("ဓာတ်ပုံကို ဖတ်မရပါ။"));
+        img.src = objectUrl;
+      });
+
+      const maxDimension = 1000;
+      const scale = Math.min(1, maxDimension / Math.max(image.naturalWidth, image.naturalHeight));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+      canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+
+      let blob = await new Promise(resolve => canvas.toBlob(resolve, "image/webp", 0.78));
+      if (!blob) blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.78));
+      if (!blob) throw new Error("ဓာတ်ပုံ compression မလုပ်နိုင်ပါ။");
+
+      return await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Compressed image ကို ဖတ်မရပါ။"));
+        reader.readAsDataURL(blob);
+      });
+    } finally {
+      URL.revokeObjectURL(objectUrl);
+    }
+  }
+
+  async function uploadToCloudinary(imageDataUrl) {
+    const formData = new FormData();
+    formData.append("file", imageDataUrl);
+    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+    const endpoint = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+    const response = await fetch(endpoint, { method: "POST", body: formData });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.secure_url) {
+      throw new Error(result.error?.message || "Cloudinary upload မအောင်မြင်ပါ။");
+    }
+    return result.secure_url;
+  }
+
+  function bytesToBase64Url(bytes) {
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  async function encodeShareData(data) {
+    const bytes = new TextEncoder().encode(JSON.stringify(data));
+    if ("CompressionStream" in window) {
+      const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"));
+      const compressed = new Uint8Array(await new Response(stream).arrayBuffer());
+      return "g." + bytesToBase64Url(compressed);
+    }
+    return "j." + bytesToBase64Url(bytes);
+  }
+
+  // Download is the ONLY place where compression, Cloudinary upload,
+  // sessionStorage saving and share-link creation are performed.
+  async function downloadStandaloneHTML() {
+    const button = document.querySelector('button[onclick="downloadStandaloneHTML()"]');
+    const buttonText = button?.querySelector("span");
+    if (button?.disabled) return;
+
+    try {
+      if (button) button.disabled = true;
+      if (buttonText) buttonText.textContent = "Preparing...";
+
+      const yearNum = Math.max(1, parseInt(document.getElementById("input-year").value, 10) || 1);
+      const suffix = getOrdinalSuffix(yearNum);
+      const subtitleRaw = document.getElementById("input-subtitle").value;
+      const signatureRaw = document.getElementById("input-signature").value;
+      const modalTitleRaw = document.getElementById("input-modal-title").value;
+      const modalMessageRaw = document.getElementById("input-modal-message").value;
+      const modalBtnRaw = document.getElementById("input-modal-btn").value;
+
+      // Compress the currently selected/active photo only after Download is clicked.
+      const photoFile = await getActivePhotoFile();
+      const compressedPhotoDataUrl = await compressImage(photoFile);
+      if (buttonText) buttonText.textContent = "Uploading photo...";
+
+      // Upload the compressed photo to Cloudinary for the share URL.
+      const photoUrl = await uploadToCloudinary(compressedPhotoDataUrl);
+
+      // The downloadable HTML embeds the compressed image itself, NOT the Cloudinary URL.
+      const embeddedPhoto = compressedPhotoDataUrl;
+      const yearTitle = `Happy ${yearNum}${suffix} Anniversary ♡`;
+      const subtitleVal = escapeHTML(subtitleRaw);
+      const signatureVal = escapeHTML(signatureRaw);
+      const modalTitleVal = escapeHTML(modalTitleRaw);
+      const modalMessageVal = escapeHTML(modalMessageRaw);
+      const modalBtnVal = escapeHTML(modalBtnRaw);
+
+      const standaloneCode = `<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${yearTitle}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#e94f78;--deep:#a83255;--soft:#fff5f7;--ink:#8f4058}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman','Noto Sans Myanmar',serif}
+body{min-height:100vh;display:grid;place-items:center;padding:28px 14px;overflow-x:hidden;background:radial-gradient(ellipse at 50% 35%,#fffafd 0%,#ffeaf1 58%,#f8dce7 100%);color:var(--ink)}
+.window{width:min(100%,1260px);min-height:min(88vh,940px);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.95);border-radius:34px;background:rgba(255,251,252,.88);box-shadow:0 24px 65px rgba(183,91,123,.19),inset 0 0 35px rgba(255,255,255,.8);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 22px 48px}
+.topbar{height:56px;width:100%;flex-shrink:0;border-bottom:1px solid #f1dfe5;display:flex;align-items:center;gap:10px;padding:0 28px;margin-bottom:30px}
+.dot{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 1px 2px #ffffff88}.red{background:#df7779}.yellow{background:#e9c15e}.green{background:#72c783}
+.content{width:100%;display:flex;flex-direction:column;align-items:center;position:relative;z-index:2}
+.photo-wrap{width:min(340px,68vw);height:min(350px,70vw);position:relative;margin:8px auto 24px;animation:float 5s ease-in-out infinite}
+.photo-frame{width:100%;height:100%;padding:9px;border-radius:72px 72px 48px 48px;background:linear-gradient(145deg,#fff,#f9dce6);box-shadow:0 13px 30px #d987a044,0 0 0 1px #fff;transform:rotate(-1deg);overflow:hidden}
+.photo-frame img{width:100%;height:100%;object-fit:cover;border-radius:62px 62px 40px 40px;display:block}
+.deco{position:absolute;font-size:38px;filter:drop-shadow(0 5px 7px #e69ab366);animation:bob 3s ease-in-out infinite}
+.flower1{left:-28px;top:0}.heart1{right:-28px;top:8px;font-size:31px;animation-delay:.7s}
+.flower2{left:-13px;bottom:-12px;font-size:45px;animation-delay:1s}.heart2{right:-32px;bottom:25px;font-size:40px;animation-delay:1.4s}
+.leaf{position:absolute;right:-8px;bottom:-24px;font-size:46px;transform:rotate(-25deg)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:40px;background:#fff0f4;border:1px solid #f6d9e2;color:#b86a80;font:600 12px/1.2 Arial,sans-serif;letter-spacing:2px;margin:0 0 22px}
+h1{font-size:clamp(42px,7.3vw,94px);line-height:1.04;font-weight:400;letter-spacing:-3px;color:#a83b5c;margin:0 0 18px;text-shadow:0 2px 0 #fff}
+h1 em{font-style:italic;font-weight:400}h1 sup{font-size:.43em;vertical-align:super;letter-spacing:0}
+.subtitle{font-size:clamp(16px,2vw,23px);font-style:italic;color:#80636b;margin:0 auto 30px;max-width:800px;line-height:1.6}
+.cta{border:0;border-radius:50px;padding:17px 42px;background:linear-gradient(135deg,#f36d91,#d83e68);color:white;font-size:17px;font-weight:bold;box-shadow:0 9px 22px #dc5b7c55,inset 0 1px 0 #ffffff66;cursor:pointer;transition:transform .25s,box-shadow .25s;animation:pulse 2.4s infinite}
+.cta:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 14px 28px #dc5b7c66}
+.signature{font-style:italic;font-size:19px;color:#b87589;margin:19px 0 0}
+.cloud{position:absolute;border-radius:50%;background:#f9dce8;filter:blur(23px);opacity:.65}.cloud.a{width:220px;height:130px;right:-70px;bottom:-50px}.cloud.b{width:180px;height:120px;left:-85px;bottom:-50px}
+.floating{position:absolute;z-index:1;pointer-events:none;animation:drift linear infinite;opacity:.68}
+.toast{position:fixed;inset:0;background:#5b273b77;display:none;place-items:center;z-index:10;padding:20px;backdrop-filter:blur(5px)}
+.toast.show{display:grid;animation:fade .35s}
+.message{background:#fff8fa;border:1px solid white;border-radius:28px;padding:38px 28px;max-width:440px;width:100%;text-align:center;box-shadow:0 20px 60px #5b273b44;animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+.message .big{font-size:54px;margin-bottom:12px}.message h2{font-size:28px;color:#ad3d60;font-weight:500;margin:0 0 12px}
+.message p{font-size:16px;line-height:1.85;color:#7b5461;margin:0 0 24px;white-space:pre-line}
+.close{border:0;background:#fce1e9;color:#a83b5c;border-radius:30px;padding:12px 26px;font-size:15px;font-weight:600;cursor:pointer}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(8deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 9px 22px #dc5b7c55,0 0 0 0 #e85b7d33}50%{box-shadow:0 9px 22px #dc5b7c55,0 0 0 12px #e85b7d00}}
+@keyframes drift{from{transform:translateY(30px) rotate(0);opacity:0}15%{opacity:.7}to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pop{from{transform:scale(.8) translateY(15px);opacity:0}to{transform:scale(1);opacity:1}}
+@media(max-width:560px){.window{border-radius:25px;padding:0 16px 36px;min-height:90vh}.topbar{height:48px;margin-bottom:22px;padding:0 12px}.photo-wrap{margin-bottom:23px}h1{letter-spacing:-1.8px}.subtitle{margin-bottom:24px}}
+</style>
+</head>
+<body>
+<main class="window" aria-label="Anniversary greeting">
+ <div class="topbar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+ <div class="cloud a"></div><div class="cloud b"></div>
+ <div class="content">
+  <div class="photo-wrap"><div class="photo-frame"><img src="${embeddedPhoto}" alt="Our Anniversary Photo"></div>
+   <span class="deco flower1">🌸</span><span class="deco heart1">💗</span><span class="deco flower2">🌼</span><span class="deco heart2">💗</span><span class="leaf">🌿</span>
+  </div>
+  <div class="eyebrow">🌸 &nbsp; OUR ${yearNum}${suffix.toUpperCase()} ANNIVERSARY &nbsp; 🌸</div>
+  <h1>Happy ${yearNum}<sup>${suffix}</sup> <em>Anniversary</em></h1>
+  <p class="subtitle">${subtitleVal}</p>
+  <button class="cta" id="yesButton">✨ &nbsp; Yes, Always</button>
+  <p class="signature">${signatureVal}</p>
+ </div><div id="floaties"></div>
+</main>
+<div class="toast" id="surprise" role="dialog" aria-modal="true" aria-label="A little love note">
+ <div class="message"><div class="big">💞</div><h2>${modalTitleVal}</h2><p>${modalMessageVal}</p><button class="close" id="closeButton">${modalBtnVal}</button></div>
+</div>
+<script>
+const area=document.getElementById('floaties'),symbols=['♡','♥','💗','✦','✨'];
+for(let i=0;i<28;i++){const el=document.createElement('span');el.className='floating';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=Math.random()*100+'%';el.style.bottom=(-10-Math.random()*40)+'px';el.style.fontSize=(12+Math.random()*20)+'px';el.style.animationDuration=(9+Math.random()*13)+'s';el.style.animationDelay=(-Math.random()*18)+'s';el.style.color=['#e98ca9','#f2b9c9','#e5a6b9'][i%3];area.appendChild(el)}
+document.getElementById('yesButton').addEventListener('click',()=>document.getElementById('surprise').classList.add('show'));
+document.getElementById('closeButton').addEventListener('click',()=>document.getElementById('surprise').classList.remove('show'));
+document.getElementById('surprise').addEventListener('click',e=>{if(e.target.id==='surprise')e.currentTarget.classList.remove('show')});
+<\/script>
+</body>
+</html>`;
+
+      // The share link contains the current website location, compressed text data,
+      // and the Cloudinary photo URL as separate query parameters.
+      const shareData = {
+        year: yearNum,
+        subtitle: subtitleRaw,
+        signature: signatureRaw,
+        modalTitle: modalTitleRaw,
+        modalMessage: modalMessageRaw,
+        modalButton: modalBtnRaw
+      };
+      const encodedData = await encodeShareData(shareData);
+      const baseLocation = window.location.href.split("?")[0].split("#")[0];
+      const shareLink = `${baseLocation}?data=${encodeURIComponent(encodedData)}&photo=${encodeURIComponent(photoUrl)}`;
+
+      // Store the standalone HTML and share URL only after the button is clicked.
+      sessionStorage.setItem("file", standaloneCode);
+      sessionStorage.setItem("link", shareLink);
+
+      window.location.href="payment.html";
+    } catch (error) {
+      console.error("Download preparation failed:", error);
+      showToast("လုပ်ဆောင်မှု မအောင်မြင်ပါ။ အင်တာနက်နှင့် Cloudinary Upload Preset ကို စစ်ဆေးပါ။");
+      alert("Download မအောင်မြင်ပါ။ " + (error.message || "ထပ်မံကြိုးစားပေးပါ။"));
+    } finally {
+      if (button) button.disabled = false;
+      if (buttonText) buttonText.textContent = "Download File";
+    }
+  }
+
+  // Initialize floating hearts & default values on load
+  window.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("preview-photo").src = DEFAULT_PHOTO;
+
+    // Open a generated share link: restore text data and Cloudinary photo URL.
+    const params = new URLSearchParams(window.location.search);
+    const photoParam = params.get("photo");
+    const dataParam = params.get("data");
+    if (photoParam) {
+      currentPhotoDataUrl = photoParam;
+      document.getElementById("preview-photo").src = photoParam;
+    }
+    if (dataParam) {
+      try {
+        const [mode, payload] = [dataParam.slice(0, 2), dataParam.slice(2)];
+        const padded = payload.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((payload.length + 3) % 4);
+        const binary = atob(padded);
+        const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+        const restore = async () => {
+          let jsonText;
+          const dataParam = params.get("data");
+          // Shared link ဖြင့်ဝင်လာပါက Generator အပိုင်းများကို ဖျောက်မယ်
+if (dataParam && photoParam) {
+  document.getElementById("bottom-actions").style.display = "none";
+  document.getElementById("editor-panel").style.display = "none";
+  document.getElementById("preview-label").style.display = "none";
+  document.getElementById("bottom-actions").style.display = "none";
+}
+          if (mode === "g." && "DecompressionStream" in window) {
+            const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+            jsonText = await new Response(stream).text();
+          } else if (mode === "j.") {
+            jsonText = new TextDecoder().decode(bytes);
+          } else {
+            throw new Error("Unsupported shared data format");
+          }
+          const data = JSON.parse(jsonText);
+          document.getElementById("input-year").value = data.year || 1;
+          document.getElementById("input-subtitle").value = data.subtitle || "";
+          document.getElementById("input-signature").value = data.signature || "";
+          document.getElementById("input-modal-title").value = data.modalTitle || "";
+          document.getElementById("input-modal-message").value = data.modalMessage || "";
+          document.getElementById("input-modal-btn").value = data.modalButton || "";
+          updatePreview();
+        };
+        restore().catch(error => console.error("Could not restore shared data:", error));
+      } catch (error) {
+        console.error("Invalid share URL data:", error);
+      }
+    }
+    updatePreview();
+
+    const area = document.getElementById("floaties");
+    const symbols = ["♡", "♥", "💗", "✦", "✨"];
+    for (let i = 0; i < 28; i++) {
+      const el = document.createElement("span");
+      el.className = "floating";
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + "%";
+      el.style.bottom = (-10 - Math.random() * 40) + "px";
+      el.style.fontSize = (12 + Math.random() * 20) + "px";
+      el.style.animationDuration = (9 + Math.random() * 13) + "s";
+      el.style.animationDelay = (-Math.random() * 18) + "s";
+      el.style.color = ["#e98ca9", "#f2b9c9", "#e5a6b9"][i % 3];
+      area.appendChild(el);
+    }
+
+    document.getElementById("yesButton").addEventListener("click", () => {
+      document.getElementById("surprise").classList.add("show");
+    });
+    document.getElementById("closeButton").addEventListener("click", () => {
+      document.getElementById("surprise").classList.remove("show");
+    });
+    document.getElementById("surprise").addEventListener("click", (e) => {
+      if (e.target.id === "surprise") e.currentTarget.classList.remove("show");
+    });
+  });
+  const bgMusic = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+function updateMusicButton() {
+    if (bgMusic.paused) {
+        musicBtn.textContent = "🎵 Music Off";
+        musicBtn.classList.remove("playing");
+    } else {
+        musicBtn.textContent = "🎶 Music On";
+        musicBtn.classList.add("playing");
+    }
+}
+
+function toggleMusic() {
+    if (bgMusic.paused) {
+        bgMusic.play().then(updateMusicButton).catch(() => {
+            musicBtn.textContent = "🎵 Tap to Play";
+        });
+    } else {
+        bgMusic.pause();
+        updateMusicButton();
+    }
+}
+
+// Website ဖွင့်တာနဲ့ Auto Play ကြိုးစားမယ်
+window.addEventListener("load", () => {
+    bgMusic.volume = 0.5;
+
+    bgMusic.play()
+        .then(updateMusicButton)
+        .catch(() => {
+            musicBtn.textContent = "🎵 Tap to Play";
+        });
+});
+
+bgMusic.addEventListener("play", updateMusicButton);
+bgMusic.addEventListener("pause", updateMusicButton);
+</script>
+</body>
+</html>

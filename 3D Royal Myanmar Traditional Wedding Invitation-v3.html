@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="my" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ | မောင်အောင်မင်းခန့် & မဆုမြတ်နိုး (3D Edition)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Noto+Sans+Myanmar:wght@300;400;500;600;700&family=Padauk:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            velvet: {
+              DEFAULT: '#1e0508',
+              deep: '#0a0102',
+              mid: '#3b0910',
+              glow: '#610f1b',
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              bright: '#F9E79F',
+              light: '#F3E5AB',
+              dark: '#9E7511',
+              amber: '#C5A059',
+            },
+          },
+          fontFamily: {
+            myanmar: ['"Padauk"', '"Noto Sans Myanmar"', 'sans-serif'],
+            serif: ['"Cinzel"', '"Playfair Display"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Ultra-Luxury Royal Velvet Base */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Padauk', 'Noto Sans Myanmar', sans-serif;
+      background: radial-gradient(circle at 50% 25%, #3b0910 0%, #1e0508 55%, #0a0102 100%);
+      color: #fdf8ee;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fullscreen Three.js Canvas */
+    #three-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Luxury Gold Gradient Typography */
+    .gold-foil-text {
+      background: linear-gradient(125deg, #9e7511 0%, #d4af37 25%, #fff3c4 48%, #d4af37 72%, #8a6209 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmerGold 6s linear infinite;
+    }
+
+    @keyframes shimmerGold {
+      to { background-position: 200% center; }
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #9e7511 0%, #d4af37 40%, #fff0b3 55%, #d4af37 75%, #9e7511 100%);
+      background-size: 220% auto;
+      color: #210408;
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+    }
+
+    .gold-btn:hover {
+      background-position: right center;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 35px rgba(212, 175, 55, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    }
+
+    /* 3D Glassmorphism Tilt Cards */
+    .tilt-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(59, 9, 16, 0.62) 0%, rgba(18, 3, 5, 0.78) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.75),
+        inset 0 0 0 1px rgba(243, 229, 171, 0.12),
+        0 0 30px rgba(212, 175, 55, 0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    .tilt-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        480px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(249, 231, 159, 0.18),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 1;
+    }
+
+    .tilt-card:hover::before {
+      opacity: 1;
+    }
+
+    .tilt-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 3D Royal Gate Cover Overlay */
+    #royal-cover {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      perspective: 1800px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: visibility 1.2s ease, opacity 1.1s ease;
+    }
+
+    #royal-cover.opened {
+      pointer-events: none;
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    .gate-door {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.2%;
+      background:
+        radial-gradient(circle at center, rgba(212, 175, 55, 0.14) 0%, transparent 65%),
+        linear-gradient(135deg, #2b060b 0%, #140204 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.85);
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+      backface-visibility: hidden;
+    }
+
+    .gate-left {
+      left: 0;
+      transform-origin: left center;
+      border-right: 2px solid #d4af37;
+    }
+
+    .gate-right {
+      right: 0;
+      transform-origin: right center;
+      border-left: 2px solid #d4af37;
+    }
+
+    #royal-cover.opened .gate-left {
+      transform: rotateY(-108deg);
+    }
+
+    #royal-cover.opened .gate-right {
+      transform: rotateY(108deg);
+    }
+
+    #cover-centerpiece {
+      transition: transform 0.85s cubic-bezier(0.68, -0.2, 0.27, 1.3), opacity 0.6s ease;
+    }
+
+    #royal-cover.opened #cover-centerpiece {
+      transform: scale(1.25) translateZ(120px);
+      opacity: 0;
+    }
+
+    /* Pulse Wax Seal Glow */
+    @keyframes sealPulse {
+      0%, 100% {
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.45), 0 0 60px rgba(212, 175, 55, 0.2);
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(249, 231, 159, 0.75), 0 0 90px rgba(212, 175, 55, 0.4);
+      }
+    }
+    .seal-glow {
+      animation: sealPulse 3s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px) scale(0.98);
+      transition: all 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* 3D Coverflow Gallery */
+    .coverflow-stage {
+      perspective: 1400px;
+      height: 360px;
+    }
+    @media (min-width: 640px) {
+      .coverflow-stage { height: 430px; }
+    }
+    .coverflow-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 220px;
+      height: 300px;
+      margin-left: -110px;
+      margin-top: -150px;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 1.5px solid rgba(212, 175, 55, 0.7);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, z-index 0.1s;
+      cursor: pointer;
+    }
+    @media (min-width: 640px) {
+      .coverflow-card {
+        width: 280px;
+        height: 375px;
+        margin-left: -140px;
+        margin-top: -187.5px;
+      }
+    }
+
+    /* Equalizer Bars */
+    @keyframes eqWave {
+      0%, 100% { height: 5px; }
+      50% { height: 18px; }
+    }
+    .eq-bar {
+      width: 3px;
+      height: 5px;
+      background: #f9e79f;
+      border-radius: 9999px;
+    }
+    .playing .eq-bar:nth-child(1) { animation: eqWave 0.75s infinite ease-in-out; }
+    .playing .eq-bar:nth-child(2) { animation: eqWave 0.55s infinite ease-in-out 0.18s; }
+    .playing .eq-bar:nth-child(3) { animation: eqWave 0.85s infinite ease-in-out 0.36s; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #0a0102; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #9e7511, #f3e5ab, #9e7511); border-radius: 9999px; }
+
+    /* Burst Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 110;
+    }
+    /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+  </style>
+</head>
+<body class="selection:bg-gold/40 selection:text-white">
+<!-- 🔙 Back -->
+<a href="index.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+  <!-- Full-screen Three.js 3D Background Scene -->
+  <canvas id="three-canvas"></canvas>
+
+  <!-- Golden Confetti Burst Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Reusable SVG Kanote Corner Ornament -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldSvgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#9e7511"/>
+        <stop offset="40%" stop-color="#d4af37"/>
+        <stop offset="70%" stop-color="#fff3c4"/>
+        <stop offset="100%" stop-color="#9e7511"/>
+      </linearGradient>
+      <g id="kanote-flourish">
+        <path d="M4 4 C30 4, 46 14, 46 38 C46 22, 34 14, 19 14 C14 14, 14 18, 14 23 C14 36, 26 46, 40 46 C18 46, 4 32, 4 4 Z" fill="url(#goldSvgGrad)"/>
+        <path d="M6 6 L66 6 C54 12, 46 12, 38 6 M6 6 L6 66 C12 54, 12 46, 6 38" stroke="url(#goldSvgGrad)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <circle cx="21" cy="21" r="2.8" fill="#fff3c4"/>
+        <circle cx="56" cy="11" r="1.8" fill="#d4af37"/>
+        <circle cx="11" cy="56" r="1.8" fill="#d4af37"/>
+        <path d="M29 29 Q44 18 54 29 Q39 40 29 29 Z" fill="url(#goldSvgGrad)" opacity="0.8"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Floating Music Control -->
+  <button
+    id="music-btn"
+    aria-label="Toggle Background Music"
+    class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-full bg-velvet/90 border border-gold/70 text-gold-light shadow-[0_10px_30px_rgba(0,0,0,0.65)] backdrop-blur-xl hover:border-gold-bright transition-all cursor-pointer"
+  >
+    <div id="eq-bars" class="flex items-end gap-[3px] h-5">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </div>
+    <span id="music-text" class="text-xs sm:text-sm font-medium tracking-wide">တေးဂီတ ဖွင့်ရန်</span>
+  </button>
+
+  <!-- Custom Background Music Audio Element (သင်စိတ်ကြိုက် သီချင်းဖိုင် လင့်ခ်ကို src ထဲ ထည့်ပါ) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1798039121/Wedding.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- 3D Royal Gates Opening Cover Overlay -->
+  <div id="royal-cover">
+    <div class="gate-door gate-left"></div>
+    <div class="gate-door gate-right"></div>
+
+    <!-- Center Wax Seal / Golden Lotus Card -->
+    <div id="cover-centerpiece" class="relative z-10 text-center px-6 max-w-md w-full">
+      <div class="relative mx-auto w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-gradient-to-br from-velvet-glow via-velvet to-velvet-deep border-2 border-gold seal-glow flex items-center justify-center mb-7">
+        <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="url(#goldSvgGrad)" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <path d="M60 14 C53 27, 53 35, 60 40 C67 35, 67 27, 60 14 Z" fill="url(#goldSvgGrad)"/>
+          <path d="M44 21 C43 32, 48 38, 56 40 C52 31, 49 26, 44 21 Z" fill="url(#goldSvgGrad)" opacity="0.88"/>
+          <path d="M76 21 C77 32, 72 38, 64 40 C68 31, 71 26, 76 21 Z" fill="url(#goldSvgGrad)" opacity="0.88"/>
+          <path d="M34 90 Q60 102 86 90 Q60 82 34 90 Z" fill="url(#goldSvgGrad)" opacity="0.85"/>
+          <text x="60" y="67" text-anchor="middle" fill="#fff3c4" font-family="Cinzel, serif" font-size="23" font-weight="700" letter-spacing="2">A &amp; S</text>
+        </svg>
+      </div>
+
+      <p class="text-gold-light/90 text-xs sm:text-sm tracking-[0.25em] font-serif uppercase mb-2">
+        Royal Traditional Wedding
+      </p>
+      <h1 class="text-gold-bright text-lg sm:text-xl font-bold mb-4">
+        မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ
+      </h1>
+
+      <div class="my-5 space-y-1">
+        <p class="text-2xl sm:text-3xl font-bold gold-foil-text leading-relaxed">မောင်အောင်မင်းခန့်</p>
+        <p class="font-serif text-gold-light text-sm italic">&amp;</p>
+        <p class="text-2xl sm:text-3xl font-bold gold-foil-text leading-relaxed">မဆုမြတ်နိုး</p>
+      </div>
+
+      <p class="text-gold-light/75 text-xs sm:text-sm mb-8">
+        ၂၀၂၇ ခုနှစ်၊ ဇန်နဝါရီလ (၁၇) ရက်၊ တနင်္ဂနွေနေ့
+      </p>
+
+      <button
+        id="open-gates-btn"
+        class="gold-btn font-bold text-sm sm:text-base px-8 py-3.5 rounded-full inline-flex items-center gap-2.5 cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 19V5a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6" />
+        </svg>
+        <span>မင်္ဂလာဖိတ်စာ ဖွင့်ဖတ်ရန်</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Layer Over 3D Canvas -->
+  <main class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6">
+
+    <!-- 1. HERO SECTION (Lets the 3D Golden Sacred Lotus shine prominently!) -->
+    <section class="min-h-screen flex flex-col items-center justify-center text-center py-20 px-2">
+      <div class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-velvet/65 border border-gold/50 backdrop-blur-md mb-6 shadow-lg">
+        <span class="w-2 h-2 rounded-full bg-gold-bright animate-pulse"></span>
+        <span class="text-gold-light text-xs sm:text-sm tracking-wide">မင်္ဂလာအပေါင်းနှင့် ပြည့်စုံပါစေ</span>
+        <span class="w-2 h-2 rounded-full bg-gold-bright animate-pulse"></span>
+      </div>
+
+      <p class="font-serif text-gold-light/85 text-xs sm:text-sm tracking-[0.3em] uppercase mb-3">
+        Auspicious Wedding Invitation
+      </p>
+
+      <h1 class="text-2xl sm:text-4xl font-bold text-gold-bright mb-8 drop-shadow-[0_4px_18px_rgba(212,175,55,0.45)]">
+        မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ
+      </h1>
+
+      <!-- Spacer allowing the rotating 3D Sacred Lotus to breathe visibly behind -->
+      <div class="h-16 sm:h-24"></div>
+
+      <div class="space-y-2 drop-shadow-[0_6px_25px_rgba(0,0,0,0.85)]">
+        <h2 class="text-4xl sm:text-6xl font-bold gold-foil-text leading-snug">မောင်အောင်မင်းခန့်</h2>
+        <p class="font-serif text-gold-light text-xl sm:text-2xl italic py-1">&amp;</p>
+        <h2 class="text-4xl sm:text-6xl font-bold gold-foil-text leading-snug">မဆုမြတ်နိုး</h2>
+      </div>
+
+      <div class="mt-8 inline-block px-7 py-3 rounded-full bg-velvet/70 border border-gold/50 backdrop-blur-md shadow-xl">
+        <p class="text-gold-light text-sm sm:text-base font-medium">
+          ၂၀၂၇ ခုနှစ်၊ ဇန်နဝါရီလ (၁၇) ရက်၊ တနင်္ဂနွေနေ့
+        </p>
+      </div>
+
+      <!-- Subtle Scroll Indicator -->
+      <a href="#invitation" class="mt-14 inline-flex flex-col items-center gap-2 text-gold-light/75 hover:text-gold-bright transition-colors">
+        <span class="text-xs tracking-wider">အောက်သို့ ဆွဲဖတ်ရန်</span>
+        <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- 2. PARENTS & FORMAL INVITATION -->
+    <section id="invitation" class="reveal py-12 sm:py-20">
+      <div class="tilt-card rounded-3xl p-7 sm:p-14 text-center">
+        <!-- Corner Kanote Flourishes -->
+        <svg class="absolute top-3 left-3 w-14 h-14 sm:w-20 sm:h-20 opacity-90" viewBox="0 0 70 70"><use href="#kanote-flourish"/></svg>
+        <svg class="absolute top-3 right-3 w-14 h-14 sm:w-20 sm:h-20 -scale-x-100 opacity-90" viewBox="0 0 70 70"><use href="#kanote-flourish"/></svg>
+        <svg class="absolute bottom-3 left-3 w-14 h-14 sm:w-20 sm:h-20 -scale-y-100 opacity-90" viewBox="0 0 70 70"><use href="#kanote-flourish"/></svg>
+        <svg class="absolute bottom-3 right-3 w-14 h-14 sm:w-20 sm:h-20 -scale-x-100 -scale-y-100 opacity-90" viewBox="0 0 70 70"><use href="#kanote-flourish"/></svg>
+
+        <p class="font-serif text-gold text-xs tracking-[0.28em] uppercase mb-2">With The Blessings Of</p>
+        <h3 class="text-2xl sm:text-3xl font-bold gold-foil-text mb-8">နှစ်ဖက်မိဘများ နှင့် ဖိတ်ကြားလွှာ</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto mb-10">
+          <div class="rounded-2xl bg-velvet/75 border border-gold/40 p-6 shadow-inner">
+            <p class="text-xs sm:text-sm text-gold mb-2 font-medium">သတို့သားမိဘများ</p>
+            <p class="text-lg sm:text-xl font-bold text-gold-bright leading-relaxed">
+              ဦးကျော်ဇေယျ + ဒေါ်ခင်မာလာ
+            </p>
+          </div>
+          <div class="rounded-2xl bg-velvet/75 border border-gold/40 p-6 shadow-inner">
+            <p class="text-xs sm:text-sm text-gold mb-2 font-medium">သတို့သမီးမိဘများ</p>
+            <p class="text-lg sm:text-xl font-bold text-gold-bright leading-relaxed">
+              ဦးသန်းထွန်း + ဒေါ်နွယ်နွယ်ဝင်း
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 my-6">
+          <span class="h-[1px] w-16 sm:w-28 bg-gradient-to-r from-transparent to-gold"></span>
+          <span class="w-2.5 h-2.5 rotate-45 bg-gold"></span>
+          <span class="h-[1px] w-16 sm:w-28 bg-gradient-to-l from-transparent to-gold"></span>
+        </div>
+
+        <p class="max-w-2xl mx-auto text-sm sm:text-lg text-gold-light/95 leading-loose">
+          ကျက်သရေမင်္ဂလာအပေါင်းနှင့် ပြည့်စုံသော ဤအချိန်အခါသမယတွင် သားနှင့်သမီးတို့၏
+          မင်္ဂလာဧည့်ခံပွဲ အခမ်းအနားသို့ ခင်မင်ရင်းနှီးသော ဆွေမျိုးမိတ်သင်္ဂဟ အပေါင်းတို့မှ
+          မိသားစုနှင့်တကွ ကြွရောက်ချီးမြှင့်ပေးပါရန် ရိုသေလေးစားစွာ ဖိတ်ကြားအပ်ပါသည်။
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. LIVE 3D COUNTDOWN TIMER -->
+    <section class="reveal py-10 sm:py-16 text-center">
+      <p class="font-serif text-gold text-xs tracking-[0.28em] uppercase mb-2">Counting Down To Forever</p>
+      <h3 class="text-2xl sm:text-3xl font-bold gold-foil-text mb-8">မင်္ဂလာအခမ်းအနားသို့ ကျန်ရှိသော အချိန်</h3>
+
+      <div class="grid grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto">
+        <div class="tilt-card rounded-2xl py-5 sm:py-7 px-2">
+          <div id="cd-days" class="font-serif text-3xl sm:text-5xl font-bold gold-foil-text">00</div>
+          <div class="text-xs sm:text-sm text-gold-light/85 mt-1.5 font-medium">ရက်</div>
+        </div>
+        <div class="tilt-card rounded-2xl py-5 sm:py-7 px-2">
+          <div id="cd-hours" class="font-serif text-3xl sm:text-5xl font-bold gold-foil-text">00</div>
+          <div class="text-xs sm:text-sm text-gold-light/85 mt-1.5 font-medium">နာရီ</div>
+        </div>
+        <div class="tilt-card rounded-2xl py-5 sm:py-7 px-2">
+          <div id="cd-minutes" class="font-serif text-3xl sm:text-5xl font-bold gold-foil-text">00</div>
+          <div class="text-xs sm:text-sm text-gold-light/85 mt-1.5 font-medium">မိနစ်</div>
+        </div>
+        <div class="tilt-card rounded-2xl py-5 sm:py-7 px-2">
+          <div id="cd-seconds" class="font-serif text-3xl sm:text-5xl font-bold gold-foil-text">00</div>
+          <div class="text-xs sm:text-sm text-gold-light/85 mt-1.5 font-medium">စက္ကန့်</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EVENT DETAILS (အချိန်နှင့် နေရာ) -->
+    <section class="reveal py-12 sm:py-20">
+      <div class="tilt-card rounded-3xl p-7 sm:p-12 text-center">
+        <p class="font-serif text-gold text-xs tracking-[0.28em] uppercase mb-2">Date, Time &amp; Venue</p>
+        <h3 class="text-2xl sm:text-3xl font-bold gold-foil-text mb-10">အချိန်နှင့် နေရာ</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          <!-- Date -->
+          <div class="rounded-2xl bg-velvet/70 border border-gold/40 p-6">
+            <div class="w-12 h-12 rounded-full bg-gold/15 border border-gold flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-gold-bright" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <p class="text-gold text-xs mb-1 font-medium">နေ့ရက်</p>
+            <p class="text-base sm:text-lg font-bold text-white leading-relaxed">၂၀၂၇ ခုနှစ်၊ ဇန်နဝါရီလ (၁၇) ရက်</p>
+            <p class="text-sm text-gold-light/85 mt-1">တနင်္ဂနွေနေ့</p>
+          </div>
+
+          <!-- Time -->
+          <div class="rounded-2xl bg-velvet/70 border border-gold/40 p-6">
+            <div class="w-12 h-12 rounded-full bg-gold/15 border border-gold flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-gold-bright" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/>
+              </svg>
+            </div>
+            <p class="text-gold text-xs mb-1 font-medium">အချိန်</p>
+            <p class="text-base sm:text-lg font-bold text-white leading-relaxed">နံနက် ၉:၀၀ နာရီ မှ</p>
+            <p class="text-base sm:text-lg font-bold text-white">နေ့လည် ၁၂:၀၀ နာရီ အထိ</p>
+          </div>
+
+          <!-- Venue -->
+          <div class="rounded-2xl bg-velvet/70 border border-gold/40 p-6">
+            <div class="w-12 h-12 rounded-full bg-gold/15 border border-gold flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-gold-bright" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <p class="text-gold text-xs mb-1 font-medium">နေရာ</p>
+            <p class="text-base sm:text-lg font-bold text-white">Lotte Hotel Yangon</p>
+            <p class="text-sm text-gold-light/85 mt-1">Grand Ballroom, ရန်ကုန်မြို့</p>
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-col items-center gap-4">
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=Lotte+Hotel+Yangon+Myanmar"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gold-btn inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>Google Maps တွင် လက်ရှိနေရာမှ လမ်းညွှန်ကြည့်ရန်</span>
+          </a>
+
+          <!-- Add to Calendar Feature -->
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-2">
+            <a
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E1%80%99%E1%80%84%E1%80%BA%E1%80%B9%E1%80%82%E1%80%9C%E1%80%AC%E1%80%A7%E1%80%8A%E1%80%B7%E1%80%BA%E1%80%81%E1%80%B6%E1%80%95%E1%80%BD%E1%80%B2+-+%E1%80%99%E1%80%B1%E1%80%AC%E1%80%84%E1%80%BA%E1%80%A1%E1%80%B1%E1%80%AC%E1%80%84%E1%80%BA%E1%80%99%E1%80%84%E1%80%BA%E1%80%B8%E1%80%81%E1%80%94%E1%80%B7%E1%80%BA+%26+%E1%80%99%E1%80%86%E1%80%AF%E1%80%99%E1%80%BC%E1%80%90%E1%80%BA%E1%80%94%E1%80%AD%E1%80%AF%E1%80%B8&dates=20270117T023000Z/20270117T053000Z&details=%E1%80%99%E1%80%B1%E1%80%AC%E1%80%84%E1%80%BA%E1%80%A1%E1%80%B1%E1%80%AC%E1%80%84%E1%80%BA%E1%80%99%E1%80%84%E1%80%BA%E1%80%B8%E1%80%81%E1%80%94%E1%80%B7%E1%80%BA+%E1%80%94%E1%80%BE%E1%80%84%E1%80%B7%E1%80%BA+%E1%80%99%E1%80%86%E1%80%AF%E1%80%99%E1%80%BC%E1%80%90%E1%80%BA%E1%80%94%E1%80%AD%E1%80%AF%E1%80%B8+%E1%80%90%E1%80%AD%E1%80%AF%E1%80%B7%E1%80%A1%E1%80%AC%E1%80%B8+%E1%80%99%E1%80%84%E1%80%BA%E1%80%B9%E1%80%82%E1%80%9C%E1%80%AC%E1%80%A7%E1%80%8A%E1%80%B7%E1%80%BA%E1%80%81%E1%80%B6%E1%80%95%E1%80%BD%E1%80%B2&location=Lotte+Hotel+Yangon,+Grand+Ballroom,+Yangon,+Myanmar"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-velvet/80 border border-gold/60 text-gold-light hover:border-gold-bright hover:text-white transition-all text-xs sm:text-sm font-medium shadow-lg"
+            >
+              <svg class="w-4 h-4 text-gold-bright" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              <span>Google Calendar ထဲ မှတ်သားရန်</span>
+            </a>
+
+            <button
+              id="download-ics-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-velvet/80 border border-gold/60 text-gold-light hover:border-gold-bright hover:text-white transition-all text-xs sm:text-sm font-medium shadow-lg cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-gold-bright" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+              </svg>
+              <span>Phone Calendar (.ics) ထဲ သိမ်းရန်</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 3D INTERACTIVE PHOTO COVERFLOW GALLERY -->
+    <section class="reveal py-12 sm:py-20 text-center">
+      <p class="font-serif text-gold text-xs tracking-[0.28em] uppercase mb-2">Precious Memories</p>
+      <h3 class="text-2xl sm:text-3xl font-bold gold-foil-text mb-4">အမှတ်တရ ပုံရိပ်များ</h3>
+      <p class="text-xs sm:text-sm text-gold-light/75 mb-8">ပုံများကို နှိပ်၍ 3D လှည့်ကြည့်ခြင်းနှင့် အကြီးချဲ့ကြည့်ရှုခြင်း ပြုလုပ်နိုင်ပါသည်</p>
+
+      <div class="coverflow-stage relative w-full mx-auto overflow-visible" id="coverflow-stage">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Carousel Controls -->
+      <div class="flex items-center justify-center gap-4 mt-4">
+        <button id="cf-prev" aria-label="Previous Photo" class="w-12 h-12 rounded-full bg-velvet/80 border border-gold/60 text-gold-bright hover:bg-gold hover:text-velvet-deep transition-all flex items-center justify-center cursor-pointer shadow-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div id="cf-dots" class="flex items-center gap-2"></div>
+        <button id="cf-next" aria-label="Next Photo" class="w-12 h-12 rounded-full bg-velvet/80 border border-gold/60 text-gold-bright hover:bg-gold hover:text-velvet-deep transition-all flex items-center justify-center cursor-pointer shadow-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE RSVP & GOLDEN WISHES GUESTBOOK -->
+    <section class="reveal py-12 sm:py-20">
+      <div class="tilt-card rounded-3xl p-7 sm:p-12">
+        <div class="text-center mb-8">
+          <p class="font-serif text-gold text-xs tracking-[0.28em] uppercase mb-2">R.S.V.P &amp; Guestbook</p>
+          <h3 class="text-2xl sm:text-3xl font-bold gold-foil-text">တက်ရောက်ကြောင်း အကြောင်းပြန်ရန်</h3>
+          <p class="text-sm text-gold-light/80 mt-2">
+            လူကြီးမင်း၏ တက်ရောက်မှုနှင့် ဆုမွန်ကောင်းစကားများကို လှိုက်လှဲစွာ ကြိုဆိုအပ်ပါသည်။
+          </p>
+        </div>
+
+        <form id="rsvp-form" class="max-w-xl mx-auto space-y-5">
+          <div>
+            <label for="rsvp-name" class="block text-sm font-semibold text-gold-light mb-1.5">အမည် *</label>
+            <input
+              id="rsvp-name"
+              type="text"
+              required
+              placeholder="ဥပမာ - ဦးမောင်မောင် နှင့် မိသားစု"
+              class="w-full px-4 py-3 rounded-xl bg-velvet-deep/80 border border-gold/45 text-white placeholder-gold-light/40 focus:outline-none focus:border-gold-bright focus:ring-1 focus:ring-gold-bright text-sm"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-gold-light mb-1.5">တက်ရောက်မှု အခြေအနေ *</label>
+              <select
+                id="rsvp-status"
+                class="w-full px-4 py-3 rounded-xl bg-velvet-deep/80 border border-gold/45 text-white focus:outline-none focus:border-gold-bright text-sm"
+              >
+                <option value="တက်ရောက်ပါမည်">တက်ရောက်ပါမည်</option>
+                <option value="မတက်ရောက်နိုင်ပါ">မတက်ရောက်နိုင်ပါ</option>
+              </select>
+            </div>
+            <div>
+              <label for="rsvp-count" class="block text-sm font-semibold text-gold-light mb-1.5">လူဦးရေ</label>
+              <select
+                id="rsvp-count"
+                class="w-full px-4 py-3 rounded-xl bg-velvet-deep/80 border border-gold/45 text-white focus:outline-none focus:border-gold-bright text-sm"
+              >
+                <option value="၁ ဦး">၁ ဦး</option>
+                <option value="၂ ဦး" selected>၂ ဦး</option>
+                <option value="၃ ဦး">၃ ဦး</option>
+                <option value="၄ ဦး">၄ ဦး</option>
+                <option value="၅ ဦးနှင့်အထက်">၅ ဦးနှင့်အထက်</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="rsvp-wish" class="block text-sm font-semibold text-gold-light mb-1.5">ဆုမွန်ကောင်းစကား</label>
+            <textarea
+              id="rsvp-wish"
+              rows="3"
+              placeholder="သတို့သားနှင့် သတို့သမီးအတွက် ဆုမွန်ကောင်းစကား ရေးသားပေးပါ..."
+              class="w-full px-4 py-3 rounded-xl bg-velvet-deep/80 border border-gold/45 text-white placeholder-gold-light/40 focus:outline-none focus:border-gold-bright text-sm resize-none"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="gold-btn w-full py-3.5 rounded-full font-bold text-sm sm:text-base cursor-pointer">
+            အကြောင်းပြန်ကြားချက် ပေးပို့မည်
+          </button>
+        </form>
+
+        <!-- Live Wishes Wall -->
+        <div class="mt-14">
+          <div class="flex items-center justify-center gap-3 mb-6">
+            <span class="h-[1px] w-12 bg-gold/60"></span>
+            <h4 class="text-lg sm:text-xl font-bold text-gold-bright">ဆုမွန်ကောင်းများ</h4>
+            <span class="h-[1px] w-12 bg-gold/60"></span>
+          </div>
+          <div id="wishes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-velvet-deep/70 border border-gold/35 p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-bold text-gold-bright text-sm">ဦးကျော်မင်း နှင့် ဒေါ်သီတာ</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold/20 text-gold-light border border-gold/30">တက်ရောက်ပါမည်</span>
+              </div>
+              <p class="text-sm text-gold-light/85 leading-relaxed">
+                မင်္ဂလာအပေါင်းနှင့် ပြည့်စုံပြီး ရာသက်ပန် ပျော်ရွှင်ချမ်းမြေ့စွာ ပေါင်းဖက်နိုင်ကြပါစေ။
+              </p>
+            </div>
+            <div class="rounded-2xl bg-velvet-deep/70 border border-gold/35 p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-bold text-gold-bright text-sm">ကိုဇော်လင်း နှင့် မအေးမြ</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold/20 text-gold-light border border-gold/30">တက်ရောက်ပါမည်</span>
+              </div>
+              <p class="text-sm text-gold-light/85 leading-relaxed">
+                သာယာလှပပြီး ကျက်သရေရှိသော အိမ်ထောင်သည်ဘဝလေးကို တည်ဆောက်နိုင်ကြပါစေရှင်။
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 pb-24 text-center text-gold-light/75">
+      <p class="font-serif text-gold text-sm tracking-[0.3em] uppercase mb-2">Aung Min Khant &amp; Hsu Myat Noe</p>
+      <p class="text-xs sm:text-sm mb-8">ကြွရောက်ချီးမြှင့်ပေးပါရန် လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်။</p>
+
+      <div class="max-w-md mx-auto pt-6 border-t border-gold/25">
+        <p class="text-xs sm:text-sm text-gold-light/85 mb-3">
+          ယခု Template ကို ကြိုက်နှစ်သက်ပါက အောက်ပါ Telegram အကောင့်သို့ တိုက်ရိုက်စာပို့ ဆက်သွယ်နိုင်ပါသည်
+        </p>
+        <a
+          href="https://t.me/surpriseloveweb?text=%E1%80%99%E1%80%84%E1%80%BA%E1%80%B9%E1%80%82%E1%80%9C%E1%80%AC%E1%80%95%E1%80%AB%E1%80%9B%E1%80%BE%E1%80%84%E1%80%BA%E1%81%8B%203D%20Royal%20Myanmar%20Traditional%20Wedding%20Invitation%20template%20%E1%80%9C%E1%80%B1%E1%80%B8%E1%80%80%E1%80%AD%E1%80%AF%20%E1%80%80%E1%80%BC%E1%80%AD%E1%80%AF%E1%80%80%E1%80%BA%E1%80%94%E1%80%BE%E1%80%85%E1%80%BA%E1%80%9E%E1%80%80%E1%80%BA%E1%80%9C%E1%80%AD%E1%80%AF%E1%80%B7%20%E1%80%85%E1%80%AF%E1%80%B6%E1%80%85%E1%80%99%E1%80%BA%E1%80%B8%E1%80%81%E1%80%BB%E1%80%84%E1%80%BA%E1%80%95%E1%80%AB%E1%80%90%E1%80%9A%E1%80%BA%E1%81%8B"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#229ED9]/20 border border-[#229ED9]/60 text-[#85d4f7] hover:bg-[#229ED9] hover:text-white transition-all text-xs sm:text-sm font-semibold shadow-lg"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span>Telegram: @surpriseloveweb</span>
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Full-Screen Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/92 p-4 backdrop-blur-md">
+    <button id="lightbox-close" aria-label="Close" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-velvet border border-gold text-gold-bright text-2xl flex items-center justify-center cursor-pointer">&times;</button>
+    <img id="lightbox-img" src="" alt="Preview" class="max-w-full max-h-[85vh] rounded-2xl border-2 border-gold shadow-2xl object-contain" />
+  </div>
+
+  <!-- Confirmation Toast Modal -->
+  <div id="toast-modal" class="fixed inset-0 z-[130] hidden items-center justify-center bg-black/65 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-3xl bg-velvet border-2 border-gold p-7 text-center shadow-2xl">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-gold/20 border border-gold flex items-center justify-center">
+        <svg class="w-7 h-7 text-gold-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <h4 class="text-xl font-bold gold-foil-text mb-2">ကျေးဇူးအထူးတင်ရှိပါသည်</h4>
+      <p id="toast-msg" class="text-sm text-gold-light/90 leading-relaxed mb-6"></p>
+      <button id="toast-close" class="gold-btn px-8 py-2.5 rounded-full font-bold text-sm cursor-pointer">ပိတ်ရန်</button>
+    </div>
+  </div>
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Relationship";
+  const MINI_TITLE = "Wedding";
+  const TEMPLATE_NO = 2; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+  </script>
+  <script>
+    /* =====================================================================
+       1. THREE.JS 3D SCENE: Golden Sacred Lotus + Orbiting Rings + Particles
+    ===================================================================== */
+    let scene, camera, renderer, lotusGroup, outerRing, innerRing, particleSystem, petalGroup;
+    let mouseX = 0, mouseY = 0, targetCamX = 0, targetCamY = 0, scrollProgress = 0;
+
+    function initThreeScene() {
+      const canvas = document.getElementById('three-canvas');
+      if (!window.THREE || !canvas) return;
+
+      try {
+        scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x160306, 0.042);
+
+        camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0.6, 8.8);
+
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        // Volumetric Golden Lighting
+        const ambient = new THREE.AmbientLight(0x4a121b, 1.4);
+        scene.add(ambient);
+
+        const keyLight = new THREE.PointLight(0xffdf7a, 3.2, 40);
+        keyLight.position.set(5, 6, 7);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.PointLight(0xd4af37, 2.5, 35);
+        rimLight.position.set(-6, -3, 4);
+        scene.add(rimLight);
+
+        const coreLight = new THREE.PointLight(0xffc966, 2.4, 14);
+        coreLight.position.set(0, 0, 0);
+        scene.add(coreLight);
+
+        // Metallic Gold Material
+        const goldMat = new THREE.MeshStandardMaterial({
+          color: 0xd4af37,
+          metalness: 0.92,
+          roughness: 0.22,
+          emissive: 0x3b2600,
+          emissiveIntensity: 0.35,
+          side: THREE.DoubleSide,
+        });
+
+        const softGoldMat = new THREE.MeshStandardMaterial({
+          color: 0xf9e79f,
+          metalness: 0.85,
+          roughness: 0.18,
+          emissive: 0x4d3300,
+          emissiveIntensity: 0.45,
+          transparent: true,
+          opacity: 0.88,
+          side: THREE.DoubleSide,
+        });
+
+        // Sacred Lotus / Kanote-inspired Mandala Centerpiece
+        lotusGroup = new THREE.Group();
+        scene.add(lotusGroup);
+
+        // Glowing Inner Core
+        const coreGeo = new THREE.OctahedronGeometry(0.65, 2);
+        const coreMesh = new THREE.Mesh(coreGeo, new THREE.MeshBasicMaterial({
+          color: 0xfff0b3,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.55,
+        }));
+        lotusGroup.add(coreMesh);
+
+        const solidCore = new THREE.Mesh(
+          new THREE.SphereGeometry(0.38, 24, 24),
+          new THREE.MeshBasicMaterial({ color: 0xffdf7a })
+        );
+        lotusGroup.add(solidCore);
+
+        // Build sculpted Lotus Petal Shape
+        function createPetalGeometry(length, width) {
+          const shape = new THREE.Shape();
+          shape.moveTo(0, 0);
+          shape.quadraticCurveTo(width, length * 0.45, 0, length);
+          shape.quadraticCurveTo(-width, length * 0.45, 0, 0);
+          const geo = new THREE.ShapeGeometry(shape, 10);
+          // Slight natural curvature
+          const pos = geo.attributes.position;
+          for (let i = 0; i < pos.count; i++) {
+            const y = pos.getY(i);
+            const z = Math.sin((y / length) * Math.PI) * 0.25;
+            pos.setZ(i, z);
+          }
+          geo.computeVertexNormals();
+          return geo;
+        }
+
+        // Inner Tier (8 petals)
+        const innerPetalGeo = createPetalGeometry(1.55, 0.48);
+        for (let i = 0; i < 8; i++) {
+          const angle = (i / 8) * Math.PI * 2;
+          const petal = new THREE.Mesh(innerPetalGeo, softGoldMat);
+          petal.rotation.z = angle;
+          petal.rotation.x = 0.55;
+          petal.position.set(Math.sin(-angle) * 0.2, Math.cos(angle) * 0.2, 0.1);
+          lotusGroup.add(petal);
+        }
+
+        // Outer Tier (12 petals)
+        const outerPetalGeo = createPetalGeometry(2.35, 0.62);
+        for (let i = 0; i < 12; i++) {
+          const angle = (i / 12) * Math.PI * 2 + 0.15;
+          const petal = new THREE.Mesh(outerPetalGeo, goldMat);
+          petal.rotation.z = angle;
+          petal.rotation.x = 0.22;
+          petal.position.set(Math.sin(-angle) * 0.15, Math.cos(angle) * 0.15, -0.15);
+          lotusGroup.add(petal);
+        }
+
+        // Orbiting Kanote Golden Rings
+        outerRing = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.035, 16, 100), goldMat);
+        outerRing.rotation.x = Math.PI * 0.35;
+        lotusGroup.add(outerRing);
+
+        innerRing = new THREE.Mesh(new THREE.TorusGeometry(2.65, 0.022, 16, 90), softGoldMat);
+        innerRing.rotation.y = Math.PI * 0.35;
+        lotusGroup.add(innerRing);
+
+        // Floating Golden Dust Particles
+        const particleCount = 480;
+        const positions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+          positions[i * 3] = (Math.random() - 0.5) * 24;
+          positions[i * 3 + 1] = (Math.random() - 0.5) * 20;
+          positions[i * 3 + 2] = (Math.random() - 0.5) * 16 - 2;
+        }
+        const partGeo = new THREE.BufferGeometry();
+        partGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const partMat = new THREE.PointsMaterial({
+          color: 0xf9e79f,
+          size: 0.065,
+          transparent: true,
+          opacity: 0.78,
+          blending: THREE.AdditiveBlending,
+        });
+        particleSystem = new THREE.Points(partGeo, partMat);
+        scene.add(particleSystem);
+
+        // Drifting Soft Rose & Golden 3D Petals
+        petalGroup = new THREE.Group();
+        const driftGeo = createPetalGeometry(0.28, 0.12);
+        const roseMat = new THREE.MeshStandardMaterial({
+          color: 0xd98090,
+          roughness: 0.6,
+          metalness: 0.2,
+          transparent: true,
+          opacity: 0.55,
+          side: THREE.DoubleSide,
+        });
+        for (let i = 0; i < 38; i++) {
+          const p = new THREE.Mesh(driftGeo, i % 2 === 0 ? softGoldMat : roseMat);
+          p.position.set(
+            (Math.random() - 0.5) * 18,
+            (Math.random() - 0.5) * 14,
+            (Math.random() - 0.5) * 10
+          );
+          p.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
+          p.userData = {
+            speedY: 0.008 + Math.random() * 0.012,
+            rotSpeed: (Math.random() - 0.5) * 0.02,
+          };
+          petalGroup.add(p);
+        }
+        scene.add(petalGroup);
+
+        // Mouse & Touch Parallax
+        window.addEventListener('mousemove', (e) => {
+          mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
+
+        window.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches.length > 0) {
+            mouseX = (e.touches[0].clientX / window.innerWidth - 0.5) * 2;
+            mouseY = (e.touches[0].clientY / window.innerHeight - 0.5) * 2;
+          }
+        }, { passive: true });
+
+        window.addEventListener('scroll', () => {
+          const maxScroll = Math.max(1, document.body.scrollHeight - window.innerHeight);
+          scrollProgress = window.scrollY / maxScroll;
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+      } catch (err) {
+        console.warn('WebGL fallback engaged:', err);
+      }
+    }
+
+    function animateThree() {
+      requestAnimationFrame(animateThree);
+      if (!renderer || !scene || !camera) return;
+
+      const t = performance.now() * 0.001;
+
+      if (lotusGroup) {
+        lotusGroup.rotation.z = t * 0.14 + scrollProgress * Math.PI * 0.8;
+        lotusGroup.rotation.y = Math.sin(t * 0.35) * 0.35 + mouseX * 0.25;
+        lotusGroup.rotation.x = Math.cos(t * 0.28) * 0.2 + mouseY * 0.2 - scrollProgress * 0.55;
+        lotusGroup.position.y = Math.sin(t * 0.6) * 0.18 + scrollProgress * 1.1;
+        lotusGroup.position.z = -scrollProgress * 2.2;
+      }
+
+      if (outerRing) {
+        outerRing.rotation.z -= 0.004;
+        outerRing.rotation.x = Math.PI * 0.35 + Math.sin(t * 0.4) * 0.15;
+      }
+      if (innerRing) {
+        innerRing.rotation.y += 0.006;
+        innerRing.rotation.z += 0.003;
+      }
+
+      if (particleSystem) {
+        particleSystem.rotation.y = t * 0.025 + mouseX * 0.08;
+        particleSystem.position.y = Math.sin(t * 0.2) * 0.4;
+      }
+
+      if (petalGroup) {
+        petalGroup.children.forEach((p) => {
+          p.position.y -= p.userData.speedY;
+          p.rotation.x += p.userData.rotSpeed;
+          p.rotation.y += p.userData.rotSpeed;
+          if (p.position.y < -8) p.position.y = 8;
+        });
+      }
+
+      targetCamX += (mouseX * 0.7 - targetCamX) * 0.05;
+      targetCamY += (-mouseY * 0.45 + 0.4 - targetCamY) * 0.05;
+      camera.position.x = targetCamX;
+      camera.position.y = targetCamY;
+      camera.lookAt(0, scrollProgress * 0.6, 0);
+
+      renderer.render(scene, camera);
+    }
+
+    /* =====================================================================
+       2. GOLDEN CONFETTI BURST ENGINE
+    ===================================================================== */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchGoldenConfetti(count = 110) {
+      resizeConfetti();
+      const colors = ['#d4af37', '#f9e79f', '#fff3c4', '#c5a059', '#f2b5c4'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 9;
+        confettiParticles.push({
+          x: window.innerWidth / 2,
+          y: window.innerHeight / 2,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4,
+          size: 4 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          rot: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 12,
+        });
+      }
+    }
+
+    function updateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles = confettiParticles.filter((p) => p.alpha > 0.02);
+      confettiParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.16;
+        p.vx *= 0.985;
+        p.alpha -= 0.012;
+        p.rot += p.rotSpeed;
+
+        cCtx.save();
+        cCtx.globalAlpha = p.alpha;
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        cCtx.restore();
+      });
+      requestAnimationFrame(updateConfetti);
+    }
+
+    /* =====================================================================
+       3. ROYAL GATE COVER & CUSTOM AUDIO PLAYER
+    ===================================================================== */
+    const royalCover = document.getElementById('royal-cover');
+    const openGatesBtn = document.getElementById('open-gates-btn');
+    const musicBtn = document.getElementById('music-btn');
+    const bgMusic = document.getElementById('bg-music');
+    const eqBars = document.getElementById('eq-bars');
+    const musicText = document.getElementById('music-text');
+
+    let isPlaying = false;
+
+    function toggleAudio() {
+      if (!bgMusic) return;
+      if (!isPlaying) {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          eqBars.classList.add('playing');
+          musicText.textContent = 'တေးဂီတ ပိတ်ရန်';
+        }).catch(() => {
+          // ကိုယ်ပိုင်သီချင်းဖိုင် လင့်ခ် (YOUR_SONG.mp3) မထည့်ရသေးပါက error မတက်စေရန်
+          isPlaying = false;
+          eqBars.classList.remove('playing');
+          musicText.textContent = 'တေးဂီတ ဖွင့်ရန်';
+        });
+      } else {
+        bgMusic.pause();
+        isPlaying = false;
+        eqBars.classList.remove('playing');
+        musicText.textContent = 'တေးဂီတ ဖွင့်ရန်';
+      }
+    }
+
+    musicBtn.addEventListener('click', toggleAudio);
+
+    openGatesBtn.addEventListener('click', () => {
+      royalCover.classList.add('opened');
+      launchGoldenConfetti(140);
+      if (!isPlaying) toggleAudio();
+    });
+
+    /* =====================================================================
+       4. 3D MOUSE-RESPONSIVE TILT CARDS
+    ===================================================================== */
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const cx = rect.width / 2;
+        const cy = rect.height / 2;
+        const rotateX = ((y - cy) / cy) * -5;
+        const rotateY = ((x - cx) / cx) * 5;
+        card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        card.style.setProperty('--glare-x', `${(x / rect.width) * 100}%`);
+        card.style.setProperty('--glare-y', `${(y / rect.height) * 100}%`);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
+      });
+    });
+
+    /* =====================================================================
+       5. 3D COVERFLOW GALLERY
+    ===================================================================== */
+    const galleryPhotos = [
+      {
+        src: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85',
+        fallback: 'https://placehold.co/600x800/3b0910/f9e79f?text=Royal+Wedding+1',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85',
+        fallback: 'https://placehold.co/600x800/2b060b/f9e79f?text=Royal+Wedding+2',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=85',
+        fallback: 'https://placehold.co/600x800/4a0c15/f9e79f?text=Royal+Wedding+3',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=900&q=85',
+        fallback: 'https://placehold.co/600x800/1e0508/f9e79f?text=Royal+Wedding+4',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=85',
+        fallback: 'https://placehold.co/600x800/3b0910/f9e79f?text=Royal+Wedding+5',
+      },
+    ];
+
+    const stage = document.getElementById('coverflow-stage');
+    const dotsWrap = document.getElementById('cf-dots');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    let activeIdx = 2;
+
+    galleryPhotos.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'coverflow-card';
+      card.innerHTML = `<img src="${item.src}" onerror="this.src='${item.fallback}'" alt="Memory ${idx + 1}" class="w-full h-full object-cover" />`;
+      card.addEventListener('click', () => {
+        if (idx === activeIdx) {
+          lightboxImg.src = item.src;
+          lightbox.classList.remove('hidden');
+          lightbox.classList.add('flex');
+        } else {
+          activeIdx = idx;
+          renderCoverflow();
+        }
+      });
+      stage.appendChild(card);
+
+      const dot = document.createElement('button');
+      dot.className = 'w-2.5 h-2.5 rounded-full bg-gold/40 transition-all cursor-pointer';
+      dot.addEventListener('click', () => {
+        activeIdx = idx;
+        renderCoverflow();
+      });
+      dotsWrap.appendChild(dot);
+    });
+
+    function renderCoverflow() {
+      const cards = stage.querySelectorAll('.coverflow-card');
+      const dots = dotsWrap.querySelectorAll('button');
+      cards.forEach((card, i) => {
+        const offset = i - activeIdx;
+        const abs = Math.abs(offset);
+        const translateX = offset * (window.innerWidth < 640 ? 95 : 165);
+        const translateZ = -abs * 140;
+        const rotateY = offset * -32;
+        const scale = Math.max(0.68, 1 - abs * 0.14);
+        card.style.transform = `translate3d(${translateX}px, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+        card.style.zIndex = String(20 - abs);
+        card.style.opacity = abs > 2 ? '0' : String(1 - abs * 0.25);
+      });
+      dots.forEach((dot, i) => {
+        dot.className = i === activeIdx
+          ? 'w-7 h-2.5 rounded-full bg-gold-bright transition-all cursor-pointer'
+          : 'w-2.5 h-2.5 rounded-full bg-gold/40 transition-all cursor-pointer';
+      });
+    }
+
+    document.getElementById('cf-prev').addEventListener('click', () => {
+      activeIdx = (activeIdx - 1 + galleryPhotos.length) % galleryPhotos.length;
+      renderCoverflow();
+    });
+    document.getElementById('cf-next').addEventListener('click', () => {
+      activeIdx = (activeIdx + 1) % galleryPhotos.length;
+      renderCoverflow();
+    });
+
+    document.getElementById('lightbox-close').addEventListener('click', () => {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      }
+    });
+
+    /* =====================================================================
+       6. COUNTDOWN TIMER (Jan 17, 2027, 09:00 AM MMT)
+    ===================================================================== */
+    const targetTime = new Date('2027-01-17T09:00:00+06:30').getTime();
+    function updateTimer() {
+      const diff = Math.max(0, targetTime - Date.now());
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    /* =====================================================================
+       7. RSVP & WISHES WALL + GOLDEN CONFETTI
+    ===================================================================== */
+    const rsvpForm = document.getElementById('rsvp-form');
+    const wishesGrid = document.getElementById('wishes-grid');
+    const toastModal = document.getElementById('toast-modal');
+    const toastMsg = document.getElementById('toast-msg');
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('rsvp-name').value.trim();
+      const status = document.getElementById('rsvp-status').value;
+      const count = document.getElementById('rsvp-count').value;
+      const wish = document.getElementById('rsvp-wish').value.trim() || 'မင်္ဂလာအပေါင်းနှင့် ပြည့်စုံပါစေကြောင်း ဆုမွန်ကောင်းတောင်းအပ်ပါသည်။';
+      if (!name) return;
+
+      const card = document.createElement('div');
+      card.className = 'rounded-2xl bg-velvet-deep/80 border border-gold/50 p-5 shadow-lg';
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="font-bold text-gold-bright text-sm">${escapeHtml(name)}</span>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold/20 text-gold-light border border-gold/40">${escapeHtml(status)} (${escapeHtml(count)})</span>
+        </div>
+        <p class="text-sm text-gold-light/90 leading-relaxed">${escapeHtml(wish)}</p>
+      `;
+      wishesGrid.prepend(card);
+
+      launchGoldenConfetti(120);
+      toastMsg.textContent = `${name} ၏ အကြောင်းပြန်ကြားချက် (${status}) နှင့် ဆုမွန်ကောင်းစကားကို လက်ခံရရှိပါပြီ။`;
+      toastModal.classList.remove('hidden');
+      toastModal.classList.add('flex');
+      rsvpForm.reset();
+    });
+
+    document.getElementById('toast-close').addEventListener('click', () => {
+      toastModal.classList.add('hidden');
+      toastModal.classList.remove('flex');
+    });
+
+    /* =====================================================================
+       8. SCROLL REVEAL & STARTUP
+    ===================================================================== */
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    window.addEventListener('resize', () => {
+      resizeConfetti();
+      renderCoverflow();
+    });
+
+    window.onload = function () {
+      resizeConfetti();
+      updateConfetti();
+      renderCoverflow();
+      initThreeScene();
+      animateThree();
+    };
+
+    /* =====================================================================
+       9. ADD TO CALENDAR (.ics) DOWNLOAD HANDLER
+    ===================================================================== */
+    const downloadIcsBtn = document.getElementById('download-ics-btn');
+    if (downloadIcsBtn) {
+      downloadIcsBtn.addEventListener('click', () => {
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Aung Min Khant & Hsu Myat Noe Wedding//MM',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH',
+          'BEGIN:VEVENT',
+          'UID:wedding-aungminkhant-hsumyatnoe-20270117@surpriseloveweb',
+          'DTSTAMP:20261223T144200Z',
+          'DTSTART:20270117T023000Z',
+          'DTEND:20270117T053000Z',
+          'SUMMARY:မင်္ဂလာဧည့်ခံပွဲ - မောင်အောင်မင်းခန့် & မဆုမြတ်နိုး',
+          'DESCRIPTION:မောင်အောင်မင်းခန့် နှင့် မဆုမြတ်နိုး တို့၏ မင်္ဂလာဧည့်ခံပွဲ အခမ်းအနား (နံနက် ၉:၀၀ မှ နေ့လည် ၁၂:၀၀ နာရီ အထိ)',
+          'LOCATION:Lotte Hotel Yangon, Grand Ballroom, Yangon, Myanmar',
+          'STATUS:CONFIRMED',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', 'Aung-Min-Khant-and-Hsu-Myat-Noe-Wedding.ics');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      });
+    }
+  </script>
+</body>
+</html>

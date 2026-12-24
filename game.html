@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Love You Archery — 30s Arcade</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Custom typography and game viewport rules */
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #160c29;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    /* Subtle glassmorphism and glow styling */
+    .glass-hud {
+      background: rgba(24, 14, 46, 0.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .restart-btn {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ff9f43 100%);
+      box-shadow: 0 8px 24px rgba(255, 107, 107, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .restart-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 28px rgba(255, 107, 107, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+      filter: brightness(1.05);
+    }
+
+    .restart-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    @keyframes modalPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.86) translateY(16px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-animate {
+      animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+  </style>
+</head>
+<body class="w-screen h-screen relative overflow-hidden bg-[#160c29] text-white">
+<!-- 🔙 Back -->
+<a href="index.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+  <!-- Main Full-Viewport Game Canvas -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Top-Left HUD: Score, High Score, and 30s Timer -->
+  <div id="hud" class="fixed top-3 left-3 sm:top-5 sm:left-5 z-20 flex flex-col gap-1.5 pointer-events-none">
+    <div class="glass-hud rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 flex flex-col gap-0.5 min-w-[165px] sm:min-w-[195px]">
+      <div class="flex items-center justify-between gap-4">
+        <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-amber-200/80">Score</span>
+        <span id="score-display" class="font-display text-xl sm:text-2xl font-bold text-amber-300 tabular-nums">0</span>
+      </div>
+      <div class="flex items-center justify-between gap-4">
+        <span class="text-xs sm:text-sm font-medium text-purple-200/75">High Score</span>
+        <span id="highscore-display" class="font-display text-base sm:text-lg font-semibold text-pink-200 tabular-nums">0</span>
+      </div>
+      <div class="mt-1 pt-1.5 border-t border-white/10 flex items-center justify-between gap-4">
+        <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-rose-200/85">Time</span>
+        <span id="timer-display" class="font-display text-lg sm:text-xl font-bold text-white tabular-nums">30s</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top-Right Controls: Sound Toggle & Quick Restart -->
+  <div class="fixed top-3 right-3 sm:top-5 sm:right-5 z-20 flex items-center gap-2 sm:gap-2.5">
+    <button
+      id="sound-toggle-btn"
+      type="button"
+      aria-label="Toggle Sound Effects"
+      class="glass-hud rounded-full p-2.5 sm:p-3 text-purple-100 hover:text-white hover:bg-white/15 active:scale-95 transition cursor-pointer"
+      title="Toggle Sound"
+    >
+      <!-- Speaker On SVG -->
+      <svg id="sound-on-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"></path>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.07 4.93a10 10 0 010 14.14"></path>
+      </svg>
+      <!-- Speaker Muted SVG -->
+      <svg id="sound-off-icon" class="w-5 h-5 hidden text-rose-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6"></path>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17 9l6 6"></path>
+      </svg>
+    </button>
+
+    <button
+      id="top-restart-btn"
+      type="button"
+      aria-label="Restart Game"
+      class="glass-hud rounded-full px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-semibold text-amber-200 hover:text-white hover:bg-white/15 active:scale-95 transition cursor-pointer flex items-center gap-1.5"
+      title="Restart Round"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+      </svg>
+      <span>Restart</span>
+    </button>
+  </div>
+
+  <!-- Subtle Bottom Hint Pill (Auto-fades once shooting starts) -->
+  <div id="hint-pill" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 pointer-events-none transition-opacity duration-500">
+    <div class="glass-hud rounded-full px-4 py-1.5 text-xs sm:text-sm text-purple-100/90 text-center whitespace-nowrap">
+      Drag &amp; release (or click/tap) to aim &amp; shoot
+    </div>
+  </div>
+
+  <!-- Game Over / Score Summary Modal -->
+  <div id="game-over-modal" class="fixed inset-0 z-30 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="modal-animate w-full max-w-md rounded-3xl glass-hud border border-white/20 p-6 sm:p-8 text-center relative overflow-hidden">
+      <!-- Decorative top glow -->
+      <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-56 h-32 bg-pink-500/25 blur-2xl rounded-full pointer-events-none"></div>
+
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs font-semibold uppercase tracking-wider mb-2">
+        <span>Time&apos;s Up!</span>
+      </div>
+
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-wide mb-1">
+        Round Complete
+      </h2>
+      <p id="new-high-badge" class="hidden text-sm font-semibold text-amber-300 mb-4">
+        ✨ New High Score! ✨
+      </p>
+      <p id="summary-subtitle" class="text-sm text-purple-200/80 mb-5">
+        Here is how you did in 30 seconds
+      </p>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-2 gap-3 mb-6 text-left">
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5">
+          <div class="text-xs text-purple-200/70 font-medium">Final Score</div>
+          <div id="final-score" class="font-display text-2xl sm:text-3xl font-bold text-amber-300 mt-0.5 tabular-nums">0</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5">
+          <div class="text-xs text-purple-200/70 font-medium">High Score</div>
+          <div id="modal-highscore" class="font-display text-2xl sm:text-3xl font-bold text-pink-300 mt-0.5 tabular-nums">0</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5">
+          <div class="text-xs text-purple-200/70 font-medium">Hits / Shots</div>
+          <div id="final-hits-shots" class="font-display text-lg sm:text-xl font-bold text-emerald-300 mt-0.5 tabular-nums">0 / 0</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5">
+          <div class="text-xs text-purple-200/70 font-medium">Accuracy</div>
+          <div id="final-accuracy" class="font-display text-lg sm:text-xl font-bold text-sky-300 mt-0.5 tabular-nums">0%</div>
+        </div>
+      </div>
+
+      <button
+        id="modal-restart-btn"
+        type="button"
+        class="restart-btn w-full py-3.5 px-6 rounded-2xl font-display text-lg sm:text-xl font-bold text-white tracking-wide cursor-pointer"
+      >
+        Play Again (30s)
+      </button>
+    </div>
+  </div>
+
+  <script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Relationship";
+  const MINI_TITLE = "Surprise Gift";
+  const TEMPLATE_NO = 2; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+  <script>
+    /**
+     * Love You Archery Game
+     * Features:
+     * - Twilight/night starry sky with crescent moon and twinkling stars
+     * - Left-side bow with pull-back tension & aiming trajectory preview dots
+     * - Moving concentric target on the right side
+     * - 'HIT!' and 'MISS YOU!' popups + floating 'LOVE YOU' letters & heart particles
+     * - 30-second countdown timer, localStorage high score, and Game Over modal with Restart
+     * - Toggleable Web Audio API sound effects (bow draw, release, hit chime, miss sound)
+     */
+
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // DOM References
+      // ==========================================
+      const canvas = document.getElementById('game-canvas');
+      const ctx = canvas.getContext('2d');
+
+      const scoreEl = document.getElementById('score-display');
+      const highScoreEl = document.getElementById('highscore-display');
+      const timerEl = document.getElementById('timer-display');
+      const hintPillEl = document.getElementById('hint-pill');
+
+      const soundToggleBtn = document.getElementById('sound-toggle-btn');
+      const soundOnIcon = document.getElementById('sound-on-icon');
+      const soundOffIcon = document.getElementById('sound-off-icon');
+      const topRestartBtn = document.getElementById('top-restart-btn');
+
+      const modalEl = document.getElementById('game-over-modal');
+      const modalRestartBtn = document.getElementById('modal-restart-btn');
+      const finalScoreEl = document.getElementById('final-score');
+      const modalHighScoreEl = document.getElementById('modal-highscore');
+      const finalHitsShotsEl = document.getElementById('final-hits-shots');
+      const finalAccuracyEl = document.getElementById('final-accuracy');
+      const newHighBadgeEl = document.getElementById('new-high-badge');
+
+      // ==========================================
+      // Constants & Configuration
+      // ==========================================
+      const ROUND_DURATION = 30.0; // 30 seconds round timer
+      const GRAVITY = 520; // pixels / sec^2
+      const MIN_ARROW_SPEED = 540;
+      const MAX_ARROW_SPEED = 1280;
+      const MAX_PULL_DISTANCE = 150;
+      const STORAGE_HIGHSCORE_KEY = 'love_you_archery_highscore_v1';
+      const STORAGE_SOUND_KEY = 'love_you_archery_sound_v1';
+
+      const LOVE_LETTERS = ['L', 'O', 'V', 'E', ' ', 'Y', 'O', 'U'];
+      const LETTER_COLORS = ['#ff6b8b', '#ff9f43', '#ffd166', '#ff85a1', '#ffffff', '#ff758f', '#ffb703', '#ff5d8f'];
+
+      // ==========================================
+      // Web Audio API Sound Synthesizer
+      // ==========================================
+      class SoundEngine {
+        constructor() {
+          this.ctx = null;
+          this.enabled = true;
+          try {
+            const saved = localStorage.getItem(STORAGE_SOUND_KEY);
+            if (saved !== null) {
+              this.enabled = saved === 'true';
+            }
+          } catch (e) {
+            // Ignore storage errors
+          }
+          this.updateIcon();
+        }
+
+        ensureContext() {
+          if (!this.enabled) return null;
+          try {
+            if (!this.ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (AudioCtx) {
+                this.ctx = new AudioCtx();
+              }
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume();
+            }
+            return this.ctx;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        toggle() {
+          this.enabled = !this.enabled;
+          try {
+            localStorage.setItem(STORAGE_SOUND_KEY, String(this.enabled));
+          } catch (e) {
+            // Ignore storage errors
+          }
+          this.updateIcon();
+          if (this.enabled) {
+            this.ensureContext();
+            this.playUiClick();
+          }
+        }
+
+        updateIcon() {
+          if (this.enabled) {
+            soundOnIcon.classList.remove('hidden');
+            soundOffIcon.classList.add('hidden');
+          } else {
+            soundOnIcon.classList.add('hidden');
+            soundOffIcon.classList.remove('hidden');
+          }
+        }
+
+        playUiClick() {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        }
+
+        playDrawTick(tensionRatio) {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const baseFreq = 160 + tensionRatio * 140;
+          osc.frequency.setValueAtTime(baseFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.15, now + 0.04);
+          gain.gain.setValueAtTime(0.035, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        }
+
+        playShoot(powerRatio) {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+
+          // Bowstring twang
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(190 + powerRatio * 90, now);
+          osc.frequency.exponentialRampToValueAtTime(72, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.18);
+
+          // Filtered air whoosh
+          const bufferSize = Math.floor(ctx.sampleRate * 0.12);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(900 + powerRatio * 900, now);
+          filter.Q.value = 1.8;
+
+          const nGain = ctx.createGain();
+          nGain.gain.setValueAtTime(0.09, now);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+          noise.connect(filter);
+          filter.connect(nGain);
+          nGain.connect(ctx.destination);
+          noise.start(now);
+        }
+
+        playHit(isBullseye = false) {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+
+          // Cheerful bright chord chime
+          const notes = isBullseye ? [587.33, 783.99, 987.77, 1174.66] : [523.25, 659.25, 783.99];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            const start = now + idx * 0.045;
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.11, start + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.34);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.36);
+          });
+        }
+
+        playMiss() {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.exponentialRampToValueAtTime(145, now + 0.22);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+
+        playGameOver() {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const notes = [659.25, 587.33, 523.25, 392.0];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            const start = now + idx * 0.1;
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.09, start);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.3);
+          });
+        }
+      }
+
+      const sound = new SoundEngine();
+
+      // ==========================================
+      // Game State
+      // ==========================================
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let gameState = 'playing'; // 'playing' | 'gameover'
+      let score = 0;
+      let highScore = 0;
+      let isNewHighScore = false;
+      let timeRemaining = ROUND_DURATION;
+      let shotsFired = 0;
+      let hitsLanded = 0;
+      let letterIndex = 0;
+      let lastTickSoundBucket = -1;
+
+      // Load saved high score
+      try {
+        const savedHigh = parseInt(localStorage.getItem(STORAGE_HIGHSCORE_KEY) || '0', 10);
+        if (!Number.isNaN(savedHigh) && savedHigh > 0) {
+          highScore = savedHigh;
+        }
+      } catch (e) {
+        highScore = 0;
+      }
+
+      // Bow & Aiming state
+      const bow = {
+        x: 90,
+        y: 300,
+        radius: 56,
+        angle: -0.25,
+        pull: 0, // 0 to 1
+        isDragging: false,
+        dragStart: { x: 0, y: 0 },
+        currentPointer: { x: 0, y: 0 },
+        hasShotOnce: false
+      };
+
+      // Target state
+      const target = {
+        x: 600,
+        y: 300,
+        baseY: 300,
+        radius: 46,
+        phase: 0,
+        speed: 1.85,
+        amplitude: 110,
+        tilt: -0.14
+      };
+
+      // Dynamic entities
+      let arrows = [];
+      let popups = []; // 'HIT!' / 'MISS YOU!'
+      let floatingLetters = []; // 'L','O','V','E','Y','O','U'
+      let particles = []; // hearts & sparkles
+      let stars = [];
+
+      // ==========================================
+      // Scenery & Layout Helpers
+      // ==========================================
+      function generateStars() {
+        const count = Math.max(45, Math.min(130, Math.floor((width * height) / 11000)));
+        stars = [];
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * (height * 0.78),
+            r: Math.random() * 1.8 + 0.6,
+            twinkleSpeed: Math.random() * 2.5 + 1.0,
+            twinkleOffset: Math.random() * Math.PI * 2,
+            alpha: Math.random() * 0.65 + 0.25
+          });
+        }
+      }
+
+      function updateLayoutMetrics() {
+        const prevW = width || 1;
+        const prevH = height || 1;
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const isCompact = width < 640;
+        bow.x = isCompact ? Math.max(46, width * 0.11) : Math.max(85, width * 0.12);
+        bow.y = height * 0.56;
+        bow.radius = isCompact ? 42 : 58;
+
+        target.x = isCompact ? width - Math.max(54, width * 0.13) : width - Math.max(110, width * 0.14);
+        target.radius = isCompact ? 34 : 48;
+        target.amplitude = Math.min(130, Math.max(60, height * 0.21));
+
+        // Preserve vertical relative position when resizing
+        const ratioY = target.baseY / prevH;
+        target.baseY = Math.max(
+          target.radius + 75,
+          Math.min(height - target.radius - 50, Number.isFinite(ratioY) ? ratioY * height : height * 0.48)
+        );
+        target.y = target.baseY + Math.sin(target.phase) * target.amplitude;
+
+        generateStars();
+      }
+
+      function syncHud() {
+        scoreEl.textContent = String(score);
+        highScoreEl.textContent = String(highScore);
+        const ceilTime = Math.max(0, Math.ceil(timeRemaining));
+        timerEl.textContent = `${ceilTime}s`;
+
+        if (ceilTime <= 5 && gameState === 'playing') {
+          timerEl.classList.remove('text-white');
+          timerEl.classList.add('text-rose-400');
+        } else {
+          timerEl.classList.remove('text-rose-400');
+          timerEl.classList.add('text-white');
+        }
+      }
+
+      // ==========================================
+      // Game Flow & Restart Logic
+      // ==========================================
+      function startNewRound() {
+        score = 0;
+        isNewHighScore = false;
+        timeRemaining = ROUND_DURATION;
+        shotsFired = 0;
+        hitsLanded = 0;
+        letterIndex = 0;
+        lastTickSoundBucket = -1;
+        gameState = 'playing';
+
+        arrows = [];
+        popups = [];
+        floatingLetters = [];
+        particles = [];
+
+        bow.pull = 0;
+        bow.isDragging = false;
+        bow.angle = -0.22;
+
+        target.phase = 0;
+        target.y = target.baseY;
+
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
+
+        syncHud();
+      }
+
+      function finishRound() {
+        if (gameState === 'gameover') return;
+        gameState = 'gameover';
+        bow.isDragging = false;
+        bow.pull = 0;
+        syncHud();
+        sound.playGameOver();
+
+        const accuracy = shotsFired > 0 ? Math.round((hitsLanded / shotsFired) * 100) : 0;
+        finalScoreEl.textContent = String(score);
+        modalHighScoreEl.textContent = String(highScore);
+        finalHitsShotsEl.textContent = `${hitsLanded} / ${shotsFired}`;
+        finalAccuracyEl.textContent = `${accuracy}%`;
+
+        if (isNewHighScore && score > 0) {
+          newHighBadgeEl.classList.remove('hidden');
+        } else {
+          newHighBadgeEl.classList.add('hidden');
+        }
+
+        modalEl.classList.remove('hidden');
+        modalEl.classList.add('flex');
+      }
+
+      function addScore(points) {
+        score += points;
+        if (score > highScore) {
+          highScore = score;
+          isNewHighScore = true;
+          try {
+            localStorage.setItem(STORAGE_HIGHSCORE_KEY, String(highScore));
+          } catch (e) {
+            // Ignore storage errors
+          }
+        }
+        syncHud();
+      }
+
+      // ==========================================
+      // Spawning Feedback: Popups, Letters, Hearts
+      // ==========================================
+      function spawnHitFeedback(hitX, hitY, isBullseye) {
+        const points = isBullseye ? 150 : 100;
+        addScore(points);
+        hitsLanded += 1;
+
+        // 'HIT!' popup above target
+        popups.push({
+          text: isBullseye ? `HIT! +${points}` : 'HIT!',
+          subText: isBullseye ? 'BULLSEYE' : null,
+          x: hitX,
+          y: hitY - target.radius - 16,
+          vy: -68,
+          scale: 0.4,
+          targetScale: isBullseye ? 1.22 : 1.08,
+          alpha: 1,
+          life: 0,
+          maxLife: 1.05,
+          color: '#ffd166',
+          strokeColor: '#6d1b3d'
+        });
+
+        // Floating 'LOVE YOU' letters
+        const rawChar = LOVE_LETTERS[letterIndex % LOVE_LETTERS.length];
+        const charToShow = rawChar === ' ' ? '♥' : rawChar;
+        const color = LETTER_COLORS[letterIndex % LETTER_COLORS.length];
+        letterIndex += 1;
+
+        // Spread letters gracefully in the mid-sky area like in the video
+        const spreadX = width * (0.36 + ((letterIndex * 0.11) % 0.34));
+        const spreadY = height * (0.28 + ((letterIndex * 0.09) % 0.24));
+
+        floatingLetters.push({
+          char: charToShow,
+          x: spreadX,
+          y: spreadY,
+          vx: (Math.random() - 0.5) * 28,
+          vy: -42 - Math.random() * 20,
+          rotation: (Math.random() - 0.5) * 0.32,
+          vRot: (Math.random() - 0.5) * 0.65,
+          scale: 0.25,
+          alpha: 1,
+          life: 0,
+          maxLife: 1.45,
+          color
+        });
+
+        // Burst of celebratory heart & sparkle particles
+        const burstCount = isBullseye ? 20 : 12;
+        for (let i = 0; i < burstCount; i++) {
+          const angle = (Math.PI * 2 * i) / burstCount + (Math.random() - 0.5) * 0.35;
+          const speed = 75 + Math.random() * 175;
+          particles.push({
+            type: i % 3 === 0 ? 'heart' : 'spark',
+            x: hitX,
+            y: hitY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 40,
+            size: i % 3 === 0 ? 8 + Math.random() * 6 : 3 + Math.random() * 3.5,
+            color: LETTER_COLORS[i % LETTER_COLORS.length],
+            alpha: 1,
+            life: 0,
+            maxLife: 0.65 + Math.random() * 0.35
+          });
+        }
+
+        sound.playHit(isBullseye);
+      }
+
+      function spawnMissFeedback(missX, missY) {
+        const clampedX = Math.max(110, Math.min(width - 110, missX));
+        const clampedY = Math.max(95, Math.min(height - 90, missY));
+
+        popups.push({
+          text: 'MISS YOU!',
+          subText: null,
+          x: clampedX,
+          y: clampedY,
+          vy: -55,
+          scale: 0.45,
+          targetScale: 1.0,
+          alpha: 1,
+          life: 0,
+          maxLife: 1.0,
+          color: '#ff8fab',
+          strokeColor: '#3a0ca3'
+        });
+
+        sound.playMiss();
+      }
+
+      // ==========================================
+      // Shooting & Trajectory Physics
+      // ==========================================
+      function computeLaunchVelocity(angle, pullRatio) {
+        const clampedPull = Math.max(0.12, Math.min(1, pullRatio));
+        const speed = MIN_ARROW_SPEED + clampedPull * (MAX_ARROW_SPEED - MIN_ARROW_SPEED);
+        return {
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed
+        };
+      }
+
+      function fireArrow() {
+        if (gameState !== 'playing') return;
+
+        const pullRatio = bow.pull > 0.08 ? bow.pull : 0.62;
+        const vel = computeLaunchVelocity(bow.angle, pullRatio);
+        const startX = bow.x + Math.cos(bow.angle) * 26;
+        const startY = bow.y + Math.sin(bow.angle) * 26;
+
+        arrows.push({
+          x: startX,
+          y: startY,
+          vx: vel.vx,
+          vy: vel.vy,
+          angle: Math.atan2(vel.vy, vel.vx),
+          length: 54,
+          active: true,
+          stuck: false,
+          stuckTimer: 0,
+          trail: []
+        });
+
+        shotsFired += 1;
+        bow.pull = 0;
+        bow.isDragging = false;
+        bow.hasShotOnce = true;
+
+        hintPillEl.classList.add('opacity-0');
+        sound.playShoot(pullRatio);
+      }
+
+      function updateAimFromPointer(clientX, clientY) {
+        if (gameState !== 'playing') return;
+
+        const rect = canvas.getBoundingClientRect();
+        const px = clientX - rect.left;
+        const py = clientY - rect.top;
+        bow.currentPointer = { x: px, y: py };
+
+        if (bow.isDragging) {
+          // Pull-back slingshot style: dragging backward/downward aims forward/upward
+          const dx = bow.dragStart.x - px;
+          const dy = bow.dragStart.y - py;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist > 8) {
+            // Blend pull vector with direct aim toward pointer if dragged forward
+            let aimDx = dx;
+            let aimDy = dy;
+            if (px > bow.x + 20) {
+              aimDx = px - bow.x;
+              aimDy = py - bow.y;
+            }
+            const rawAngle = Math.atan2(aimDy, aimDx);
+            // Clamp aiming angle between -75 deg and +55 deg
+            bow.angle = Math.max(-1.3, Math.min(0.95, rawAngle));
+          }
+
+          const newPull = Math.min(1, dist / MAX_PULL_DISTANCE);
+          const tickBucket = Math.floor(newPull * 7);
+          if (tickBucket > lastTickSoundBucket && newPull > 0.15) {
+            lastTickSoundBucket = tickBucket;
+            sound.playDrawTick(newPull);
+          }
+          bow.pull = newPull;
+        } else {
+          // Direct aiming when hovering/moving without pulling back
+          const dx = px - bow.x;
+          const dy = py - bow.y;
+          if (Math.hypot(dx, dy) > 12) {
+            const rawAngle = Math.atan2(dy, dx);
+            bow.angle = Math.max(-1.25, Math.min(0.9, rawAngle));
+          }
+        }
+      }
+
+      // ==========================================
+      // Pointer & Touch Event Listeners
+      // ==========================================
+      canvas.addEventListener('pointerdown', (e) => {
+        if (gameState !== 'playing') return;
+        e.preventDefault();
+        sound.ensureContext();
+        try {
+          canvas.setPointerCapture(e.pointerId);
+        } catch (err) {
+          // Ignore if unsupported
+        }
+
+        const rect = canvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+
+        bow.isDragging = true;
+        bow.dragStart = { x: px, y: py };
+        bow.currentPointer = { x: px, y: py };
+        bow.pull = 0.25;
+        lastTickSoundBucket = 1;
+
+        const dx = px - bow.x;
+        const dy = py - bow.y;
+        if (Math.hypot(dx, dy) > 12) {
+          bow.angle = Math.max(-1.25, Math.min(0.9, Math.atan2(dy, dx)));
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (gameState !== 'playing') return;
+        updateAimFromPointer(e.clientX, e.clientY);
+      });
+
+      canvas.addEventListener('pointerup', (e) => {
+        if (gameState !== 'playing') return;
+        e.preventDefault();
+        updateAimFromPointer(e.clientX, e.clientY);
+        if (bow.isDragging) {
+          fireArrow();
+        }
+      });
+
+      canvas.addEventListener('pointercancel', () => {
+        bow.isDragging = false;
+        bow.pull = 0;
+      });
+
+      soundToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sound.toggle();
+      });
+
+      topRestartBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sound.ensureContext();
+        sound.playUiClick();
+        startNewRound();
+      });
+
+      modalRestartBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sound.ensureContext();
+        sound.playUiClick();
+        startNewRound();
+      });
+
+      window.addEventListener('resize', updateLayoutMetrics);
+
+      // ==========================================
+      // Simulation Update Loop
+      // ==========================================
+      function updateSimulation(dt, elapsedSec) {
+        // Move target smoothly along sine wave
+        target.phase += target.speed * dt;
+        target.y = target.baseY + Math.sin(target.phase) * target.amplitude;
+        target.tilt = Math.cos(target.phase) * 0.16;
+
+        // Countdown timer during active round
+        if (gameState === 'playing') {
+          timeRemaining -= dt;
+          if (timeRemaining <= 0) {
+            timeRemaining = 0;
+            syncHud();
+            finishRound();
+          } else {
+            syncHud();
+          }
+        }
+
+        // Update arrows
+        for (let i = arrows.length - 1; i >= 0; i--) {
+          const a = arrows[i];
+
+          if (a.stuck) {
+            a.stuckTimer += dt;
+            // Move stuck arrow slightly with the target
+            a.y += Math.cos(target.phase) * target.amplitude * target.speed * dt;
+            if (a.stuckTimer > 0.65) {
+              arrows.splice(i, 1);
+            }
+            continue;
+          }
+
+          if (a.active) {
+            a.trail.push({ x: a.x, y: a.y, alpha: 0.65 });
+            if (a.trail.length > 14) {
+              a.trail.shift();
+            }
+
+            a.vy += GRAVITY * dt;
+            a.x += a.vx * dt;
+            a.y += a.vy * dt;
+            a.angle = Math.atan2(a.vy, a.vx);
+
+            // Arrow tip position
+            const tipX = a.x + Math.cos(a.angle) * (a.length * 0.5);
+            const tipY = a.y + Math.sin(a.angle) * (a.length * 0.5);
+
+            // Check collision with moving concentric target
+            const distToTarget = Math.hypot(tipX - target.x, tipY - target.y);
+            if (distToTarget <= target.radius + 6 && gameState === 'playing') {
+              a.active = false;
+              a.stuck = true;
+              a.stuckTimer = 0;
+              const isBullseye = distToTarget <= target.radius * 0.34;
+              spawnHitFeedback(tipX, tipY, isBullseye);
+              continue;
+            }
+
+            // Check if arrow leaves screen bounds (miss)
+            if (tipX > width + 30 || tipY > height + 30 || tipX < -60) {
+              a.active = false;
+              if (gameState === 'playing') {
+                const missX = Math.min(width - 90, Math.max(120, tipX));
+                const missY = Math.min(height - 80, Math.max(80, tipY));
+                spawnMissFeedback(missX, missY);
+              }
+              arrows.splice(i, 1);
+            }
+          }
+
+          // Fade trail points
+          for (let t = a.trail.length - 1; t >= 0; t--) {
+            a.trail[t].alpha -= dt * 2.4;
+            if (a.trail[t].alpha <= 0) {
+              a.trail.splice(t, 1);
+            }
+          }
+        }
+
+        // Update 'HIT!' / 'MISS YOU!' popups
+        for (let i = popups.length - 1; i >= 0; i--) {
+          const p = popups[i];
+          p.life += dt;
+          p.y += p.vy * dt;
+          p.vy *= 0.96;
+          p.scale += (p.targetScale - p.scale) * Math.min(1, dt * 14);
+          const progress = p.life / p.maxLife;
+          p.alpha = progress > 0.65 ? Math.max(0, 1 - (progress - 0.65) / 0.35) : 1;
+          if (p.life >= p.maxLife) {
+            popups.splice(i, 1);
+          }
+        }
+
+        // Update floating 'LOVE YOU' letters
+        for (let i = floatingLetters.length - 1; i >= 0; i--) {
+          const fl = floatingLetters[i];
+          fl.life += dt;
+          fl.x += fl.vx * dt;
+          fl.y += fl.vy * dt;
+          fl.vy *= 0.97;
+          fl.rotation += fl.vRot * dt;
+          fl.scale += (1.12 - fl.scale) * Math.min(1, dt * 9);
+          const progress = fl.life / fl.maxLife;
+          fl.alpha = progress > 0.6 ? Math.max(0, 1 - (progress - 0.6) / 0.4) : 1;
+          if (fl.life >= fl.maxLife) {
+            floatingLetters.splice(i, 1);
+          }
+        }
+
+        // Update heart & sparkle particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const pt = particles[i];
+          pt.life += dt;
+          pt.vy += 240 * dt;
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.alpha = Math.max(0, 1 - pt.life / pt.maxLife);
+          if (pt.life >= pt.maxLife) {
+            particles.splice(i, 1);
+          }
+        }
+
+        // Subtle idle draw animation when not dragging
+        if (!bow.isDragging && gameState === 'playing') {
+          const idlePull = 0.28 + Math.sin(elapsedSec * 2.4) * 0.06;
+          bow.pull += (idlePull - bow.pull) * Math.min(1, dt * 6);
+        }
+      }
+
+      // ==========================================
+      // Rendering Functions
+      // ==========================================
+      function drawSkyAndMoon(elapsedSec) {
+        // Twilight-to-night gradient matching the video's warm dusk & deep indigo sky
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
+        skyGrad.addColorStop(0, '#140b26');
+        skyGrad.addColorStop(0.42, '#2b1647');
+        skyGrad.addColorStop(0.76, '#5c2856');
+        skyGrad.addColorStop(1, '#8c3b5b');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Soft distant horizon glow
+        const glowGrad = ctx.createRadialGradient(
+          width * 0.55,
+          height * 0.85,
+          20,
+          width * 0.55,
+          height * 0.85,
+          Math.max(width, height) * 0.7
+        );
+        glowGrad.addColorStop(0, 'rgba(255, 138, 128, 0.22)');
+        glowGrad.addColorStop(0.6, 'rgba(138, 63, 120, 0.08)');
+        glowGrad.addColorStop(1, 'rgba(20, 11, 38, 0)');
+        ctx.fillStyle = glowGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Twinkling stars
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const twinkle = 0.65 + 0.35 * Math.sin(elapsedSec * s.twinkleSpeed + s.twinkleOffset);
+          ctx.globalAlpha = s.alpha * twinkle;
+          ctx.fillStyle = '#fff5e4';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Moon in upper-left/center sky
+        const moonX = width * 0.43;
+        const moonY = Math.max(85, height * 0.16);
+        const moonR = width < 640 ? 18 : 26;
+
+        const moonHalo = ctx.createRadialGradient(moonX, moonY, moonR * 0.5, moonX, moonY, moonR * 3.2);
+        moonHalo.addColorStop(0, 'rgba(255, 244, 214, 0.28)');
+        moonHalo.addColorStop(1, 'rgba(255, 244, 214, 0)');
+        ctx.fillStyle = moonHalo;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR * 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fff3d1';
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle crescent shadow for stylized crescent/luminous moon look
+        ctx.fillStyle = '#24133d';
+        ctx.beginPath();
+        ctx.arc(moonX + moonR * 0.42, moonY - moonR * 0.16, moonR * 0.84, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawTrajectoryDots() {
+        if (gameState !== 'playing') return;
+
+        const pullRatio = bow.pull > 0.08 ? bow.pull : 0.62;
+        const vel = computeLaunchVelocity(bow.angle, pullRatio);
+        const startX = bow.x + Math.cos(bow.angle) * 26;
+        const startY = bow.y + Math.sin(bow.angle) * 26;
+
+        const dotCount = 16;
+        const timeStep = 0.045;
+
+        for (let i = 1; i <= dotCount; i++) {
+          const t = i * timeStep;
+          const x = startX + vel.vx * t;
+          const y = startY + vel.vy * t + 0.5 * GRAVITY * t * t;
+
+          if (x > width || y > height) break;
+
+          const fade = 1 - (i - 1) / dotCount;
+          const radius = Math.max(2.2, 5.2 * fade);
+
+          ctx.save();
+          ctx.globalAlpha = fade * (bow.isDragging ? 0.92 : 0.58);
+          ctx.shadowColor = '#ffd166';
+          ctx.shadowBlur = 10;
+          ctx.fillStyle = i % 2 === 0 ? '#ffe699' : '#ffffff';
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function drawBowAndNockedArrow() {
+        const pullOffset = bow.pull * 26;
+        const cos = Math.cos(bow.angle);
+        const sin = Math.sin(bow.angle);
+        const perpX = -sin;
+        const perpY = cos;
+
+        // Bow limb endpoints
+        const tipTopX = bow.x + cos * 12 + perpX * bow.radius;
+        const tipTopY = bow.y + sin * 12 + perpY * bow.radius;
+        const tipBotX = bow.x + cos * 12 - perpX * bow.radius;
+        const tipBotY = bow.y + sin * 12 - perpY * bow.radius;
+
+        // Center grip pulled backward slightly as draw increases
+        const gripX = bow.x - cos * (pullOffset * 0.35);
+        const gripY = bow.y - sin * (pullOffset * 0.35);
+
+        // String nock point pulled backward
+        const nockX = bow.x - cos * (14 + pullOffset);
+        const nockY = bow.y - sin * (14 + pullOffset);
+
+        // Draw bowstring
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 240, 248, 0.85)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(tipTopX, tipTopY);
+        ctx.lineTo(nockX, nockY);
+        ctx.lineTo(tipBotX, tipBotY);
+        ctx.stroke();
+
+        // Draw curved bow limb with glowing cyan/violet edge
+        ctx.strokeStyle = '#64dfdf';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.shadowColor = '#48bfe3';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.moveTo(tipTopX, tipTopY);
+        ctx.quadraticCurveTo(gripX + cos * 14, gripY + sin * 14, tipBotX, tipBotY);
+        ctx.stroke();
+        ctx.restore();
+
+        // Draw nocked arrow while aiming
+        if (gameState === 'playing') {
+          const arrowLen = 54;
+          const tailX = nockX;
+          const tailY = nockY;
+          const tipX = tailX + cos * arrowLen;
+          const tipY = tailY + sin * arrowLen;
+
+          ctx.save();
+          // Shaft
+          ctx.strokeStyle = '#ffdf91';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(tailX, tailY);
+          ctx.lineTo(tipX, tipY);
+          ctx.stroke();
+
+          // Arrowhead
+          ctx.fillStyle = '#ff6b8b';
+          ctx.beginPath();
+          ctx.moveTo(tipX + cos * 9, tipY + sin * 9);
+          ctx.lineTo(tipX - cos * 4 + perpX * 5.5, tipY - sin * 4 + perpY * 5.5);
+          ctx.lineTo(tipX - cos * 4 - perpX * 5.5, tipY - sin * 4 - perpY * 5.5);
+          ctx.closePath();
+          ctx.fill();
+
+          // Fletching feathers
+          ctx.fillStyle = '#ffd166';
+          ctx.beginPath();
+          ctx.moveTo(tailX + cos * 10, tailY + sin * 10);
+          ctx.lineTo(tailX + cos * 2 + perpX * 6, tailY + sin * 2 + perpY * 6);
+          ctx.lineTo(tailX - cos * 2, tailY - sin * 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function drawTarget() {
+        ctx.save();
+        ctx.translate(target.x, target.y);
+        ctx.rotate(target.tilt);
+
+        // Subtle outer glow
+        ctx.shadowColor = 'rgba(255, 107, 139, 0.35)';
+        ctx.shadowBlur = 18;
+
+        // Concentric rings from outer to inner bullseye
+        const rings = [
+          { r: target.radius, color: '#ffffff' },
+          { r: target.radius * 0.78, color: '#ff5d8f' },
+          { r: target.radius * 0.56, color: '#fff0f3' },
+          { r: target.radius * 0.34, color: '#ffbe0b' }
+        ];
+
+        rings.forEach((ring) => {
+          ctx.fillStyle = ring.color;
+          ctx.beginPath();
+          ctx.arc(0, 0, ring.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.lineWidth = 1.2;
+          ctx.strokeStyle = 'rgba(30, 12, 48, 0.25)';
+          ctx.stroke();
+        });
+
+        // Center dot
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#d90429';
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(3, target.radius * 0.12), 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawArrows() {
+        for (let i = 0; i < arrows.length; i++) {
+          const a = arrows[i];
+
+          // Motion trail
+          for (let t = 0; t < a.trail.length; t++) {
+            const tr = a.trail[t];
+            ctx.save();
+            ctx.globalAlpha = tr.alpha * 0.55;
+            ctx.fillStyle = '#ffd166';
+            ctx.beginPath();
+            ctx.arc(tr.x, tr.y, 2.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          const cos = Math.cos(a.angle);
+          const sin = Math.sin(a.angle);
+          const perpX = -sin;
+          const perpY = cos;
+
+          const halfLen = a.length * 0.5;
+          const tailX = a.x - cos * halfLen;
+          const tailY = a.y - sin * halfLen;
+          const tipX = a.x + cos * halfLen;
+          const tipY = a.y + sin * halfLen;
+
+          ctx.save();
+          ctx.strokeStyle = '#fff1bd';
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(tailX, tailY);
+          ctx.lineTo(tipX, tipY);
+          ctx.stroke();
+
+          // Tip
+          ctx.fillStyle = '#ff5d8f';
+          ctx.beginPath();
+          ctx.moveTo(tipX + cos * 9, tipY + sin * 9);
+          ctx.lineTo(tipX - cos * 4 + perpX * 5.5, tipY - sin * 4 + perpY * 5.5);
+          ctx.lineTo(tipX - cos * 4 - perpX * 5.5, tipY - sin * 4 - perpY * 5.5);
+          ctx.closePath();
+          ctx.fill();
+
+          // Feather fletching
+          ctx.fillStyle = '#ffd166';
+          ctx.beginPath();
+          ctx.moveTo(tailX + cos * 11, tailY + sin * 11);
+          ctx.lineTo(tailX + cos * 3 + perpX * 6, tailY + sin * 3 + perpY * 6);
+          ctx.lineTo(tailX - cos * 2, tailY - sin * 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function drawHeartPath(x, y, size) {
+        ctx.beginPath();
+        const topCurveHeight = size * 0.3;
+        ctx.moveTo(x, y + topCurveHeight);
+        ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+        ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.2, x, y + size);
+        ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.2, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+        ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+        ctx.closePath();
+      }
+
+      function drawParticlesAndLetters() {
+        // Particles (hearts & sparkles)
+        for (let i = 0; i < particles.length; i++) {
+          const pt = particles[i];
+          ctx.save();
+          ctx.globalAlpha = pt.alpha;
+          ctx.fillStyle = pt.color;
+          if (pt.type === 'heart') {
+            drawHeartPath(pt.x - pt.size * 0.5, pt.y - pt.size * 0.5, pt.size);
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // Floating 'LOVE YOU' letters
+        for (let i = 0; i < floatingLetters.length; i++) {
+          const fl = floatingLetters[i];
+          ctx.save();
+          ctx.globalAlpha = fl.alpha;
+          ctx.translate(fl.x, fl.y);
+          ctx.rotate(fl.rotation);
+          ctx.scale(fl.scale, fl.scale);
+
+          const fontSize = width < 640 ? 34 : 46;
+          ctx.font = `700 ${fontSize}px 'Fredoka', sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.lineWidth = 6;
+          ctx.strokeStyle = 'rgba(36, 10, 48, 0.75)';
+          ctx.strokeText(fl.char, 0, 0);
+
+          ctx.shadowColor = fl.color;
+          ctx.shadowBlur = 14;
+          ctx.fillStyle = fl.color;
+          ctx.fillText(fl.char, 0, 0);
+          ctx.restore();
+        }
+
+        // 'HIT!' and 'MISS YOU!' popups
+        for (let i = 0; i < popups.length; i++) {
+          const p = popups[i];
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x, p.y);
+          ctx.scale(p.scale, p.scale);
+
+          const mainSize = width < 640 ? 28 : 38;
+          ctx.font = `700 ${mainSize}px 'Fredoka', sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+
+          ctx.lineWidth = 7;
+          ctx.strokeStyle = p.strokeColor;
+          ctx.strokeText(p.text, 0, 0);
+
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+          ctx.shadowBlur = 10;
+          ctx.fillStyle = p.color;
+          ctx.fillText(p.text, 0, 0);
+
+          if (p.subText) {
+            ctx.font = `700 ${Math.round(mainSize * 0.42)}px 'Inter', sans-serif`;
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = 'rgba(20, 10, 35, 0.8)';
+            ctx.lineWidth = 4;
+            ctx.strokeText(p.subText, 0, mainSize * 0.72);
+            ctx.fillText(p.subText, 0, mainSize * 0.72);
+          }
+
+          ctx.restore();
+        }
+      }
+
+      // ==========================================
+      // Main Animation Loop
+      // ==========================================
+      let lastTime = null;
+      const startTime = performance.now();
+
+      function renderLoop(timestamp) {
+        if (lastTime === null) {
+          lastTime = timestamp;
+        }
+        const rawDt = (timestamp - lastTime) / 1000;
+        lastTime = timestamp;
+        // Clamp dt so tab switching doesn't cause huge jumps
+        const dt = Math.min(0.05, Math.max(0.001, rawDt));
+        const elapsedSec = (timestamp - startTime) / 1000;
+
+        updateSimulation(dt, elapsedSec);
+
+        ctx.clearRect(0, 0, width, height);
+        drawSkyAndMoon(elapsedSec);
+        drawTrajectoryDots();
+        drawTarget();
+        drawArrows();
+        drawBowAndNockedArrow();
+        drawParticlesAndLetters();
+
+        requestAnimationFrame(renderLoop);
+      }
+
+      // Initialize layout, HUD, and start animation loop
+      updateLayoutMetrics();
+      syncHud();
+      requestAnimationFrame(renderLoop);
+    })();
+  </script>
+</body>
+</html>

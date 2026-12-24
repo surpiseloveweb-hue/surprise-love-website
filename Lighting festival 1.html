@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrated Fireworks & Gallery</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #121212;
+        }
+
+        .page {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Next Button - ညာဘက်ထောင့် */
+        .global-next-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 30px;
+            background: #ff7aa2;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            font-family: sans-serif;
+            transition: background 0.3s;
+        }
+
+        /* Back Button - ဘယ်ဘက်ထောင့် (Next Button နှင့် ပုံစံတူ) */
+        .global-back-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            padding: 12px 30px;
+            background: #ff7aa2;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            font-family: sans-serif;
+            transition: background 0.3s;
+        }
+
+        /* Customize Button - အောက်ခြေ အလယ်တည့်တည့် */
+        .customize-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 30px;
+            background: #ff7aa2;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            font-family: sans-serif;
+            transition: background 0.3s;
+        }
+
+        .global-next-btn:hover, .global-back-btn:hover, .customize-btn:hover {
+            background: #ff5c8d;
+        }
+
+        canvas { display: block; }
+        .message {
+            position: absolute;
+            top: 36%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: sans-serif;
+            color: white;
+            pointer-events: none;
+            text-align: center;
+            width: 100%;
+            z-index: 10;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* --- Page 5 (Updated Wallpaper & Letter Styles) --- */
+        #page5 { 
+            overflow-y: auto; 
+            overflow-x: hidden;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.5s ease-in-out;
+        }
+
+        /* Wallpaper ပေါ်မှာ စာသားတွေ ထင်ရှားစေဖို့ အမည်းရောင် ခပ်ပါးပါး အုပ်ထားခြင်း */
+        #page5::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .page5-content {
+            position: relative;
+            z-index: 1;
+            padding-bottom: 80px;
+        }
+
+        .gallery-wrapper { 
+            overflow-x: auto; 
+            white-space: nowrap; 
+            padding: 30px 0 15px 0; 
+            cursor: grab; 
+            scroll-behavior: smooth; 
+        }
+        .gallery-wrapper::-webkit-scrollbar { display: none; }
+        .gallery-container { display: inline-flex; gap: 20px; padding: 0 50vw; }
+        
+        .thumb { 
+            width: 90px; 
+            height: 135px; 
+            border-radius: 15px; 
+            border: 3px solid rgba(255, 255, 255, 0.8); 
+            object-fit: cover; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+        }
+        .thumb.active { 
+            transform: scale(1.18); 
+            border-color: #ff7aa2; 
+            box-shadow: 0 6px 20px rgba(255, 122, 162, 0.6);
+        }
+
+        .gallery-title {
+            text-align: center;
+            color: white;
+            margin-top: 10px;
+            font-family: sans-serif;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+            letter-spacing: 1px;
+        }
+        
+        /* ပြင်ဆင်ထားသော Letter Card ဒီဇိုင်း */
+        .card { 
+            width: 85%; 
+            max-width: 360px; 
+            background: rgba(255, 255, 255, 0.88); 
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 25px; 
+            text-align: center; 
+            position: relative; 
+            border: 2px solid #ff7aa2; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4); 
+            transform: scale(0.8); 
+            opacity: 0; 
+            transition: all 0.5s ease; 
+            margin: 35px auto; 
+            min-height: 240px; 
+            color: #222;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; 
+            padding: 25px 25px 15px 25px; 
+        }
+        .card.show { transform: scale(1); opacity: 1; }
+        
+        .icon { 
+            font-size: 36px; 
+            margin-bottom: 5px;
+        }
+        
+        .text { 
+            font-size: 1.05rem; 
+            line-height: 1.6;
+            font-weight: 600;
+            flex-grow: 1; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 5px;
+        }
+
+        .counter { 
+            font-size: 0.85rem; 
+            font-weight: bold;
+            color: #ff5c8d;
+            margin-top: 10px; 
+        }
+
+        .arrow { 
+            position: absolute; 
+            top: 50%; 
+            transform: translateY(-50%); 
+            background: #ff7aa2; 
+            color: white; 
+            border: none; 
+            width: 38px; 
+            height: 38px; 
+            border-radius: 50%; 
+            cursor: pointer; 
+            z-index: 10; 
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: background 0.2s, transform 0.2s;
+        }
+        .arrow:hover {
+            background: #ff5c8d;
+            transform: translateY(-50%) scale(1.1);
+        }
+        .left { left: -18px; } 
+        .right { right: -18px; }
+
+    /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+    </style>
+</head>
+<body>
+<!-- 🔙 Back -->
+<a href="ATitleFestival.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>    <div id="page1" class="page active">
+        <div class="message" style="font-size: 3.5rem; animation: fadeInOut 6s forwards;">Click or Hold & Drag!</div>
+        <canvas id="canvas1"></canvas>
+        <button class="global-next-btn" onclick="nextPage(2)">Next</button>
+    </div>
+
+    <div id="page2" class="page">
+        <div class="message" style="font-size: 2rem; animation: fadeInOut 4s forwards;">Hold & Drag to see Magic! ✨</div>
+        <canvas id="canvas2"></canvas>
+        <button class="global-back-btn" onclick="nextPage(1)">Back</button>
+        <button class="global-next-btn" onclick="nextPage(3)">Next</button>
+    </div>
+
+    <div id="page3" class="page">
+        <div class="message" style="font-size: 2rem; animation: fadeInOut 4s forwards;">Hold & Drag to see your name</div>
+        <canvas id="canvas3"></canvas>
+        <button class="global-back-btn" onclick="nextPage(2)">Back</button>
+        <button class="global-next-btn" onclick="nextPage(4)">Next</button>
+    </div>
+
+    <div id="page4" class="page">
+        <div class="message" style="font-size: 2rem; animation: fadeInOut 5s forwards;">Hold & Drag to see your photo</div>
+        <canvas id="canvas4"></canvas>
+        <button class="global-back-btn" onclick="nextPage(3)">Back</button>
+        <button class="global-next-btn" onclick="nextPage(5)">Next</button>
+    </div>
+
+    <!-- Page 5 (Updated Structure) -->
+    <div id="page5" class="page">
+        <div class="page5-content">
+            <div class="gallery-wrapper" id="slider">
+                <div class="gallery-container">
+                    <img src="https://khantzawshein.netlify.app/p.jpg" class="thumb">
+                    <img src="https://khantzawshein.netlify.app/h.jpg" class="thumb">
+                    <img src="https://khantzawshein.netlify.app/o1.jpg" class="thumb">
+                    <img src="https://khantzawshein.netlify.app/t.jpg" class="thumb">
+                    <img src="https://khantzawshein.netlify.app/o.jpg" class="thumb">
+                </div>
+            </div>
+            
+            <div class="gallery-title"><h2>Beautiful Places</h2></div>
+            
+            <div class="card" id="card">
+                <div class="icon">💌</div>
+                <div class="text" id="text">စာသားများ ဒီမှာပေါ်ပါမယ်</div>
+                <div class="counter" id="counter">1 / 5</div>
+                <button class="arrow left" id="prev">❮</button>
+                <button class="arrow right" id="next">❯</button>
+            </div>
+        </div>
+        <button class="customize-btn" onclick="window.location.href='Lighting festival 11.html'">Customize</button>
+    </div>
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Festival";
+  const MINI_TITLE = "Thadingyut";
+  const TEMPLATE_NO = 2; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+  </script>
+    <script>
+        function nextPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+            window.dispatchEvent(new Event('resize'));
+        }
+
+        let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+        let isMouseDown = false;
+        window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+        window.addEventListener("mousedown", () => isMouseDown = true);
+        window.addEventListener("mouseup", () => isMouseDown = false);
+        window.addEventListener("touchstart", (e) => { isMouseDown = true; mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }, {passive: false});
+        window.addEventListener("touchmove", (e) => { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }, {passive: false});
+        window.addEventListener("touchend", () => isMouseDown = false);
+
+        // --- Canvas Animation Logic (Unchanged) ---
+
+        const page1Logic = (canvas, c) => {
+            let cb = [], ex = [];
+            return () => {
+                c.fillStyle = "rgba(18,18,18,0.2)"; c.fillRect(0,0,canvas.width,canvas.height);
+                let a = Math.atan2(mouse.y - canvas.height, mouse.x - canvas.width/2);
+                if(isMouseDown && Math.random() < 0.1) cb.push({x:canvas.width/2, y:canvas.height, dx:Math.cos(a)*10, dy:Math.sin(a)*10, ttl:1});
+                cb.forEach((b,i)=>{ b.dy+=0.08; b.x+=b.dx; b.y+=b.dy; b.ttl-=0.015; c.beginPath(); c.arc(b.x,b.y,4,0,Math.PI*2); c.fillStyle="white"; c.fill(); if(b.ttl<=0){for(let j=0;j<20;j++)ex.push({x:b.x,y:b.y,dx:(Math.random()-0.5)*8,dy:(Math.random()-0.5)*8,ttl:1}); cb.splice(i,1);}});
+                ex.forEach((p,i)=>{ p.dx*=0.98; p.dy*=0.98; p.dy+=0.05; p.x+=p.dx; p.y+=p.dy; p.ttl-=0.02; c.fillStyle=`hsl(${Math.random()*360}, 100%, 50%)`; c.beginPath(); c.arc(p.x,p.y,2,0,Math.PI*2); c.fill(); if(p.ttl<=0)ex.splice(i,1);});
+            }
+        };
+
+        const pageIconLogic = (canvas, c, iconsArr) => {
+            let cb = [], il = [];
+            return () => {
+                c.fillStyle = "rgba(18,18,18,0.2)"; c.fillRect(0,0,canvas.width,canvas.height);
+                let a = Math.atan2(mouse.y - canvas.height, mouse.x - canvas.width/2);
+                if(isMouseDown && Math.random() < 0.2) cb.push({x:canvas.width/2,y:canvas.height,dx:Math.cos(a)*12,dy:Math.sin(a)*12,ttl:1});
+                cb.forEach((b,i)=>{ b.dy+=0.1; b.x+=b.dx; b.y+=b.dy; b.ttl-=0.02; c.fillStyle="white"; c.beginPath(); c.arc(b.x,b.y,4,0,Math.PI*2); c.fill(); if(b.ttl<=0){for(let j=0;j<8;j++)il.push({x:b.x,y:b.y,dx:(Math.random()-0.5)*8,dy:(Math.random()-0.5)*8,icon:iconsArr[Math.floor(Math.random()*iconsArr.length)],op:1,sz:Math.random()*15+15}); cb.splice(i,1);}});
+                il.forEach((p,i)=>{ p.dx*=0.96; p.dy*=0.96; p.dy+=0.05; p.x+=p.dx; p.y+=p.dy; p.op-=0.015; c.save(); c.globalAlpha=p.op; c.font=`${p.sz}px serif`; c.fillText(p.icon,p.x,p.y); c.restore(); if(p.op<=0)il.splice(i,1);});
+            }
+        };
+
+        const pagePhotoLogic = (canvas, c) => {
+            const imageSources = ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg'];
+            const images = imageSources.map(src => {
+                const img = new Image();
+                img.src = src;
+                return img;
+            });
+            let cb = [], pl = [];
+            return () => {
+                c.fillStyle = "rgba(18,18,18,0.2)"; c.fillRect(0,0,canvas.width,canvas.height);
+                let a = Math.atan2(mouse.y - canvas.height, mouse.x - canvas.width/2);
+                if(isMouseDown && Math.random() < 0.15) cb.push({x:canvas.width/2, y:canvas.height, dx:Math.cos(a)*12, dy:Math.sin(a)*12, ttl:45});
+                
+                cb.forEach((b,i)=>{
+                    b.dy+=0.15; b.x+=b.dx; b.y+=b.dy; b.ttl--;
+                    c.beginPath(); c.arc(b.x,b.y,3,0,Math.PI*2); c.fillStyle="white"; c.fill();
+                    if(b.ttl<=0){
+                        for(let j=0;j<6;j++) pl.push({x:b.x,y:b.y,dx:(Math.random()-0.5)*10,dy:(Math.random()-0.5)*10,img:images[Math.floor(Math.random()*images.length)],op:1});
+                        cb.splice(i,1);
+                    }
+                });
+                pl.forEach((p,i)=>{
+                    p.dx*=0.95; p.dy*=0.95; p.dy+=0.08; p.x+=p.dx; p.y+=p.dy; p.op-=0.015;
+                    c.save(); c.globalAlpha=p.op;
+                    if(p.img.complete && p.img.naturalWidth !== 0) {
+                        c.drawImage(p.img, p.x-15, p.y-15, 30, 30);
+                    } else {
+                        c.beginPath(); c.arc(p.x,p.y,2,0,Math.PI*2); c.fillStyle="yellow"; c.fill();
+                    }
+                    c.restore();
+                    if(p.op<=0) pl.splice(i,1);
+                });
+            }
+        };
+
+        const canvasList = [
+            page1Logic(document.getElementById('canvas1'), document.getElementById('canvas1').getContext('2d')),
+            pageIconLogic(document.getElementById('canvas2'), document.getElementById('canvas2').getContext('2d'), ["⭐", "❤️", "✨", "🌸", "🔥"]),
+            pageIconLogic(document.getElementById('canvas3'), document.getElementById('canvas3').getContext('2d'), ["K", "H", "A", "N", "T"]),
+            pagePhotoLogic(document.getElementById('canvas4'), document.getElementById('canvas4').getContext('2d'))
+        ];
+
+        function masterAnimate() {
+            canvasList.forEach((run, i) => { if(document.getElementById('page'+(i+1)).classList.contains('active')) run(); });
+            requestAnimationFrame(masterAnimate);
+        }
+        masterAnimate();
+
+        // --- Page 5 Gallery & Wallpaper Sync Logic (Updated) ---
+        (function() {
+            const images = document.querySelectorAll('.thumb');
+            const page5 = document.getElementById('page5');
+            const slider = document.getElementById('slider');
+            const text = document.getElementById("text");
+            const counter = document.getElementById("counter");
+            let msgIdx = 0;
+            const msgs = [
+                "🌕 သီတင်းကျွတ်ညလေးမှာ မင်းနဲ့အတူ လမ်းလျှောက်ခွင့်ရတာဟာ ငါ့အတွက် အလှဆုံးဆုတောင်းပြည့်ခြင်းပါ။ မင်းဘဝတစ်လျှောက်လုံး အလင်းရောင်ပြည့်ဝပြီး ပျော်ရွှင်မှုတွေနဲ့ပြည့်နေပါစေ။", 
+                "💫 မီးထွန်းပွဲလေးလိုပဲ မင်းရဲ့အပြုံးက ငါ့နှလုံးသားကို အမြဲတမ်းအလင်းပေးနေတယ်။ ဒီနေ့လိုအချိန်တွေတိုင်း မင်းနဲ့အတူရှိချင်တယ်။", 
+                "🕯️ သီတင်းကျွတ်ကာလမှာ မိဘဆရာတွေကို ကျေးဇူးတင်သလိုပဲ မင်းကိုလည်း ငါ့ဘဝထဲ ဝင်လာပေးတဲ့အတွက် အမြဲတမ်းကျေးဇူးတင်နေမယ်။ မင်းက ငါ့အတွက် အရေးကြီးဆုံးသူပါ။", 
+                "❤️ သီတင်းကျွတ်ရဲ့အလင်းလိုပဲ ငါ့ချစ်ခြင်းကလည်း မင်းအတွက် မပျောက်မကွယ် တောက်ပနေမှာပါ။ မင်းနဲ့အတူ အနာဂတ်ကို လက်တွဲပြီး တောက်ပစေချင်တယ်။", 
+                "🌟 ဒီအလင်းပွဲတော်မှာ မင်းရဲ့အိမ်မက်တွေ အကုန်လုံး ပြည့်စုံပါစေ။ ငါကတော့ မင်းအိမ်မက်ထဲမှာ အမြဲတမ်း ပါဝင်ခွင့်ရချင်တဲ့လူတစ်ယောက်ပါ။️"
+            ];
+
+            function syncUI(idx) {
+                text.innerText = msgs[idx];
+                counter.innerText = (idx + 1) + " / " + msgs.length;
+                const target = images[idx];
+                if(target) {
+                    // အပေါ်ကပုံလေးကို အလယ်ရောက်အောင် ရွှေ့ပေးခြင်း
+                    slider.scrollTo({ 
+                        left: target.offsetLeft + (target.offsetWidth/2) - (slider.offsetWidth/2), 
+                        behavior: 'smooth' 
+                    });
+                    
+                    // Active ဖြစ်နေတဲ့ပုံကို ဘောင်ခတ်ပြီး ချဲ့ပေးခြင်း
+                    images.forEach(img => img.classList.remove('active'));
+                    target.classList.add('active');
+                    
+                    // ရွေးထားတဲ့ပုံကို Page 5 တစ်ခုလုံးရဲ့ Wallpaper အဖြစ် ပြောင်းလဲခြင်း
+                    const imgUrl = target.getAttribute('src');
+                    page5.style.backgroundImage = `url('${imgUrl}')`;
+                }
+            }
+
+            // ဘယ်/ညာ မြှားနှိပ်ရင် ပုံရော စာရော Wallpaper ရော ပြောင်းမည်
+            document.getElementById("prev").onclick = () => { 
+                if(msgIdx > 0) {
+                    msgIdx--;
+                    syncUI(msgIdx);
+                } 
+            };
+            document.getElementById("next").onclick = () => { 
+                if(msgIdx < msgs.length - 1) {
+                    msgIdx++;
+                    syncUI(msgIdx);
+                } 
+            };
+
+            // အပေါ်ကပုံလေးတွေကို တိုက်ရိုက်နှိပ်ရင်လည်း စာရော Wallpaper ရော ပြောင်းမည်
+            images.forEach((img, i) => {
+                img.onclick = () => { 
+                    msgIdx = i; 
+                    syncUI(i); 
+                };
+            });
+
+            // Page 5 စပေါ်လာတာနဲ့ ပထမဆုံးပုံနဲ့ စာကို ပြသပေးခြင်း
+            const observer = new MutationObserver(() => {
+                if(page5.classList.contains('active')) {
+                    msgIdx = 0;
+                    syncUI(0);
+                    setTimeout(() => document.getElementById("card").classList.add("show"), 200);
+                }
+            });
+            observer.observe(page5, { attributes: true, attributeFilter: ['class'] });
+        })();
+
+       function resizeCanvas() {
+            document.querySelectorAll('canvas').forEach(cv => { 
+                cv.width = window.innerWidth; 
+                cv.height = window.innerHeight; 
+            });
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+    </script>
+</body>
+</html>

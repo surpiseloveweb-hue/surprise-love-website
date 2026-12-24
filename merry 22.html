@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ခရစ္စမတ်စ် အမှတ်တရ လက်ဆောင်</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    /* Base & Typography */
+    :root {
+      --font-display: 'Fredoka', 'Noto Sans Myanmar', 'Inter', sans-serif;
+      --font-script: 'Caveat', 'Noto Sans Myanmar', cursive;
+      --font-serif: 'Playfair Display', 'Noto Sans Myanmar', serif;
+      --font-body: 'Noto Sans Myanmar', 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-body);
+      background-color: #050814;
+      color: #ffffff;
+      user-select: none;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-script {
+      font-family: var(--font-script);
+    }
+
+    .font-serif-romantic {
+      font-family: var(--font-serif);
+    }
+
+    /* Scene transitions */
+    .scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.985);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
+      z-index: 1;
+    }
+
+    .scene.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+      z-index: 10;
+    }
+
+    /* Floating & playful animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35), 0 0 0 0 rgba(52, 211, 153, 0.45); }
+      50% { box-shadow: 0 14px 32px rgba(16, 185, 129, 0.5), 0 0 0 8px rgba(52, 211, 153, 0); }
+    }
+
+    @keyframes giftBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      30% { transform: translateY(-10px) rotate(-2deg); }
+      60% { transform: translateY(-4px) rotate(2deg); }
+    }
+
+    @keyframes twinkleLight {
+      0%, 100% { opacity: 0.4; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    .gift-box-card:hover {
+      animation: giftBounce 0.7s ease;
+    }
+
+    /* Scene 2: Festive Green Wrapping Paper */
+    .wrapping-paper {
+      background-color: #136f45;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0.14) 100%);
+      background-size: 48px 48px, 24px 24px, 100% 100%;
+      background-position: 0 0, 12px 12px, 0 0;
+    }
+
+    .ribbon-strip-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 54px;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, #ff4d5e 0%, #dc2626 45%, #991b1b 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.45), inset 0 -3px 4px rgba(60, 0, 0, 0.5);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .ribbon-strip-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 54px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #ff4d5e 0%, #dc2626 45%, #991b1b 100%);
+      box-shadow: 6px 0 18px rgba(0, 0, 0, 0.35), inset 2px 0 3px rgba(255, 255, 255, 0.45), inset -3px 0 4px rgba(60, 0, 0, 0.5);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .unwrapping .ribbon-strip-h.top-half {
+      transform: translateY(-160vh);
+      opacity: 0;
+    }
+
+    .unwrapping .ribbon-strip-h.bottom-half {
+      transform: translateY(160vh);
+      opacity: 0;
+    }
+
+    .unwrapping .ribbon-strip-v.left-half {
+      transform: translateX(-160vw);
+      opacity: 0;
+    }
+
+    .unwrapping .ribbon-strip-v.right-half {
+      transform: translateX(160vw);
+      opacity: 0;
+    }
+
+    .unwrapping #center-bow {
+      transform: translate(-50%, -50%) scale(1.45) rotate(22deg);
+      opacity: 0;
+    }
+
+    /* Scene 3: Winter Landscape */
+    .winter-sky-bg {
+      background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 42%, #e0f2fe 68%, #f8fafc 100%);
+    }
+
+    /* Speech bubbles for Snow Globe */
+    .speech-bubble {
+      position: relative;
+      background: rgba(255, 255, 255, 0.95);
+      color: #1e293b;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Lined notebook paper */
+    .lined-paper {
+      background-color: #fffef7;
+      background-image:
+        linear-gradient(to right, transparent 42px, #fda4af 42px, #fda4af 44px, transparent 44px),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(56, 189, 248, 0.35) 31px,
+          rgba(56, 189, 248, 0.35) 33px
+        );
+      box-shadow:
+        0 18px 40px rgba(15, 23, 42, 0.18),
+        0 0 0 6px rgba(255, 255, 255, 0.85),
+        0 0 0 9px rgba(186, 230, 253, 0.7);
+    }
+
+    /* Custom scrollbar for modal/letter/memory book */
+    .soft-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .soft-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+  </style>
+</head>
+<body>
+<!-- 🔙 Back -->
+<a href="ATitleSpecialDay.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+  <!-- Toast / Status Banner (replaces alert/confirm) -->
+  <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-2">
+    <div id="toast-text" class="px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs sm:text-sm font-medium shadow-xl border border-white/15 backdrop-blur-md"></div>
+  </div>
+
+  <!-- Global Top-Left Music Toggle Button (available across scenes) -->
+  <button
+    id="music-toggle-btn"
+    type="button"
+    aria-label="တေးဂီတ ဖွင့်/ပိတ်ရန်"
+    class="fixed top-16 left-3 sm:top-20 sm:left-5 z-40 flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-white/90 hover:bg-white text-slate-900 font-semibold text-xs sm:text-sm shadow-lg border border-slate-200/80 backdrop-blur-md transition-all active:scale-95 cursor-pointer"
+  >
+    <span id="music-icon" class="text-base leading-none">🎵</span>
+    <span id="music-label">ဂီတ: ပိတ်</span>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- SCENE 1: PARTICLE CHRISTMAS TREE LANDING SCREEN                      -->
+  <!-- ===================================================================== -->
+  <section id="scene-tree" class="scene active overflow-hidden bg-[#050814]">
+    <canvas id="tree-canvas" class="block w-full h-full"></canvas>
+
+    <!-- Subtle top/bottom vignette gradients for readability -->
+    <div class="pointer-events-none fixed inset-x-0 top-0 h-24 bg-gradient-to-b from-black/50 to-transparent"></div>
+    <div class="pointer-events-none fixed inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 to-transparent"></div>
+
+    <!-- Bottom-Right "Open your gift ->" CTA -->
+    <button
+      id="open-gift-btn"
+      type="button"
+      style="animation: pulseGlow 2.6s infinite;"
+      class="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-20 flex items-center gap-2.5 px-5 py-3 sm:px-7 sm:py-3.5 rounded-full bg-gradient-to-r from-emerald-500 via-green-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-display font-semibold text-sm sm:text-base tracking-wide shadow-2xl border border-emerald-200/40 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+    >
+      <span>လက်ဆောင်ဖွင့်မယ်</span>
+      <span aria-hidden="true" class="text-lg leading-none transition-transform group-hover:translate-x-1">→</span>
+    </button>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SCENE 2: GIFT WRAP RIBBON SCREEN                                      -->
+  <!-- ===================================================================== -->
+  <section id="scene-wrap" class="scene wrapping-paper overflow-hidden flex items-center justify-center">
+    <!-- Subtle decorative background snow/stars -->
+    <div id="wrap-sparkles" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+
+    <!-- Split Ribbon Halves (Horizontal & Vertical) -->
+    <div class="ribbon-strip-h top-half" style="clip-path: inset(0 0 50% 0);"></div>
+    <div class="ribbon-strip-h bottom-half" style="clip-path: inset(50% 0 0 0);"></div>
+    <div class="ribbon-strip-v left-half" style="clip-path: inset(0 50% 0 0);"></div>
+    <div class="ribbon-strip-v right-half" style="clip-path: inset(0 0 0 50%);"></div>
+
+    <!-- Center Interactive Red Bow -->
+    <div
+      id="center-bow"
+      role="button"
+      tabindex="0"
+      aria-label="ဖဲကြိုးကိုဆွဲ၍ လက်ဆောင်ဖြည်ရန်"
+      class="relative z-20 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 fixed cursor-pointer transition-all duration-500 touch-none group"
+    >
+      <div class="relative flex flex-col items-center">
+        <!-- Bow SVG -->
+        <svg class="w-36 h-28 sm:w-48 sm:h-36 drop-shadow-[0_14px_22px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:scale-105" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left Ribbon Tail -->
+          <path d="M98 86 C75 112, 52 135, 36 152 L60 156 C74 138, 92 115, 108 94 Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/>
+          <!-- Right Ribbon Tail -->
+          <path d="M122 86 C145 112, 168 135, 184 152 L160 156 C146 138, 128 115, 112 94 Z" fill="#991b1b" stroke="#7f1d1d" stroke-width="2"/>
+          <!-- Left Loop -->
+          <path d="M102 74 C68 24, 14 28, 18 68 C22 104, 74 96, 102 82 Z" fill="url(#bowGradL)" stroke="#7f1d1d" stroke-width="2.5"/>
+          <!-- Right Loop -->
+          <path d="M118 74 C152 24, 206 28, 202 68 C198 104, 146 96, 118 82 Z" fill="url(#bowGradR)" stroke="#7f1d1d" stroke-width="2.5"/>
+          <!-- Center Knot -->
+          <rect x="95" y="64" width="30" height="32" rx="9" fill="url(#knotGrad)" stroke="#7f1d1d" stroke-width="2.5"/>
+          <defs>
+            <linearGradient id="bowGradL" x1="20" y1="30" x2="100" y2="95" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff6b7a"/>
+              <stop offset="55%" stop-color="#ef4444"/>
+              <stop offset="100%" stop-color="#991b1b"/>
+            </linearGradient>
+            <linearGradient id="bowGradR" x1="200" y1="30" x2="120" y2="95" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff6b7a"/>
+              <stop offset="55%" stop-color="#dc2626"/>
+              <stop offset="100%" stop-color="#7f1d1d"/>
+            </linearGradient>
+            <linearGradient id="knotGrad" x1="95" y1="64" x2="125" y2="96" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fb7185"/>
+              <stop offset="50%" stop-color="#e11d48"/>
+              <stop offset="100%" stop-color="#881337"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- Prompt Pill Below Bow -->
+        <div id="unwrap-prompt" class="mt-1 px-4 py-1.5 rounded-full bg-black/55 hover:bg-black/70 text-white text-xs sm:text-sm font-medium tracking-wide backdrop-blur-md border border-white/25 shadow-lg animate-float-slow whitespace-nowrap">
+          ဖဲကြိုးကို နှိပ်ပြီး ဖြည်လိုက်ပါ :)
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom-Left "<- Back" Button -->
+    <button
+      id="wrap-back-btn"
+      type="button"
+      class="fixed bottom-5 left-5 sm:bottom-8 sm:left-8 z-30 flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-white/90 hover:bg-white text-slate-900 font-semibold text-xs sm:text-sm shadow-xl border border-white/70 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+    >
+      <span aria-hidden="true">←</span>
+      <span>နောက်သို့</span>
+    </button>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SCENE 3: WINTER HUB ("PICK A GIFT") & THREE INTERACTIVE GIFTS        -->
+  <!-- ===================================================================== -->
+  <section id="scene-hub" class="scene winter-sky-bg overflow-y-auto soft-scroll">
+    <!-- Decorative Winter Scenery Layer -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <!-- Falling Snow Canvas in Winter Scene -->
+      <canvas id="snow-canvas" class="w-full h-full block"></canvas>
+
+      <!-- Pine Trees Back Row -->
+      <svg class="hidden sm:block absolute bottom-[18%] left-[8%] w-20 h-32 opacity-90" viewBox="0 0 80 130">
+        <polygon points="40,8 14,52 66,52" fill="#15803d"/>
+        <polygon points="40,34 10,84 70,84" fill="#166534"/>
+        <polygon points="40,62 6,112 74,112" fill="#14532d"/>
+        <rect x="35" y="110" width="10" height="18" fill="#78350f"/>
+      </svg>
+      <svg class="hidden md:block absolute bottom-[22%] left-[24%] w-16 h-28 opacity-85" viewBox="0 0 80 130">
+        <polygon points="40,8 14,52 66,52" fill="#16a34a"/>
+        <polygon points="40,34 10,84 70,84" fill="#15803d"/>
+        <polygon points="40,62 6,112 74,112" fill="#166534"/>
+        <rect x="35" y="110" width="10" height="18" fill="#78350f"/>
+      </svg>
+      <svg class="hidden md:block absolute bottom-[21%] right-[22%] w-16 h-28 opacity-85" viewBox="0 0 80 130">
+        <polygon points="40,8 14,52 66,52" fill="#16a34a"/>
+        <polygon points="40,34 10,84 70,84" fill="#15803d"/>
+        <polygon points="40,62 6,112 74,112" fill="#166534"/>
+        <rect x="35" y="110" width="10" height="18" fill="#78350f"/>
+      </svg>
+      <svg class="hidden sm:block absolute bottom-[18%] right-[7%] w-20 h-32 opacity-90" viewBox="0 0 80 130">
+        <polygon points="40,8 14,52 66,52" fill="#15803d"/>
+        <polygon points="40,34 10,84 70,84" fill="#166534"/>
+        <polygon points="40,62 6,112 74,112" fill="#14532d"/>
+        <rect x="35" y="110" width="10" height="18" fill="#78350f"/>
+      </svg>
+
+      <!-- Rolling Snow Hills -->
+      <svg class="fixed bottom-0 left-0 w-full h-[26vh] min-h-[140px]" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path d="M0,120 C360,40 720,180 1440,85 L1440,320 L0,320 Z" fill="#e2e8f0"/>
+        <path d="M0,165 C480,105 960,230 1440,140 L1440,320 L0,320 Z" fill="#ffffff"/>
+      </svg>
+
+      <!-- Cute Snowman on Left -->
+      <div id="hub-snowman" class="fixed bottom-[8vh] left-3 sm:left-8 md:left-12 w-20 h-28 sm:w-28 sm:h-36 transition-all duration-300">
+        <svg class="w-full h-full drop-shadow-md" viewBox="0 0 120 160">
+          <!-- Bottom snowball -->
+          <circle cx="60" cy="122" r="32" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <!-- Middle snowball -->
+          <circle cx="60" cy="78" r="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <!-- Head snowball -->
+          <circle cx="60" cy="42" r="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <!-- Top Hat -->
+          <rect x="38" y="23" width="44" height="5" rx="2.5" fill="#1e293b"/>
+          <rect x="45" y="6" width="30" height="19" rx="3" fill="#1e293b"/>
+          <rect x="45" y="20" width="30" height="4" fill="#ef4444"/>
+          <!-- Eyes & Carrot Nose -->
+          <circle cx="54" cy="39" r="2.2" fill="#0f172a"/>
+          <circle cx="66" cy="39" r="2.2" fill="#0f172a"/>
+          <polygon points="60,42 74,45 60,48" fill="#f97316"/>
+          <!-- Smile -->
+          <path d="M53 49 Q60 54 67 49" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Scarf -->
+          <path d="M40 58 Q60 66 80 58 L78 66 Q60 73 42 66 Z" fill="#ef4444"/>
+          <rect x="68" y="64" width="8" height="18" rx="3" fill="#dc2626"/>
+          <!-- Buttons -->
+          <circle cx="60" cy="74" r="2.5" fill="#0f172a"/>
+          <circle cx="60" cy="85" r="2.5" fill="#0f172a"/>
+          <!-- Stick arms -->
+          <line x1="36" y1="76" x2="14" y2="62" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+          <line x1="84" y1="76" x2="106" y2="62" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Wooden Heart Sign on Right -->
+      <div class="fixed bottom-[8vh] right-3 sm:right-8 md:right-12 w-20 h-24 sm:w-24 sm:h-28">
+        <svg class="w-full h-full drop-shadow-md" viewBox="0 0 110 130">
+          <rect x="50" y="62" width="10" height="60" rx="3" fill="#78350f"/>
+          <rect x="14" y="20" width="82" height="50" rx="10" transform="rotate(-4 55 45)" fill="#a16207" stroke="#713f12" stroke-width="3"/>
+          <path d="M55 55 C45 47 38 40 43 34 C47 30 52 33 55 37 C58 33 63 30 67 34 C72 40 65 47 55 55 Z" fill="#f43f5e"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Main Interactive Content Container -->
+    <div class="relative z-10 min-h-full w-full max-w-5xl mx-auto px-4 pt-16 pb-24 flex flex-col items-center justify-center">
+
+      <!-- 3A: "PICK A GIFT" SELECTION VIEW -->
+      <div id="view-pick-gift" class="w-full flex flex-col items-center justify-center text-center">
+        <!-- Title with Santa Hat -->
+        <div class="relative inline-block mb-8 sm:mb-12">
+          <!-- Santa Hat SVG -->
+          <svg class="w-14 h-14 sm:w-20 sm:h-20 -top-7 -right-6 sm:-top-9 sm:-right-8 absolute pointer-events-none drop-shadow-md" viewBox="0 0 100 100">
+            <path d="M18 68 C22 24, 62 12, 82 48 L24 72 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2.5"/>
+            <rect x="14" y="64" width="66" height="14" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="84" cy="50" r="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          </svg>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-slate-800 drop-shadow-[0_3px_0_rgba(255,255,255,0.95)] tracking-tight">
+            လက်ဆောင်တစ်ခု ရွေးပါ
+          </h1>
+        </div>
+
+        <!-- Three Gift Boxes -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 w-full max-w-3xl place-items-center">
+          <!-- Gift 1 Box -->
+          <button
+            type="button"
+            data-gift="1"
+            class="gift-box-card group flex flex-col items-center p-4 rounded-3xl bg-white/55 hover:bg-white/85 backdrop-blur-sm border-2 border-white shadow-xl transition-all cursor-pointer w-56 sm:w-full"
+          >
+            <svg class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-md" viewBox="0 0 140 140">
+              <!-- Box Base -->
+              <rect x="24" y="54" width="92" height="72" rx="10" fill="#ffffff" stroke="#e11d48" stroke-width="3"/>
+              <!-- Candy Stripes -->
+              <clipPath id="clipG1">
+                <rect x="24" y="54" width="92" height="72" rx="10"/>
+              </clipPath>
+              <g clip-path="url(#clipG1)">
+                <line x1="15" y1="125" x2="65" y2="50" stroke="#fb7185" stroke-width="11"/>
+                <line x1="45" y1="125" x2="95" y2="50" stroke="#fb7185" stroke-width="11"/>
+                <line x1="75" y1="125" x2="125" y2="50" stroke="#fb7185" stroke-width="11"/>
+              </g>
+              <!-- Vertical & Horizontal Ribbon -->
+              <rect x="63" y="54" width="14" height="72" fill="#16a34a"/>
+              <rect x="24" y="83" width="92" height="12" fill="#16a34a"/>
+              <!-- Lid -->
+              <rect x="18" y="38" width="104" height="20" rx="7" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+              <rect x="63" y="38" width="14" height="20" fill="#22c55e"/>
+              <!-- Green Bow -->
+              <ellipse cx="54" cy="30" rx="16" ry="10" transform="rotate(-18 54 30)" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+              <ellipse cx="86" cy="30" rx="16" ry="10" transform="rotate(18 86 30)" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+              <circle cx="70" cy="34" r="7" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+            </svg>
+            <span class="mt-2 font-display font-semibold text-slate-800 text-base sm:text-lg">နှင်းကမ္ဘာလုံး</span>
+            <span class="text-xs text-slate-500 mt-0.5">မှော်ဆန်မှု နှင့် ပွဲတော်သီချင်းများ</span>
+          </button>
+
+          <!-- Gift 2 Box -->
+          <button
+            type="button"
+            data-gift="2"
+            class="gift-box-card group flex flex-col items-center p-4 rounded-3xl bg-white/55 hover:bg-white/85 backdrop-blur-sm border-2 border-white shadow-xl transition-all cursor-pointer w-56 sm:w-full"
+          >
+            <svg class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-md" viewBox="0 0 140 140">
+              <rect x="24" y="54" width="92" height="72" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="3"/>
+              <clipPath id="clipG2">
+                <rect x="24" y="54" width="92" height="72" rx="10"/>
+              </clipPath>
+              <g clip-path="url(#clipG2)">
+                <line x1="20" y1="52" x2="70" y2="128" stroke="#f43f5e" stroke-width="10"/>
+                <line x1="50" y1="52" x2="100" y2="128" stroke="#f43f5e" stroke-width="10"/>
+                <line x1="80" y1="52" x2="130" y2="128" stroke="#f43f5e" stroke-width="10"/>
+              </g>
+              <rect x="63" y="54" width="14" height="72" fill="#15803d"/>
+              <rect x="24" y="83" width="92" height="12" fill="#15803d"/>
+              <rect x="18" y="38" width="104" height="20" rx="7" fill="#ffe4e6" stroke="#15803d" stroke-width="2.5"/>
+              <rect x="63" y="38" width="14" height="20" fill="#22c55e"/>
+              <ellipse cx="54" cy="30" rx="16" ry="10" transform="rotate(-18 54 30)" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+              <ellipse cx="86" cy="30" rx="16" ry="10" transform="rotate(18 86 30)" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+              <circle cx="70" cy="34" r="7" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+            </svg>
+            <span class="mt-2 font-display font-semibold text-slate-800 text-base sm:text-lg">အမှတ်တရ စာအုပ်</span>
+            <span class="text-xs text-slate-500 mt-0.5">တို့နှစ်ယောက်ရဲ့ ချစ်စရာပုံရိပ်များ</span>
+          </button>
+
+          <!-- Gift 3 Box -->
+          <button
+            type="button"
+            data-gift="3"
+            class="gift-box-card group flex flex-col items-center p-4 rounded-3xl bg-white/55 hover:bg-white/85 backdrop-blur-sm border-2 border-white shadow-xl transition-all cursor-pointer w-56 sm:w-full"
+          >
+            <svg class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-md" viewBox="0 0 140 140">
+              <rect x="24" y="54" width="92" height="72" rx="10" fill="#ffffff" stroke="#e11d48" stroke-width="3"/>
+              <clipPath id="clipG3">
+                <rect x="24" y="54" width="92" height="72" rx="10"/>
+              </clipPath>
+              <g clip-path="url(#clipG3)">
+                <line x1="15" y1="125" x2="65" y2="50" stroke="#ef4444" stroke-width="11"/>
+                <line x1="45" y1="125" x2="95" y2="50" stroke="#ef4444" stroke-width="11"/>
+                <line x1="75" y1="125" x2="125" y2="50" stroke="#ef4444" stroke-width="11"/>
+              </g>
+              <rect x="63" y="54" width="14" height="72" fill="#16a34a"/>
+              <rect x="24" y="83" width="92" height="12" fill="#16a34a"/>
+              <rect x="18" y="38" width="104" height="20" rx="7" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+              <rect x="63" y="38" width="14" height="20" fill="#22c55e"/>
+              <ellipse cx="54" cy="30" rx="16" ry="10" transform="rotate(-18 54 30)" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+              <ellipse cx="86" cy="30" rx="16" ry="10" transform="rotate(18 86 30)" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+              <circle cx="70" cy="34" r="7" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+            </svg>
+            <span class="mt-2 font-display font-semibold text-slate-800 text-base sm:text-lg">အချစ်စာလွှာ</span>
+            <span class="text-xs text-slate-500 mt-0.5">မင်းအတွက် ခရစ္စမတ်စ်စာလွှာ</span>
+          </button>
+        </div>
+
+        <!-- Customize Button Below the Three Gift Boxes -->
+        <div class="mt-8 sm:mt-10 flex justify-center">
+          <a
+            href="merry 222.html"
+            id="customize-link-btn"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-red-500 hover:from-rose-400 hover:to-red-400 text-white font-display font-semibold text-sm sm:text-base shadow-xl border-2 border-white/80 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            <span>✨ Customize</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3B: GIFT 1 — SNOW GLOBE & MINI MUSIC PLAYER -->
+      <div id="gift-1-view" class="hidden w-full max-w-4xl flex-col items-center">
+        <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-4 items-center mb-4">
+          <!-- Left Speech Bubbles -->
+          <div class="flex flex-row md:flex-col gap-3 justify-center">
+            <div class="speech-bubble px-4 py-3 text-center font-script text-lg sm:text-xl font-bold leading-snug flex-1">
+              မင်းဟာ ငါ့အတွက် အနှစ်သက်ဆုံး မှော်ဆန်မှုပဲ
+            </div>
+            <div class="speech-bubble px-4 py-3 text-center font-script text-lg sm:text-xl font-bold leading-snug flex-1">
+              မင်းကြောင့် ငါ့ရဲ့ဆောင်းရာသီတွေ ပိုနွေးထွေးစေတယ်
+            </div>
+          </div>
+
+          <!-- Center Snow Globe -->
+          <div class="flex flex-col items-center justify-center my-1">
+            <div class="relative w-52 h-52 sm:w-64 sm:h-64 flex flex-col items-center">
+              <!-- Glass Dome -->
+              <div class="relative w-44 h-44 sm:w-56 sm:h-56 rounded-full overflow-hidden border-4 border-white/85 shadow-[inset_0_12px_28px_rgba(255,255,255,0.85),0_14px_28px_rgba(15,23,42,0.22)] bg-gradient-to-b from-sky-200/75 via-sky-100/65 to-white/90">
+                <canvas id="globe-snow-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+                <!-- Cozy Cabin & Couple inside Globe -->
+                <svg class="w-full h-full relative z-10" viewBox="0 0 220 220">
+                  <!-- Snow Mound inside globe -->
+                  <ellipse cx="110" cy="185" rx="108" ry="38" fill="#ffffff"/>
+                  <!-- Cozy Cabin -->
+                  <rect x="44" y="114" width="66" height="48" rx="4" fill="#92400e" stroke="#78350f" stroke-width="2"/>
+                  <polygon points="36,118 77,82 118,118" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+                  <!-- Snow on roof -->
+                  <path d="M40 116 Q77 86 114 116" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round"/>
+                  <!-- Cabin Window -->
+                  <rect x="56" y="128" width="18" height="18" rx="2" fill="#fde047" stroke="#78350f" stroke-width="1.5"/>
+                  <line x1="65" y1="128" x2="65" y2="146" stroke="#78350f" stroke-width="1.5"/>
+                  <line x1="56" y1="137" x2="74" y2="137" stroke="#78350f" stroke-width="1.5"/>
+                  <!-- Door -->
+                  <rect x="84" y="130" width="16" height="32" rx="2" fill="#78350f"/>
+                  <!-- Couple / Snowman figures -->
+                  <circle cx="142" cy="136" r="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <circle cx="142" cy="154" r="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <rect x="134" y="123" width="16" height="4" rx="2" fill="#1e293b"/>
+                  <rect x="137" y="115" width="10" height="9" rx="2" fill="#1e293b"/>
+                  <circle cx="168" cy="142" r="9" fill="#fda4af"/>
+                  <rect x="160" y="151" width="16" height="18" rx="6" fill="#e11d48"/>
+                </svg>
+                <!-- Glass Highlight Shine -->
+                <div class="pointer-events-none absolute top-4 left-6 w-14 h-7 rounded-full bg-white/55 -rotate-25 z-30"></div>
+              </div>
+              <!-- Golden Base -->
+              <div class="w-48 sm:w-60 h-10 -mt-2 rounded-b-2xl rounded-t-md bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 border-2 border-amber-200 shadow-xl flex items-center justify-center z-20">
+                <span class="text-[11px] sm:text-xs font-display font-bold tracking-wider text-amber-950 uppercase">ဆောင်းရာသီ မှော်ကမ္ဘာ</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Speech Bubbles -->
+          <div class="flex flex-row md:flex-col gap-3 justify-center">
+            <div class="speech-bubble px-4 py-3 text-center font-script text-lg sm:text-xl font-bold leading-snug flex-1">
+              ခရစ္စမတ်စ်အတွက် ငါလိုချင်တာ တို့နှစ်ယောက်ပဲ
+            </div>
+            <div class="speech-bubble px-4 py-3 text-center font-script text-lg sm:text-xl font-bold leading-snug flex-1">
+              မင်းနဲ့ငါ နှစ်ယောက်တည်းရှိတဲ့ ကမ္ဘာလေး
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Holiday Music Player Bar -->
+        <div class="w-full max-w-xl bg-slate-900/90 text-white rounded-2xl p-3.5 sm:p-4 shadow-2xl border border-white/15 backdrop-blur-md">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 via-red-600 to-amber-500 flex items-center justify-center text-xl shrink-0 shadow-md">
+                🎄
+              </div>
+              <div class="min-w-0">
+                <p id="player-track-title" class="font-semibold text-sm sm:text-base truncate">It's the Most Wonderful Time of the Year</p>
+                <p id="player-track-sub" class="text-xs text-rose-200/85 truncate">နွေးထွေးတဲ့ ခရစ္စမတ်စ်ဂီတ • တို့ရဲ့ ဆောင်းရာသီ အစီအစဉ်</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                id="prev-track-btn"
+                type="button"
+                aria-label="ယခင်သီချင်း"
+                class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm transition cursor-pointer"
+              >
+                ⏮
+              </button>
+              <button
+                id="play-pause-btn"
+                type="button"
+                aria-label="ဖွင့်ရန် သို့မဟုတ် ရပ်ရန်"
+                class="w-10 h-10 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold flex items-center justify-center text-base shadow transition cursor-pointer"
+              >
+                ▶
+              </button>
+              <button
+                id="next-track-btn"
+                type="button"
+                aria-label="နောက်သီချင်း"
+                class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm transition cursor-pointer"
+              >
+                ⏭
+              </button>
+            </div>
+          </div>
+
+          <!-- Playlist Quick Selector -->
+          <div class="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap gap-2 text-xs">
+            <button type="button" data-track-idx="0" class="playlist-item px-3 py-1 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 font-medium cursor-pointer">
+              1. It's the Most Wonderful Time of the Year
+            </button>
+            <button type="button" data-track-idx="1" class="playlist-item px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 border border-white/10 font-medium cursor-pointer">
+              2. All I Want for Christmas Is You
+            </button>
+            <button type="button" data-track-idx="2" class="playlist-item px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 border border-white/10 font-medium cursor-pointer">
+              3. Silent Night Lullaby
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3C: GIFT 2 — "OUR MEMORY BOOK" SCRAPBOOK -->
+      <div id="gift-2-view" class="hidden w-full max-w-4xl flex-col items-center">
+        <div class="w-full bg-[#fffdf8]/95 text-slate-800 rounded-3xl p-4 sm:p-7 shadow-2xl border-4 border-white relative">
+          <!-- Decorative String Lights Top -->
+          <div class="flex items-center justify-around mb-2 px-4">
+            <span class="w-3 h-3 rounded-full bg-rose-500 shadow-[0_0_10px_#f43f5e]" style="animation: twinkleLight 1.8s infinite;"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_10px_#fbbf24]" style="animation: twinkleLight 2.2s infinite 0.3s;"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" style="animation: twinkleLight 1.9s infinite 0.6s;"></span>
+            <span class="w-3 h-3 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8]" style="animation: twinkleLight 2.4s infinite 0.2s;"></span>
+            <span class="w-3 h-3 rounded-full bg-pink-400 shadow-[0_0_10px_#f472b6]" style="animation: twinkleLight 2.0s infinite 0.5s;"></span>
+          </div>
+
+          <!-- Header & Upload Button -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-5">
+            <div class="text-center sm:text-left">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-rose-900">တို့ရဲ့ အမှတ်တရ စာအုပ်</h2>
+              <p class="font-script text-xl sm:text-2xl text-rose-600 font-bold">တို့နှစ်ယောက် အတူရှိနေတာ တကယ်ချစ်ဖို့ကောင်းတယ် ♥</p>
+            </div>
+            <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-800 font-semibold text-xs sm:text-sm cursor-pointer transition border border-rose-200">
+              <span>📷 ကိုယ်ပိုင်ပုံများ ထည့်ရန်</span>
+              <input id="memory-photo-input" type="file" accept="image/*" multiple class="hidden" />
+            </label>
+          </div>
+
+          <!-- Scrapbook Grid + Filmstrip -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+            <!-- Left Feature Polaroid -->
+            <div class="md:col-span-5 bg-white p-2.5 pb-6 rounded-xl shadow-md border border-slate-200 -rotate-2">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-lg bg-rose-50">
+                <img
+                  id="mem-img-0"
+                  src="https://images.unsplash.com/photo-1794208248863-3277f1208227?fm=jpg&q=60&w=1200&auto=format&fit=crop"
+                  onerror="this.src='https://placehold.co/500x380/ffe4e6/9f1239?text=Christmas+Couple+1'"
+                  alt="ခရစ္စမတ်စ် ချစ်သူစုံတွဲ ပုံ ၁"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <p class="font-script text-lg text-center text-slate-700 mt-2">နွေးထွေးတဲ့ ဆောင်းညချမ်း ☕</p>
+            </div>
+
+            <!-- Right Feature Frame -->
+            <div class="md:col-span-7 bg-white p-2.5 pb-6 rounded-xl shadow-md border border-slate-200 rotate-1">
+              <div class="aspect-[16/9] w-full overflow-hidden rounded-lg bg-amber-50">
+                <img
+                  id="mem-img-1"
+                  src="https://images.unsplash.com/photo-1764867147368-9f162d149840?fm=jpg&q=60&w=1200&auto=format&fit=crop"
+                  onerror="this.src='https://placehold.co/640x360/fef3c7/92400e?text=Christmas+Couple+2'"
+                  alt="ခရစ္စမတ်စ် ချစ်သူစုံတွဲ ပုံ ၂"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <p class="font-script text-lg text-center text-slate-700 mt-2">လင်းလက်နေတဲ့ မီးရောင်စုံအောက်မှာ ✨</p>
+            </div>
+          </div>
+
+          <!-- Filmstrip Row -->
+          <div class="mt-5 bg-slate-900 rounded-xl p-2.5 shadow-inner">
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="bg-slate-800 p-1.5 rounded-lg border-y-4 border-dashed border-amber-200/50">
+                <img
+                  id="mem-img-2"
+                  src="https://plus.unsplash.com/premium_photo-1664297527216-9b9a43c8e94f?fm=jpg&q=60&w=1000&auto=format&fit=crop"
+                  onerror="this.src='https://placehold.co/320x200/fce7f3/9d174d?text=Couple+3'"
+                  alt="ဖလင်ပုံ ၁"
+                  class="w-full h-20 sm:h-24 object-cover rounded"
+                />
+              </div>
+              <div class="bg-slate-800 p-1.5 rounded-lg border-y-4 border-dashed border-amber-200/50">
+                <img
+                  id="mem-img-3"
+                  src="https://plus.unsplash.com/premium_photo-1674435536952-0a0c71604e3a?fm=jpg&q=60&w=1000&auto=format&fit=crop"
+                  onerror="this.src='https://placehold.co/320x200/dcfce7/166534?text=Couple+4'"
+                  alt="ဖလင်ပုံ ၂"
+                  class="w-full h-20 sm:h-24 object-cover rounded"
+                />
+              </div>
+              <div class="bg-slate-800 p-1.5 rounded-lg border-y-4 border-dashed border-amber-200/50">
+                <img
+                  id="mem-img-4"
+                  src="https://plus.unsplash.com/premium_photo-1765468581440-1e6f36f3411c?fm=jpg&q=60&w=1000&auto=format&fit=crop"
+                  onerror="this.src='https://placehold.co/320x200/e0f2fe/075985?text=Couple+5'"
+                  alt="ဖလင်ပုံ ၃"
+                  class="w-full h-20 sm:h-24 object-cover rounded"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D: GIFT 3 — LOVE LETTER ON LINED PAPER -->
+      <div id="gift-3-view" class="hidden w-full max-w-3xl flex-col items-center">
+        <div class="w-full flex flex-col sm:flex-row items-center sm:items-end gap-4">
+          <!-- Cute Snowman Holding a Gift on Left -->
+          <div class="shrink-0 w-28 h-32 sm:w-32 sm:h-36">
+            <svg class="w-full h-full drop-shadow-md" viewBox="0 0 130 150">
+              <circle cx="60" cy="116" r="30" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <circle cx="60" cy="76" r="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <circle cx="60" cy="42" r="17" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <circle cx="54" cy="39" r="2.2" fill="#0f172a"/>
+              <circle cx="66" cy="39" r="2.2" fill="#0f172a"/>
+              <polygon points="60,42 73,45 60,48" fill="#f97316"/>
+              <path d="M42 58 Q60 65 78 58" stroke="#0284c7" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <!-- Gift box held by snowman -->
+              <rect x="74" y="74" width="32" height="28" rx="4" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+              <rect x="88" y="74" width="5" height="28" fill="#fde047"/>
+              <rect x="74" y="85" width="32" height="5" fill="#fde047"/>
+            </svg>
+          </div>
+
+          <!-- Lined Notebook Letter Card -->
+          <div class="lined-paper flex-1 w-full rounded-2xl p-5 sm:p-7 pl-12 sm:pl-14 text-slate-800 relative">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-script text-xl sm:text-2xl font-bold text-rose-700">ခရစ္စမတ်စ် အချစ်စာလွှာ 💌</span>
+              <div class="flex items-center gap-2">
+                <button
+                  id="replay-letter-btn"
+                  type="button"
+                  class="px-3 py-1 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-semibold transition cursor-pointer"
+                >
+                  ပြန်ဖတ်မယ်
+                </button>
+                <button
+                  id="edit-letter-btn"
+                  type="button"
+                  class="px-3 py-1 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-900 text-xs font-semibold transition cursor-pointer"
+                >
+                  စာပြင်မယ်
+                </button>
+              </div>
+            </div>
+
+            <!-- Animated Typed Lines View -->
+            <div id="letter-typed-container" class="font-script text-lg sm:text-xl leading-[32px] text-slate-800 min-h-[220px] whitespace-pre-line"></div>
+
+            <!-- Custom Editor Textarea (toggled when Edit Letter is clicked) -->
+            <div id="letter-editor-container" class="hidden mt-2">
+              <textarea
+                id="letter-custom-textarea"
+                rows="8"
+                class="w-full rounded-xl p-3 bg-white/90 border border-sky-300 font-script text-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-400"
+              ></textarea>
+              <div class="mt-2 flex justify-end gap-2">
+                <button
+                  id="save-letter-btn"
+                  type="button"
+                  class="px-4 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold shadow cursor-pointer"
+                >
+                  သိမ်းဆည်းပြီး ဖတ်မယ်
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation inside Scene 3 (shown when inside Gift 1, 2, or 3) -->
+      <div id="gift-subnav" class="hidden w-full max-w-4xl mt-6 flex items-center justify-between gap-4 z-20">
+        <button
+          id="all-gifts-btn"
+          type="button"
+          class="flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-white/95 hover:bg-white text-slate-900 font-semibold text-xs sm:text-sm shadow-lg border border-slate-200 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>လက်ဆောင်အားလုံး</span>
+        </button>
+
+        <button
+          id="next-gift-btn"
+          type="button"
+          class="flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-400 hover:to-red-500 text-white font-semibold text-xs sm:text-sm shadow-lg transition-all hover:scale-105 active:scale-95 cursor-pointer"
+        >
+          <span>နောက်လက်ဆောင်</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+   <script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Special Day";
+  const MINI_TITLE = "Christmas Day";
+  const TEMPLATE_NO = 4; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+  <script>
+    /**
+     * =========================================================================
+     * 1. UTILITIES & TOAST NOTIFICATION SYSTEM
+     * =========================================================================
+     */
+    let toastTimeout = null;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const textEl = document.getElementById('toast-text');
+      if (!banner || !textEl) return;
+      textEl.textContent = message;
+      banner.classList.remove('opacity-0', '-translate-y-2');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.remove('opacity-100', 'translate-y-0');
+        banner.classList.add('opacity-0', '-translate-y-2');
+      }, 2400);
+    }
+
+    /**
+     * =========================================================================
+     * 2. OFFLINE WEB AUDIO API HOLIDAY MUSIC SYNTHESIZER
+     * =========================================================================
+     */
+    class HolidayMusicEngine {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.stepIndex = 0;
+        this.timerId = null;
+        this.currentTrackIndex = 0;
+
+        this.notes = {
+          C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+          C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00
+        };
+
+        this.tracks = [
+          {
+            title: "It's the Most Wonderful Time of the Year",
+            subtitle: "နွေးထွေးတဲ့ ခရစ္စမတ်စ်ဂီတ • တို့ရဲ့ ဆောင်းရာသီ အစီအစဉ်",
+            tempoMs: 420,
+            melody: [
+              'G4', 'C5', 'E5', 'D5', 'C5', 'A4', 'G4', 'E4',
+              'F4', 'A4', 'C5', 'B4', 'A4', 'G4', 'E5', 'D5',
+              'C5', 'E5', 'G5', 'F5', 'E5', 'D5', 'C5', 'G4'
+            ]
+          },
+          {
+            title: "All I Want for Christmas Is You",
+            subtitle: "ပျော်ရွှင်ဖွယ် ဂီတသေတ္တာ • တို့ရဲ့ ဆောင်းရာသီ အစီအစဉ်",
+            tempoMs: 360,
+            melody: [
+              'G4', 'G4', 'B4', 'D5', 'G5', 'F5', 'E5', 'D5',
+              'C5', 'E5', 'G5', 'A5', 'G5', 'E5', 'D5', 'C5',
+              'A4', 'C5', 'E5', 'G5', 'E5', 'D5', 'C5', null
+            ]
+          },
+          {
+            title: "Silent Night Lullaby",
+            subtitle: "ငြိမ်သက်ညင်သာ ခရစ္စမတ်စ်ခေါင်းလောင်းသံ • တို့ရဲ့ ဆောင်းရာသီ အစီအစဉ်",
+            tempoMs: 520,
+            melody: [
+              'G4', 'A4', 'G4', 'E4', 'G4', 'A4', 'G4', 'E4',
+              'D5', 'D5', 'B4', 'C5', 'C5', 'G4', 'A4', 'A4',
+              'C5', 'B4', 'A4', 'G4', 'A4', 'G4', 'E4', null
+            ]
+          }
+        ];
+      }
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      playChimeNote(freq, durationSec = 0.55) {
+        if (!this.ctx || !freq) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const overtone = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const overtoneGain = this.ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          overtone.type = 'triangle';
+          overtone.frequency.setValueAtTime(freq * 2, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.09, now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec);
+
+          overtoneGain.gain.setValueAtTime(0.001, now);
+          overtoneGain.gain.linearRampToValueAtTime(0.02, now + 0.02);
+          overtoneGain.gain.exponentialRampToValueAtTime(0.0005, now + durationSec * 0.6);
+
+          osc.connect(gain);
+          overtone.connect(overtoneGain);
+          gain.connect(this.ctx.destination);
+          overtoneGain.connect(this.ctx.destination);
+
+          osc.start(now);
+          overtone.start(now);
+          osc.stop(now + durationSec + 0.03);
+          overtone.stop(now + durationSec + 0.03);
+        } catch (err) {
+          // Ignore audio scheduling errors on restricted devices
+        }
+      }
+
+      start() {
+        this.ensureContext();
+        this.stopLoopOnly();
+        this.isPlaying = true;
+        this.updateUI();
+
+        const track = this.tracks[this.currentTrackIndex];
+        const tick = () => {
+          if (!this.isPlaying) return;
+          const noteName = track.melody[this.stepIndex % track.melody.length];
+          if (noteName && this.notes[noteName]) {
+            this.playChimeNote(this.notes[noteName], (track.tempoMs / 1000) * 1.35);
+          }
+          this.stepIndex++;
+          this.timerId = setTimeout(tick, track.tempoMs);
+        };
+        tick();
+      }
+
+      stopLoopOnly() {
+        if (this.timerId) {
+          clearTimeout(this.timerId);
+          this.timerId = null;
+        }
+      }
+
+      pause() {
+        this.isPlaying = false;
+        this.stopLoopOnly();
+        this.updateUI();
+      }
+
+      toggle() {
+        if (this.isPlaying) {
+          this.pause();
+          showToast('တေးဂီတကို ရပ်နားလိုက်ပါပြီ');
+        } else {
+          this.start();
+          showToast('ဖွင့်နေသည် - ' + this.tracks[this.currentTrackIndex].title);
+        }
+      }
+
+      selectTrack(index, autoPlay = true) {
+        const len = this.tracks.length;
+        this.currentTrackIndex = ((index % len) + len) % len;
+        this.stepIndex = 0;
+        if (autoPlay) {
+          this.start();
+        } else {
+          this.updateUI();
+        }
+      }
+
+      updateUI() {
+        const track = this.tracks[this.currentTrackIndex];
+        const topLabel = document.getElementById('music-label');
+        const topIcon = document.getElementById('music-icon');
+        const playBtn = document.getElementById('play-pause-btn');
+        const titleEl = document.getElementById('player-track-title');
+        const subEl = document.getElementById('player-track-sub');
+
+        if (topLabel) topLabel.textContent = this.isPlaying ? 'ဂီတ: ဖွင့်' : 'ဂီတ: ပိတ်';
+        if (topIcon) topIcon.textContent = this.isPlaying ? '🎶' : '🎵';
+        if (playBtn) playBtn.textContent = this.isPlaying ? '⏸' : '▶';
+        if (titleEl) titleEl.textContent = track.title;
+        if (subEl) subEl.textContent = track.subtitle;
+
+        document.querySelectorAll('.playlist-item').forEach((btn) => {
+          const idx = Number(btn.getAttribute('data-track-idx'));
+          if (idx === this.currentTrackIndex) {
+            btn.className = 'playlist-item px-3 py-1 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 font-medium cursor-pointer';
+          } else {
+            btn.className = 'playlist-item px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 border border-white/10 font-medium cursor-pointer';
+          }
+        });
+      }
+    }
+
+    const musicEngine = new HolidayMusicEngine();
+
+    /**
+     * =========================================================================
+     * 3. SCENE 1: 3D-STYLE PARTICLE CHRISTMAS TREE CANVAS
+     * =========================================================================
+     */
+    class ParticleTreeScene {
+      constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
+        this.width = 0;
+        this.height = 0;
+        this.time = 0;
+        this.buildProgress = 0;
+        this.stars = [];
+        this.treeParticles = [];
+        this.ribbonParticles = [];
+        this.lights = [];
+        this.gifts = [];
+        this.rotationY = 0;
+        this.isDragging = false;
+        this.lastPointerX = 0;
+
+        this.initData();
+        this.bindEvents();
+        this.resize();
+      }
+
+      initData() {
+        this.stars = Array.from({ length: 130 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: Math.random() * 1.9 + 0.6,
+          speedY: Math.random() * 0.00035 + 0.00012,
+          driftX: (Math.random() - 0.5) * 0.00025,
+          alpha: Math.random() * 0.75 + 0.25
+        }));
+
+        this.treeParticles = [];
+        const totalFoliage = 1900;
+        for (let i = 0; i < totalFoliage; i++) {
+          const t = i / totalFoliage;
+          const maxRadius = 145;
+          const radius = Math.pow(t, 0.85) * maxRadius * (0.35 + Math.random() * 0.68);
+          const angle = i * 2.39996 + Math.random() * 0.4;
+          const y = -155 + t * 305;
+          const greens = ['#15803d', '#16a34a', '#22c55e', '#4ade80', '#14532d'];
+          this.treeParticles.push({
+            x: Math.cos(angle) * radius,
+            y,
+            z: Math.sin(angle) * radius,
+            color: greens[i % greens.length],
+            size: Math.random() * 2.1 + 1.1,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+
+        for (let i = 0; i < 420; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const rad = 40 + Math.random() * 145;
+          this.treeParticles.push({
+            x: Math.cos(angle) * rad,
+            y: 152 + (Math.random() - 0.5) * 14,
+            z: Math.sin(angle) * rad,
+            color: Math.random() > 0.25 ? '#e2e8f0' : '#94a3b8',
+            size: Math.random() * 2.2 + 1.2,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+
+        this.ribbonParticles = [];
+        const turns = 4.2;
+        for (let i = 0; i < 240; i++) {
+          const u = i / 240;
+          const angle = u * Math.PI * 2 * turns;
+          const rad = Math.pow(u, 0.85) * 148 + 4;
+          const y = -142 + u * 288;
+          this.ribbonParticles.push({
+            x: Math.cos(angle) * rad,
+            y,
+            z: Math.sin(angle) * rad,
+            color: i % 3 === 0 ? '#fb7185' : '#ef4444',
+            size: 2.6
+          });
+        }
+
+        const lightColors = ['#fde047', '#f43f5e', '#38bdf8', '#4ade80', '#fb923c', '#e879f9'];
+        this.lights = [];
+        for (let i = 0; i < 72; i++) {
+          const u = (i + 0.5) / 72;
+          const angle = i * 2.1;
+          const rad = Math.pow(u, 0.85) * 142 + 6;
+          const y = -138 + u * 278;
+          this.lights.push({
+            x: Math.cos(angle) * rad,
+            y,
+            z: Math.sin(angle) * rad,
+            color: lightColors[i % lightColors.length],
+            speed: 2 + Math.random() * 3,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+
+        const giftPalette = [
+          { box: '#ef4444', ribbon: '#fde047' },
+          { box: '#3b82f6', ribbon: '#f8fafc' },
+          { box: '#ec4899', ribbon: '#fde047' },
+          { box: '#f59e0b', ribbon: '#ef4444' },
+          { box: '#8b5cf6', ribbon: '#34d399' }
+        ];
+        this.gifts = giftPalette.map((pal, idx) => {
+          const ang = (idx / giftPalette.length) * Math.PI * 2 + 0.4;
+          const dist = 105 + (idx % 2) * 18;
+          return {
+            x: Math.cos(ang) * dist,
+            y: 138,
+            z: Math.sin(ang) * dist,
+            w: 22 + (idx % 2) * 6,
+            h: 20 + ((idx + 1) % 2) * 6,
+            ...pal
+          };
+        });
+      }
+
+      bindEvents() {
+        window.addEventListener('resize', () => this.resize());
+
+        if (!this.canvas) return;
+        this.canvas.addEventListener('mousedown', (e) => {
+          this.isDragging = true;
+          this.lastPointerX = e.clientX;
+        });
+        window.addEventListener('mousemove', (e) => {
+          if (!this.isDragging) return;
+          const dx = e.clientX - this.lastPointerX;
+          this.lastPointerX = e.clientX;
+          this.rotationY += dx * 0.012;
+        });
+        window.addEventListener('mouseup', () => {
+          this.isDragging = false;
+        });
+
+        this.canvas.addEventListener('touchstart', (e) => {
+          if (e.touches.length > 0) {
+            this.isDragging = true;
+            this.lastPointerX = e.touches[0].clientX;
+          }
+        }, { passive: true });
+        this.canvas.addEventListener('touchmove', (e) => {
+          if (!this.isDragging || e.touches.length === 0) return;
+          const dx = e.touches[0].clientX - this.lastPointerX;
+          this.lastPointerX = e.touches[0].clientX;
+          this.rotationY += dx * 0.014;
+        }, { passive: true });
+        this.canvas.addEventListener('touchend', () => {
+          this.isDragging = false;
+        });
+      }
+
+      resize() {
+        if (!this.canvas || !this.canvas.parentElement) return;
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.width = Math.max(rect.width, 300);
+        this.height = Math.max(rect.height, 300);
+        this.canvas.width = Math.floor(this.width * dpr);
+        this.canvas.height = Math.floor(this.height * dpr);
+        if (this.ctx) {
+          this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      }
+
+      resetBuild() {
+        this.buildProgress = 0;
+      }
+
+      project(x, y, z, scaleFactor) {
+        const cosR = Math.cos(this.rotationY);
+        const sinR = Math.sin(this.rotationY);
+        const rx = x * cosR - z * sinR;
+        const rz = x * sinR + z * cosR;
+        const fov = 540;
+        const dist = fov + rz;
+        const persp = fov / Math.max(dist, 120);
+        return {
+          px: this.width * 0.5 + rx * persp * scaleFactor,
+          py: this.height * 0.5 + y * persp * scaleFactor,
+          scale: persp * scaleFactor,
+          z: rz
+        };
+      }
+
+      drawStarTop(cx, cy, size) {
+        const ctx = this.ctx;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.shadowColor = '#facc15';
+        ctx.shadowBlur = 22;
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        const spikes = 5;
+        for (let i = 0; i < spikes * 2; i++) {
+          const r = i % 2 === 0 ? size : size * 0.45;
+          const ang = (i * Math.PI) / spikes - Math.PI / 2;
+          const x = Math.cos(ang) * r;
+          const y = Math.sin(ang) * r;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      updateAndDraw() {
+        if (!this.ctx) return;
+        const ctx = this.ctx;
+        this.time += 0.025;
+        if (!this.isDragging) {
+          this.rotationY += 0.008;
+        }
+        if (this.buildProgress < 1) {
+          this.buildProgress = Math.min(1, this.buildProgress + 0.018);
+        }
+
+        ctx.fillStyle = '#050814';
+        ctx.fillRect(0, 0, this.width, this.height);
+
+        for (const s of this.stars) {
+          s.y += s.speedY;
+          s.x += s.driftX;
+          if (s.y > 1) s.y = 0;
+          if (s.x > 1) s.x = 0;
+          if (s.x < 0) s.x = 1;
+
+          ctx.globalAlpha = s.alpha * (0.7 + 0.3 * Math.sin(this.time * 2 + s.x * 20));
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(s.x * this.width, s.y * this.height, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        const scaleFactor = Math.min(this.width / 460, this.height / 540, 1.25);
+        const visibleCount = Math.floor(this.treeParticles.length * this.buildProgress);
+
+        const renderList = [];
+
+        for (let i = 0; i < visibleCount; i++) {
+          const p = this.treeParticles[i];
+          const pr = this.project(p.x, p.y, p.z, scaleFactor);
+          renderList.push({
+            type: 'foliage',
+            z: pr.z,
+            px: pr.px,
+            py: pr.py,
+            r: Math.max(0.8, p.size * pr.scale),
+            color: p.color
+          });
+        }
+
+        if (this.buildProgress > 0.25) {
+          const ribCount = Math.floor(this.ribbonParticles.length * Math.min(1, (this.buildProgress - 0.25) / 0.55));
+          for (let i = 0; i < ribCount; i++) {
+            const rb = this.ribbonParticles[i];
+            const pr = this.project(rb.x, rb.y, rb.z, scaleFactor);
+            renderList.push({
+              type: 'ribbon',
+              z: pr.z,
+              px: pr.px,
+              py: pr.py,
+              r: Math.max(1.2, rb.size * pr.scale),
+              color: rb.color
+            });
+          }
+        }
+
+        if (this.buildProgress > 0.45) {
+          const lightCount = Math.floor(this.lights.length * Math.min(1, (this.buildProgress - 0.45) / 0.55));
+          for (let i = 0; i < lightCount; i++) {
+            const lt = this.lights[i];
+            const pr = this.project(lt.x, lt.y, lt.z, scaleFactor);
+            const pulse = 0.55 + 0.45 * Math.sin(this.time * lt.speed + lt.phase);
+            renderList.push({
+              type: 'light',
+              z: pr.z,
+              px: pr.px,
+              py: pr.py,
+              r: Math.max(2, 3.8 * pr.scale * pulse),
+              color: lt.color,
+              alpha: pulse
+            });
+          }
+        }
+
+        if (this.buildProgress > 0.65) {
+          for (const g of this.gifts) {
+            const pr = this.project(g.x, g.y, g.z, scaleFactor);
+            renderList.push({
+              type: 'gift',
+              z: pr.z,
+              px: pr.px,
+              py: pr.py,
+              w: g.w * pr.scale,
+              h: g.h * pr.scale,
+              boxColor: g.box,
+              ribbonColor: g.ribbon
+            });
+          }
+        }
+
+        renderList.sort((a, b) => b.z - a.z);
+
+        for (const item of renderList) {
+          if (item.type === 'foliage' || item.type === 'ribbon') {
+            ctx.fillStyle = item.color;
+            ctx.beginPath();
+            ctx.arc(item.px, item.py, item.r, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (item.type === 'light') {
+            ctx.save();
+            ctx.globalAlpha = item.alpha;
+            ctx.shadowColor = item.color;
+            ctx.shadowBlur = 10;
+            ctx.fillStyle = item.color;
+            ctx.beginPath();
+            ctx.arc(item.px, item.py, item.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          } else if (item.type === 'gift') {
+            ctx.save();
+            ctx.fillStyle = item.boxColor;
+            ctx.fillRect(item.px - item.w / 2, item.py - item.h / 2, item.w, item.h);
+            ctx.fillStyle = item.ribbonColor;
+            ctx.fillRect(item.px - item.w * 0.1, item.py - item.h / 2, item.w * 0.2, item.h);
+            ctx.fillRect(item.px - item.w / 2, item.py - item.h * 0.1, item.w, item.h * 0.2);
+            ctx.restore();
+          }
+        }
+
+        if (this.buildProgress > 0.15) {
+          const topProj = this.project(0, -168, 0, scaleFactor);
+          const starScale = Math.min(1, (this.buildProgress - 0.15) / 0.35);
+          this.drawStarTop(topProj.px, topProj.py, 18 * scaleFactor * starScale);
+        }
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 4. SCENE 3 SNOWFALL CANVASES (WINTER HUB + SNOW GLOBE)
+     * =========================================================================
+     */
+    class SnowCanvasController {
+      constructor(canvasId, count, speedScale = 1) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
+        this.width = 0;
+        this.height = 0;
+        this.speedScale = speedScale;
+        this.flakes = Array.from({ length: count }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: Math.random() * 2.5 + 1.2,
+          vy: (Math.random() * 0.002 + 0.001) * speedScale,
+          vx: (Math.random() - 0.5) * 0.0012 * speedScale,
+          alpha: Math.random() * 0.6 + 0.35
+        }));
+        window.addEventListener('resize', () => this.resize());
+        this.resize();
+      }
+
+      resize() {
+        if (!this.canvas || !this.canvas.parentElement) return;
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.width = Math.max(rect.width, 120);
+        this.height = Math.max(rect.height, 120);
+        this.canvas.width = Math.floor(this.width * dpr);
+        this.canvas.height = Math.floor(this.height * dpr);
+        if (this.ctx) {
+          this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      }
+
+      updateAndDraw() {
+        if (!this.ctx) return;
+        const ctx = this.ctx;
+        ctx.clearRect(0, 0, this.width, this.height);
+        ctx.fillStyle = '#ffffff';
+        for (const f of this.flakes) {
+          f.y += f.vy;
+          f.x += f.vx;
+          if (f.y > 1) {
+            f.y = -0.02;
+            f.x = Math.random();
+          }
+          if (f.x > 1) f.x = 0;
+          if (f.x < 0) f.x = 1;
+
+          ctx.globalAlpha = f.alpha;
+          ctx.beginPath();
+          ctx.arc(f.x * this.width, f.y * this.height, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 5. LOVE LETTER TYPEWRITER & CUSTOMIZATION
+     * =========================================================================
+     */
+    const defaultLetterText = [
+      "ပျော်ရွှင်ဖွယ် ခရစ္စမတ်စ်ပါ ချစ်ရသူ။ ♥",
+      "ဒီရာသီက ပေးနိုင်တဲ့ လက်ဆောင်တွေထဲမှာ",
+      "မင်းကို ဘဝထဲ ပိုင်ဆိုင်ရတာ အနှစ်သက်ဆုံးပါပဲ။",
+      "မင်းကြောင့် အအေးဆုံးနေ့ရက်တွေတောင် နွေးထွေးစေပြီး",
+      "သေးငယ်တဲ့ အခိုက်အတန့်လေးတွေက မှော်ဆန်နေခဲ့တယ်",
+      "ဆောင်းရာသီတွေ အများကြီး၊ ရယ်မောခြင်းတွေနဲ့",
+      "တိတ်ဆိတ်တဲ့ညလေးတွေကို မင်းနဲ့အတူ ဖြတ်သန်းချင်သေးတယ်",
+      "ငါ့အတွက် အလုံခြုံဆုံး ရင်ခွင်၊",
+      "ပျော်ရွှင်မှုနဲ့ အချိုမြိန်ဆုံး ဆုတောင်းဖြစ်ပေးခဲ့တဲ့အတွက် ကျေးဇူးပါ",
+      "ဒီနေ့ရော အမြဲတမ်းပါ ချစ်တယ်နော်။ ♡"
+    ].join('\n');
+
+    let currentLetterText = defaultLetterText;
+    let typingTimer = null;
+
+    function typeLoveLetter(text) {
+      const container = document.getElementById('letter-typed-container');
+      if (!container) return;
+      if (typingTimer) clearTimeout(typingTimer);
+      container.textContent = '';
+      let idx = 0;
+
+      const step = () => {
+        if (idx <= text.length) {
+          container.textContent = text.slice(0, idx);
+          idx++;
+          const delay = text[idx - 1] === '\n' ? 140 : 22;
+          typingTimer = setTimeout(step, delay);
+        }
+      };
+      step();
+    }
+
+    /**
+     * =========================================================================
+     * 6. SCENE & GIFT NAVIGATION CONTROLLER
+     * =========================================================================
+     */
+    const sceneTreeEl = document.getElementById('scene-tree');
+    const sceneWrapEl = document.getElementById('scene-wrap');
+    const sceneHubEl = document.getElementById('scene-hub');
+
+    const viewPickGift = document.getElementById('view-pick-gift');
+    const gift1View = document.getElementById('gift-1-view');
+    const gift2View = document.getElementById('gift-2-view');
+    const gift3View = document.getElementById('gift-3-view');
+    const giftSubnav = document.getElementById('gift-subnav');
+
+    let activeGiftNumber = null;
+    let isUnwrapping = false;
+
+    function setActiveScene(sceneName) {
+      [sceneTreeEl, sceneWrapEl, sceneHubEl].forEach((el) => {
+        if (el) el.classList.remove('active');
+      });
+
+      if (sceneName === 'tree') {
+        sceneTreeEl.classList.add('active');
+        treeScene.resetBuild();
+        treeScene.resize();
+      } else if (sceneName === 'wrap') {
+        isUnwrapping = false;
+        sceneWrapEl.classList.remove('unwrapping');
+        sceneWrapEl.classList.add('active');
+      } else if (sceneName === 'hub') {
+        sceneHubEl.classList.add('active');
+        showPickGiftHub();
+        snowCanvas.resize();
+      }
+    }
+
+    function showPickGiftHub() {
+      activeGiftNumber = null;
+      if (typingTimer) clearTimeout(typingTimer);
+      viewPickGift.classList.remove('hidden');
+      gift1View.classList.add('hidden');
+      gift1View.classList.remove('flex');
+      gift2View.classList.add('hidden');
+      gift2View.classList.remove('flex');
+      gift3View.classList.add('hidden');
+      gift3View.classList.remove('flex');
+      giftSubnav.classList.add('hidden');
+      giftSubnav.classList.remove('flex');
+    }
+
+    function openGift(giftNum) {
+      activeGiftNumber = giftNum;
+      viewPickGift.classList.add('hidden');
+
+      gift1View.classList.add('hidden');
+      gift1View.classList.remove('flex');
+      gift2View.classList.add('hidden');
+      gift2View.classList.remove('flex');
+      gift3View.classList.add('hidden');
+      gift3View.classList.remove('flex');
+
+      giftSubnav.classList.remove('hidden');
+      giftSubnav.classList.add('flex');
+
+      if (giftNum === 1) {
+        gift1View.classList.remove('hidden');
+        gift1View.classList.add('flex');
+        setTimeout(() => globeSnowCanvas.resize(), 50);
+      } else if (giftNum === 2) {
+        gift2View.classList.remove('hidden');
+        gift2View.classList.add('flex');
+      } else if (giftNum === 3) {
+        gift3View.classList.remove('hidden');
+        gift3View.classList.add('flex');
+        document.getElementById('letter-editor-container').classList.add('hidden');
+        document.getElementById('letter-typed-container').classList.remove('hidden');
+        typeLoveLetter(currentLetterText);
+      }
+    }
+
+    function triggerUnwrap() {
+      if (isUnwrapping) return;
+      isUnwrapping = true;
+      sceneWrapEl.classList.add('unwrapping');
+      showToast('ခရစ္စမတ်စ် လက်ဆောင်ကို ဖြည်နေပါတယ်...');
+      setTimeout(() => {
+        setActiveScene('hub');
+      }, 680);
+    }
+
+    /**
+     * =========================================================================
+     * 7. EVENT BINDINGS & ANIMATION LOOP INITIALIZATION
+     * =========================================================================
+     */
+    const treeScene = new ParticleTreeScene('tree-canvas');
+    const snowCanvas = new SnowCanvasController('snow-canvas', 75, 1);
+    const globeSnowCanvas = new SnowCanvasController('globe-snow-canvas', 36, 0.75);
+
+    (function populateWrapSparkles() {
+      const container = document.getElementById('wrap-sparkles');
+      if (!container) return;
+      for (let i = 0; i < 28; i++) {
+        const dot = document.createElement('span');
+        const size = 4 + Math.random() * 8;
+        dot.style.position = 'absolute';
+        dot.style.left = (Math.random() * 100) + '%';
+        dot.style.top = (Math.random() * 100) + '%';
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.borderRadius = '9999px';
+        dot.style.background = 'rgba(255,255,255,0.28)';
+        dot.style.animation = `twinkleLight ${2 + Math.random() * 2.5}s infinite ${Math.random()}s`;
+        container.appendChild(dot);
+      }
+    })();
+
+    // Music toggle & mini player buttons
+    document.getElementById('music-toggle-btn').addEventListener('click', () => {
+      musicEngine.toggle();
+    });
+    document.getElementById('play-pause-btn').addEventListener('click', () => {
+      musicEngine.toggle();
+    });
+    document.getElementById('prev-track-btn').addEventListener('click', () => {
+      musicEngine.selectTrack(musicEngine.currentTrackIndex - 1, true);
+      showToast('သီချင်း - ' + musicEngine.tracks[musicEngine.currentTrackIndex].title);
+    });
+    document.getElementById('next-track-btn').addEventListener('click', () => {
+      musicEngine.selectTrack(musicEngine.currentTrackIndex + 1, true);
+      showToast('သီချင်း - ' + musicEngine.tracks[musicEngine.currentTrackIndex].title);
+    });
+    document.querySelectorAll('.playlist-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-track-idx'));
+        musicEngine.selectTrack(idx, true);
+        showToast('ဖွင့်နေသည် - ' + musicEngine.tracks[idx].title);
+      });
+    });
+
+    // Scene 1 -> Scene 2
+    document.getElementById('open-gift-btn').addEventListener('click', () => {
+      setActiveScene('wrap');
+    });
+
+    // Scene 2 -> Scene 1 ("<- Back")
+    document.getElementById('wrap-back-btn').addEventListener('click', () => {
+      setActiveScene('tree');
+    });
+
+    // Scene 2 Ribbon Pull / Click / Touch Drag to Unwrap
+    const bowEl = document.getElementById('center-bow');
+    let bowDragStartY = null;
+    bowEl.addEventListener('click', triggerUnwrap);
+    bowEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerUnwrap();
+      }
+    });
+    bowEl.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 0) {
+        bowDragStartY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    bowEl.addEventListener('touchmove', (e) => {
+      if (bowDragStartY !== null && e.touches.length > 0) {
+        const dy = Math.abs(e.touches[0].clientY - bowDragStartY);
+        if (dy > 28) {
+          bowDragStartY = null;
+          triggerUnwrap();
+        }
+      }
+    }, { passive: true });
+    bowEl.addEventListener('touchend', () => {
+      bowDragStartY = null;
+    });
+
+    // Scene 3 Gift Box Selection
+    document.querySelectorAll('.gift-box-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const num = Number(card.getAttribute('data-gift'));
+        openGift(num);
+      });
+    });
+
+    // Scene 3 Subnav ("<- All gifts" & "Next gift ->")
+    document.getElementById('all-gifts-btn').addEventListener('click', () => {
+      showPickGiftHub();
+    });
+    document.getElementById('next-gift-btn').addEventListener('click', () => {
+      const nextNum = activeGiftNumber ? (activeGiftNumber % 3) + 1 : 1;
+      openGift(nextNum);
+    });
+
+    // Gift 2 Photo Upload Customization
+    document.getElementById('memory-photo-input').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      files.slice(0, 5).forEach((file, i) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const imgEl = document.getElementById(`mem-img-${i}`);
+          if (imgEl && ev.target && ev.target.result) {
+            imgEl.src = ev.target.result;
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+      showToast(`အမှတ်တရပုံ ${Math.min(files.length, 5)} ပုံ ထည့်သွင်းပြီးပါပြီ!`);
+    });
+
+    // Gift 3 Love Letter Replay & Edit
+    document.getElementById('replay-letter-btn').addEventListener('click', () => {
+      document.getElementById('letter-editor-container').classList.add('hidden');
+      document.getElementById('letter-typed-container').classList.remove('hidden');
+      typeLoveLetter(currentLetterText);
+    });
+
+    document.getElementById('edit-letter-btn').addEventListener('click', () => {
+      const editorWrap = document.getElementById('letter-editor-container');
+      const typedWrap = document.getElementById('letter-typed-container');
+      const textarea = document.getElementById('letter-custom-textarea');
+      if (typingTimer) clearTimeout(typingTimer);
+      textarea.value = currentLetterText;
+      typedWrap.classList.add('hidden');
+      editorWrap.classList.remove('hidden');
+      textarea.focus();
+    });
+
+    document.getElementById('save-letter-btn').addEventListener('click', () => {
+      const textarea = document.getElementById('letter-custom-textarea');
+      const editorWrap = document.getElementById('letter-editor-container');
+      const typedWrap = document.getElementById('letter-typed-container');
+      const updated = textarea.value.trim();
+      if (updated) {
+        currentLetterText = updated;
+      }
+      editorWrap.classList.add('hidden');
+      typedWrap.classList.remove('hidden');
+      typeLoveLetter(currentLetterText);
+      showToast('အချစ်စာလွှာကို သိမ်းဆည်းပြီးပါပြီ!');
+    });
+
+    // Main Render Loop
+    function renderLoop() {
+      if (sceneTreeEl.classList.contains('active')) {
+        treeScene.updateAndDraw();
+      }
+      if (sceneHubEl.classList.contains('active')) {
+        snowCanvas.updateAndDraw();
+        if (!gift1View.classList.contains('hidden')) {
+          globeSnowCanvas.updateAndDraw();
+        }
+      }
+      requestAnimationFrame(renderLoop);
+    }
+
+    window.addEventListener('load', () => {
+      treeScene.resize();
+      snowCanvas.resize();
+      globeSnowCanvas.resize();
+      musicEngine.updateUI();
+      renderLoop();
+    });
+  </script>
+</body>
+</html>

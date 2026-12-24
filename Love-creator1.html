@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise for You</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Arial', 'Pyidaungsu', sans-serif;
+}
+
+/* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+
+/* 🔽 Customize Button */
+.customize-btn {
+    position: absolute;
+    bottom: 20px;
+    padding: 10px 20px;
+    background: #ff2d55;
+    color: white;
+    border-radius: 20px;
+    font-size: 16px;
+    display: none;
+    cursor: pointer;
+    z-index: 200;
+}
+
+/* Floating items */
+.floating-item {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    animation: moveUp 5s linear forwards;
+    opacity: 0;
+    z-index: 5;
+}
+
+.floating-item img {
+    width: 70px; 
+    height: 70px;
+    border-radius: 50%;
+    border: 2px solid #ff2d55;
+    object-fit: cover;
+    margin-bottom: 5px;
+    box-shadow: 0 0 15px #ff2d55;
+}
+
+.floating-item span {
+    color: #ff6b81;
+    font-weight: bold;
+    font-size: 16px;
+    white-space: nowrap;
+    text-shadow: 0 0 8px rgba(255, 45, 85, 0.8);
+}
+
+@keyframes moveUp {
+    0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+}
+
+/* Main heart */
+.main-heart {
+    width: 120px;
+    height: 120px;
+    background-color: #ff2d55;
+    position: relative;
+    transform: rotate(-45deg);
+    animation: pulse 1.5s infinite;
+    box-shadow: 0 0 60px #ff2d55;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.main-heart::before, .main-heart::after {
+    content: '';
+    width: 120px;
+    height: 120px;
+    background-color: #ff2d55;
+    border-radius: 50%;
+    position: absolute;
+}
+.main-heart::before { top: -60px; left: 0; }
+.main-heart::after { top: 0; left: 60px; }
+
+.heart-inner-text {
+    transform: rotate(45deg);
+    color: white;
+    z-index: 101;
+    font-weight: bold;
+    text-align: center;
+    font-size: 14px;
+}
+
+@keyframes pulse {
+    0% { transform: rotate(-45deg) scale(1); }
+    50% { transform: rotate(-45deg) scale(1.15); }
+    100% { transform: rotate(-45deg) scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔙 Back -->
+<!-- 🔙 Back -->
+<a href="index.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+
+<!-- 🔽 Customize -->
+<div class="customize-btn" onclick="goCustomize()">Customize</div>
+
+<audio id="bgMusic" loop autoplay>
+    <source src="1.m4a" type="audio/mpeg">
+</audio>
+
+<div class="main-heart">
+    <div class="heart-inner-text">I LOVE<br>YOU</div>
+</div>
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Relationship";
+  const MINI_TITLE = "Surprise Gift";
+  const TEMPLATE_NO = 3; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+<script>
+const dataSet = [
+    { text: "❤️Ei Thandar Soe ❤️", img: "1.jpg" }, 
+    { text: "Happy Happy!", img: "2.jpg" },
+    { text: "ဘိုကျားမလေး 😃🤪🤣", img: "3.jpg" },
+    { text: "🌈 ပျော်ရွှင်ပါစေ  ❤️", img: "" },
+    { text: "😍 My Sister 😘", img: "4.jpg" },
+    { text: "ခွေးမလေး 🤪🤪", img: "5.jpg" },
+    { text: "I Love You ❤️🌈", img: "6.jpg" }
+];
+
+function createFloatingElement() {
+    const container = document.createElement('div');
+    container.className = 'floating-item';
+    
+    const randomData = dataSet[Math.floor(Math.random() * dataSet.length)];
+
+    if (randomData.img !== "") {
+        const img = document.createElement('img');
+        img.src = randomData.img;
+        img.onerror = function() { this.style.display='none'; };
+        container.appendChild(img);
+    }
+
+    const span = document.createElement('span');
+    span.innerText = randomData.text;
+    container.appendChild(span);
+
+    container.style.left = Math.random() * 85 + 'vw';
+    container.style.animationDuration = (Math.random() * 2 + 4) + 's';
+
+    document.body.appendChild(container);
+
+    setTimeout(() => { container.remove(); }, 6000);
+}
+
+setInterval(createFloatingElement, 500);
+
+// 🎵 play music on click
+document.body.addEventListener('click', function() {
+    document.getElementById('bgMusic').play();
+}, { once: true });
+
+// ⏱️ Show customize after 3 sec
+setTimeout(() => {
+    document.querySelector('.customize-btn').style.display = 'block';
+}, 5000);
+
+// 🔽 Customize page link
+function goCustomize(){
+    window.location.href = "Love-creator11.html";
+}
+</script>
+
+</body>
+</html>

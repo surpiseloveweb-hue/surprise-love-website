@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Love Card & Fireworks</title>
+    <style>
+        /* ပုံစံတူ Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+        .back-btn {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 22px;
+            background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 
+                0 6px 15px rgba(255, 71, 142, 0.45),
+                inset 0 3px 5px rgba(255, 255, 255, 0.8),
+                inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+            cursor: pointer;
+            z-index: 9999;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            user-select: none;
+        }
+        .back-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 
+                0 8px 18px rgba(255, 71, 142, 0.55),
+                inset 0 3px 5px rgba(255, 255, 255, 0.9),
+                inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+        }
+        .back-btn:active {
+            transform: scale(0.96);
+        }
+        .btn-heart {
+            position: absolute;
+            top: -8px;
+            right: -7px;
+            width: 24px;
+            height: 24px;
+            pointer-events: none;
+            filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            background: #121212;
+            font-family: Arial, sans-serif;
+        }
+
+        /* --- Editor Page Styles --- */
+        #editor-page {
+            background: #f28c8c;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px 0 50px 0;
+            color: white;
+        }
+
+        .container { width: 90%; max-width: 400px; text-align: center; }
+        h1 { font-family: cursive; }
+        input, textarea {
+            width: 100%; padding: 12px; margin: 8px 0; border: none;
+            border-radius: 15px; font-size: 14px; outline: none; box-sizing: border-box;
+            color: #222;
+        }
+        textarea { height: 70px; resize: none; line-height: 1.5; }
+
+        /* Photo 4 ခုအတွက် 2x2 Grid */
+        .upload-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 15px 0;
+        }
+        .upload-box {
+            border: 2px dashed white; border-radius: 15px; height: 90px;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden; background: rgba(255,255,255,0.12);
+        }
+        .upload-box input { position: absolute; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 2; }
+        .upload-box img { width: 100%; height: 100%; object-fit: cover; display: none; position: relative; z-index: 1; }
+
+        .start-btn {
+            width: 100%; padding: 15px; border: none; border-radius: 25px;
+            background: #ff2d55; color: white; font-size: 18px; cursor: pointer;
+            margin-top: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+        .start-btn:hover { background: #e01e45; }
+
+        /* --- Animation Pages Styles --- */
+        .page { display: none; width: 100vw; height: 100vh; position: relative; overflow: hidden; }
+        .page.active { display: block; }
+        canvas { display: block; }
+
+        .global-next-btn {
+            position: fixed; bottom: 20px; right: 20px; padding: 12px 30px;
+            background: #ff7aa2; color: white; border: none; border-radius: 30px;
+            font-size: 16px; cursor: pointer; z-index: 9999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: background 0.3s;
+        }
+
+        .global-back-btn {
+            position: fixed; bottom: 20px; left: 20px; padding: 12px 30px;
+            background: #ff7aa2; color: white; border: none; border-radius: 30px;
+            font-size: 16px; cursor: pointer; z-index: 9999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: background 0.3s;
+        }
+
+        .global-next-btn:hover, .global-back-btn:hover {
+            background: #ff5c8d;
+        }
+
+        /* Create Link Button for Page 5 */
+        .create-link-btn {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            padding: 12px 40px; background: #ff7aa2; color: white; border: none;
+            border-radius: 30px; font-size: 16px; cursor: pointer; z-index: 9999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: background 0.3s;
+        }
+        .create-link-btn:hover { background: #ff5c8d; }
+
+        .upload-status {
+            position: absolute; bottom: 5px; left: 0; right: 0; z-index: 3;
+            color: white; font-size: 11px; font-weight: bold;
+            text-shadow: 0 1px 3px #000;
+        }
+        body.generated-mode #editor-page,
+        body.generated-mode #editorBackBtn,
+        body.generated-mode .back-btn,
+        body.generated-mode .create-link-btn { display: none !important; }
+
+        .message {
+            position: absolute; top: 20%; left: 50%; transform: translate(-50%, -50%);
+            color: white; pointer-events: none; text-align: center; width: 90%; z-index: 10;
+            font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* --- Page 5 Gallery & Wallpaper Styles (Synced with Light festival fixed.html) --- */
+        #page5 {
+            background: #121212;
+            overflow-y: auto;
+            overflow-x: hidden;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.5s ease-in-out;
+        }
+
+        #page5::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .page5-content {
+            position: relative;
+            z-index: 1;
+            padding-bottom: 80px;
+        }
+
+        .gallery-wrapper { overflow-x: auto; white-space: nowrap; padding: 30px 0 15px 0; scroll-behavior: smooth; cursor: grab; }
+        .gallery-wrapper::-webkit-scrollbar { display: none; }
+        .gallery-container { display: inline-flex; gap: 20px; padding: 0 50vw; }
+        .thumb {
+            width: 90px; height: 135px; border-radius: 15px;
+            border: 3px solid rgba(255, 255, 255, 0.8); object-fit: cover;
+            cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+        }
+        .thumb.active {
+            transform: scale(1.18); border-color: #ff7aa2;
+            box-shadow: 0 6px 20px rgba(255, 122, 162, 0.6);
+        }
+
+        .gallery-title {
+            text-align: center; color: white; margin-top: 10px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+        }
+        
+        .card { 
+            width: 85%; max-width: 360px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 25px; text-align: center; position: relative;
+            border: 2px solid #ff7aa2; margin: 35px auto; min-height: 240px;
+            color: #222; display: flex; flex-direction: column;
+            justify-content: space-between; padding: 25px 25px 15px 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            transform: scale(0.8); opacity: 0; transition: all 0.5s ease; box-sizing: border-box;
+        }
+        .card.show { transform: scale(1); opacity: 1; }
+        .text { flex-grow: 1; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 1.05rem; line-height: 1.6; padding: 10px 5px; }
+        .counter { font-size: 0.85rem; font-weight: bold; color: #ff5c8d; margin-top: 10px; }
+        .arrow {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: #ff7aa2; color: white; border: none; width: 38px; height: 38px;
+            border-radius: 50%; cursor: pointer; z-index: 10;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: background 0.2s, transform 0.2s;
+        }
+        .arrow:hover { background: #ff5c8d; transform: translateY(-50%) scale(1.1); }
+        .left { left: -18px; } .right { right: -18px; }
+    </style>
+</head>
+<body>
+<a href="Lighting festival 1.html" id="editorBackBtn" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+
+    <div id="editor-page">
+        <div class="container">
+            <h1>Edit your card ❤️</h1>
+            <h3>Enter your lover name (One word only)</h3>
+            <input type="text" class="name-in" placeholder="e.g K">
+            <input type="text" class="name-in" placeholder="e.g H">
+            <input type="text" class="name-in" placeholder="e.g A">
+            <input type="text" class="name-in" placeholder="e.g N">
+            <input type="text" class="name-in" placeholder="e.g T">
+
+            <h3>Photos (4 Photos for Page 4 Animation)</h3>
+            <div class="upload-grid">
+                <div class="upload-box"><span>Upload</span><input type="file" accept="image/*" onchange="previewImage(event,0)"><img id="prev0"></div>
+                <div class="upload-box"><span>Upload</span><input type="file" accept="image/*" onchange="previewImage(event,1)"><img id="prev1"></div>
+                <div class="upload-box"><span>Upload</span><input type="file" accept="image/*" onchange="previewImage(event,2)"><img id="prev2"></div>
+                <div class="upload-box"><span>Upload</span><input type="file" accept="image/*" onchange="previewImage(event,3)"><img id="prev3"></div>
+            </div>
+
+            <h3>ဆုတောင်းစကား (For Page 5 Card)</h3>
+            <textarea class="wish-in" placeholder="ဆုတောင်းစကား ၁..."></textarea>
+            <textarea class="wish-in" placeholder="ဆုတောင်းစကား ၂..."></textarea>
+            <textarea class="wish-in" placeholder="ဆုတောင်းစကား ၃..."></textarea>
+            <textarea class="wish-in" placeholder="ဆုတောင်းစကား ၄..."></textarea>
+            <textarea class="wish-in" placeholder="ဆုတောင်းစကား ၅..."></textarea>
+
+            <button class="start-btn" onclick="startExperience()">Start ❤️</button>
+        </div>
+    </div>
+
+    <div id="page1" class="page">
+        <div class="back-btn" onclick="goForm()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Back</span>
+            <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+        </div>
+        <div class="message" style="font-size: 3.5rem;">Click or Hold & Drag!</div>
+        <canvas id="canvas1"></canvas>
+        <button class="global-next-btn" onclick="nextPage(2)">Next</button>
+    </div>
+
+    <div id="page2" class="page">
+        <div class="message" style="font-size: 2rem;">Hold & Drag to see Magic! ✨</div>
+        <canvas id="canvas2"></canvas>
+        <button class="global-back-btn" onclick="nextPage(1)">Back</button>
+        <button class="global-next-btn" onclick="nextPage(3)">Next</button>
+    </div>
+
+    <div id="page3" class="page">
+        <div class="message" style="font-size: 2rem;">Hold & Drag to see your name</div>
+        <canvas id="canvas3"></canvas>
+        <button class="global-back-btn" onclick="nextPage(2)">Back</button>
+        <button class="global-next-btn" onclick="nextPage(4)">Next</button>
+    </div>
+
+    <div id="page4" class="page">
+        <div class="message" style="font-size: 2rem;">Hold & Drag to see your photo</div>
+        <canvas id="canvas4"></canvas>
+        <button class="global-back-btn" onclick="nextPage(3)">Back</button>
+        <button class="global-next-btn" onclick="nextPage(5)">Next</button>
+    </div>
+
+    <div id="page5" class="page"> 
+        <div class="back-btn" onclick="goForm()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Back</span>
+            <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+        </div>
+        <div class="page5-content">
+            <div class="gallery-wrapper" id="slider">
+                <div class="gallery-container">
+                    <img src="https://khantzawshein.netlify.app/p.jpg" class="thumb">
+                    <img src="https://khantzawshein.netlify.app/h.jpg" class="thumb">
+                    <img src="https://khantzawshein.netlify.app/o1.jpg" class="thumb">
+                    <img src="https://khantzawshein.netlify.app/t.jpg" class="thumb">
+                    <img src="https://khantzawshein.netlify.app/o.jpg" class="thumb">
+                </div>
+            </div>
+            <div class="gallery-title"><h2>Beautiful Places</h2></div>
+            
+            <div class="card" id="card">
+                <div style="font-size: 40px;">💌</div>
+                <div class="text" id="wish-text">စာသားများ ဒီမှာပေါ်ပါမယ်</div>
+                <div class="counter" id="counter">1 / 5</div>
+                <button class="arrow left" id="prev">❮</button>
+                <button class="arrow right" id="next">❯</button>
+            </div>
+        </div>
+
+        <button class="create-link-btn" id="createLinkBtn" onclick="createDynamicLink()">Claim Website</button>
+    </div>
+
+    <script>
+        const CLOUDINARY_CLOUD_NAME = "ho26csck";
+        const CLOUDINARY_UPLOAD_PRESET = "Love website upload";
+        const EMBEDDED_USER_DATA = null;
+
+        function uint8ToBase64Url(bytes) {
+            let binary = "";
+            const chunkSize = 0x8000;
+            for (let i = 0; i < bytes.length; i += chunkSize) {
+                binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+            }
+            return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        }
+
+        function base64UrlToUint8(base64Url) {
+            let base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+            while (base64.length % 4) base64 += "=";
+            const binary = atob(base64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return bytes;
+        }
+
+        async function encodeLoveData(data) {
+            const minifiedJson = JSON.stringify(data);
+            const inputBytes = new TextEncoder().encode(minifiedJson);
+            if (typeof CompressionStream !== "undefined") {
+                const cs = new CompressionStream("gzip");
+                const writer = cs.writable.getWriter();
+                writer.write(inputBytes);
+                writer.close();
+                const compressedBuffer = await new Response(cs.readable).arrayBuffer();
+                return "gz." + uint8ToBase64Url(new Uint8Array(compressedBuffer));
+            }
+            return "b64." + uint8ToBase64Url(inputBytes);
+        }
+
+        async function decodeLoveData(raw) {
+            if (!raw) return null;
+            if (raw.startsWith("gz.")) {
+                const bytes = base64UrlToUint8(raw.slice(3));
+                const ds = new DecompressionStream("gzip");
+                const writer = ds.writable.getWriter();
+                writer.write(bytes);
+                writer.close();
+                const decompressedBuffer = await new Response(ds.readable).arrayBuffer();
+                return JSON.parse(new TextDecoder().decode(decompressedBuffer));
+            }
+            if (raw.startsWith("b64.")) {
+                const bytes = base64UrlToUint8(raw.slice(4));
+                return JSON.parse(new TextDecoder().decode(bytes));
+            }
+            return JSON.parse(raw);
+        }
+
+        async function readSharedData() {
+            if (EMBEDDED_USER_DATA && typeof EMBEDDED_USER_DATA === "object") return EMBEDDED_USER_DATA;
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const raw = params.get("loveData");
+                return raw ? await decodeLoveData(raw) : null;
+            } catch (error) {
+                console.error("Unable to read shared template data:", error);
+                return null;
+            }
+        }
+
+        const defaultWishes = [
+            "🌕 သီတင်းကျွတ်ညလေးမှာ မင်းနဲ့အတူ လမ်းလျှောက်ခွင့်ရတာဟာ ငါ့အတွက် အလှဆုံးဆုတောင်းပြည့်ခြင်းပါ။ မင်းဘဝတစ်လျှောက်လုံး အလင်းရောင်ပြည့်ဝပြီး ပျော်ရွှင်မှုတွေနဲ့ပြည့်နေပါစေ။",
+            "💫 မီးထွန်းပွဲလေးလိုပဲ မင်းရဲ့အပြုံးက ငါ့နှလုံးသားကို အမြဲတမ်းအလင်းပေးနေတယ်။ ဒီနေ့လိုအချိန်တွေတိုင်း မင်းနဲ့အတူရှိချင်တယ်။",
+            "🕯️ သီတင်းကျွတ်ကာလမှာ မိဘဆရာတွေကို ကျေးဇူးတင်သလိုပဲ မင်းကိုလည်း ငါ့ဘဝထဲ ဝင်လာပေးတဲ့အတွက် အမြဲတမ်းကျေးဇူးတင်နေမယ်။ မင်းက ငါ့အတွက် အရေးကြီးဆုံးသူပါ။",
+            "❤️ သီတင်းကျွတ်ရဲ့အလင်းလိုပဲ ငါ့ချစ်ခြင်းကလည်း မင်းအတွက် မပျောက်မကွယ် တောက်ပနေမှာပါ။ မင်းနဲ့အတူ အနာဂတ်ကို လက်တွဲပြီး တောက်ပစေချင်တယ်။",
+            "🌟 ဒီအလင်းပွဲတော်မှာ မင်းရဲ့အိမ်မက်တွေ အကုန်လုံး ပြည့်စုံပါစေ။ ငါကတော့ မင်းအိမ်မက်ထဲမှာ အမြဲတမ်း ပါဝင်ခွင့်ရချင်တဲ့လူတစ်ယောက်ပါ။"
+        ];
+
+        // သီတင်းကျွတ် ဆုတောင်းစကား ၅ ခုကို textarea တွေထဲ auto ထည့်ပေးခြင်း
+        document.querySelectorAll('.wish-in').forEach((el, i) => {
+            el.value = defaultWishes[i] || "";
+        });
+
+        // One word only: space ခြားပြီး စကားလုံး ၂ လုံးထက်ပိုမရိုက်နိုင်အောင် ထိန်းချုပ်ခြင်း
+        document.querySelectorAll('.name-in').forEach(input => {
+            input.addEventListener('keydown', (e) => {
+                if (e.key === ' ') {
+                    e.preventDefault();
+                }
+            });
+            input.addEventListener('input', () => {
+                const firstWord = input.value.trim().split(/\s+/)[0] || "";
+                if (input.value !== firstWord) {
+                    input.value = firstWord;
+                }
+            });
+        });
+
+        let userData = {
+            names: [],
+            animImages: [],
+            wishes: [...defaultWishes]
+        };
+        const imageUploadTasks = [];
+        const imageUploadStates = [];
+
+        function compressImage(file, maxDimension = 1600, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                const image = new Image();
+                const objectUrl = URL.createObjectURL(file);
+                image.onload = () => {
+                    const scale = Math.min(1, maxDimension / Math.max(image.width, image.height));
+                    const canvas = document.createElement("canvas");
+                    canvas.width = Math.max(1, Math.round(image.width * scale));
+                    canvas.height = Math.max(1, Math.round(image.height * scale));
+                    const context = canvas.getContext("2d");
+                    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+                    URL.revokeObjectURL(objectUrl);
+                    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Image compression failed")), "image/webp", quality);
+                };
+                image.onerror = () => {
+                    URL.revokeObjectURL(objectUrl);
+                    reject(new Error("Could not read the selected image"));
+                };
+                image.src = objectUrl;
+            });
+        }
+
+        async function uploadCompressedImage(blob, index) {
+            const formData = new FormData();
+            formData.append("file", blob, `love-image-${index + 1}.webp`);
+            formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+            const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+                method: "POST",
+                body: formData
+            });
+            const result = await response.json();
+            if (!response.ok || !result.secure_url) {
+                throw new Error(result.error?.message || "Cloudinary upload failed");
+            }
+            return result.secure_url;
+        }
+
+        async function previewImage(event, index) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const box = event.target.closest(".upload-box");
+            let status = box.querySelector(".upload-status");
+            if (!status) {
+                status = document.createElement("span");
+                status.className = "upload-status";
+                box.appendChild(status);
+            }
+            status.textContent = "Compressing...";
+            imageUploadStates[index] = "pending";
+
+            const task = (async () => {
+                try {
+                    const compressedBlob = await compressImage(file);
+                    const previewUrl = URL.createObjectURL(compressedBlob);
+                    const preview = document.getElementById("prev" + index);
+                    preview.src = previewUrl;
+                    preview.style.display = "block";
+                    status.textContent = "Uploading...";
+                    const cloudinaryUrl = await uploadCompressedImage(compressedBlob, index);
+                    userData.animImages[index] = cloudinaryUrl;
+                    imageUploadStates[index] = "done";
+                    status.textContent = "Uploaded ✓";
+                } catch (error) {
+                    console.error(error);
+                    imageUploadStates[index] = "failed";
+                    status.textContent = "Upload failed";
+                    alert(`Photo ${index + 1} upload မအောင်မြင်ပါ။ Internet နဲ့ Cloudinary Upload Preset ကို စစ်ဆေးပေးပါ။`);
+                }
+            })();
+            imageUploadTasks[index] = task;
+            await task;
+        }
+
+        async function startExperience() {
+            if (imageUploadTasks.length) {
+                await Promise.all(imageUploadTasks.filter(Boolean));
+            }
+            if (imageUploadStates.some(state => state === "failed")) {
+                alert("ပုံတချို့ Cloudinary ကို Upload မတင်နိုင်သေးပါ။ ပြန်ရွေးပြီး Upload အောင်မြင်အောင်လုပ်ပေးပါ။");
+                return;
+            }
+            userData.names = [];
+            document.querySelectorAll('.name-in').forEach(el => {
+                const word = el.value.trim().split(/\s+/)[0];
+                if (word) userData.names.push(word);
+            });
+
+            // ၅ ခုလုံး ထည့်ကိုထည့်ရမယ်ဆိုတဲ့ logic မပါဘဲ ရှိတဲ့စာသားများကိုသာ ယူမည် (အကုန်လွတ်နေမှ default ယူမည်)
+            const enteredWishes = [];
+            document.querySelectorAll('.wish-in').forEach(el => {
+                const val = el.value.trim();
+                if (val !== "") enteredWishes.push(val);
+            });
+            userData.wishes = enteredWishes.length > 0 ? enteredWishes : [...defaultWishes];
+
+            document.getElementById('editor-page').style.display = 'none';
+            document.getElementById('editorBackBtn').style.display = 'none';
+            nextPage(1);
+        }
+
+        function getGeneratedData() {
+            return {
+                names: [...userData.names],
+                animImages: [...userData.animImages],
+                wishes: [...userData.wishes]
+            };
+        }
+
+        function buildGeneratedHTML() {
+            const data = getGeneratedData();
+            let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            html = html.replace("const EMBEDDED_USER_DATA = null;", "const EMBEDDED_USER_DATA = " + JSON.stringify(data).replace(/</g, "\\u003c") + ";");
+            return html;
+        }
+
+        async function createDynamicLink() {
+            try {
+                // User ပြင်ဆင်ထားသော Data ဖြင့် Standalone HTML ဖိုင်ကို ဖန်တီးခြင်း
+                const html = buildGeneratedHTML();
+
+                // ဖိုင်နှင့် Share Link ကို sessionStorage ထဲတွင် သီးခြားသိမ်းခြင်း (JSON Minify + GZIP + Base64 URL-safe)
+                const data = getGeneratedData();
+                const encoded = await encodeLoveData(data);
+                const link = window.location.origin + window.location.pathname + "?loveData=" + encoded;
+
+                sessionStorage.setItem("file", html);
+                sessionStorage.setItem("link", link);
+
+                // ဖန်တီးမှုအောင်မြင်ပြီးနောက် success.html သို့သွားမည်
+                window.location.href = "payment.html";
+            } catch (error) {
+                console.error("Create Link failed:", error);
+                alert("File နဲ့ Link ဖန်တီးရာမှာ အမှားဖြစ်နေပါတယ်။ Browser storage ကို စစ်ဆေးပေးပါ။");
+            }
+        }
+
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+            window.dispatchEvent(new Event('resize'));
+        }
+
+        // --- Shared Mouse Logic ---
+        let mouse = { x: window.innerWidth/2, y: window.innerHeight/2 };
+        let isMouseDown = false;
+        window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+        window.addEventListener("mousedown", () => isMouseDown = true);
+        window.addEventListener("mouseup", () => isMouseDown = false);
+        window.addEventListener("touchstart", (e) => { isMouseDown = true; mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; });
+        window.addEventListener("touchend", () => isMouseDown = false);
+
+        // --- Canvas Animations ---
+        const page1Logic = (canvas, c) => {
+            let cb = [], ex = [];
+            return () => {
+                c.fillStyle = "rgba(18,18,18,0.2)"; c.fillRect(0,0,canvas.width,canvas.height);
+                if(isMouseDown && Math.random() < 0.1) cb.push({x:canvas.width/2, y:canvas.height, dx:(mouse.x - canvas.width/2)/20, dy:(mouse.y - canvas.height)/20, ttl:1});
+                cb.forEach((b,i)=>{ b.dy+=0.1; b.x+=b.dx; b.y+=b.dy; if(b.y < mouse.y + 30){for(let j=0;j<15;j++)ex.push({x:b.x,y:b.y,dx:(Math.random()-0.5)*8,dy:(Math.random()-0.5)*8,ttl:1}); cb.splice(i,1);}});
+                ex.forEach((p,i)=>{ p.dy+=0.05; p.x+=p.dx; p.y+=p.dy; p.ttl-=0.02; c.fillStyle=`hsl(${Math.random()*360}, 100%, 50%)`; c.beginPath(); c.arc(p.x,p.y,2,0,Math.PI*2); c.fill(); if(p.ttl<=0)ex.splice(i,1);});
+            }
+        };
+
+        const pageIconLogic = (canvas, c, getItems) => {
+            let cb = [], il = [];
+            return () => {
+                c.fillStyle = "rgba(18,18,18,0.2)"; c.fillRect(0,0,canvas.width,canvas.height);
+                if(isMouseDown && Math.random() < 0.15) cb.push({x:canvas.width/2,y:canvas.height,dx:(mouse.x - canvas.width/2)/20,dy:(mouse.y - canvas.height)/20});
+                cb.forEach((b,i)=>{ b.dy+=0.1; b.x+=b.dx; b.y+=b.dy; if(b.y < mouse.y + 30){
+                    let pool = getItems();
+                    for(let j=0;j<6;j++) il.push({x:b.x,y:b.y,dx:(Math.random()-0.5)*10,dy:(Math.random()-0.5)*10,txt:pool[Math.floor(Math.random()*pool.length)],op:1});
+                    cb.splice(i,1);
+                }});
+                il.forEach((p,i)=>{ p.dy+=0.05; p.x+=p.dx; p.y+=p.dy; p.op-=0.015; c.save(); c.globalAlpha=p.op; c.fillStyle="white"; c.font="bold 24px serif"; c.fillText(p.txt,p.x,p.y); c.restore(); if(p.op<=0)il.splice(i,1);});
+            }
+        };
+
+        const pagePhotoLogic = (canvas, c) => {
+            let cb = [], pl = [];
+            return () => {
+                c.fillStyle = "rgba(18,18,18,0.2)"; c.fillRect(0,0,canvas.width,canvas.height);
+                if(isMouseDown && Math.random() < 0.1) cb.push({x:canvas.width/2,y:canvas.height,dx:(mouse.x - canvas.width/2)/20,dy:(mouse.y - canvas.height)/20});
+                cb.forEach((b,i)=>{ b.dy+=0.1; b.x+=b.dx; b.y+=b.dy; if(b.y < mouse.y+30){
+                    let validImgs = userData.animImages.filter(s => s);
+                    if(validImgs.length === 0) validImgs = ["https://via.placeholder.com/50"];
+                    for(let j=0;j<3;j++){
+                        let img = new Image(); img.src = validImgs[Math.floor(Math.random()*validImgs.length)];
+                        pl.push({x:b.x,y:b.y,dx:(Math.random()-0.5)*10,dy:(Math.random()-0.5)*10,img:img,op:1});
+                    }
+                    cb.splice(i,1);
+                }});
+                pl.forEach((p,i)=>{ p.dy+=0.05; p.x+=p.dx; p.y+=p.dy; p.op-=0.01; c.save(); c.globalAlpha=p.op; 
+                    try { c.drawImage(p.img, p.x-20, p.y-20, 40, 40); } catch(e){}
+                    c.restore(); if(p.op<=0)pl.splice(i,1);
+                });
+            }
+        };
+
+        const canvasList = [
+            null, 
+            page1Logic(document.getElementById('canvas1'), document.getElementById('canvas1').getContext('2d')),
+            pageIconLogic(document.getElementById('canvas2'), document.getElementById('canvas2').getContext('2d'), () => ["⭐", "❤️", "✨", "🌸", "🔥"]),
+            pageIconLogic(document.getElementById('canvas3'), document.getElementById('canvas3').getContext('2d'), () => userData.names),
+            pagePhotoLogic(document.getElementById('canvas4'), document.getElementById('canvas4').getContext('2d'))
+        ];
+
+        function masterAnimate() {
+            for(let i=1; i<=4; i++) {
+                if(document.getElementById('page'+i).classList.contains('active')) canvasList[i]();
+            }
+            requestAnimationFrame(masterAnimate);
+        }
+        masterAnimate();
+
+        // --- Page 5 Gallery & Wallpaper Sync Logic ---
+        (function() {
+            const thumbs = document.querySelectorAll('.thumb');
+            const page5 = document.getElementById('page5');
+            const slider = document.getElementById('slider');
+            const wishText = document.getElementById("wish-text");
+            const counter = document.getElementById("counter");
+            let idx = 0;
+
+            function syncUI(n) {
+                const wishes = userData.wishes;
+                wishText.innerText = wishes[n % wishes.length] || defaultWishes[0];
+                counter.innerText = (n + 1) + " / " + thumbs.length;
+                
+                thumbs.forEach(t => t.classList.remove('active'));
+                const target = thumbs[n];
+                if (target) {
+                    target.classList.add('active');
+                    const imgUrl = target.getAttribute('src');
+                    page5.style.backgroundImage = `url('${imgUrl}')`;
+                    slider.scrollTo({ left: target.offsetLeft + (target.offsetWidth/2) - (slider.offsetWidth/2), behavior: 'smooth' });
+                }
+            }
+
+            document.getElementById("prev").onclick = () => { if(idx > 0) syncUI(--idx); };
+            document.getElementById("next").onclick = () => { if(idx < thumbs.length-1) syncUI(++idx); };
+            thumbs.forEach((t, i) => t.onclick = () => { idx = i; syncUI(i); });
+
+            const observer = new MutationObserver(() => {
+                if(page5.classList.contains('active')) {
+                    idx = 0;
+                    syncUI(0);
+                    setTimeout(() => document.getElementById("card").classList.add("show"), 200);
+                }
+            });
+            observer.observe(page5, { attributes: true, attributeFilter: ['class'] });
+        })();
+
+        function resizeCanvas() {
+            document.querySelectorAll('canvas').forEach(cv => { 
+                cv.width = window.innerWidth; cv.height = window.innerHeight; 
+            });
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        function goForm() {
+            let bgMusic = document.getElementById("bgMusic");
+            if (bgMusic) {
+                bgMusic.pause();
+                bgMusic.currentTime = 0;
+            }
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById("editor-page").style.display = "flex";
+            document.getElementById("editorBackBtn").style.display = "inline-flex";
+        }
+
+        // Shared link / downloaded standalone file: show only the finished experience.
+        (async function initSharedExperience() {
+            const incomingUserData = await readSharedData();
+            if (incomingUserData) {
+                userData = {
+                    names: Array.isArray(incomingUserData.names) ? incomingUserData.names : [],
+                    animImages: Array.isArray(incomingUserData.animImages) ? incomingUserData.animImages : [],
+                    wishes: Array.isArray(incomingUserData.wishes) && incomingUserData.wishes.length
+                        ? incomingUserData.wishes : [...defaultWishes]
+                };
+                document.body.classList.add("generated-mode");
+                document.getElementById("editor-page").style.display = "none";
+                document.getElementById("editorBackBtn").style.display = "none";
+                nextPage(1);
+            }
+        })();
+    </script>
+</body>
+</html>

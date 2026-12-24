@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Friend Day Special</title>
+<style>
+  html, body { margin: 0; width: 100%; min-height: 100%; overflow: hidden; }
+  iframe { display: block; width: 100%; height: 100vh; border: 0; }
+  #musicToggle {
+    position: fixed;
+    z-index: 10000;
+    right: 14px;
+    top: 14px;
+    border: 1px solid rgba(255,255,255,.85);
+    border-radius: 30px;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #f06292, #c2185b);
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .25);
+    cursor: pointer;
+  }
+  #musicToggle:active {
+    transform: scale(0.97);
+  }
+  /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+</style>
+</head>
+<body>
+<!-- 🔙 Back -->
+<a href="ATitleSpecialDay.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+<iframe id="motherSequence" title="Best Friend Day animation"></iframe>
+<button id="musicToggle" type="button">♫ Music ဖွင့်ရန်</button>
+
+<script>
+  // ကိုယ်ပိုင် .mp3 / .ogg / .wav link ရှိရင် အောက်ပါ "" ထဲမှာ ထည့်နိုင်ပါတယ် (ဗလာထားရင် ပီယာနို melody တီးပေးပါမယ်)
+  const CUSTOM_AUDIO_URL = "";
+
+  const firstPage = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Best Friend Day Special</title>\n    <style>\n        body {\n            margin: 0;\n            padding: 0;\n            height: 100vh;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            background: radial-gradient(circle, #2c3e50 0%, #000000 100%);\n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            color: white;\n            overflow: hidden;\n        }\n\n        .container {\n            text-align: center;\n            position: relative;\n            width: 100%;\n        }\n\n        .date-row {\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            font-size: 2.8rem;\n            gap: 15px;\n            margin-bottom: 30px;\n        }\n\n        .item {\n            opacity: 0;\n            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;\n        }\n\n        .fade-up {\n            opacity: 0;\n            margin: 15px 0;\n            animation: fadeUpAnim 0.8s ease-out forwards;\n        }\n\n        .happy { color: #f39c12; font-size: 4rem; animation-delay: 2.5s; }\n        .mothers { color: #2ecc71; font-size: 4.5rem; font-weight: bold; animation-delay: 3.2s; }\n        .day { color: #f1c40f; font-size: 3.5rem; animation-delay: 3.8s; }\n        .mom-section { animation-delay: 4.5s; position: relative; }\n        .mom-text { font-size: 5rem; color: #e74c3c; font-weight: bold; margin-top: 10px; }\n\n        .popper {\n            position: absolute;\n            font-size: 4rem;\n            opacity: 0;\n            top: -10%;\n            transform: translateY(-20%);\n        }\n\n        .popper-left {\n            left: 10%;\n            animation: slideInLeft 1s ease-out forwards;\n            animation-delay: 5s;\n        }\n\n        .popper-right {\n            right: 10%;\n            animation: slideInRight 1s ease-out forwards;\n            animation-delay: 5s;\n        }\n\n        @keyframes popIn {\n            0% { transform: scale(0); opacity: 0; }\n            100% { transform: scale(1); opacity: 1; }\n        }\n\n        @keyframes fadeUpAnim {\n            from { opacity: 0; transform: translateY(40px); }\n            to { opacity: 1; transform: translateY(0); }\n        }\n\n        @keyframes slideInLeft {\n            0% { left: -100px; opacity: 0; transform: rotate(-45deg); }\n            100% { left: 15%; opacity: 1; transform: rotate(0deg); }\n        }\n\n        @keyframes slideInRight {\n            0% { right: -100px; opacity: 0; transform: rotate(45deg); }\n            100% { right: 15%; opacity: 1; transform: rotate(0deg); }\n        }\n\n        .d1 { animation-delay: 0.5s; }\n        .d2 { animation-delay: 1.0s; }\n        .d3 { animation-delay: 1.5s; }\n        .d4 { animation-delay: 2.0s; }\n    </style>\n</head>\n<body>\n    <div class=\"container\">\n        <div class=\"date-row\">\n            <span class=\"item d1\">8</span>\n            <span class=\"item d2\">/</span>\n            <span class=\"item d3\">Jun</span>\n            <span class=\"item d2\">/</span>\n            <span class=\"item d4\">2026</span>\n        </div>\n\n        <div class=\"fade-up happy\">Happy</div>\n        <div class=\"fade-up mothers\">BEST FRIEND</div>\n        <div class=\"fade-up day\">Day</div>\n        \n        <div class=\"fade-up mom-section\">\n            <div style=\"font-size: 4rem;\">\ud83e\udef6</div>\n            <div class=\"mom-text\">BESTIE</div>\n            <div class=\"popper popper-left\">\ud83c\udf89</div>\n            <div class=\"popper popper-right\">\ud83c\udf89</div>\n        </div>\n    </div>\n</body>\n</html>\n";
+  const finalPage = "<!DOCTYPE html>\n<html lang=\"my\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Happy Best Friend Day</title>\n  <style>\n    * { box-sizing: border-box; }\n    body {\n      margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: center;\n      padding: 12px; overflow-x: hidden;\n      background: radial-gradient(circle at 15% 15%, #fff 0 4%, transparent 28%),\n                  linear-gradient(135deg, #ffe4ef, #f9d6e5 48%, #fff2d9);\n      font-family: Arial, sans-serif;\n    }\n    .canvas {\n      position: relative; isolation: isolate; width: min(380px, 100%); height: 700px;\n      max-height: calc(100vh - 24px); min-height: 620px; overflow: hidden;\n      background: linear-gradient(160deg, #fffafd 0%, #fff1f6 52%, #fff9ef 100%);\n      border: 6px solid rgba(255,255,255,.96); border-radius: 20px;\n      box-shadow: 0 18px 48px rgba(151, 54, 96, .24), 0 0 0 1px #f8d5e2;\n    }\n    .canvas::before, .canvas::after {\n      content: \"\"; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;\n      filter: blur(2px); animation: glowDrift 8s ease-in-out infinite alternate;\n    }\n    .canvas::before {\n      width: 230px; height: 230px; top: 190px; left: -110px;\n      background: radial-gradient(circle, rgba(255,174,207,.34), transparent 70%);\n    }\n    .canvas::after {\n      width: 250px; height: 250px; right: -125px; bottom: 65px;\n      background: radial-gradient(circle, rgba(255,214,157,.34), transparent 70%);\n      animation-delay: -4s;\n    }\n    .frame {\n      position: absolute; z-index: 2; padding: 6px; overflow: hidden;\n      background: linear-gradient(145deg, #fff, #fff7fa);\n      border: 1px solid #f6cbdc; border-radius: 7px;\n      box-shadow: 0 9px 22px rgba(91, 48, 65, .2), 0 0 0 3px rgba(255,255,255,.55);\n      opacity: 0; transform: translateY(35px) scale(.72) rotate(var(--tilt));\n      animation: photoReveal .95s cubic-bezier(.18,.82,.25,1.18) forwards, photoFloat 5s ease-in-out 4s infinite;\n      will-change: transform, opacity;\n    }\n    .frame::after {\n      content: \"\"; position: absolute; inset: 0; pointer-events: none;\n      background: linear-gradient(115deg, transparent 25%, rgba(255,255,255,.42) 48%, transparent 68%);\n      transform: translateX(-140%); animation: photoShine 1.3s ease 1.5s both;\n    }\n    .frame img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }\n    .p1 { --tilt: -5deg; top: 22px; left: 15px; width: 155px; height: 205px; animation-delay: .35s, 4s; }\n    .p2 { --tilt: 5deg; top: 34px; right: 15px; width: 155px; height: 205px; animation-delay: 1.05s, 4.7s; }\n    .p3 { --tilt: 4deg; top: 270px; left: 15px; width: 155px; height: 205px; animation-delay: 1.75s, 5.4s; }\n    .p4 { --tilt: -4deg; top: 282px; right: 15px; width: 155px; height: 205px; animation-delay: 2.45s, 6.1s; }\n\n    .wish {\n      position: absolute; z-index: 8; left: 0; right: 0; bottom: 48px; padding: 0 8px;\n      text-align: center; font-size: clamp(27px, 8vw, 36px); font-weight: 900;\n      letter-spacing: 1px; color: #e91e63; -webkit-text-stroke: 1px white;\n      text-shadow: 2px 3px 7px rgba(128, 38, 75, .3);\n      opacity: 0; transform: scale(.65);\n      animation: wishReveal 1.1s cubic-bezier(.2,.9,.25,1.3) 3.45s forwards,\n                 wishGlow 2.5s ease-in-out 4.8s infinite;\n    }\n    .wish::after {\n      content: \"\u2661  \u2728  \u2661\"; display: block; margin-top: 7px; color: #ef7aa7;\n      font-size: 19px; letter-spacing: 8px; -webkit-text-stroke: 0;\n    }\n    .heart {\n      position: absolute; z-index: 6; color: #f06292; opacity: 0;\n      text-shadow: 0 3px 8px rgba(216, 64, 122, .2);\n      animation: heartPop .8s cubic-bezier(.2,.8,.2,1.3) forwards, heartBeat 1.8s ease-in-out 1s infinite;\n      user-select: none; pointer-events: none;\n    }\n    .h1 { top: 510px; left: 48px; font-size: 31px; animation-delay: 3.6s, 4.6s; }\n    .h2 { top: 525px; right: 48px; font-size: 27px; color: #ff9aaf; animation-delay: 3.9s, 4.9s; }\n    .h3 { top: 245px; left: 175px; font-size: 20px; color: #ffb0c8; animation-delay: 3.1s, 4.1s; }\n    .sparkle {\n      position: absolute; z-index: 7; color: #f4b942; opacity: 0; pointer-events: none;\n      animation: twinkle 2s ease-in-out infinite;\n    }\n    .s1 { top: 245px; left: 48%; font-size: 22px; animation-delay: 3.2s; }\n    .s2 { top: 495px; left: 18%; font-size: 17px; animation-delay: 3.8s; }\n    .s3 { top: 500px; right: 18%; font-size: 20px; animation-delay: 4.2s; }\n    .float-heart {\n      position: absolute; z-index: 5; bottom: -35px; color: #f48fb1; opacity: 0;\n      pointer-events: none; animation: floatUp linear infinite;\n      filter: drop-shadow(0 2px 4px rgba(226,85,137,.18));\n    }\n    .caption {\n      position: absolute; z-index: 4; left: 0; right: 0; bottom: 15px;\n      text-align: center; color: #bd6688; font-size: 11px; letter-spacing: 3px;\n      opacity: 0; animation: softFade 1.2s ease 4.1s forwards;\n    }\n    @keyframes photoReveal {\n      0% { opacity: 0; transform: translateY(35px) scale(.72) rotate(var(--tilt)); }\n      75% { opacity: 1; transform: translateY(-5px) scale(1.03) rotate(0); }\n      100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }\n    }\n    @keyframes photoFloat {\n      0%,100% { transform: translateY(0) rotate(0); }\n      50% { transform: translateY(-6px) rotate(.6deg); }\n    }\n    @keyframes photoShine { to { transform: translateX(140%); } }\n    @keyframes wishReveal { to { opacity: 1; transform: scale(1); } }\n    @keyframes wishGlow {\n      0%,100% { filter: drop-shadow(0 0 2px rgba(255,105,160,.12)); }\n      50% { filter: drop-shadow(0 0 10px rgba(255,105,160,.55)); }\n    }\n    @keyframes heartPop { to { opacity: .95; transform: scale(1); } }\n    @keyframes heartBeat { 0%,100% { scale: 1; } 18% { scale: 1.18; } 36% { scale: 1; } }\n    @keyframes twinkle { 0%,100% { opacity: .15; transform: scale(.65) rotate(0); } 50% { opacity: 1; transform: scale(1.25) rotate(35deg); } }\n    @keyframes floatUp {\n      0% { transform: translateY(0) translateX(0) rotate(0); opacity: 0; }\n      12% { opacity: .72; }\n      85% { opacity: .55; }\n      100% { transform: translateY(-760px) translateX(var(--drift)) rotate(35deg); opacity: 0; }\n    }\n    @keyframes glowDrift { from { transform: translate(0,0) scale(.9); } to { transform: translate(25px,-18px) scale(1.15); } }\n    @keyframes softFade { to { opacity: .8; } }\n    @media (max-height: 680px) { .canvas { transform: scale(.9); transform-origin: center; } }\n    @media (prefers-reduced-motion: reduce) {\n      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }\n    }\n\n    .letter-area {\n      position: absolute; z-index: 14; left: 50%; bottom: 145px;\n      width: 270px; height: 190px; transform: translateX(-50%);\n      display: flex; justify-content: center; align-items: flex-end;\n      cursor: pointer; -webkit-tap-highlight-color: transparent;\n    }\n    .envelope {\n      position: absolute; left: 0; bottom: 0; width: 100%; height: 125px;\n      border-radius: 13px; overflow: visible;\n      background: linear-gradient(145deg, #ff9fc2, #e83e83);\n      box-shadow: 0 10px 24px rgba(185, 48, 105, .28);\n      border: 3px solid rgba(255,255,255,.95);\n    }\n    .envelope::before {\n      content: \"\"; position: absolute; z-index: 3; inset: 0;\n      background: linear-gradient(145deg, #ffd8e7, #ff8db8);\n      clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);\n      border-radius: 9px;\n    }\n    .envelope-flap {\n      position: absolute; z-index: 4; left: 0; top: 0; width: 100%; height: 85px;\n      background: linear-gradient(145deg, #ffe5ef, #f77eaa);\n      clip-path: polygon(0 0, 100% 0, 50% 100%);\n      transform-origin: top center; transition: transform .75s ease;\n      filter: drop-shadow(0 3px 3px rgba(150, 40, 85, .14));\n    }\n    .envelope-heart {\n      position: absolute; z-index: 5; left: 50%; top: 53px;\n      transform: translateX(-50%); color: #d81b60; font-size: 34px;\n      text-shadow: 0 2px 4px rgba(255,255,255,.65); transition: opacity .3s;\n    }\n    .letter-paper {\n      position: absolute; z-index: 2; left: 13px; bottom: 18px; width: 238px;\n      min-height: 205px; box-sizing: border-box; padding: 23px 18px 18px;\n      border-radius: 12px; border: 2px solid #f4c5d6;\n      background: linear-gradient(160deg, #fff, #fff5f9);\n      color: #a91f59; text-align: center;\n      box-shadow: 0 7px 22px rgba(115, 45, 75, .18);\n      transform: translateY(0); transition: transform 1.05s cubic-bezier(.2,.8,.2,1);\n      font-family: Arial, sans-serif; font-size: 16px; line-height: 1.7;\n      opacity: 0;\n    }\n    .letter-paper strong {\n      display: block; font-size: 20px; margin-bottom: 13px; color: #d81b60;\n    }\n    .letter-paper .letter-decoration { display: block; font-size: 25px; margin-top: 10px; }\n    .letter-area.open .letter-paper {\n      opacity: 1; transform: translateY(-165px);\n    }\n    .letter-area.open .envelope-flap { transform: rotateX(180deg); }\n    .letter-area.open .envelope-heart { opacity: 0; }\n    .letter-hint {\n      position: absolute; left: 0; right: 0; bottom: -25px;\n      color: #c65a83; font: 12px Arial, sans-serif; letter-spacing: 1.5px;\n      text-align: center; white-space: nowrap;\n    }\n    .letter-area.open .letter-hint { opacity: 0; }\n    @media (max-width: 420px) {\n      .letter-area { transform: translateX(-50%) scale(.92); transform-origin: bottom center; }\n      .letter-paper { font-size: 15px; }\n    }\n    @media (max-width: 360px) {\n      .letter-area { transform: translateX(-50%) scale(.82); }\n    }\n\n    .customize-button {\n      position: absolute; z-index: 30; left: 50%; bottom: 10px;\n      transform: translateX(-50%) translateY(15px);\n      padding: 13px 40px; border: 0; border-radius: 50px;\n      background: linear-gradient(135deg, #ec407a, #c2185b);\n      color: white; font-size: 17px; font-weight: bold;\n      box-shadow: 0 5px 18px rgba(233, 30, 99, .38);\n      opacity: 0; visibility: hidden; cursor: pointer;\n      transition: opacity .7s ease, transform .7s ease, visibility .7s ease;\n    }\n    .customize-button.show {\n      opacity: 1; visibility: visible;\n      transform: translateX(-50%) translateY(0);\n    }\n    .caption { bottom: 55px; }\n  </style>\n</head>\n<body>\n  <main class=\"canvas\">\n    <div class=\"frame p1\"><img src=\"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&fm=jpg&w=900&q=85\" alt=\"Best friends laughing together\" loading=\"eager\"></div>\n    <div class=\"frame p2\"><img src=\"https://images.unsplash.com/photo-1543807535-eceef0bc6599?auto=format&fit=crop&fm=jpg&w=900&q=85\" alt=\"Two close friends hanging out\" loading=\"eager\"></div>\n    <div class=\"frame p3\"><img src=\"https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&fm=jpg&w=900&q=85\" alt=\"Best friends sharing happy memories\" loading=\"eager\"></div>\n    <div class=\"frame p4\"><img src=\"https://images.unsplash.com/photo-1506869640319-fe1a24fd76dc?auto=format&fit=crop&fm=jpg&w=900&q=85\" alt=\"Friends enjoying a day out together\" loading=\"eager\"></div>\n    <div class=\"heart h1\">\u2665</div><div class=\"heart h2\">\u2665</div><div class=\"heart h3\">\u2661</div>\n    <div class=\"sparkle s1\">\u2726</div><div class=\"sparkle s2\">\u2727</div><div class=\"sparkle s3\">\u2726</div>\n\n    <div class=\"letter-area\" id=\"momLetter\" role=\"button\" tabindex=\"0\"\n         aria-label=\"Open the letter for Best Friend\">\n      <div class=\"letter-paper\">\n        <strong>ချစ်ရတဲ့ အချစ်ဆုံးသူငယ်ချင်းအတွက် 🫶</strong>\n သူငယ်ချင်းနဲ့ အတူရှိခဲ့တဲ့ အမှတ်တရတွေကို အမြဲတန်ဖိုးထားပါတယ်နော်။ အမြဲတမ်း ကျန်းမာပျော်ရွှင်ပြီး လိုအင်ဆန္ဒတွေ ပြည့်စုံပါစေ။ ဘယ်တော့မှ မပြောင်းလဲတဲ့ အချစ်ဆုံးသူငယ်ချင်းပါ။<br>\n        <span class=\"letter-decoration\">\ud83e\udef6 \ud83d\udc96 \ud83d\udc90</span>\n      </div>\n      <div class=\"envelope\">\n        <div class=\"envelope-flap\"></div>\n        <div class=\"envelope-heart\">\u2665</div>\n      </div>\n      <div class=\"letter-hint\">TAP TO OPEN \ud83d\udc8c</div>\n    </div>\n\n    <div class=\"wish\">HAPPY BEST FRIEND DAY</div>\n    <div class=\"caption\">FRIENDS FOREVER</div>\n    <div class=\"floating-hearts\" aria-hidden=\"true\"></div>\n\n    <button class=\"customize-button\" type=\"button\"\n      onclick=\"window.top.location.href='friend1.html'\">\n      Customize\n    </button>\n  </main>\n  <script>\n    const momLetter = document.getElementById('momLetter');\n    const openMomLetter = () => momLetter?.classList.toggle('open');\n    momLetter?.addEventListener('click', openMomLetter);\n    momLetter?.addEventListener('keydown', (event) => {\n      if (event.key === 'Enter' || event.key === ' ') {\n        event.preventDefault();\n        openMomLetter();\n      }\n    });\n\n    window.setTimeout(() => {\n      document.querySelector('.customize-button')?.classList.add('show');\n    }, 5600);\n\n    (() => {\n      const layer = document.querySelector('.floating-hearts');\n      if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;\n      const symbols = ['\u2665', '\u2661', '\u2764', '\ud83d\udc95'];\n      for (let i = 0; i < 13; i++) {\n        const heart = document.createElement('span');\n        heart.className = 'float-heart';\n        heart.textContent = symbols[i % symbols.length];\n        heart.style.left = (5 + Math.random() * 90) + '%';\n        heart.style.fontSize = (12 + Math.random() * 17) + 'px';\n        heart.style.setProperty('--drift', (Math.random() * 90 - 45) + 'px');\n        heart.style.animationDuration = (8 + Math.random() * 8) + 's';\n        heart.style.animationDelay = (Math.random() * 9) + 's';\n        layer.appendChild(heart);\n      }\n    })();\n  <\/script>\n</body>\n</html>\n";
+
+  const frame = document.getElementById('motherSequence');
+  const currentYear = new Date().getFullYear();
+
+  frame.srcdoc = firstPage.replace(
+    '<span class="item d4">2026</span>',
+    '<span class="item d4">' + currentYear + '</span>'
+  );
+
+  window.setTimeout(() => { frame.srcdoc = finalPage; }, 9000);
+
+  // Background Music Engine (Custom Audio URL or Warm Piano Melody)
+  const musicToggle = document.getElementById('musicToggle');
+  let musicOn = false;
+  let audioEl = null;
+  let audioCtx = null;
+  let melodyTimer = null;
+  let noteStep = 0;
+
+  // C major / A minor gentle melody frequencies (Hz)
+  const gentleNotes = [
+    261.63, 329.63, 392.00, 523.25,
+    493.88, 392.00, 329.63, 293.66,
+    220.00, 261.63, 329.63, 392.00,
+    349.23, 329.63, 293.66, 261.63
+  ];
+
+  function playWarmPianoNote(freq) {
+    if (!audioCtx || !musicOn || freq <= 0) return;
+
+    const now = audioCtx.currentTime;
+
+    // Main tone + soft harmonic overtone for warm piano-like sound
+    const osc1 = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const filter = audioCtx.createBiquadFilter();
+    const gain = audioCtx.createGain();
+
+    osc1.type = 'triangle';
+    osc2.type = 'sine';
+    osc1.frequency.setValueAtTime(freq, now);
+    osc2.frequency.setValueAtTime(freq * 2, now);
+
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(1600, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.22, now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.85);
+
+    const overtoneGain = audioCtx.createGain();
+    overtoneGain.gain.setValueAtTime(0.12, now);
+
+    osc1.connect(filter);
+    osc2.connect(overtoneGain);
+    overtoneGain.connect(filter);
+
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc1.start(now);
+    osc2.start(now);
+    osc1.stop(now + 0.9);
+    osc2.stop(now + 0.9);
+  }
+
+  function startSynthMusic() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+
+    if (!audioCtx) {
+      audioCtx = new AC();
+    }
+
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+
+    // Play first note immediately on click
+    playWarmPianoNote(gentleNotes[noteStep % gentleNotes.length]);
+    noteStep++;
+
+    if (melodyTimer) clearInterval(melodyTimer);
+    melodyTimer = setInterval(() => {
+      if (!musicOn) return;
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      playWarmPianoNote(gentleNotes[noteStep % gentleNotes.length]);
+      noteStep++;
+    }, 460);
+  }
+
+  function stopSynthMusic() {
+    if (melodyTimer) {
+      clearInterval(melodyTimer);
+      melodyTimer = null;
+    }
+  }
+
+  function startMusic() {
+    musicOn = true;
+    musicToggle.textContent = '♫ Music ပိတ်ရန်';
+
+    if (CUSTOM_AUDIO_URL.trim()) {
+      if (!audioEl) {
+        audioEl = new Audio(CUSTOM_AUDIO_URL.trim());
+        audioEl.loop = true;
+      }
+      audioEl.play().catch(() => {
+        // Fallback to synth if audio file fails to load
+        startSynthMusic();
+      });
+    } else {
+      startSynthMusic();
+    }
+  }
+
+  function stopMusic() {
+    musicOn = false;
+    musicToggle.textContent = '♫ Music ဖွင့်ရန်';
+
+    if (audioEl) {
+      audioEl.pause();
+    }
+    stopSynthMusic();
+  }
+
+  musicToggle.addEventListener('click', () => {
+    if (musicOn) {
+      stopMusic();
+    } else {
+      startMusic();
+    }
+  });
+</script>
+</body>
+</html>

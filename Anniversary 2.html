@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 2 Years Anniversary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #ff9a9e;
+            --light-pink: #fff0f3;
+            --bg-gradient: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Pyidaungsu', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            width: 320px;
+        }
+
+        /* Password Styles */
+        input {
+            width: 85%;
+            padding: 12px;
+            font-size: 22px;
+            text-align: center;
+            border-radius: 15px;
+            border: 2px solid #ffe5e5;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .num-btn {
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 12px;
+            background: white;
+            color: var(--primary-pink);
+            cursor: pointer;
+            box-shadow: 0 4px 0 #fad0c4;
+        }
+
+        .action-btn { background: var(--primary-pink); color: white; box-shadow: 0 4px 0 #c9184a; }
+
+        /* Page Transitions */
+        .page { display: none; text-align: center; }
+        .active { display: block; animation: fadeIn 0.5s; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Success & Envelope Page */
+        .envelope-card {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 30px;
+            width: 320px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .envelope-icon { font-size: 80px; margin-bottom: 10px; }
+
+        .btn-group { display: flex; justify-content: center; gap: 15px; margin-top: 25px; }
+
+        .btn-open { padding: 12px 25px; border-radius: 50px; border: none; background: #ff4d6d; color: white; cursor: pointer; font-weight: bold; }
+        .btn-no { padding: 12px 25px; border-radius: 50px; border: none; background: #4cc9f0; color: white; cursor: pointer; font-weight: bold; }
+
+       
+.customize-link {
+    width: min(280px, 85%);
+    margin: 28px auto 20px;
+    padding: 15px 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    box-sizing: border-box;
+    color: white !important;
+    text-decoration: none;
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ff5f9e, #ff2e63);
+    box-shadow: 0 9px 22px rgba(255,46,99,.28);
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.download-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(255,46,99,.4);
+}
+
+.download-btn:active {
+    transform: scale(.96);
+}
+
+        /* Sad Page Styles */
+        .sad-sticker { width: 120px; margin-bottom: 20px; }
+
+        /* Letter & LOVE Grid Page */
+        #letter-page {
+            background: var(--light-pink);
+            width: 90%;
+            max-width: 450px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 25px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            color: #444;
+        }
+
+        .letter-text { line-height: 2; margin-bottom: 40px; text-align: justify; }
+
+        /* LOVE Grid logic (from Le2.html) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            width: 100%;
+            margin: 30px 0;
+        }
+
+        .box {
+            background: white;
+            color: var(--primary-pink);
+            height: 130px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #ffb3c1;
+        }
+
+        .box img { width: 100%; height: 100%; object-fit: cover; display: none; }
+        .box.active img { display: block; }
+        .box.active .text { display: none; }
+
+        .flower-basket { font-size: 60px; margin: 30px 0; }
+
+        /* Modal */
+        .modal {
+            position: fixed; top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.5); display:none; justify-content:center; align-items:center;
+        }
+        
+/* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+#musicToggle {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 99999;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" autoplay loop>
+    <source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1798034942/Anniversary.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" onclick="toggleMusic()">
+    🔊
+</button>
+<!-- 🔙 Back -->
+<a href="index.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>    <div id="login-section" class="page active">
+        <div class="main-title">Happy 2 Years Anniversary!</div>
+        <div class="container">
+            <h3>Enter our love start on 💖</h3>
+            <input type="password" id="password" placeholder="password='1234'" readonly>
+            <div class="keypad">
+                <button class="num-btn" onclick="add('1')">🌸1</button>
+                <button class="num-btn" onclick="add('2')">🌸2</button>
+                <button class="num-btn" onclick="add('3')">🌸3</button>
+                <button class="num-btn" onclick="add('4')">🌸4</button>
+                <button class="num-btn" onclick="add('5')">🌸5</button>
+                <button class="num-btn" onclick="add('6')">🌸6</button>
+                <button class="num-btn" onclick="add('7')">🌸7</button>
+                <button class="num-btn" onclick="add('8')">🌸8</button>
+                <button class="num-btn" onclick="add('9')">🌸9</button>
+                <button class="num-btn action-btn" onclick="clearPass()">❌</button>
+                <button class="num-btn" onclick="add('0')">🌸0</button>
+                <button class="num-btn action-btn" onclick="check()">✔️</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-section" class="page">
+        <div class="envelope-card">
+            <div class="envelope-icon">✉️</div>
+            <p style="font-weight: bold; color: var(--primary-pink); font-size: 1.2rem;">Do you want to open it?</p>
+            <div class="btn-group">
+                <button class="btn-open" onclick="showPage('letter-page')">Open it</button>
+                <button class="btn-no" onclick="showPage('sad-page')">No ty</button>
+            </div>
+        </div>
+        <a href="Anniversary 22.html" class="customize-link">CUSTOMIZE</a>
+    </div>
+
+    <div id="sad-page" class="page">
+        <div class="container">
+            <img src="sticker1.gif" class="sad-sticker" alt="sad">
+            <p style="color: #555;">တကယ်ပဲ မဖွင့်ကြည့်တော့ဘူးလားဟင်... <br> အရမ်းစိတ်မကောင်းဖြစ်သွားပြီ 😭</p>
+            <button class="btn-open" style="background:#4cc9f0; margin-top: 15px;" onclick="showPage('success-section')">Again</button>
+        </div>
+    </div>
+
+    <div id="letter-page" class="page">
+        <h2 style="font-family: 'Dancing Script'; color: var(--primary-pink); font-size: 2.2rem;">Dearest My Love 🌹</h2>
+        
+        <div class="letter-text">
+            <p>အရင်ဦးဆုံး Happy 2nd Anniversary ပါလို့ အော်ပြောလိုက်ချင်တယ်... ❤️ အတူတူလက်တွဲလာခဲ့တာ အခုဆို ၂ နှစ်တောင် ပြည့်သွားပြီနော်။</p>
+            <p>ဒီအချိန်အတောအတွင်းမှာ စိတ်ကောက်လိုက်၊ ပြန်ချော့လိုက်နဲ့ ဖြတ်သန်းခဲ့ရတာတွေက ငါ့အတွက်တော့ အရမ်းတန်ဖိုးရှိပါတယ်။ မင်းရဲ့ ဂရုစိုက်မှုတွေ၊ ငါ့အနားမှာ အမြဲရှိပေးခဲ့တာတွေအတွက် ကျေးဇူးအများကြီးတင်ပါတယ်။ ♾️✨</p>
+            <p>ရှေ့ဆက်မယ့် နေ့ရက်တိုင်းမှာလည်း အခုလိုပဲ တစ်ယောက်ကိုတစ်ယောက် ပိုချစ်ပေးရင်းနဲ့ လက်တွဲမြဲကြရအောင်နော်။ 😘💕</p>
+        </div>
+
+        <p style="font-weight: bold; color: var(--primary-pink);">📸 Our Memories<br>စာလုံးလေးတွေကို တစ်လုံးချင်း နှိပ်ကြည့်ပါ</p>
+        <div class="grid">
+            <div class="box" onclick="toggleBox(this)">
+                <span class="text">L</span>
+                <img src="1.jpg" alt="1">
+            </div>
+            <div class="box" onclick="toggleBox(this)">
+                <span class="text">O</span>
+                <img src="2.jpg" alt="2">
+            </div>
+            <div class="box" onclick="toggleBox(this)">
+                <span class="text">V</span>
+                <img src="3.jpg" alt="3">
+            </div>
+            <div class="box" onclick="toggleBox(this)">
+                <span class="text">E</span>
+                <img src="4.jpg" alt="4">
+            </div>
+        </div>
+
+        <div class="flower-basket">🧺🌸🌷🌹</div>
+        <p style="padding-bottom: 20px;">I Love You More Than Words Can Say! 💖</p>
+
+        <button class="btn-open" onclick="showPage('success-section')">Start Again</button>
+        <div style="height: 50px;"></div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div style="background:white; padding:20px; border-radius:20px; text-align:center; width:250px;">
+            <p id="alertText"></p>
+            <button class="btn-open" style="padding: 5px 15px;" onclick="document.getElementById('modal').style.display='none'">OK</button>
+        </div>
+    </div>
+    <script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Relationship";
+  const MINI_TITLE = "Anniversary";
+  const TEMPLATE_NO = 4; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+    <script>
+        const correctPassword = "1234";
+
+        function add(num) { document.getElementById('password').value += num; }
+        function clearPass() { document.getElementById('password').value = ""; }
+
+        function check() {
+            if (document.getElementById('password').value === correctPassword) {
+                showPage('success-section');
+            } else {
+                document.getElementById('alertText').innerText = "မှားနေတယ်လေ 🥺";
+                document.getElementById('modal').style.display = 'flex';
+                clearPass();
+            }
+        }
+
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            // Scroll to top for letter page
+            if(pageId === 'letter-page') document.getElementById('letter-page').scrollTop = 0;
+        }
+
+        function toggleBox(el) { el.classList.toggle("active"); }
+        const bgMusic = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+function toggleMusic() {
+
+    if (bgMusic.paused) {
+        bgMusic.play();
+        musicToggle.innerHTML = "🔊";
+    } else {
+        bgMusic.pause();
+        musicToggle.innerHTML = "🔇";
+    }
+
+}
+    </script>
+</body>
+</html>

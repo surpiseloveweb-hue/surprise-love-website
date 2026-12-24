@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday မေမေ 🌸</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Pyidaungsu', 'Myanmar Text', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 50%, #c471ed 100%);
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px 0;
+  }
+
+  .flower { position: fixed; font-size: 26px; animation: floatUp linear infinite; opacity: 0.7; pointer-events: none; }
+  @keyframes floatUp { 0% { transform: translateY(100vh) rotate(0deg); opacity: 0; } 10% { opacity: 0.8; } 90% { opacity: 0.8; } 100% { transform: translateY(-100px) rotate(360deg); opacity: 0; } }
+  .start-screen { display: none; text-align: center; z-index: 10; transition: all 0.8s ease; }
+  .gift-box { font-size: 120px; cursor: pointer; animation: wiggle 1.8s ease-in-out infinite; display: inline-block; filter: drop-shadow(0 10px 30px rgba(0,0,0,0.25)); }
+  @keyframes wiggle { 0%, 100% { transform: rotate(-5deg) scale(1); } 50% { transform: rotate(5deg) scale(1.1); } }
+  .start-text { color: white; font-size: 22px; margin-top: 20px; text-shadow: 2px 2px 6px rgba(0,0,0,0.3); font-weight: bold; }
+  .card-screen { display: none; background: rgba(255,255,255,0.97); max-width: 500px; width: 90%; border-radius: 30px; padding: 40px 30px; text-align: center; box-shadow: 0 20px 60px rgba(196, 113, 237, 0.4); z-index: 10; animation: cardIn 0.8s ease; position: relative; border: 3px solid #ffd1e8; }
+  @keyframes cardIn { from { transform: scale(0.5) rotate(8deg); opacity: 0; } to { transform: scale(1) rotate(0deg); opacity: 1; } }
+  .bouquet { font-size: 70px; animation: sway 2.5s ease-in-out infinite; }
+  @keyframes sway { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+  h1 { color: #c471ed; font-size: 30px; margin: 18px 0 8px; }
+  .subtitle { color: #ee9ca7; font-size: 20px; margin-bottom: 22px; font-weight: bold; }
+  .message { color: #5a4a5a; font-size: 17px; line-height: 1.9; background: #fff5fa; padding: 20px; border-radius: 18px; border-left: 5px solid #ee9ca7; text-align: left; margin-bottom: 22px; }
+  .btn { background: linear-gradient(135deg, #ee9ca7, #c471ed); color: white; border: none; padding: 15px 40px; font-size: 18px; border-radius: 50px; cursor: pointer; font-family: inherit; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 5px 20px rgba(196, 113, 237, 0.4); display: inline-block; font-weight: bold; }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(196, 113, 237, 0.6); }
+  .btn:active { transform: translateY(0); }
+  .final-screen { display: none; background: rgba(255,255,255,0.97); max-width: 500px; width: 90%; border-radius: 30px; padding: 50px 30px; text-align: center; box-shadow: 0 20px 60px rgba(196, 113, 237, 0.4); z-index: 10; animation: cardIn 0.8s ease; border: 3px solid #ffd1e8; }
+  .final-screen h1 { font-size: 27px; }
+  .big-flower { font-size: 80px; animation: bloom 2s ease-in-out infinite; }
+  @keyframes bloom { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.2) rotate(10deg); } }
+  .final-text { color: #5a4a5a; font-size: 18px; line-height: 2; margin: 22px 0; }
+  .signature { color: #c471ed; font-size: 20px; font-weight: bold; margin-top: 18px; }
+  .petal { position: fixed; top: -20px; z-index: 5; animation: petalFall linear forwards; pointer-events: none; }
+  @keyframes petalFall { to { transform: translateY(100vh) rotate(720deg); opacity: 0.3; } }
+
+  /* Input Screen (အပိုင်း ၂ ပိုင်း ခွဲထားသည်) */
+  .input-screen {
+    background: rgba(255, 255, 255, 0.97);
+    max-width: 540px;
+    width: 92%;
+    border-radius: 25px;
+    padding: 30px 25px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.35);
+    z-index: 10;
+    border: 2px solid #ffd1e8;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .input-screen h2 {
+    color: #c471ed;
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+  }
+
+  .section-box {
+    background: #fff5fa;
+    border: 1.5px solid #ffd1e8;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+
+  .section-title {
+    color: #c471ed;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed #ffd1e8;
+    padding-bottom: 6px;
+  }
+
+  .form-group {
+    margin-bottom: 12px;
+    text-align: left;
+  }
+
+  .form-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .form-group label {
+    display: block;
+    color: #5a4a5a;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #ffd1e8;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #5a4a5a;
+    background: rgba(255, 255, 255, 0.97);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: #c471ed;
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 85px;
+    line-height: 1.6;
+  }
+
+  .btn-full {
+    width: 100%;
+    text-align: center;
+  }
+
+  .link-result-box {
+    display: none;
+    margin-top: 16px;
+    background: #fff5fa;
+    border: 1.5px solid #ffd1e8;
+    border-radius: 14px;
+    padding: 12px;
+    text-align: left;
+  }
+
+  .link-result-box label {
+    display: block;
+    color: #c471ed;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+
+  .link-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .link-row input {
+    flex: 1;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid #ffd1e8;
+    background: rgba(255, 255, 255, 0.97);
+    color: #5a4a5a;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .copy-btn {
+    background: linear-gradient(135deg, #ee9ca7, #c471ed); color: white; border: none; cursor: pointer; font-family: inherit; font-weight: bold;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  .copy-status {
+    color: #c471ed;
+    font-size: 13px;
+    margin-top: 6px;
+    min-height: 18px;
+  }
+
+  .message, .final-text {
+    white-space: pre-line;
+  }
+  /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+.floating-brand {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(30, 58, 138, 0.85);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    text-decoration: none;
+    pointer-events: auto;
+    transition: 0.3s;
+}
+.floating-brand:hover {
+    background: rgba(30, 58, 138, 1);
+    transform: scale(1.05);
+}
+</style>
+</head>
+<body>
+<!-- 🔙 Back -->
+<a href="birthdayForMom 1.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+<!-- Input Screen (အပိုင်း ၂ ပိုင်း ခွဲထားသည်) -->
+<div class="input-screen" id="inputScreen">
+  <h2>မွေးနေ့ဆုတောင်းစာသားများ 🌸</h2>
+
+  <!-- အပိုင်း (၁) -->
+  <div class="section-box">
+    <div class="section-title">အပိုင်း (၁) - ပထမစာမျက်နှာ</div>
+    <div class="form-group">
+      <label>ခေါင်းစဉ်</label>
+      <input type="text" id="inCardTitle" value="မွေးနေ့မင်္ဂလာပါ မေမေ">
+    </div>
+    <div class="form-group">
+      <label>ခေါင်းစဉ်ခွဲ</label>
+      <input type="text" id="inCardSubtitle" value="Happy Birthday, Mom! 🌷">
+    </div>
+    <div class="form-group">
+      <label>ဆုတောင်းစာသား</label>
+      <textarea id="inCardMessage">မေမေ မွေးနေ့မှာ ပျော်ရွှင်ပါစေ။
+
+မေမေက ကျွန်တော်/ကျွန်မအတွက် အမြဲတမ်း နွေးထွေးမှုပေးတဲ့ သူ၊ အချိန်တိုင်း ဂရုစိုက်ပေးတဲ့ သူပါ။ မေမေ့ရဲ့ မေတ္တာက ဘယ်တော့မှ မေ့လို့မရနိုင်ပါဘူး။ 💕</textarea>
+    </div>
+  </div>
+
+  <!-- အပိုင်း (၂) -->
+  <div class="section-box">
+    <div class="section-title">အပိုင်း (၂) - နောက်ဆုံးစာမျက်နှာ</div>
+    <div class="form-group">
+      <label>ခေါင်းစဉ်</label>
+      <input type="text" id="inFinalTitle" value="မေမေ့ကို ချစ်တယ်">
+    </div>
+    <div class="form-group">
+      <label>စာသား</label>
+      <textarea id="inFinalText">မေမေက ကျွန်တော်/ကျွန်မဘဝရဲ့ အလင်းရောင်ပါ။
+မေမေ့ရဲ့ ဂရုစိုက်မှု၊ စွန့်လွှတ်မှုတွေအတွက် အမြဲတမ်း ကျေးဇူးတင်ပါတယ်။
+
+ဒီနှစ်မွေးနေ့ကစပြီး နောက်နှစ်တွေမှာလည်း မေမေ အမြဲကျန်းမာပျော်ရွှင်နေပါစေ။ 💐</textarea>
+    </div>
+    <div class="form-group">
+      <label>အမည် (Signature)</label>
+      <input type="text" id="inSignature" value="— ချစ်တဲ့ သားသမီး —">
+    </div>
+  </div>
+
+  <!-- နောက်ဆုံးအပိုင်းရဲ့ အောက်ဆုံးမှာ Create Link Button -->
+  <button class="btn btn-full" onclick="createLink()">Create Link 🔗</button>
+
+  <div class="link-result-box" id="linkResultBox">
+    <label>ဖန်တီးထားသော Link:</label>
+    <div class="link-row">
+      <input type="text" id="generatedLinkInput" readonly>
+      <button type="button" class="copy-btn" onclick="copyGeneratedLink()">Copy</button>
+    </div>
+    <div class="copy-status" id="copyStatus"></div>
+  </div>
+</div>
+
+<div class="start-screen" id="startScreen">
+  <div class="gift-box" onclick="openCard()">🎁</div>
+  <p class="start-text">မေမေ့အတွက် လက်ဆောင်လေး ရှိတယ်...<br>ဖွင့်ကြည့်ပါ 🌸</p>
+</div>
+
+<!-- Card Screen -->
+<div class="card-screen" id="cardScreen">
+  <div class="bouquet">💐</div>
+  <h1 id="outCardTitle">မွေးနေ့မင်္ဂလာပါ မေမေ</h1>
+  <p class="subtitle" id="outCardSubtitle">Happy Birthday, Mom! 🌷</p>
+  <div class="message" id="outCardMessage"></div>
+  <button class="btn" onclick="showFinal()">ဆက်ကြည့်ရန် 🌸</button>
+</div>
+
+<!-- Final Screen -->
+<div class="final-screen" id="finalScreen">
+  <div class="big-flower">🌺</div>
+  <h1 id="outFinalTitle">မေမေ့ကို ချစ်တယ်</h1>
+  <p class="final-text" id="outFinalText"></p>
+  <p class="signature" id="outSignature">— ချစ်တဲ့ သားသမီး —</p>
+</div>
+<a href="https://surpriseloveweb.netlify.app/" target="_blank" class="floating-brand">
+    @surpriseloveweb
+</a>
+<script>
+  function collectFormData() {
+    return {
+      cardTitle: document.getElementById('inCardTitle').value,
+      cardSubtitle: document.getElementById('inCardSubtitle').value,
+      cardMessage: document.getElementById('inCardMessage').value,
+      finalTitle: document.getElementById('inFinalTitle').value,
+      finalText: document.getElementById('inFinalText').value,
+      signature: document.getElementById('inSignature').value
+    };
+  }
+
+  function applyDataToCard(data) {
+    document.getElementById('outCardTitle').textContent = data.cardTitle;
+    document.getElementById('outCardSubtitle').textContent = data.cardSubtitle;
+    document.getElementById('outCardMessage').textContent = data.cardMessage;
+    document.getElementById('outFinalTitle').textContent = data.finalTitle;
+    document.getElementById('outFinalText').textContent = data.finalText;
+    document.getElementById('outSignature').textContent = data.signature;
+  }
+
+  function encodePayload(obj) {
+    const jsonStr = JSON.stringify(obj);
+    const bytes = new TextEncoder().encode(jsonStr);
+    let binary = '';
+    for (let i = 0; i < bytes.length; i++) {
+      binary += String.fromCharCode(bytes[i]);
+    }
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function decodePayload(encoded) {
+    const base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+    const pad = base64.length % 4 ? '='.repeat(4 - (base64.length % 4)) : '';
+    const binary = atob(base64 + pad);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    const jsonStr = new TextDecoder().decode(bytes);
+    return JSON.parse(jsonStr);
+  }
+
+  function createLink() {
+    const data = collectFormData();
+    applyDataToCard(data);
+
+    const encoded = encodePayload(data);
+    const baseUrl = window.location.href.split('#')[0].split('?')[0];
+    const shareUrl = `${baseUrl}?data=${encoded}`;
+
+    const linkBox = document.getElementById('linkResultBox');
+    const linkInput = document.getElementById('generatedLinkInput');
+    const statusEl = document.getElementById('copyStatus');
+
+    linkInput.value = shareUrl;
+    linkBox.style.display = 'block';
+    statusEl.textContent = '';
+  }
+
+  function copyGeneratedLink() {
+    const linkInput = document.getElementById('generatedLinkInput');
+    const statusEl = document.getElementById('copyStatus');
+    if (!linkInput.value) return;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(linkInput.value).then(() => {
+        statusEl.textContent = 'Link ကို ကူးယူပြီးပါပြီ ✓';
+      }).catch(() => {
+        linkInput.select();
+        document.execCommand('copy');
+        statusEl.textContent = 'Link ကို ကူးယူပြီးပါပြီ ✓';
+      });
+    } else {
+      linkInput.select();
+      document.execCommand('copy');
+      statusEl.textContent = 'Link ကို ကူးယူပြီးပါပြီ ✓';
+    }
+  }
+
+  (function initFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const encoded = params.get('data');
+    if (encoded) {
+      try {
+        const data = decodePayload(encoded);
+        if (data.cardTitle !== undefined) document.getElementById('inCardTitle').value = data.cardTitle;
+        if (data.cardSubtitle !== undefined) document.getElementById('inCardSubtitle').value = data.cardSubtitle;
+        if (data.cardMessage !== undefined) document.getElementById('inCardMessage').value = data.cardMessage;
+        if (data.finalTitle !== undefined) document.getElementById('inFinalTitle').value = data.finalTitle;
+        if (data.finalText !== undefined) document.getElementById('inFinalText').value = data.finalText;
+        if (data.signature !== undefined) document.getElementById('inSignature').value = data.signature;
+
+        applyDataToCard(collectFormData());
+        document.getElementById('inputScreen').style.display = 'none';
+        document.getElementById('startScreen').style.display = 'block';
+      } catch (e) {
+        applyDataToCard(collectFormData());
+      }
+    } else {
+      applyDataToCard(collectFormData());
+    }
+  })();
+
+  function openCard() {
+    document.getElementById('startScreen').style.display = 'none';
+    document.getElementById('cardScreen').style.display = 'block';
+    createPetals();
+  }
+
+  function showFinal() {
+    document.getElementById('cardScreen').style.display = 'none';
+    document.getElementById('finalScreen').style.display = 'block';
+    createPetals();
+  }
+
+  function createPetals() {
+    const petals = ['🌸', '🌺', '🌷', '💮', '🌹', '💕', '✨'];
+    for (let i = 0; i < 40; i++) {
+      setTimeout(() => {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.textContent = petals[Math.floor(Math.random() * petals.length)];
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.fontSize = (Math.random() * 15 + 15) + 'px';
+        petal.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), 6000);
+      }, i * 60);
+    }
+  }
+
+  const flowers = ['🌸', '💐', '🌷', '🌺', '🌼', '💮'];
+  function spawnFlower() {
+    const flower = document.createElement('div');
+    flower.className = 'flower';
+    flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+    flower.style.left = Math.random() * 100 + 'vw';
+    flower.style.animationDuration = (Math.random() * 6 + 7) + 's';
+    flower.style.fontSize = (Math.random() * 20 + 16) + 'px';
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), 14000);
+  }
+  setInterval(spawnFlower, 700);
+</script>
+
+</body>
+</html>

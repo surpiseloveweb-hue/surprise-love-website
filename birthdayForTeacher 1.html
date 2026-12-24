@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ဆရာ/ဆရာမ 🎓</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Pyidaungsu', 'Myanmar Text', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #134e5e 0%, #1e3c5a 50%, #2c5364 100%);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Floating books / knowledge symbols */
+  .symbol {
+    position: absolute;
+    font-size: 24px;
+    animation: floatUp linear infinite;
+    opacity: 0.5;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+  }
+
+  /* Start screen */
+  .start-screen {
+    text-align: center;
+    z-index: 10;
+    transition: all 0.8s ease;
+  }
+
+  .book {
+    font-size: 120px;
+    cursor: pointer;
+    display: inline-block;
+    animation: glowPulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px #ffd93d);
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px #ffd93d); }
+    50% { transform: scale(1.1); filter: drop-shadow(0 0 45px #ffe98a); }
+  }
+
+  .start-text {
+    color: #ffe98a;
+    font-size: 22px;
+    margin-top: 20px;
+    text-shadow: 0 0 15px #ffd93d;
+    font-weight: bold;
+  }
+
+  /* Card screen */
+  .card-screen {
+    display: none;
+    background: rgba(19, 40, 55, 0.96);
+    max-width: 540px;
+    width: 90%;
+    border-radius: 22px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 0 45px rgba(255, 217, 61, 0.4);
+    z-index: 10;
+    animation: cardIn 0.9s ease;
+    border: 2px solid #ffd93d;
+    position: relative;
+  }
+
+  @keyframes cardIn {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .graduation {
+    font-size: 75px;
+    animation: bounce 2.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #ffd93d);
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+
+  h1 {
+    color: #ffe98a;
+    font-size: 28px;
+    margin: 18px 0 8px;
+    text-shadow: 0 0 16px rgba(255, 217, 61, 0.7);
+  }
+
+  .subtitle {
+    color: #7fd6c6;
+    font-size: 19px;
+    margin-bottom: 22px;
+    font-weight: bold;
+    text-shadow: 0 0 12px rgba(127, 214, 198, 0.6);
+  }
+
+  .message {
+    color: #e8f4f2;
+    font-size: 17px;
+    line-height: 2;
+    background: rgba(255, 217, 61, 0.08);
+    padding: 20px;
+    border-radius: 15px;
+    border-left: 5px solid #ffd93d;
+    text-align: left;
+    margin-bottom: 22px;
+  }
+
+  .btn {
+    background: linear-gradient(135deg, #ffd93d, #7fd6c6);
+    color: #134e5e;
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 25px rgba(255, 217, 61, 0.5);
+    letter-spacing: 0.5px;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 40px rgba(255, 217, 61, 0.8);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  /* Final screen */
+  .final-screen {
+    display: none;
+    background: rgba(19, 40, 55, 0.96);
+    max-width: 540px;
+    width: 90%;
+    border-radius: 22px;
+    padding: 50px 30px;
+    text-align: center;
+    box-shadow: 0 0 45px rgba(127, 214, 198, 0.5);
+    z-index: 10;
+    animation: cardIn 0.9s ease;
+    border: 2px solid #7fd6c6;
+  }
+
+  .final-screen h1 {
+    font-size: 26px;
+    color: #7fd6c6;
+    text-shadow: 0 0 16px rgba(127, 214, 198, 0.7);
+  }
+
+  .big-symbol {
+    font-size: 80px;
+    animation: sway 2.8s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #ffd93d);
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+  }
+
+  .final-text {
+    color: #e8f4f2;
+    font-size: 18px;
+    line-height: 2.1;
+    margin: 22px 0;
+  }
+
+  .signature {
+    color: #ffe98a;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 18px;
+    text-shadow: 0 0 12px rgba(255, 217, 61, 0.6);
+  }
+
+  /* Golden particles */
+  .gold {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    top: -10px;
+    z-index: 5;
+    background: #ffd93d;
+    box-shadow: 0 0 12px #ffd93d;
+    animation: goldFall linear forwards;
+  }
+
+  @keyframes goldFall {
+    to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+  /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+  .buttomPadding{
+    position: relative;
+    bottom: -20px;
+  }
+</style>
+</head>
+<body>
+<!-- 🔙 Back -->
+<a href="ATitleBirthday.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+<!-- Start Screen -->
+<div class="start-screen" id="startScreen">
+  <div class="book" onclick="openCard()">📖</div>
+  <p class="start-text">ဆရာ/ဆရာမအတွက် လက်ဆောင်လေး ရှိတယ်...<br>နှိပ်ကြည့်ပါ 🎓</p>
+</div>
+
+<!-- Card Screen -->
+<div class="card-screen" id="cardScreen">
+  <div class="graduation">🎓</div>
+  <h1>မွေးနေ့မင်္ဂလာပါ ဆရာ/ဆရာမ</h1>
+  <p class="subtitle">Happy Birthday, Teacher! 🎓</p>
+  <div class="message">
+    ဆရာ/ဆရာမ မွေးနေ့မှာ ပျော်ရွှင်ပါစေ။<br><br>
+    ဆရာ/ဆရာမက ကျွန်တော်/ကျွန်မတို့အတွက်
+    အဖိုးမဖြတ်နိုင်တဲ့ ပညာရပ်တွေ ပေးအပ်ခဲ့တာပါ။
+    ဆရာ/ဆရာမရဲ့ စိတ်ရှည်မှုနဲ့ ဂရုစိုက်မှုတွေအတွက်
+    အမြဲတမ်း ကျေးဇူးတင်နေပါတယ်။ 📚
+  </div>
+  <button class="btn" onclick="showFinal()">ဆက်ကြည့်ရန် 🎓</button>
+</div>
+
+<!-- Final Screen -->
+<div class="final-screen" id="finalScreen">
+  <div class="big-symbol">🏆</div>
+  <h1>ကျေးဇူးအထူးတင်ပါတယ်</h1>
+  <p class="final-text">
+    ဆရာ/ဆရာမက ကျွန်တော်/ကျွန်မတို့ဘဝရဲ့
+    လမ်းပြမီးရှူးတန်ဆောင်ပါ။<br>
+    ဆရာ/ဆရာမရဲ့ သင်ကြားပေးမှုတွေ၊
+    လမ်းညွှန်ပေးမှုတွေအတွက် အမြဲတမ်း ကျေးဇူးတင်ပါတယ်။<br><br>
+    ဒီနှစ်မွေးနေ့ကစပြီး နောက်နှစ်တွေမှာလည်း
+    ဆရာ/ဆရာမ အမြဲကျန်းမာပျော်ရွှင်နေပါစေ။ 🌟
+  </p>
+  <p class="signature">— လေးစားတဲ့ တပည့်တစ်ဦး —</p>
+      <button class="btn buttomPadding"  onclick="window.location.href='birthdayForTeacher 11.html'">Customize 🌸</button>
+
+</div>
+  <script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Birthday";
+  const MINI_TITLE = "For Teacher";
+  const TEMPLATE_NO = 1; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+<script>
+  // Open card
+  function openCard() {
+    document.getElementById('startScreen').style.display = 'none';
+    document.getElementById('cardScreen').style.display = 'block';
+    createGold();
+  }
+
+  // Show final screen
+  function showFinal() {
+    document.getElementById('cardScreen').style.display = 'none';
+    document.getElementById('finalScreen').style.display = 'block';
+    createGold();
+  }
+
+  // Golden particles falling
+  function createGold() {
+    for (let i = 0; i < 50; i++) {
+      setTimeout(() => {
+        const gold = document.createElement('div');
+        gold.className = 'gold';
+        gold.style.left = Math.random() * 100 + 'vw';
+        gold.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+        const size = Math.random() * 6 + 4;
+        gold.style.width = size + 'px';
+        gold.style.height = size + 'px';
+        document.body.appendChild(gold);
+        setTimeout(() => gold.remove(), 5500);
+      }, i * 50);
+    }
+  }
+
+  // Floating knowledge symbols background
+  const symbols = ['📚', '✏️', '📖', '🎓', '📝', '🌟', '💡'];
+  function spawnSymbol() {
+    const sym = document.createElement('div');
+    sym.className = 'symbol';
+    sym.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    sym.style.left = Math.random() * 100 + 'vw';
+    sym.style.animationDuration = (Math.random() * 7 + 8) + 's';
+    sym.style.fontSize = (Math.random() * 16 + 16) + 'px';
+    document.body.appendChild(sym);
+    setTimeout(() => sym.remove(), 16000);
+  }
+  setInterval(spawnSymbol, 850);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Merry Christmas — 3D Memory Tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #03050a;
+    --gold: #f6cf70;
+    --gold-light: #fff3c4;
+    --glass: rgba(14, 19, 32, 0.72);
+    --glass-border: rgba(246, 207, 112, 0.32);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 38%, #101b36 0%, #060912 58%, #020307 100%);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #ffffff;
+  }
+
+  /* Back Button */
+  .back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+      0 6px 15px rgba(255, 71, 142, 0.45),
+      inset 0 3px 5px rgba(255, 255, 255, 0.8),
+      inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+  }
+  .back-btn:hover {
+    transform: scale(1.04);
+    box-shadow:
+      0 8px 18px rgba(255, 71, 142, 0.55),
+      inset 0 3px 5px rgba(255, 255, 255, 0.9),
+      inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+  }
+  .back-btn:active {
+    transform: scale(0.96);
+  }
+  .btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+  }
+
+  .create-link-btn {
+    pointer-events: auto;
+    position: fixed;
+    left: 50%;
+    bottom: 52px;
+    transform: translateX(-50%);
+    padding: 9px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(246, 207, 112, 0.65);
+    background: linear-gradient(135deg, #f6cf70, #c78d24);
+    color: #161106;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .create-link-btn:hover {
+    transform: translateX(-50%) translateY(-2px);
+    box-shadow: 0 12px 28px rgba(246, 207, 112, 0.32);
+  }
+
+  .create-link-btn:active {
+    transform: translateX(-50%) scale(0.96);
+  }
+
+  #scene-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: block;
+  }
+
+  .vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(circle at center, transparent 48%, rgba(0, 0, 0, 0.72) 100%);
+  }
+
+  .top-bar {
+    position: fixed;
+    top: 60px;
+    left: 14px;
+    right: 14px;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    pointer-events: auto;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  }
+
+  .icon-btn:hover {
+    background: rgba(26, 35, 58, 0.88);
+    border-color: rgba(246, 207, 112, 0.6);
+    transform: translateY(-1px);
+  }
+
+  .icon-btn:active {
+    transform: scale(0.96);
+  }
+
+  /* Front-most Setup / Edit Screen */
+  #setup-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: radial-gradient(circle at 50% 35%, rgba(20, 32, 60, 0.95) 0%, rgba(3, 5, 10, 0.99) 80%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
+
+  #setup-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .setup-sheet {
+    max-width: 480px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #101626;
+    border: 1px solid rgba(246, 207, 112, 0.4);
+    border-radius: 20px;
+    padding: 22px 20px;
+    color: #f7f2e6;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9);
+  }
+
+  .setup-sheet h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.15rem;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+    text-align: center;
+  }
+
+  .setup-sub {
+    font-size: 12px;
+    color: #cbb98d;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .photo-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .photo-slot {
+    border: 1px dashed rgba(246, 207, 112, 0.45);
+    border-radius: 12px;
+    padding: 8px;
+    background: rgba(6, 9, 17, 0.75);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .photo-slot:hover {
+    border-color: var(--gold);
+    background: rgba(20, 28, 48, 0.9);
+  }
+
+  .photo-slot-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+
+  .photo-slot-preview {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    object-fit: cover;
+    display: block;
+    background: #1a2338;
+  }
+
+  .edit-field {
+    margin-bottom: 11px;
+  }
+
+  .edit-field label {
+    display: block;
+    font-size: 11.5px;
+    color: #d6c7a3;
+    margin-bottom: 4px;
+  }
+
+  .edit-field input,
+  .edit-field textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid rgba(246, 207, 112, 0.25);
+    background: rgba(6, 9, 17, 0.9);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12.5px;
+    user-select: text;
+  }
+
+  .edit-field textarea {
+    min-height: 86px;
+    resize: vertical;
+  }
+
+  .setup-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+  }
+
+  .btn-gold {
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 11px;
+    border: none;
+    background: linear-gradient(135deg, #f6cf70, #c78d24);
+    color: #161106;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(246, 207, 112, 0.25);
+  }
+
+  .btn-gold:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  #intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 45%, rgba(16, 25, 48, 0.88) 0%, rgba(3, 5, 10, 0.97) 75%);
+    backdrop-filter: blur(6px);
+    transition: opacity 0.75s ease, visibility 0.75s ease;
+  }
+
+  #intro-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .intro-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.1rem, 7vw, 3.4rem);
+    color: var(--gold-light);
+    text-shadow: 0 0 22px rgba(246, 207, 112, 0.45);
+    margin-bottom: 18px;
+    text-align: center;
+    padding: 0 16px;
+  }
+
+  .gift-stage {
+    position: relative;
+    width: 156px;
+    height: 156px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    animation: giftFloat 2.6s ease-in-out infinite;
+  }
+
+  @keyframes giftFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-9px); }
+  }
+
+  .gift-aura {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 214, 110, 0.35) 0%, rgba(235, 50, 60, 0.14) 48%, transparent 74%);
+    filter: blur(8px);
+    animation: auraPulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes auraPulse {
+    0%, 100% { transform: scale(0.94); opacity: 0.75; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+
+  .gift-box {
+    position: relative;
+    width: 112px;
+    height: 94px;
+    margin-top: 24px;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #ff3b46 0%, #c71622 65%, #8a0b14 100%);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.7), inset 0 2px 3px rgba(255, 255, 255, 0.32);
+  }
+
+  .gift-box::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 20px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #cf9122, #fff1ad, #b87b12);
+  }
+
+  .gift-lid {
+    position: absolute;
+    top: 14px;
+    width: 124px;
+    height: 28px;
+    border-radius: 7px;
+    background: linear-gradient(145deg, #ff4d58 0%, #d41b27 70%, #960d16 100%);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5), inset 0 2px 3px rgba(255, 255, 255, 0.35);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  }
+
+  .gift-lid::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 20px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #cf9122, #fff1ad, #b87b12);
+  }
+
+  .gift-bow {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 20px;
+  }
+
+  .gift-bow::before, .gift-bow::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    width: 24px;
+    height: 16px;
+    border: 4px solid #ffd86b;
+    border-radius: 50% 50% 10% 50%;
+    box-shadow: 0 0 12px rgba(255, 216, 107, 0.65);
+  }
+
+  .gift-bow::before {
+    left: 2px;
+    transform: rotate(-18deg);
+  }
+
+  .gift-bow::after {
+    right: 2px;
+    transform: scaleX(-1) rotate(-18deg);
+  }
+
+  .gift-stage.unwrap .gift-lid {
+    transform: translateY(-68px) rotate(-18deg);
+    opacity: 0;
+  }
+
+  .intro-hint {
+    margin-top: 24px;
+    font-size: 12px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    opacity: 0.88;
+  }
+
+  .sequence-word {
+    position: fixed;
+    top: 13%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.94);
+    z-index: 8;
+    pointer-events: none;
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: clamp(1.9rem, 7.2vw, 3.8rem);
+    letter-spacing: 0.2em;
+    text-align: center;
+    width: 94%;
+    background: linear-gradient(180deg, #ffffff 0%, #ffe699 50%, #cf9224 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(255, 214, 110, 0.6));
+    opacity: 0;
+    transition: opacity 0.42s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sequence-word.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .final-header {
+    position: fixed;
+    top: 52px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 8;
+    pointer-events: none;
+    text-align: center;
+    width: 94%;
+    max-width: 640px;
+    opacity: 0;
+    transition: opacity 0.95s ease;
+  }
+
+  .final-header.show {
+    opacity: 1;
+  }
+
+  .final-script {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.3rem, 7.5vw, 4rem);
+    line-height: 1.05;
+    background: linear-gradient(180deg, #fff7d1 0%, #f5cf76 55%, #c78d24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 16px rgba(245, 207, 118, 0.45));
+  }
+
+  .final-sub {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.82rem, 2.5vw, 1.1rem);
+    letter-spacing: 2px;
+    color: #f7e4b4;
+    margin-top: 2px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+  }
+
+  .bottom-hud {
+    position: fixed;
+    bottom: 18px;
+    left: 0;
+    right: 0;
+    z-index: 12;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.85s ease;
+  }
+
+  .bottom-hud.show {
+    opacity: 1;
+  }
+
+  .tap-prompt {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255, 244, 214, 0.78);
+    letter-spacing: 0.4px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    padding: 0 56px;
+  }
+
+  .letter-fab {
+    pointer-events: auto;
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    border: 1px solid rgba(246, 207, 112, 0.45);
+    background: rgba(20, 26, 44, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #ffd875;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .letter-fab:hover {
+    transform: translateY(-2px);
+    background: rgba(34, 44, 72, 0.9);
+  }
+
+  .letter-fab:active {
+    transform: scale(0.95);
+  }
+
+  .overlay-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(3, 5, 11, 0.76);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.32s ease, visibility 0.32s ease;
+  }
+
+  .overlay-modal.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .photo-card-box {
+    max-width: min(84vw, 370px);
+    width: 100%;
+    background: #fbf8f1;
+    border-radius: 16px;
+    padding: 13px 13px 16px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8), 0 0 36px rgba(246, 207, 112, 0.24);
+    transform: scale(0.88) translateY(14px);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .overlay-modal.open .photo-card-box {
+    transform: scale(1) translateY(0);
+  }
+
+  .photo-card-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    background: #141926;
+  }
+
+  .photo-card-caption {
+    margin-top: 12px;
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.8rem;
+    color: #2c261d;
+    line-height: 1.15;
+  }
+
+  .tap-close-label {
+    margin-top: 14px;
+    font-size: 12px;
+    color: rgba(255, 245, 220, 0.72);
+    letter-spacing: 0.5px;
+  }
+
+  .letter-card {
+    position: relative;
+    max-width: 410px;
+    width: 100%;
+    max-height: 82vh;
+    overflow-y: auto;
+    padding: 24px 22px 20px;
+    border-radius: 22px;
+    background: linear-gradient(155deg, rgba(248, 241, 222, 0.76) 0%, rgba(228, 214, 182, 0.68) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 236, 184, 0.65);
+    box-shadow: 0 26px 75px rgba(0, 0, 0, 0.78), 0 0 45px rgba(246, 207, 112, 0.22);
+    color: #282116;
+    transform: scale(0.9) translateY(16px);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .overlay-modal.open .letter-card {
+    transform: scale(1) translateY(0);
+  }
+
+  .letter-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.05rem;
+    color: #8f1d24;
+    line-height: 1.12;
+    margin-bottom: 10px;
+  }
+
+  .letter-text p {
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 10px;
+    color: #2d2519;
+    font-weight: 500;
+  }
+
+  .letter-closing {
+    margin-top: 12px;
+    text-align: right;
+    font-size: 12.5px;
+    color: #4a3d2b;
+  }
+
+  .letter-sig {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.95rem;
+    color: #9e2129;
+    line-height: 1.1;
+  }
+
+  .status-toast {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #ffe396;
+    text-align: center;
+    min-height: 18px;
+  }
+</style>
+</head>
+<body>
+
+  <a href="merry 1.html" id="setup-back-btn" class="back-btn" style="z-index: 10000;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+  </a>
+
+  <button type="button" id="main-back-btn" class="back-btn" style="display: none;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+  </button>
+
+  <!-- Front-most Edit & 4-Photo Input Screen -->
+  <div id="setup-screen">
+    <div class="setup-sheet" onclick="event.stopPropagation()">
+      <h2>Edit Memory Tree</h2>
+      <div class="setup-sub">Add 4 photos &amp; customize your message first</div>
+
+      <div class="photo-grid-4">
+        <label class="photo-slot" for="file-photo-1">
+          <div class="photo-slot-label">Photo 1</div>
+          <img class="photo-slot-preview" id="preview-photo-1" src="" alt="Photo 1" />
+          <input type="file" id="file-photo-1" accept="image/*" style="display:none" />
+        </label>
+
+        <label class="photo-slot" for="file-photo-2">
+          <div class="photo-slot-label">Photo 2</div>
+          <img class="photo-slot-preview" id="preview-photo-2" src="" alt="Photo 2" />
+          <input type="file" id="file-photo-2" accept="image/*" style="display:none" />
+        </label>
+
+        <label class="photo-slot" for="file-photo-3">
+          <div class="photo-slot-label">Photo 3</div>
+          <img class="photo-slot-preview" id="preview-photo-3" src="" alt="Photo 3" />
+          <input type="file" id="file-photo-3" accept="image/*" style="display:none" />
+        </label>
+
+        <label class="photo-slot" for="file-photo-4">
+          <div class="photo-slot-label">Photo 4</div>
+          <img class="photo-slot-preview" id="preview-photo-4" src="" alt="Photo 4" />
+          <input type="file" id="file-photo-4" accept="image/*" style="display:none" />
+        </label>
+      </div>
+
+      <div class="edit-field">
+        <label>Recipient Name (Intro &amp; Sequence)</label>
+        <input type="text" id="in-recipient" value="My Love" />
+      </div>
+      <div class="edit-field">
+        <label>Final Title</label>
+        <input type="text" id="in-title" value="Merry Christmas" />
+      </div>
+      <div class="edit-field">
+        <label>Final Subtitle</label>
+        <input type="text" id="in-sub" value="To My Dearest khant" />
+      </div>
+      <div class="edit-field">
+        <label>Letter Greeting</label>
+        <input type="text" id="in-greeting" value="Dear My Love," />
+      </div>
+      <div class="edit-field">
+        <label>Letter Paragraphs (blank line = new paragraph)</label>
+        <textarea id="in-body">Merry Christmas, my love.
+
+You make every season feel a little warmer and every day a little brighter.
+
+I'm grateful for every moment with you. May this Christmas bring you as much happiness as you bring into my life.
+
+With all my love,</textarea>
+      </div>
+      <div class="edit-field">
+        <label>Sender Signature</label>
+        <input type="text" id="in-sender" value="khant ❤️" />
+      </div>
+
+      <div class="setup-actions">
+        <button class="btn-gold" id="btn-save-start" type="button">Save &amp; Continue to Gift</button>
+      </div>
+      <div class="status-toast" id="setup-status"></div>
+    </div>
+  </div>
+
+  <canvas id="scene-canvas"></canvas>
+  <div class="vignette"></div>
+
+  <div class="top-bar">
+    <button class="icon-btn" id="btn-music" type="button" title="Toggle Holiday Music">
+      <span id="music-icon">♪</span>
+      <span id="music-text">Sound Off</span>
+    </button>
+    <div class="top-right">
+      <button class="icon-btn" id="btn-replay" type="button" title="Replay Gift Intro">
+        <span>🎁</span>
+        <span>Replay</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="intro-screen">
+    <div class="intro-name" id="intro-recipient">Ayu Anita Purnama</div>
+    <div class="gift-stage" id="gift-trigger">
+      <div class="gift-aura"></div>
+      <div class="gift-lid">
+        <div class="gift-bow"></div>
+      </div>
+      <div class="gift-box"></div>
+    </div>
+    <div class="intro-hint">Tap the gift box to open</div>
+  </div>
+
+  <div class="sequence-word" id="seq-word"></div>
+
+  <div class="final-header" id="final-header">
+    <div class="final-script" id="header-title">Merry Christmas</div>
+    <div class="final-sub" id="header-sub">To My Dearest Anita</div>
+  </div>
+
+  <div class="bottom-hud" id="bottom-hud">
+    <button class="create-link-btn" id="btn-create-link" type="button">
+      <span>Claim Website</span>
+    </button>
+    <div class="tap-prompt">Tap a photo to open it</div>
+    <button class="letter-fab" id="btn-letter" type="button" title="Open Letter">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2" ry="2"></rect>
+        <polyline points="3 7 12 13 21 7"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <div class="overlay-modal" id="photo-modal">
+    <div class="photo-card-box" onclick="event.stopPropagation()">
+      <img class="photo-card-img" id="photo-modal-img" src="" alt="Memory" />
+      <div class="photo-card-caption" id="photo-modal-caption">Simply Beautiful</div>
+    </div>
+    <div class="tap-close-label">Tap to close</div>
+  </div>
+
+  <div class="overlay-modal" id="letter-modal">
+    <div class="letter-card" onclick="event.stopPropagation()">
+      <div class="letter-title" id="letter-heading">Dear Ayu Anita Purnama,</div>
+      <div class="letter-text" id="letter-body">
+        <p>Merry Christmas, my dearest Anita.</p>
+        <p>You make every season feel a little warmer and every day a little brighter.</p>
+        <p>I'm grateful for every moment with you. May this Christmas bring you as much happiness as you bring into my life.</p>
+        <p>With all my love,</p>
+      </div>
+      <div class="letter-closing">
+        <div>With love,</div>
+        <div class="letter-sig" id="letter-sender">Gilang ❤️</div>
+      </div>
+    </div>
+    <div class="tap-close-label">Tap outside to close</div>
+  </div>
+
+  <script id="app-script">
+    const CLOUDINARY_CLOUD_NAME = "ho26csck";
+    const CLOUDINARY_UPLOAD_PRESET = "Love website upload";
+
+    let generatedFileContent = "";
+    let generatedShareLink = "";
+
+    const HolidayAudio = (() => {
+      let ctx = null;
+      let master = null;
+      let playing = false;
+      let stepIdx = 0;
+      let timer = null;
+
+      function ensureContext() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          ctx = new AC();
+          master = ctx.createGain();
+          master.gain.value = 0.24;
+          master.connect(ctx.destination);
+        }
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+      }
+
+      function triggerChime(freq, dur = 0.75, peak = 0.16) {
+        if (!ctx || !playing || freq <= 0) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const overtone = ctx.createOscillator();
+        const overGain = ctx.createGain();
+        const env = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        overtone.type = 'triangle';
+        overtone.frequency.setValueAtTime(freq * 2, now);
+        overGain.gain.setValueAtTime(0.14, now);
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.exponentialRampToValueAtTime(peak, now + 0.02);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        osc.connect(env);
+        overtone.connect(overGain);
+        overGain.connect(env);
+        env.connect(master);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + dur + 0.04);
+        overtone.stop(now + dur + 0.04);
+      }
+
+      function triggerChord(freqs, dur = 2.4) {
+        if (!ctx || !playing) return;
+        const now = ctx.currentTime;
+        freqs.forEach((f) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.03, now + 0.35);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(g);
+          g.connect(master);
+          osc.start(now);
+          osc.stop(now + dur + 0.05);
+        });
+      }
+
+      const notes = [
+        659.25, 659.25, 659.25, 0,
+        659.25, 659.25, 659.25, 0,
+        659.25, 783.99, 523.25, 587.33,
+        659.25, 0, 0, 0,
+        698.46, 698.46, 698.46, 698.46,
+        698.46, 659.25, 659.25, 659.25,
+        659.25, 587.33, 587.33, 659.25,
+        587.33, 0, 783.99, 0
+      ];
+
+      const chords = [
+        [261.63, 329.63, 392.0],
+        [220.0, 261.63, 329.63],
+        [174.61, 220.0, 261.63],
+        [196.0, 246.94, 293.66]
+      ];
+
+      function syncLabel() {
+        document.getElementById('music-text').textContent = playing ? 'Sound On ♪' : 'Sound Off';
+      }
+
+      function start() {
+        ensureContext();
+        if (playing) return;
+        playing = true;
+        syncLabel();
+        const loop = () => {
+          if (!playing) return;
+          const idx = stepIdx % notes.length;
+          if (notes[idx] > 0) triggerChime(notes[idx], 0.72, 0.15);
+          if (idx % 8 === 0) {
+            triggerChord(chords[Math.floor(idx / 8) % chords.length], 2.5);
+          }
+          stepIdx++;
+          timer = setTimeout(loop, 340);
+        };
+        loop();
+      }
+
+      function stop() {
+        playing = false;
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        syncLabel();
+      }
+
+      function toggle() {
+        if (playing) stop();
+        else start();
+      }
+
+      return { start, stop, toggle };
+    })();
+
+    const sampleCaptions = [
+      'Simply Beautiful',
+      'My Happiest Place',
+      'Warm Holiday Smile',
+      'Favorite Moment'
+    ];
+
+    function makePortraitDataUrl(index, caption) {
+      const c = document.createElement('canvas');
+      c.width = 400;
+      c.height = 400;
+      const g = c.getContext('2d');
+
+      const themes = [
+        ['#2c1824', '#7a3b4e', '#f5b971'],
+        ['#162638', '#2d5a7b', '#f8d38d'],
+        ['#2b1a14', '#854229', '#ffd28a'],
+        ['#182d26', '#2e6957', '#ffe299']
+      ];
+      const th = themes[index % themes.length];
+      const grad = g.createLinearGradient(0, 0, 400, 400);
+      grad.addColorStop(0, th[0]);
+      grad.addColorStop(0.55, th[1]);
+      grad.addColorStop(1, th[2]);
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 400, 400);
+
+      g.fillStyle = 'rgba(255, 236, 190, 0.16)';
+      g.beginPath();
+      g.arc(200, 155, 68, 0, Math.PI * 2);
+      g.fill();
+
+      g.beginPath();
+      g.ellipse(200, 315, 110, 75, 0, 0, Math.PI * 2);
+      g.fill();
+
+      g.fillStyle = '#fff5d6';
+      g.font = 'bold 26px Georgia, serif';
+      g.textAlign = 'center';
+      g.fillText('Photo ' + (index + 1), 200, 165);
+
+      g.font = '18px sans-serif';
+      g.fillStyle = 'rgba(255, 245, 220, 0.9)';
+      g.fillText(caption, 200, 202);
+
+      return c.toDataURL('image/png');
+    }
+
+    function compressImageDataUrl(rawUrl, maxDim = 900, quality = 0.82) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.naturalWidth || 800;
+          let h = img.naturalHeight || 800;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          const g = c.getContext('2d');
+          g.drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(rawUrl);
+        img.src = rawUrl;
+      });
+    }
+
+    async function uploadToCloudinary(dataUrl) {
+      if (!dataUrl || !dataUrl.startsWith('data:')) {
+        return dataUrl;
+      }
+      const formData = new FormData();
+      formData.append('file', dataUrl);
+      formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+
+      const endpoint = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        body: formData
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error('Cloudinary upload failed: ' + errText);
+      }
+      const json = await res.json();
+      return json.secure_url || json.url || dataUrl;
+    }
+
+    // 4 customizable photo slots repeated across the 3D tree
+    let fourPhotos = Array.from({ length: 4 }, (_, i) => ({
+      url: makePortraitDataUrl(i, sampleCaptions[i]),
+      caption: sampleCaptions[i],
+      isCustom: false
+    }));
+
+    let photos = [];
+
+    function rebuildTreePhotos() {
+      const repeatCount = 24;
+      photos = Array.from({ length: repeatCount }, (_, i) => {
+        const base = fourPhotos[i % 4];
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        const item = {
+          url: base.url,
+          caption: base.caption,
+          imgEl: img,
+          ready: false
+        };
+        img.onload = () => {
+          item.ready = true;
+        };
+        img.src = base.url;
+        return item;
+      });
+    }
+
+    function syncSetupPreviews() {
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById('preview-photo-' + (i + 1));
+        if (el) el.src = fourPhotos[i].url;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function applyUserContent(data) {
+      document.getElementById('intro-recipient').textContent = data.recipient;
+      document.getElementById('header-title').textContent = data.title;
+      document.getElementById('header-sub').textContent = data.sub;
+      document.getElementById('letter-heading').textContent = data.greeting;
+      document.getElementById('letter-sender').textContent = data.sender;
+
+      const paragraphs = data.body
+        ? data.body
+            .split(/\n\s*\n/)
+            .map((p) => '<p>' + escapeHtml(p).replace(/\n/g, '<br>') + '</p>')
+            .join('')
+        : '<p>Merry Christmas!</p>';
+      document.getElementById('letter-body').innerHTML = paragraphs;
+
+      if (Array.isArray(data.photos) && data.photos.length === 4) {
+        fourPhotos = data.photos.map((p, idx) => ({
+          url: p.url,
+          caption: p.caption || sampleCaptions[idx],
+          isCustom: true
+        }));
+      }
+      rebuildTreePhotos();
+    }
+
+    function encodeBase64Url(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeBase64Url(str) {
+      try {
+        let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function buildStandaloneHtmlFile(data) {
+      const safeJson = JSON.stringify(data).replace(/<\//g, '<\\/');
+      const headHtml = document.head.innerHTML;
+      const appScriptCode = document.getElementById('app-script').textContent;
+
+      const cleanBodyHtml = `
+  <canvas id="scene-canvas"></canvas>
+  <div class="vignette"></div>
+
+  <div class="top-bar">
+    <button class="icon-btn" id="btn-music" type="button" title="Toggle Holiday Music">
+      <span id="music-icon">♪</span>
+      <span id="music-text">Sound Off</span>
+    </button>
+    <div class="top-right">
+      <button class="icon-btn" id="btn-replay" type="button" title="Replay Gift Intro">
+        <span>🎁</span>
+        <span>Replay</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="intro-screen">
+    <div class="intro-name" id="intro-recipient">${escapeHtml(data.recipient)}</div>
+    <div class="gift-stage" id="gift-trigger">
+      <div class="gift-aura"></div>
+      <div class="gift-lid">
+        <div class="gift-bow"></div>
+      </div>
+      <div class="gift-box"></div>
+    </div>
+    <div class="intro-hint">Tap the gift box to open</div>
+  </div>
+
+  <div class="sequence-word" id="seq-word"></div>
+
+  <div class="final-header" id="final-header">
+    <div class="final-script" id="header-title">${escapeHtml(data.title)}</div>
+    <div class="final-sub" id="header-sub">${escapeHtml(data.sub)}</div>
+  </div>
+
+  <div class="bottom-hud" id="bottom-hud">
+    <div class="tap-prompt">Tap a photo to open it</div>
+    <button class="letter-fab" id="btn-letter" type="button" title="Open Letter">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2" ry="2"></rect>
+        <polyline points="3 7 12 13 21 7"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <div class="overlay-modal" id="photo-modal">
+    <div class="photo-card-box" onclick="event.stopPropagation()">
+      <img class="photo-card-img" id="photo-modal-img" src="" alt="Memory" />
+      <div class="photo-card-caption" id="photo-modal-caption">Simply Beautiful</div>
+    </div>
+    <div class="tap-close-label">Tap to close</div>
+  </div>
+
+  <div class="overlay-modal" id="letter-modal">
+    <div class="letter-card" onclick="event.stopPropagation()">
+      <div class="letter-title" id="letter-heading">${escapeHtml(data.greeting)}</div>
+      <div class="letter-text" id="letter-body"></div>
+      <div class="letter-closing">
+        <div>With love,</div>
+        <div class="letter-sig" id="letter-sender">${escapeHtml(data.sender)}</div>
+      </div>
+    </div>
+    <div class="tap-close-label">Tap outside to close</div>
+  </div>
+
+  <script id="embedded-tree-data" type="application/json">${safeJson}<\/script>
+  <script id="app-script">${appScriptCode}<\/script>`;
+
+      return `<!DOCTYPE html>\n<html lang="en">\n<head>\n${headHtml}\n</head>\n<body>\n${cleanBodyHtml}\n</body>\n</html>`;
+    }
+
+    function buildDynamicLink(data) {
+      const payload = {
+        recipient: data.recipient,
+        title: data.title,
+        sub: data.sub,
+        greeting: data.greeting,
+        body: data.body,
+        sender: data.sender,
+        photoUrls: data.photos.map((p) => p.url)
+      };
+      const encoded = encodeBase64Url(payload);
+      const baseUrl = window.location.href.split('#')[0];
+      return baseUrl + '#tree=' + encoded;
+    }
+
+    function saveToSession(fileHtml, linkUrl) {
+      generatedFileContent = fileHtml;
+      generatedShareLink = linkUrl;
+      try {
+        sessionStorage.setItem('file', fileHtml);
+        sessionStorage.setItem('link', linkUrl);
+      } catch (e) {
+        // Ignore storage quota errors if image data is very large
+      }
+    }
+
+    // Check if opened as an exported HTML file OR via a dynamic URL hash
+    const embeddedScriptEl = document.getElementById('embedded-tree-data');
+    let preloadedData = null;
+
+    if (embeddedScriptEl) {
+      try {
+        preloadedData = JSON.parse(embeddedScriptEl.textContent);
+      } catch (e) {
+        preloadedData = null;
+      }
+    }
+
+    if (!preloadedData && window.location.hash.startsWith('#tree=')) {
+      const rawHash = window.location.hash.slice(6);
+      const parsed = decodeBase64Url(rawHash);
+      if (parsed) {
+        preloadedData = {
+          recipient: parsed.recipient,
+          title: parsed.title,
+          sub: parsed.sub,
+          greeting: parsed.greeting,
+          body: parsed.body,
+          sender: parsed.sender,
+          photos: Array.isArray(parsed.photoUrls)
+            ? parsed.photoUrls.map((u, idx) => ({ url: u, caption: sampleCaptions[idx] }))
+            : null
+        };
+      }
+    }
+
+    if (preloadedData) {
+      const setupEl = document.getElementById('setup-screen');
+      const setupBack = document.getElementById('setup-back-btn');
+      const mainBack = document.getElementById('main-back-btn');
+      const createBtn = document.getElementById('btn-create-link');
+
+      if (setupEl) setupEl.remove();
+      if (setupBack) setupBack.remove();
+      if (mainBack) mainBack.remove();
+      if (createBtn) createBtn.remove();
+
+      applyUserContent(preloadedData);
+    } else {
+      syncSetupPreviews();
+      rebuildTreePhotos();
+
+      for (let i = 0; i < 4; i++) {
+        const inputEl = document.getElementById('file-photo-' + (i + 1));
+        inputEl.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async (ev) => {
+            const compressed = await compressImageDataUrl(ev.target.result);
+            fourPhotos[i].url = compressed;
+            fourPhotos[i].isCustom = true;
+            syncSetupPreviews();
+            rebuildTreePhotos();
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+    }
+
+    const canvas = document.getElementById('scene-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+
+    function resizeCanvas() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const treeParticles = [];
+    const TREE_PARTICLE_COUNT = 1350;
+
+    function buildTreeParticles() {
+      treeParticles.length = 0;
+      const palette = ['#2ecc71', '#58d68d', '#ffd966', '#ff4d5a', '#fff6d6'];
+      for (let i = 0; i < TREE_PARTICLE_COUNT; i++) {
+        const t = Math.pow(Math.random(), 0.82);
+        const y = 0.56 - t * 0.92;
+        const maxR = (1 - t) * 0.44;
+        const angle = t * Math.PI * 18 + Math.random() * Math.PI * 2;
+        const r = maxR * (0.2 + Math.pow(Math.random(), 0.52) * 0.85);
+
+        let color;
+        const pick = Math.random();
+        if (pick < 0.44) color = palette[0];
+        else if (pick < 0.68) color = palette[1];
+        else if (pick < 0.86) color = palette[2];
+        else if (pick < 0.94) color = palette[3];
+        else color = palette[4];
+
+        treeParticles.push({
+          t,
+          baseY: y,
+          angle,
+          radius: r,
+          color,
+          size: 1.2 + Math.random() * 2.1,
+          twinkle: Math.random() * Math.PI * 2
+        });
+      }
+    }
+    buildTreeParticles();
+
+    const floorDots = Array.from({ length: 420 }, () => ({
+      angle: Math.random() * Math.PI * 2,
+      rad: 0.14 + Math.pow(Math.random(), 0.65) * 0.62,
+      size: 1.0 + Math.random() * 1.8,
+      alpha: 0.25 + Math.random() * 0.65
+    }));
+
+    const snowFlakes = Array.from({ length: 170 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 1.0 + Math.random() * 2.2,
+      vy: 0.0008 + Math.random() * 0.0016,
+      vx: (Math.random() - 0.5) * 0.0007,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    let isOpened = false;
+    let burstProgress = 0;
+    let treeYaw = 0;
+    let dragYawOffset = 0;
+    let isDragging = false;
+    let lastPointerX = 0;
+    let movedDuringDrag = 0;
+    let projectedPhotos = [];
+
+    function project3D(x, y, z, rotY) {
+      const cosA = Math.cos(rotY);
+      const sinA = Math.sin(rotY);
+      const rx = x * cosA - z * sinA;
+      const rz = x * sinA + z * cosA;
+
+      const fov = 1.45;
+      const depth = 1.65 + rz;
+      const scale = fov / Math.max(0.45, depth);
+
+      const cx = width * 0.5;
+      const cy = height * 0.56;
+      const unitScale = Math.min(width, height) * 0.92;
+
+      return {
+        sx: cx + rx * unitScale * scale,
+        sy: cy + y * unitScale * scale,
+        scale,
+        rz
+      };
+    }
+
+    function drawStar(cx, cy, outerR, innerR, time) {
+      ctx.save();
+      const glowR = outerR * (3.6 + Math.sin(time * 3.2) * 0.45);
+      const grad = ctx.createRadialGradient(cx, cy, 1, cx, cy, glowR);
+      grad.addColorStop(0, 'rgba(255, 248, 210, 0.95)');
+      grad.addColorStop(0.25, 'rgba(255, 210, 95, 0.55)');
+      grad.addColorStop(0.6, 'rgba(245, 175, 45, 0.16)');
+      grad.addColorStop(1, 'rgba(245, 175, 45, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, glowR, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255, 236, 175, 0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cx - glowR * 0.9, cy);
+      ctx.lineTo(cx + glowR * 0.9, cy);
+      ctx.moveTo(cx, cy - glowR * 0.65);
+      ctx.lineTo(cx, cy + glowR * 0.65);
+      ctx.stroke();
+
+      ctx.translate(cx, cy);
+      ctx.rotate(Math.sin(time * 1.2) * 0.08);
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        const px = Math.cos(a) * r;
+        const py = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = '#ffe999';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderFrame(nowMs) {
+      requestAnimationFrame(renderFrame);
+      const tSec = nowMs * 0.001;
+
+      ctx.clearRect(0, 0, width, height);
+
+      const bgGrad = ctx.createRadialGradient(
+        width * 0.5,
+        height * 0.48,
+        10,
+        width * 0.5,
+        height * 0.48,
+        Math.max(width, height) * 0.62
+      );
+      bgGrad.addColorStop(0, 'rgba(32, 54, 98, 0.34)');
+      bgGrad.addColorStop(0.55, 'rgba(12, 19, 36, 0.14)');
+      bgGrad.addColorStop(1, 'rgba(2, 3, 7, 0)');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.save();
+      for (const s of snowFlakes) {
+        s.y += s.vy;
+        s.x += s.vx + Math.sin(tSec + s.phase) * 0.00035;
+        if (s.y > 1.03) {
+          s.y = -0.03;
+          s.x = Math.random();
+        }
+        if (s.x > 1.03) s.x = -0.03;
+        if (s.x < -0.03) s.x = 1.03;
+
+        ctx.fillStyle = 'rgba(245, 250, 255, 0.78)';
+        ctx.beginPath();
+        ctx.arc(s.x * width, s.y * height, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      if (!isOpened) return;
+
+      if (burstProgress < 1) {
+        burstProgress = Math.min(1, burstProgress + 0.024);
+      }
+      const ease = 1 - Math.pow(1 - burstProgress, 3);
+      treeYaw += 0.0055;
+      const activeRot = treeYaw + dragYawOffset;
+
+      for (const d of floorDots) {
+        const fx = Math.cos(d.angle) * d.rad;
+        const fz = Math.sin(d.angle) * d.rad;
+        const p = project3D(fx, 0.56, fz, activeRot);
+        ctx.fillStyle = `rgba(255, 232, 165, ${d.alpha * ease * 0.75})`;
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, d.size * p.scale, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const drawQueue = [];
+
+      for (const pt of treeParticles) {
+        const tx = Math.cos(pt.angle) * pt.radius;
+        const tz = Math.sin(pt.angle) * pt.radius;
+        const ty = pt.baseY;
+
+        const burstX = tx * (1.85 - 0.85 * ease);
+        const burstZ = tz * (1.85 - 0.85 * ease);
+        const burstY = 0.52 + (ty - 0.52) * ease;
+
+        const proj = project3D(burstX, burstY, burstZ, activeRot);
+        const twinkleAlpha = 0.65 + 0.35 * Math.sin(tSec * 3.5 + pt.twinkle);
+
+        drawQueue.push({
+          type: 'particle',
+          rz: proj.rz,
+          sx: proj.sx,
+          sy: proj.sy,
+          r: Math.max(0.8, pt.size * proj.scale * (0.5 + 0.5 * ease)),
+          color: pt.color,
+          alpha: twinkleAlpha * Math.min(1, ease * 1.3)
+        });
+      }
+
+      const cardCount = photos.length;
+      for (let i = 0; i < cardCount; i++) {
+        const frac = i / Math.max(1, cardCount);
+        const heightFrac = 0.14 + frac * 0.72;
+        const py = 0.52 - heightFrac * 0.84;
+        const spiralAngle = frac * Math.PI * 2 * 3.5 + tSec * 0.32;
+        const rad = (1 - heightFrac * 0.65) * 0.44 + 0.11;
+
+        const px = Math.cos(spiralAngle) * rad;
+        const pz = Math.sin(spiralAngle) * rad;
+
+        const bx = px * (1.7 - 0.7 * ease);
+        const bz = pz * (1.7 - 0.7 * ease);
+        const by = 0.52 + (py - 0.52) * ease;
+
+        const proj = project3D(bx, by, bz, activeRot);
+        const cardW = 42 * proj.scale * (0.35 + 0.65 * ease);
+        const cardH = 48 * proj.scale * (0.35 + 0.65 * ease);
+
+        drawQueue.push({
+          type: 'photo',
+          rz: proj.rz,
+          sx: proj.sx,
+          sy: proj.sy,
+          w: cardW,
+          h: cardH,
+          photoIdx: i,
+          alpha: Math.min(1, ease * 1.2)
+        });
+      }
+
+      drawQueue.sort((a, b) => b.rz - a.rz);
+      projectedPhotos = [];
+
+      for (const item of drawQueue) {
+        if (item.type === 'particle') {
+          ctx.save();
+          ctx.globalAlpha = item.alpha;
+          ctx.fillStyle = item.color;
+          ctx.beginPath();
+          ctx.arc(item.sx, item.sy, item.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else {
+          const left = item.sx - item.w * 0.5;
+          const top = item.sy - item.h * 0.5;
+
+          ctx.save();
+          ctx.globalAlpha = item.alpha;
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+          ctx.shadowBlur = 10;
+
+          ctx.fillStyle = '#fbf7ee';
+          ctx.beginPath();
+          ctx.roundRect(left, top, item.w, item.h, Math.max(3, item.w * 0.08));
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          const pad = Math.max(2, item.w * 0.08);
+          const imgSize = item.w - pad * 2;
+          const pData = photos[item.photoIdx];
+
+          if (pData && pData.ready && pData.imgEl) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(left + pad, top + pad, imgSize, imgSize, Math.max(2, pad * 0.6));
+            ctx.clip();
+
+            const iw = pData.imgEl.naturalWidth || 400;
+            const ih = pData.imgEl.naturalHeight || 400;
+            const aspect = iw / ih;
+            let sx = 0, sy = 0, sw = iw, sh = ih;
+            if (aspect > 1) {
+              sw = ih;
+              sx = (iw - ih) * 0.5;
+            } else {
+              sh = iw;
+              sy = (ih - iw) * 0.5;
+            }
+            ctx.drawImage(pData.imgEl, sx, sy, sw, sh, left + pad, top + pad, imgSize, imgSize);
+            ctx.restore();
+          } else {
+            ctx.fillStyle = '#263047';
+            ctx.fillRect(left + pad, top + pad, imgSize, imgSize);
+          }
+
+          ctx.restore();
+
+          projectedPhotos.push({
+            idx: item.photoIdx,
+            left,
+            top,
+            right: left + item.w,
+            bottom: top + item.h,
+            rz: item.rz
+          });
+        }
+      }
+
+      const topStarProj = project3D(0, 0.52 - 0.92 * ease, 0, activeRot);
+      drawStar(
+        topStarProj.sx,
+        topStarProj.sy - 10 * topStarProj.scale,
+        16 * topStarProj.scale * (0.2 + 0.8 * ease),
+        6.5 * topStarProj.scale * (0.2 + 0.8 * ease),
+        tSec
+      );
+    }
+
+    requestAnimationFrame(renderFrame);
+
+    const seqWordEl = document.getElementById('seq-word');
+    const finalHeaderEl = document.getElementById('final-header');
+    const bottomHudEl = document.getElementById('bottom-hud');
+    let seqTimers = [];
+
+    function clearSequence() {
+      seqTimers.forEach((id) => clearTimeout(id));
+      seqTimers = [];
+      seqWordEl.classList.remove('show');
+      finalHeaderEl.classList.remove('show');
+      bottomHudEl.classList.remove('show');
+    }
+
+    function runSequence() {
+      clearSequence();
+      const recipient = document.getElementById('intro-recipient').textContent.trim() || 'ANITA';
+      const firstOrLast = recipient.split(/\s+/).pop().toUpperCase();
+
+      const steps = [
+        { at: 750, text: 'MERRY', stay: 1450 },
+        { at: 2450, text: 'CHRISTMAS', stay: 1550 },
+        { at: 4250, text: 'MY', stay: 1250 },
+        { at: 5750, text: 'DEAREST', stay: 1550 },
+        { at: 7550, text: firstOrLast, stay: 1650 }
+      ];
+
+      steps.forEach((s) => {
+        seqTimers.push(
+          setTimeout(() => {
+            seqWordEl.textContent = s.text;
+            seqWordEl.classList.add('show');
+          }, s.at)
+        );
+        seqTimers.push(
+          setTimeout(() => {
+            seqWordEl.classList.remove('show');
+          }, s.at + s.stay)
+        );
+      });
+
+      seqTimers.push(
+        setTimeout(() => {
+          finalHeaderEl.classList.add('show');
+          bottomHudEl.classList.add('show');
+        }, 9450)
+      );
+    }
+
+    const introScreen = document.getElementById('intro-screen');
+    const giftTrigger = document.getElementById('gift-trigger');
+
+    function openGiftExperience() {
+      if (isOpened) return;
+      giftTrigger.classList.add('unwrap');
+      HolidayAudio.start();
+
+      setTimeout(() => {
+        isOpened = true;
+        burstProgress = 0;
+        introScreen.classList.add('hidden');
+        runSequence();
+      }, 380);
+    }
+
+    giftTrigger.addEventListener('click', openGiftExperience);
+
+    document.getElementById('btn-replay').addEventListener('click', () => {
+      isOpened = false;
+      burstProgress = 0;
+      dragYawOffset = 0;
+      clearSequence();
+      giftTrigger.classList.remove('unwrap');
+      introScreen.classList.remove('hidden');
+    });
+
+    document.getElementById('btn-music').addEventListener('click', () => {
+      HolidayAudio.toggle();
+    });
+
+    canvas.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      lastPointerX = e.clientX;
+      movedDuringDrag = 0;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastPointerX;
+      lastPointerX = e.clientX;
+      movedDuringDrag += Math.abs(dx);
+      dragYawOffset += dx * 0.008;
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+
+      if (movedDuringDrag < 8 && isOpened) {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const candidates = projectedPhotos
+          .filter((p) => x >= p.left - 4 && x <= p.right + 4 && y >= p.top - 4 && y <= p.bottom + 4)
+          .sort((a, b) => a.rz - b.rz);
+
+        if (candidates.length > 0) {
+          const chosen = photos[candidates[0].idx];
+          if (chosen) {
+            document.getElementById('photo-modal-img').src = chosen.url;
+            document.getElementById('photo-modal-caption').textContent = chosen.caption || 'Simply Beautiful';
+            document.getElementById('photo-modal').classList.add('open');
+          }
+        }
+      }
+    });
+
+    document.getElementById('photo-modal').addEventListener('click', () => {
+      document.getElementById('photo-modal').classList.remove('open');
+    });
+
+    const letterModal = document.getElementById('letter-modal');
+    document.getElementById('btn-letter').addEventListener('click', () => {
+      letterModal.classList.add('open');
+    });
+    letterModal.addEventListener('click', () => {
+      letterModal.classList.remove('open');
+    });
+
+    if (!preloadedData) {
+      const setupScreen = document.getElementById('setup-screen');
+      const saveBtn = document.getElementById('btn-save-start');
+      const statusEl = document.getElementById('setup-status');
+
+      function getBaseFormData() {
+        return {
+          recipient: document.getElementById('in-recipient').value.trim() || 'Ayu Anita Purnama',
+          title: document.getElementById('in-title').value.trim() || 'Merry Christmas',
+          sub: document.getElementById('in-sub').value.trim() || 'To My Dearest Anita',
+          greeting: document.getElementById('in-greeting').value.trim() || 'Dear Ayu Anita Purnama,',
+          body: document.getElementById('in-body').value.trim(),
+          sender: document.getElementById('in-sender').value.trim() || 'Gilang ❤️',
+          photos: fourPhotos.map((p) => ({ url: p.url, caption: p.caption, isCustom: p.isCustom }))
+        };
+      }
+
+      saveBtn.addEventListener('click', async () => {
+        saveBtn.disabled = true;
+        statusEl.textContent = 'Compressing & uploading photos to Cloudinary...';
+
+        try {
+          const baseData = getBaseFormData();
+          const uploadedPhotos = [];
+
+          for (let i = 0; i < baseData.photos.length; i++) {
+            const p = baseData.photos[i];
+            const compressedUrl = p.url.startsWith('data:')
+              ? await compressImageDataUrl(p.url, 900, 0.82)
+              : p.url;
+            const cloudUrl = await uploadToCloudinary(compressedUrl);
+            fourPhotos[i].url = cloudUrl;
+            uploadedPhotos.push({
+              url: cloudUrl,
+              caption: p.caption
+            });
+          }
+
+          const finalData = {
+            recipient: baseData.recipient,
+            title: baseData.title,
+            sub: baseData.sub,
+            greeting: baseData.greeting,
+            body: baseData.body,
+            sender: baseData.sender,
+            photos: uploadedPhotos
+          };
+
+          applyUserContent(finalData);
+
+          const htmlFileContent = buildStandaloneHtmlFile(finalData);
+          const dynamicLink = buildDynamicLink(finalData);
+          saveToSession(htmlFileContent, dynamicLink);
+
+          statusEl.textContent = '';
+          saveBtn.disabled = false;
+          setupScreen.classList.add('hidden');
+          document.getElementById('setup-back-btn').style.display = 'none';
+          document.getElementById('main-back-btn').style.display = 'inline-flex';
+        } catch (err) {
+          saveBtn.disabled = false;
+          statusEl.textContent = 'Upload error: ' + err.message;
+        }
+      });
+
+      document.getElementById('main-back-btn').addEventListener('click', () => {
+        isOpened = false;
+        burstProgress = 0;
+        dragYawOffset = 0;
+        clearSequence();
+        giftTrigger.classList.remove('unwrap');
+        introScreen.classList.remove('hidden');
+        setupScreen.classList.remove('hidden');
+        document.getElementById('main-back-btn').style.display = 'none';
+        document.getElementById('setup-back-btn').style.display = 'inline-flex';
+      });
+
+      document.getElementById('btn-create-link').addEventListener('click', () => {
+        if (!generatedFileContent || !generatedShareLink) {
+          const fallbackData = getBaseFormData();
+          generatedFileContent = buildStandaloneHtmlFile(fallbackData);
+          generatedShareLink = buildDynamicLink(fallbackData);
+          saveToSession(generatedFileContent, generatedShareLink);
+        }
+        window.location.href = 'payment.html';
+      });
+    }
+  </script>
+</body>
+</html>

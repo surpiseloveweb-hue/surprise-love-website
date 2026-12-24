@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Special Gift For You 💖</title>
+
+  <link rel="icon" type="image/png" href="https://codetap.org/assets/img/favicon.png" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: {
+        preflight: false
+      }
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;600&family=Pacifico&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js, GSAP & LZ-String (URL Compression) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.7.1/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', 'Noto Sans Myanmar', 'Padauk', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #ffa2a4 0%, #ffb7b5 50%, #ffd3ce 100%);
+      color: #ffffff;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Back Button */
+    .back-btn {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 22px;
+      background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+      cursor: pointer;
+      z-index: 9999;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+    .back-btn:hover {
+      transform: scale(1.04);
+    }
+    .back-btn:active {
+      transform: scale(0.96);
+    }
+    .btn-heart {
+      position: absolute;
+      top: -8px;
+      right: -7px;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+    }
+
+    /* ================= EDITOR SECTION ================= */
+    #editor-section {
+      min-height: 100vh;
+      width: 100%;
+      background: linear-gradient(180deg, #ffa2a4 0%, #ffb7b5 50%, #ffd3ce 100%);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    #editor-section.is-hidden {
+      display: none;
+    }
+
+    .script-title {
+      font-family: 'Pacifico', cursive;
+      text-shadow: 0 3px 12px rgba(190, 45, 78, 0.22);
+    }
+
+    .photo-slot {
+      border: 2.5px dashed rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .photo-slot:hover {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .photo-slot:active {
+      transform: scale(0.96);
+    }
+
+    .start-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #fff1f3 100%);
+      color: #e14b6b;
+      box-shadow: 0 10px 26px rgba(176, 38, 69, 0.25), 0 2px 6px rgba(255, 255, 255, 0.6) inset;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .start-btn:hover {
+      box-shadow: 0 12px 30px rgba(176, 38, 69, 0.32);
+      transform: translateY(-1px);
+    }
+
+    /* ================= MAIN INDEX + GIRL SECTION ================= */
+    #main-app-section {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      background: #000;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #main-app-section.active {
+      display: block;
+    }
+
+    #index-section {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 20;
+      background: #000;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #index-section.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .greeting-text {
+      position: fixed;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-align: center;
+      width: 90%;
+      max-width: 600px;
+      background: linear-gradient(135deg, #00f2fe 0%, #f355da 50%, #ffbb00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0px 2px 10px rgba(243, 85, 218, 0.4));
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .greeting-text.fade-out {
+      opacity: 0;
+      transform: translate(-50%, -20px);
+      pointer-events: none;
+    }
+
+    .input-container {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      width: 90%;
+      max-width: 450px;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chips-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .chip-btn {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 0.5rem 0.85rem;
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .chip-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+    }
+
+    #nextBtn {
+      display: none;
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #fff;
+      animation: popInBtn 0.35s ease;
+    }
+
+    @keyframes popInBtn {
+      from { opacity: 0; transform: scale(0.85) translateY(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .input-wrapper {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 0.2rem;
+      display: flex;
+      gap: 0.5rem;
+      width: 100%;
+      box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    #main-app-section input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 1rem 1.25rem;
+      color: white;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    #main-app-section input:focus {
+      outline: none;
+    }
+
+    #main-app-section input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    button.create-btn {
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      border: none;
+      padding: 0.4rem 0.9rem;
+      color: white;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .button-content {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .button-content span { display: none; }
+      .chip-btn { padding: 0.45rem 0.85rem; font-size: 0.85rem; }
+    }
+
+    /* SECTION 2: GIRL SECTION */
+    #girl-section {
+      display: none;
+      background-color: #fce8ee;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      width: 100%;
+      padding: 20px 12px 32px;
+      gap: 18px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-y: auto;
+    }
+
+    #girl-section.active {
+      display: flex;
+      animation: fadeInGirl 0.8s ease forwards;
+    }
+
+    @keyframes fadeInGirl {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .girl-card-container {
+      position: relative;
+      width: 360px;
+      max-width: 100%;
+      height: 640px;
+      background-color: #fbeaf0;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+
+    .heart-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(219, 84, 142, 0.85) 0%, rgba(219, 84, 142, 0.5) 50%, rgba(251, 234, 240, 0) 75%);
+      filter: blur(15px);
+      z-index: 1;
+    }
+
+    .deco {
+      position: absolute;
+      font-size: 20px;
+      z-index: 3;
+      user-select: none;
+      filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.1));
+    }
+
+    .bow-1 { top: 30px; left: 40px; }
+    .bow-2 { top: 80px; right: 120px; }
+    .bow-3 { top: 50px; right: 30px; }
+    .bow-4 { top: 220px; left: 100px; }
+    .bow-5 { top: 240px; right: 100px; }
+    .bow-6 { bottom: 220px; left: 110px; }
+    .bow-7 { bottom: 230px; right: 110px; }
+
+    .star-top { top: 20px; left: 20px; font-size: 16px; color: #ffb6c1; }
+    .star-bottom { bottom: 20px; right: 20px; font-size: 18px; color: #ffb6c1; }
+    .strawberry { bottom: 20px; left: 20px; font-size: 22px; }
+
+    .lyrics-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80%;
+      text-align: center;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 1.3;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .lyric-line {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    #girl-section.active .lyric-line {
+      animation: lyricLoop 7.5s infinite;
+    }
+
+    #girl-section.active .line-1 { animation-delay: 0.5s; }
+    #girl-section.active .line-2 { animation-delay: 2s; }
+    #girl-section.active .line-3 { animation-delay: 3s; }
+    #girl-section.active .line-4 { animation-delay: 4s; }
+    #girl-section.active .line-5 { animation-delay: 5s; }
+
+    .photo-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 30px 20px;
+      gap: 12px;
+    }
+
+    .photo-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    #girl-section.active .photo-card {
+      animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    #girl-section.active .slot-1 { grid-column: 1; grid-row: 1; animation-delay: 2s; }
+    #girl-section.active .slot-2 { grid-column: 2; grid-row: 1; animation-delay: 3s; }
+    #girl-section.active .slot-3 { grid-column: 1; grid-row: 2; animation-delay: 4s; }
+    #girl-section.active .slot-4 { grid-column: 1; grid-row: 3; animation-delay: 5s; }
+    #girl-section.active .slot-5 { grid-column: 2; grid-row: 3; animation-delay: 10s; }
+    #girl-section.active .slot-6 { grid-column: 3; grid-row: 3; animation-delay: 11s; }
+    #girl-section.active .slot-7 { grid-column: 3; grid-row: 2; animation-delay: 12s; }
+    #girl-section.active .slot-8 { grid-column: 3; grid-row: 1; animation-delay: 13s; }
+
+    @keyframes lyricLoop {
+      0% { opacity: 0; transform: translateY(10px); }
+      10%, 80% { opacity: 1; transform: translateY(0); }
+      90%, 100% { opacity: 0; transform: translateY(-10px); }
+    }
+
+    @keyframes popIn {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Action Buttons Wrapper */
+    .action-buttons-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .customize-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #db548e 0%, #b83b72 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(219, 84, 142, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .customize-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(219, 84, 142, 0.45);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ၁။ Editor Section Back Button -->
+  <a href="girl 1.html" id="editorBackBtn" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+  </a>
+
+  <!-- ၂။ Particle / Girl Section Back Button -->
+  <div id="appBackBtn" class="back-btn" style="display: none;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+  </div>
+
+  <!-- ================= PART 1: EDIT YOUR CARD ================= -->
+  <section id="editor-section">
+    <main class="w-full max-w-md mx-auto min-h-screen px-6 pt-10 pb-10 flex flex-col justify-between">
+      <div>
+        <header class="text-center mb-8">
+          <h1 class="script-title text-4xl sm:text-[42px] text-white tracking-wide select-none">
+            Edit your card 💖
+          </h1>
+        </header>
+
+        <section aria-label="Upload photos" class="mt-2">
+          <div class="flex items-center justify-center gap-2 mb-5">
+            <h2 class="text-center text-white font-semibold text-xl tracking-wide drop-shadow-xs">
+              Photos
+            </h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-white/25 text-white text-sm font-semibold backdrop-blur-xs">
+              <span id="photoCount">0</span>/4
+            </span>
+          </div>
+
+          <div id="photoGrid" class="grid grid-cols-2 gap-4 max-w-[333px] mx-auto"></div>
+        </section>
+      </div>
+
+      <div class="mt-8 space-y-4">
+        <div
+          id="toastBanner"
+          role="status"
+          class="hidden rounded-2xl bg-white/95 text-rose-700 px-4 py-3 text-sm font-medium shadow-lg flex items-center justify-between gap-3 transition-all"
+        >
+          <div class="flex items-center gap-2">
+            <span class="text-base">⚠️</span>
+            <span id="toastText"></span>
+          </div>
+          <button
+            id="dismissToastBtn"
+            type="button"
+            class="text-rose-400 hover:text-rose-700 font-bold text-base leading-none px-1 cursor-pointer bg-transparent border-0"
+          >
+            ✕
+          </button>
+        </div>
+
+        <button
+          id="startBtn"
+          type="button"
+          class="start-btn w-full py-4 rounded-full font-bold text-lg tracking-wider uppercase flex items-center justify-center gap-2.5 cursor-pointer border-0"
+        >
+          <span>Start</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </main>
+  </section>
+
+  <!-- ================= PART 2: INDEX & GIRL SECTION ================= -->
+  <div id="main-app-section">
+    <section id="index-section">
+      <div id="greetingText" class="greeting-text">
+        ဒီလက်ဆောင်လေးကို လက်ခံပေးလို့ ကျေးဇူးပါနော် ❤️
+      </div>
+
+      <div id="container"></div>
+
+      <div class="input-container">
+        <div class="input-wrapper" id="customTextWrapper">
+          <input type="text" id="morphText" placeholder="Type something..." maxlength="40">
+          <button id="typeBtn" class="create-btn" type="button">
+            <span class="button-content">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Create</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="chips-container">
+          <button class="chip-btn" type="button" data-type="text" data-val="ပျော်ရွှင်ပါစေ ကောင်မလေးရေ 🥰❤️">🎉 Happy 💖</button>
+          <button class="chip-btn" type="button" data-type="heart" data-val="Heart Shape">❤️ Heart Shape</button>
+          <button id="specialOneBtn" class="chip-btn" type="button" data-type="text" data-val="Click Next For Special One">💖 Special One</button>
+          <button id="nextBtn" class="chip-btn" type="button">Next ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="girl-section">
+      <div class="girl-card-container">
+        <div class="heart-bg"></div>
+
+        <div class="deco bow-1">🎀</div>
+        <div class="deco bow-2">🎀</div>
+        <div class="deco bow-3">🎀</div>
+        <div class="deco bow-4">🎀</div>
+        <div class="deco bow-5">🎀</div>
+        <div class="deco bow-6">🎀</div>
+        <div class="deco bow-7">🎀</div>
+
+        <div class="deco star-top">✦</div>
+        <div class="deco star-bottom">✦</div>
+        <div class="deco strawberry">🍓</div>
+
+        <div class="lyrics-container">
+          <div class="lyric-line line-1">you will be</div>
+          <div class="lyric-line line-2">my girl</div>
+          <div class="lyric-line line-3">my girl</div>
+          <div class="lyric-line line-4">my girl</div>
+          <div class="lyric-line line-5">my girl</div>
+        </div>
+
+        <!-- 8 slots arranged in pattern: 1 2 3 4 1 2 3 4 -->
+        <div class="photo-grid">
+          <div class="photo-card slot-1" data-photo-index="0" style="background-image: url('1.jpg');"></div>
+          <div class="photo-card slot-2" data-photo-index="1" style="background-image: url('2.jpg');"></div>
+          <div class="photo-card slot-3" data-photo-index="2" style="background-image: url('3.jpg');"></div>
+          <div class="photo-card slot-4" data-photo-index="3" style="background-image: url('4.jpg');"></div>
+          <div class="photo-card slot-5" data-photo-index="0" style="background-image: url('1.jpg');"></div>
+          <div class="photo-card slot-6" data-photo-index="1" style="background-image: url('2.jpg');"></div>
+          <div class="photo-card slot-7" data-photo-index="2" style="background-image: url('3.jpg');"></div>
+          <div class="photo-card slot-8" data-photo-index="3" style="background-image: url('4.jpg');"></div>
+        </div>
+      </div>
+
+      <!-- Download Button -->
+      <div class="action-buttons-wrapper" id="exportActionButtons">
+        <button id="downloadBlobBtn" type="button" class="customize-btn">
+          ⬇️ Claim Website
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Audio Element -->
+  <audio id="bgMusic" src="girl.mp3" preload="auto" loop></audio>
+
+  <script>
+    (function () {
+      const CLOUDINARY_CLOUD_NAME = "ho26csck";
+      const CLOUDINARY_UPLOAD_PRESET = "Love website upload";
+      const CLOUDINARY_UPLOAD_URL = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+
+      const TOTAL_PHOTOS = 4;
+      const photos = Array.from({ length: TOTAL_PHOTOS }, () => null);
+      let isSharedMode = false;
+
+      const editorSection = document.getElementById('editor-section');
+      const mainAppSection = document.getElementById('main-app-section');
+      const photoGrid = document.getElementById('photoGrid');
+      const photoCountEl = document.getElementById('photoCount');
+      const toastBanner = document.getElementById('toastBanner');
+      const toastText = document.getElementById('toastText');
+      const dismissToastBtn = document.getElementById('dismissToastBtn');
+      const startBtn = document.getElementById('startBtn');
+      const downloadBlobBtn = document.getElementById('downloadBlobBtn');
+
+      let toastTimer = null;
+      let isMainAppInitialized = false;
+
+      // Three.js & Index state
+      let scene, camera, renderer, particles, animationId;
+      const count = 12000;
+      let currentState = 'sphere';
+      let morphTimeout;
+      let isGirlPageActive = false;
+      let greetingTimeout = null;
+
+      function showToast(message) {
+        toastText.textContent = message;
+        toastBanner.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(hideToast, 4500);
+      }
+
+      function hideToast() {
+        toastBanner.classList.add('hidden');
+      }
+
+      dismissToastBtn.addEventListener('click', hideToast);
+
+      function updatePhotoCounter() {
+        const countUploaded = photos.filter(Boolean).length;
+        photoCountEl.textContent = String(countUploaded);
+      }
+
+      function getActivePhotoSrc(photoObj, fallbackIndex) {
+        if (photoObj) {
+          if (photoObj.url) return photoObj.url;
+          if (photoObj.dataUrl) return photoObj.dataUrl;
+        }
+        return `${fallbackIndex + 1}.jpg`;
+      }
+
+      /* ================= IMAGE COMPRESSION ================= */
+      function compressImageToDataUrl(fileOrDataUrl, maxSize = 800, quality = 0.8) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+
+            if (width > height) {
+              if (width > maxSize) {
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
+              }
+            } else {
+              if (height > maxSize) {
+                width = Math.round((width * maxSize) / height);
+                height = maxSize;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+
+          if (typeof fileOrDataUrl === 'string') {
+            img.src = fileOrDataUrl;
+          } else {
+            const reader = new FileReader();
+            reader.onload = (e) => { img.src = e.target.result; };
+            reader.onerror = reject;
+            reader.readAsDataURL(fileOrDataUrl);
+          }
+        });
+      }
+
+      function dataUrlToBlob(dataUrl) {
+        const arr = dataUrl.split(',');
+        const mimeMatch = arr[0].match(/:(.*?);/);
+        const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+        const bstr = atob(arr[1]);
+        let n = bstr.length;
+        const u8arr = new Uint8Array(n);
+        while (n--) {
+          u8arr[n] = bstr.charCodeAt(n);
+        }
+        return new Blob([u8arr], { type: mime });
+      }
+
+      /* ================= CLOUDINARY UPLOAD ================= */
+      async function uploadCompressedImageToCloudinary(compressedDataUrl, index) {
+        const blob = dataUrlToBlob(compressedDataUrl);
+        const formData = new FormData();
+        formData.append('file', blob, `photo_${index + 1}.jpg`);
+        formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+
+        const response = await fetch(CLOUDINARY_UPLOAD_URL, {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!response.ok) {
+          const errText = await response.text();
+          throw new Error(`Cloudinary upload failed (${response.status}): ${errText}`);
+        }
+
+        const data = await response.json();
+        if (!data || !data.secure_url) {
+          throw new Error('Cloudinary secure_url missing');
+        }
+        return data.secure_url;
+      }
+
+      /* ================= DYNAMIC URL ENCODE & DECODE ================= */
+      async function buildDynamicWebsiteUrl() {
+        const compactPhotos = [];
+        for (let i = 0; i < TOTAL_PHOTOS; i++) {
+          const item = photos[i];
+          if (item && item.url) {
+            // Cloudinary URL is already hosted & compact
+            compactPhotos.push(item.url);
+          } else if (item && item.dataUrl) {
+            const tinyUrl = await compressImageToDataUrl(item.dataUrl, 250, 0.6);
+            compactPhotos.push(tinyUrl);
+          } else {
+            compactPhotos.push(null);
+          }
+        }
+
+        const payload = JSON.stringify({ v: 1, p: compactPhotos });
+        const compressed = LZString.compressToEncodedURIComponent(payload);
+
+        const baseUrl = window.location.origin !== 'null'
+          ? window.location.origin + window.location.pathname
+          : window.location.href.split('#')[0].split('?')[0];
+
+        return `${baseUrl}#gift=${compressed}`;
+      }
+
+      function checkIncomingDynamicUrl() {
+        const hash = window.location.hash || '';
+        if (!hash.startsWith('#gift=')) return false;
+
+        try {
+          const encoded = hash.replace('#gift=', '');
+          const decompressed = LZString.decompressFromEncodedURIComponent(encoded);
+          if (!decompressed) return false;
+
+          const data = JSON.parse(decompressed);
+          if (data && Array.isArray(data.p)) {
+            for (let i = 0; i < TOTAL_PHOTOS; i++) {
+              if (data.p[i]) {
+                const val = data.p[i];
+                photos[i] = val.startsWith('http')
+                  ? { url: val, dataUrl: val }
+                  : { url: null, dataUrl: val };
+              }
+            }
+            return true;
+          }
+        } catch (err) {
+          console.error('Dynamic URL decode error:', err);
+        }
+        return false;
+      }
+
+      function applyPhotosInPattern1234() {
+        const patternIndices = [0, 1, 2, 3, 0, 1, 2, 3];
+        const slotCards = document.querySelectorAll('#girl-section .photo-card');
+
+        slotCards.forEach((card, idx) => {
+          const photoIdx = patternIndices[idx];
+          const src = getActivePhotoSrc(photos[photoIdx], photoIdx);
+          card.style.backgroundImage = `url("${src}")`;
+        });
+      }
+
+      function renderPhotoSlots() {
+        photoGrid.innerHTML = '';
+
+        for (let index = 0; index < TOTAL_PHOTOS; index++) {
+          const slotContainer = document.createElement('div');
+          slotContainer.className = 'relative aspect-square w-full';
+
+          const fileInput = document.createElement('input');
+          fileInput.type = 'file';
+          fileInput.accept = 'image/*';
+          fileInput.className = 'hidden';
+          fileInput.id = `photo-upload-${index}`;
+
+          fileInput.addEventListener('change', async (event) => {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+              showToast('ပုံဖိုင် (Image file) ကိုသာ ရွေးချယ်ပေးပါ။');
+              event.target.value = '';
+              return;
+            }
+
+            try {
+              // 1. Compress image first
+              const compressedDataUrl = await compressImageToDataUrl(file, 800, 0.8);
+              photos[index] = {
+                file,
+                dataUrl: compressedDataUrl,
+                url: null,
+                uploading: true
+              };
+              hideToast();
+              renderPhotoSlots();
+              updatePhotoCounter();
+
+              // 2. Upload compressed image to Cloudinary
+              try {
+                const cloudinaryUrl = await uploadCompressedImageToCloudinary(compressedDataUrl, index);
+                photos[index] = {
+                  file,
+                  dataUrl: compressedDataUrl,
+                  url: cloudinaryUrl,
+                  uploading: false
+                };
+                renderPhotoSlots();
+              } catch (uploadErr) {
+                console.error('Cloudinary upload error:', uploadErr);
+                photos[index] = {
+                  file,
+                  dataUrl: compressedDataUrl,
+                  url: null,
+                  uploading: false
+                };
+                renderPhotoSlots();
+                showToast('Cloudinary ပေါ်တင်ရာတွင် ခဏအဆင်မပြေပါ။ Local compressed ပုံဖြင့် ဆက်သုံးနိုင်ပါသည်။');
+              }
+            } catch (err) {
+              showToast('ပုံဖတ်ရာတွင် အဆင်မပြေပါ။ ထပ်မံကြိုးစားကြည့်ပါ။');
+            }
+          });
+
+          const slotBox = document.createElement('div');
+          slotBox.className = 'photo-slot w-full h-full rounded-3xl overflow-hidden flex flex-col items-center justify-center cursor-pointer relative select-none';
+          slotBox.setAttribute('role', 'button');
+          slotBox.setAttribute('tabindex', '0');
+
+          if (photos[index]) {
+            const previewImg = document.createElement('img');
+            previewImg.src = getActivePhotoSrc(photos[index], index);
+            previewImg.alt = `Uploaded photo ${index + 1}`;
+            previewImg.className = 'w-full h-full object-cover';
+            slotBox.appendChild(previewImg);
+
+            const statusBar = document.createElement('div');
+            statusBar.className = 'absolute inset-x-0 bottom-0 bg-black/45 text-white text-[11px] font-medium py-1 text-center backdrop-blur-2xs';
+            if (photos[index].uploading) {
+              statusBar.textContent = 'Uploading...';
+            } else if (photos[index].url) {
+              statusBar.textContent = '☁️ Uploaded · Change';
+            } else {
+              statusBar.textContent = 'Change';
+            }
+            slotBox.appendChild(statusBar);
+
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-black/60 hover:bg-rose-600 text-white text-sm font-bold flex items-center justify-center shadow-md transition active:scale-90 cursor-pointer border-0';
+            removeBtn.textContent = '×';
+
+            removeBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              photos[index] = null;
+              fileInput.value = '';
+              renderPhotoSlots();
+              updatePhotoCounter();
+            });
+
+            slotContainer.appendChild(removeBtn);
+          } else {
+            const iconWrapper = document.createElement('div');
+            iconWrapper.className = 'w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mb-1.5 text-white';
+            iconWrapper.innerHTML = `
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 11v4m-2-2h4" />
+              </svg>
+            `;
+
+            const uploadLabel = document.createElement('span');
+            uploadLabel.className = 'text-white font-semibold text-base tracking-wide';
+            uploadLabel.textContent = 'Upload';
+
+            slotBox.appendChild(iconWrapper);
+            slotBox.appendChild(uploadLabel);
+          }
+
+          slotBox.addEventListener('click', () => fileInput.click());
+          slotContainer.appendChild(fileInput);
+          slotContainer.appendChild(slotBox);
+          photoGrid.appendChild(slotContainer);
+        }
+      }
+
+      function applyDynamicAudioSource() {
+        const audioEl = document.getElementById('bgMusic');
+        if (!audioEl) return;
+        try {
+          const baseHref = window.location.href.split('#')[0].split('?')[0];
+          const resolvedUrl = new URL('girl.mp3', baseHref).href;
+          audioEl.src = resolvedUrl;
+          audioEl.load();
+        } catch (e) {
+          audioEl.src = './girl.mp3';
+        }
+      }
+
+      /* ================= STANDALONE HTML GENERATOR ================= */
+      function generateStandaloneHtmlString() {
+        applyPhotosInPattern1234();
+
+        const patternIndices = [0, 1, 2, 3, 0, 1, 2, 3];
+        const photoUrls = patternIndices.map((idx) => getActivePhotoSrc(photos[idx], idx));
+
+        let audioSrc = 'girl.mp3';
+        try {
+          const originBase = (window.location.origin && window.location.origin !== 'null')
+            ? window.location.origin + '/'
+            : './';
+          if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+            const pathDir = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1) || '/';
+            audioSrc = window.location.origin + pathDir + 'girl.mp3';
+          } else {
+            audioSrc = new URL('girl.mp3', originBase).href;
+          }
+        } catch (e) {
+          audioSrc = './girl.mp3';
+        }
+
+        const closeScriptTag = '</' + 'script>';
+
+        return `<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Special Gift For You 💖</title>
+  <link rel="icon" type="image/png" href="https://codetap.org/assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;600&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">${closeScriptTag}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.7.1/gsap.min.js">${closeScriptTag}
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', 'Noto Sans Myanmar', 'Padauk', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #000;
+      color: #ffffff;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #main-app-section {
+      display: block;
+      width: 100%;
+      min-height: 100vh;
+      background: #000;
+      overflow: hidden;
+      position: relative;
+    }
+    #index-section {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 20;
+      background: #000;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #index-section.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .greeting-text {
+      position: fixed;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-align: center;
+      width: 90%;
+      max-width: 600px;
+      background: linear-gradient(135deg, #00f2fe 0%, #f355da 50%, #ffbb00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0px 2px 10px rgba(243, 85, 218, 0.4));
+      transition: opacity 1s ease, transform 1s ease;
+      pointer-events: none;
+    }
+    .greeting-text.fade-out {
+      opacity: 0;
+      transform: translate(-50%, -20px);
+    }
+    .controls-container {
+      position: fixed;
+      bottom: 2.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      width: 90%;
+      max-width: 450px;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .chips-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .chip-btn {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+      padding: 0.55rem 0.95rem;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .chip-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.15);
+    }
+    #nextBtn {
+      display: none;
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #fff;
+      font-weight: 600;
+      animation: popInBtn 0.35s ease;
+    }
+    @keyframes popInBtn {
+      from { opacity: 0; transform: scale(0.85) translateY(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    #girl-section {
+      display: none;
+      background-color: #fce8ee;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      width: 100%;
+      padding: 20px 12px 32px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-y: auto;
+    }
+    #girl-section.active {
+      display: flex;
+      animation: fadeInGirl 0.8s ease forwards;
+    }
+    @keyframes fadeInGirl {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .girl-card-container {
+      position: relative;
+      width: 360px;
+      max-width: 100%;
+      height: 640px;
+      background-color: #fbeaf0;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+    .heart-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(219, 84, 142, 0.85) 0%, rgba(219, 84, 142, 0.5) 50%, rgba(251, 234, 240, 0) 75%);
+      filter: blur(15px);
+      z-index: 1;
+    }
+    .deco {
+      position: absolute;
+      font-size: 20px;
+      z-index: 3;
+      user-select: none;
+      filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.1));
+    }
+    .bow-1 { top: 30px; left: 40px; }
+    .bow-2 { top: 80px; right: 120px; }
+    .bow-3 { top: 50px; right: 30px; }
+    .bow-4 { top: 220px; left: 100px; }
+    .bow-5 { top: 240px; right: 100px; }
+    .bow-6 { bottom: 220px; left: 110px; }
+    .bow-7 { bottom: 230px; right: 110px; }
+    .star-top { top: 20px; left: 20px; font-size: 16px; color: #ffb6c1; }
+    .star-bottom { bottom: 20px; right: 20px; font-size: 18px; color: #ffb6c1; }
+    .strawberry { bottom: 20px; left: 20px; font-size: 22px; }
+    .lyrics-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80%;
+      text-align: center;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 1.3;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .lyric-line { opacity: 0; transform: translateY(10px); }
+    #girl-section.active .lyric-line { animation: lyricLoop 7.5s infinite; }
+    #girl-section.active .line-1 { animation-delay: 0.5s; }
+    #girl-section.active .line-2 { animation-delay: 2s; }
+    #girl-section.active .line-3 { animation-delay: 3s; }
+    #girl-section.active .line-4 { animation-delay: 4s; }
+    #girl-section.active .line-5 { animation-delay: 5s; }
+    .photo-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 30px 20px;
+      gap: 12px;
+    }
+    .photo-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    #girl-section.active .photo-card { animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+    #girl-section.active .slot-1 { grid-column: 1; grid-row: 1; animation-delay: 2s; }
+    #girl-section.active .slot-2 { grid-column: 2; grid-row: 1; animation-delay: 3s; }
+    #girl-section.active .slot-3 { grid-column: 1; grid-row: 2; animation-delay: 4s; }
+    #girl-section.active .slot-4 { grid-column: 1; grid-row: 3; animation-delay: 5s; }
+    #girl-section.active .slot-5 { grid-column: 2; grid-row: 3; animation-delay: 10s; }
+    #girl-section.active .slot-6 { grid-column: 3; grid-row: 3; animation-delay: 11s; }
+    #girl-section.active .slot-7 { grid-column: 3; grid-row: 2; animation-delay: 12s; }
+    #girl-section.active .slot-8 { grid-column: 3; grid-row: 1; animation-delay: 13s; }
+    @keyframes lyricLoop {
+      0% { opacity: 0; transform: translateY(10px); }
+      10%, 80% { opacity: 1; transform: translateY(0); }
+      90%, 100% { opacity: 0; transform: translateY(-10px); }
+    }
+    @keyframes popIn {
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div id="main-app-section">
+    <section id="index-section">
+      <div id="greetingText" class="greeting-text">
+        ဒီလက်ဆောင်လေးကို လက်ခံပေးလို့ ကျေးဇူးပါနော် ❤️
+      </div>
+      <div id="container"></div>
+      <div class="controls-container">
+        <div class="chips-container">
+          <button class="chip-btn" type="button" data-type="text" data-val="ပျော်ရွှင်ပါစေ ကောင်မလေးရေ 🥰❤️">🎉 Happy 💖</button>
+          <button class="chip-btn" type="button" data-type="heart" data-val="Heart Shape">❤️ Heart Shape</button>
+          <button id="specialOneBtn" class="chip-btn" type="button" data-type="text" data-val="Click Next For Special One">💖 Special One</button>
+          <button id="nextBtn" class="chip-btn" type="button">Next ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="girl-section">
+      <div class="girl-card-container">
+        <div class="heart-bg"></div>
+        <div class="deco bow-1">🎀</div>
+        <div class="deco bow-2">🎀</div>
+        <div class="deco bow-3">🎀</div>
+        <div class="deco bow-4">🎀</div>
+        <div class="deco bow-5">🎀</div>
+        <div class="deco bow-6">🎀</div>
+        <div class="deco bow-7">🎀</div>
+        <div class="deco star-top">✦</div>
+        <div class="deco star-bottom">✦</div>
+        <div class="deco strawberry">🍓</div>
+        <div class="lyrics-container">
+          <div class="lyric-line line-1">you will be</div>
+          <div class="lyric-line line-2">my girl</div>
+          <div class="lyric-line line-3">my girl</div>
+          <div class="lyric-line line-4">my girl</div>
+          <div class="lyric-line line-5">my girl</div>
+        </div>
+        <div class="photo-grid">
+          <div class="photo-card slot-1" style="background-image: url('${photoUrls[0]}');"></div>
+          <div class="photo-card slot-2" style="background-image: url('${photoUrls[1]}');"></div>
+          <div class="photo-card slot-3" style="background-image: url('${photoUrls[2]}');"></div>
+          <div class="photo-card slot-4" style="background-image: url('${photoUrls[3]}');"></div>
+          <div class="photo-card slot-5" style="background-image: url('${photoUrls[4]}');"></div>
+          <div class="photo-card slot-6" style="background-image: url('${photoUrls[5]}');"></div>
+          <div class="photo-card slot-7" style="background-image: url('${photoUrls[6]}');"></div>
+          <div class="photo-card slot-8" style="background-image: url('${photoUrls[7]}');"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="${audioSrc}" type="audio/aac">
+    <source src="${audioSrc}" type="audio/mpeg">
+  </audio>
+
+  <script>
+    (function () {
+      let scene, camera, renderer, particles, animationId;
+      const count = 12000;
+      let currentState = 'sphere';
+      let morphTimeout;
+      let isGirlPageActive = false;
+
+      const greetingText = document.getElementById('greetingText');
+      if (greetingText) {
+        setTimeout(function () {
+          greetingText.classList.add('fade-out');
+        }, 5000);
+      }
+
+      function initParticleScene() {
+        if (typeof THREE === 'undefined') return;
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setClearColor(0x000000);
+        const container = document.getElementById('container');
+        container.innerHTML = '';
+        container.appendChild(renderer.domElement);
+        camera.position.z = 25;
+        createParticles();
+        animate();
+      }
+
+      function createParticles() {
+        const geometry = new THREE.BufferGeometry();
+        const positions = new Float32Array(count * 3);
+        const colors = new Float32Array(count * 3);
+
+        for (let i = 0; i < count; i++) {
+          const phi = Math.acos(-1 + (2 * i) / count);
+          const theta = Math.sqrt(count * Math.PI) * phi;
+          const x = 8 * Math.cos(theta) * Math.sin(phi);
+          const y = 8 * Math.sin(theta) * Math.sin(phi);
+          const z = 8 * Math.cos(phi);
+
+          positions[i * 3] = x + (Math.random() - 0.5) * 0.5;
+          positions[i * 3 + 1] = y + (Math.random() - 0.5) * 0.5;
+          positions[i * 3 + 2] = z + (Math.random() - 0.5) * 0.5;
+
+          const color = new THREE.Color();
+          const depth = Math.sqrt(x * x + y * y + z * z) / 8;
+          color.setHSL(0.5 + depth * 0.2, 0.7, 0.4 + depth * 0.3);
+          colors[i * 3] = color.r;
+          colors[i * 3 + 1] = color.g;
+          colors[i * 3 + 2] = color.b;
+        }
+
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const material = new THREE.PointsMaterial({
+          size: 0.08,
+          vertexColors: true,
+          blending: THREE.AdditiveBlending,
+          transparent: true,
+          opacity: 0.8,
+          sizeAttenuation: true
+        });
+
+        particles = new THREE.Points(geometry, material);
+        scene.add(particles);
+      }
+
+      function createTextPoints(text) {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        let lines = text.split(String.fromCharCode(10));
+        if (lines.length === 1 && text.length > 12) {
+          const words = text.split(' ');
+          if (words.length > 1) {
+            const mid = Math.ceil(words.length / 2);
+            lines = [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
+          }
+        }
+        const canvasWidth = 1200;
+        const canvasHeight = 600;
+        canvas.width = canvasWidth;
+        canvas.height = canvasHeight;
+        let fontSize = 110;
+        if (lines.some(function (l) { return l.length > 15; })) fontSize = 75;
+        if (lines.some(function (l) { return l.length > 25; })) fontSize = 55;
+        ctx.font = 'bold ' + fontSize + 'px "Padauk", "Inter", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const lineHeight = fontSize * 1.3;
+        const startY = (canvasHeight / 2) - ((lines.length - 1) * lineHeight / 2);
+        lines.forEach(function (line, index) {
+          ctx.fillStyle = 'white';
+          ctx.fillText(line, canvasWidth / 2, startY + (index * lineHeight));
+        });
+        const imageData = ctx.getImageData(0, 0, canvasWidth, canvasHeight);
+        const pixels = imageData.data;
+        const points = [];
+        const step = Math.max(2, Math.floor(fontSize / 35));
+        for (let y = 0; y < canvasHeight; y += step) {
+          for (let x = 0; x < canvasWidth; x += step) {
+            const index = (y * canvasWidth + x) * 4;
+            if (pixels[index + 3] > 128) {
+              points.push({
+                x: (x - canvasWidth / 2) / 32,
+                y: -(y - canvasHeight / 2) / 32,
+                ratio: x / canvasWidth
+              });
+            }
+          }
+        }
+        return points;
+      }
+
+      function createHeartPoints() {
+        const points = [];
+        for (let i = 0; i < count; i++) {
+          const t = Math.random() * Math.PI * 2;
+          const x = 16 * Math.pow(Math.sin(t), 3);
+          const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+          const z = (Math.random() - 0.5) * 6;
+          const scale = 0.55 * Math.sqrt(Math.random());
+          points.push({ x: x * scale, y: y * scale, z: z, ratio: (x + 16) / 32 });
+        }
+        return points;
+      }
+
+      function updateParticleColors(targetRatios) {
+        if (!particles || typeof gsap === 'undefined') return;
+        const colors = particles.geometry.attributes.color.array;
+        for (let i = 0; i < count; i++) {
+          const ratio = targetRatios[i] !== undefined ? targetRatios[i] : Math.random();
+          const color1 = new THREE.Color(0x9d00ff);
+          const color2 = new THREE.Color(0xff0000);
+          const blendedColor = color1.clone().lerp(color2, ratio);
+          const animProps = {
+            duration: 1.5,
+            onUpdate: function () { particles.geometry.attributes.color.needsUpdate = true; }
+          };
+          animProps[i * 3] = blendedColor.r;
+          animProps[i * 3 + 1] = blendedColor.g;
+          animProps[i * 3 + 2] = blendedColor.b;
+          gsap.to(colors, animProps);
+        }
+      }
+
+      function resetSphereColors() {
+        if (!particles || typeof gsap === 'undefined') return;
+        const colors = particles.geometry.attributes.color.array;
+        for (let i = 0; i < count; i++) {
+          const depth = Math.random();
+          const color = new THREE.Color();
+          color.setHSL(0.5 + depth * 0.2, 0.7, 0.4 + depth * 0.3);
+          const animProps = {
+            duration: 2,
+            onUpdate: function () { particles.geometry.attributes.color.needsUpdate = true; }
+          };
+          animProps[i * 3] = color.r;
+          animProps[i * 3 + 1] = color.g;
+          animProps[i * 3 + 2] = color.b;
+          gsap.to(colors, animProps);
+        }
+      }
+
+      function morphToText(text) {
+        if (!particles || typeof gsap === 'undefined') return;
+        clearTimeout(morphTimeout);
+        currentState = 'text';
+        const textPoints = createTextPoints(text);
+        const ratios = [];
+        gsap.to(particles.rotation, { x: 0, y: 0, z: 0, duration: 0.5 });
+        for (let i = 0; i < count; i++) {
+          let targetX, targetY, targetZ;
+          if (i < textPoints.length) {
+            targetX = textPoints[i].x;
+            targetY = textPoints[i].y;
+            targetZ = 0;
+            ratios.push(textPoints[i].ratio);
+          } else {
+            const angle = Math.random() * Math.PI * 2;
+            const radius = Math.random() * 25 + 12;
+            targetX = Math.cos(angle) * radius;
+            targetY = Math.sin(angle) * radius;
+            targetZ = (Math.random() - 0.5) * 10;
+            ratios.push(Math.random());
+          }
+          const animProps = {
+            duration: 2,
+            ease: "power2.inOut",
+            onUpdate: function () { particles.geometry.attributes.position.needsUpdate = true; }
+          };
+          animProps[i * 3] = targetX;
+          animProps[i * 3 + 1] = targetY;
+          animProps[i * 3 + 2] = targetZ;
+          gsap.to(particles.geometry.attributes.position.array, animProps);
+        }
+        updateParticleColors(ratios);
+        morphTimeout = setTimeout(morphToCircle, 6000);
+      }
+
+      function morphToHeart() {
+        if (!particles || typeof gsap === 'undefined') return;
+        clearTimeout(morphTimeout);
+        currentState = 'heart';
+        const heartPoints = createHeartPoints();
+        const ratios = [];
+        gsap.to(particles.rotation, { x: 0, y: 0, z: 0, duration: 0.5 });
+        for (let i = 0; i < count; i++) {
+          ratios.push(heartPoints[i].ratio);
+          const animProps = {
+            duration: 2,
+            ease: "power2.inOut",
+            onUpdate: function () { particles.geometry.attributes.position.needsUpdate = true; }
+          };
+          animProps[i * 3] = heartPoints[i].x;
+          animProps[i * 3 + 1] = heartPoints[i].y;
+          animProps[i * 3 + 2] = heartPoints[i].z;
+          gsap.to(particles.geometry.attributes.position.array, animProps);
+        }
+        updateParticleColors(ratios);
+        morphTimeout = setTimeout(morphToCircle, 6000);
+      }
+
+      function morphToCircle() {
+        if (isGirlPageActive || !particles || typeof gsap === 'undefined') return;
+        currentState = 'sphere';
+        const positions = particles.geometry.attributes.position.array;
+        for (let i = 0; i < count; i++) {
+          const phi = Math.acos(-1 + (2 * i) / count);
+          const theta = Math.sqrt(count * Math.PI) * phi;
+          const targetX = 8 * Math.cos(theta) * Math.sin(phi);
+          const targetY = 8 * Math.sin(theta) * Math.sin(phi);
+          const targetZ = 8 * Math.cos(phi);
+          const animProps = {
+            duration: 2,
+            ease: "power2.inOut",
+            onUpdate: function () { particles.geometry.attributes.position.needsUpdate = true; }
+          };
+          animProps[i * 3] = targetX;
+          animProps[i * 3 + 1] = targetY;
+          animProps[i * 3 + 2] = targetZ;
+          gsap.to(positions, animProps);
+        }
+        resetSphereColors();
+      }
+
+      function animate() {
+        if (isGirlPageActive) return;
+        animationId = requestAnimationFrame(animate);
+        if (particles && (currentState === 'sphere' || currentState === 'heart')) {
+          particles.rotation.y += 0.003;
+        }
+        if (renderer && scene && camera) {
+          renderer.render(scene, camera);
+        }
+      }
+
+      const nextBtn = document.getElementById('nextBtn');
+      const indexSection = document.getElementById('index-section');
+      const girlSection = document.getElementById('girl-section');
+      const audio = document.getElementById('bgMusic');
+
+      document.querySelectorAll('.chip-btn[data-type]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const type = btn.getAttribute('data-type');
+          const val = btn.getAttribute('data-val');
+          if (btn.id === 'specialOneBtn') {
+            nextBtn.style.display = 'inline-flex';
+          }
+          if (type === 'heart') {
+            morphToHeart();
+          } else {
+            morphToText(val);
+          }
+        });
+      });
+
+      nextBtn.addEventListener('click', function () {
+        isGirlPageActive = true;
+        clearTimeout(morphTimeout);
+        if (animationId) cancelAnimationFrame(animationId);
+        indexSection.classList.add('hidden');
+        document.body.style.background = '#fce8ee';
+        document.body.style.overflow = 'auto';
+        setTimeout(function () {
+          indexSection.style.display = 'none';
+          girlSection.classList.add('active');
+        }, 400);
+        if (audio) {
+          audio.currentTime = 0;
+          audio.play().catch(function () {});
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (!isGirlPageActive && camera && renderer) {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+      });
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initParticleScene);
+      } else {
+        initParticleScene();
+      }
+    })();
+  ${closeScriptTag}
+</body>
+</html>`;
+      }
+
+      /* ================= INDEX PARTICLE & GIRL LOGIC ================= */
+      function initParticleScene() {
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setClearColor(0x000000);
+
+        const container = document.getElementById('container');
+        container.innerHTML = '';
+        container.appendChild(renderer.domElement);
+
+        camera.position.z = 25;
+        createParticles();
+        animate();
+      }
+
+      function createParticles() {
+        const geometry = new THREE.BufferGeometry();
+        const positions = new Float32Array(count * 3);
+        const colors = new Float32Array(count * 3);
+
+        for (let i = 0; i < count; i++) {
+          const phi = Math.acos(-1 + (2 * i) / count);
+          const theta = Math.sqrt(count * Math.PI) * phi;
+          const x = 8 * Math.cos(theta) * Math.sin(phi);
+          const y = 8 * Math.sin(theta) * Math.sin(phi);
+          const z = 8 * Math.cos(phi);
+
+          positions[i * 3] = x + (Math.random() - 0.5) * 0.5;
+          positions[i * 3 + 1] = y + (Math.random() - 0.5) * 0.5;
+          positions[i * 3 + 2] = z + (Math.random() - 0.5) * 0.5;
+
+          const color = new THREE.Color();
+          const depth = Math.sqrt(x * x + y * y + z * z) / 8;
+          color.setHSL(0.5 + depth * 0.2, 0.7, 0.4 + depth * 0.3);
+
+          colors[i * 3] = color.r;
+          colors[i * 3 + 1] = color.g;
+          colors[i * 3 + 2] = color.b;
+        }
+
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const material = new THREE.PointsMaterial({
+          size: 0.08,
+          vertexColors: true,
+          blending: THREE.AdditiveBlending,
+          transparent: true,
+          opacity: 0.8,
+          sizeAttenuation: true
+        });
+
+        if (particles) scene.remove(particles);
+        particles = new THREE.Points(geometry, material);
+        scene.add(particles);
+      }
+
+      function setupIndexListeners() {
+        const typeBtn = document.getElementById('typeBtn');
+        const input = document.getElementById('morphText');
+        const nextBtn = document.getElementById('nextBtn');
+        const indexSection = document.getElementById('index-section');
+        const girlSection = document.getElementById('girl-section');
+        const audio = document.getElementById('bgMusic');
+
+        typeBtn.addEventListener('click', () => {
+          const text = input.value.trim();
+          if (text) morphToText(text);
+        });
+
+        input.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            const text = input.value.trim();
+            if (text) morphToText(text);
+          }
+        });
+
+        document.querySelectorAll('.chip-btn[data-type]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const type = btn.getAttribute('data-type');
+            const val = btn.getAttribute('data-val');
+
+            if (btn.id === 'specialOneBtn') {
+              nextBtn.style.display = 'inline-flex';
+            }
+
+            if (type === 'heart') {
+              morphToHeart();
+            } else {
+              input.value = val.replace('\n', ' ');
+              morphToText(val);
+            }
+          });
+        });
+
+        nextBtn.addEventListener('click', () => {
+          isGirlPageActive = true;
+          clearTimeout(morphTimeout);
+          if (animationId) cancelAnimationFrame(animationId);
+
+          applyPhotosInPattern1234();
+
+          indexSection.classList.add('hidden');
+          document.body.style.background = '#fce8ee';
+          document.body.style.overflow = 'auto';
+
+          setTimeout(() => {
+            indexSection.style.display = 'none';
+            girlSection.classList.add('active');
+          }, 400);
+
+          if (audio) {
+            audio.currentTime = 0;
+            audio.play().catch(() => {});
+          }
+        });
+      }
+
+      function createTextPoints(text) {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+
+        let lines = text.split('\n');
+        if (lines.length === 1 && text.length > 12) {
+          const words = text.split(' ');
+          if (words.length > 1) {
+            const mid = Math.ceil(words.length / 2);
+            lines = [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
+          }
+        }
+
+        const canvasWidth = 1200;
+        const canvasHeight = 600;
+        canvas.width = canvasWidth;
+        canvas.height = canvasHeight;
+
+        let fontSize = 110;
+        if (lines.some(l => l.length > 15)) fontSize = 75;
+        if (lines.some(l => l.length > 25)) fontSize = 55;
+
+        ctx.font = `bold ${fontSize}px "Padauk", "Inter", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const lineHeight = fontSize * 1.3;
+        const startY = (canvasHeight / 2) - ((lines.length - 1) * lineHeight / 2);
+
+        lines.forEach((line, index) => {
+          ctx.fillStyle = 'white';
+          ctx.fillText(line, canvasWidth / 2, startY + (index * lineHeight));
+        });
+
+        const imageData = ctx.getImageData(0, 0, canvasWidth, canvasHeight);
+        const pixels = imageData.data;
+        const points = [];
+        const step = Math.max(2, Math.floor(fontSize / 35));
+
+        for (let y = 0; y < canvasHeight; y += step) {
+          for (let x = 0; x < canvasWidth; x += step) {
+            const index = (y * canvasWidth + x) * 4;
+            if (pixels[index + 3] > 128) {
+              points.push({
+                x: (x - canvasWidth / 2) / 32,
+                y: -(y - canvasHeight / 2) / 32,
+                ratio: x / canvasWidth
+              });
+            }
+          }
+        }
+        return points;
+      }
+
+      function createHeartPoints() {
+        const points = [];
+        for (let i = 0; i < count; i++) {
+          const t = Math.random() * Math.PI * 2;
+          const x = 16 * Math.pow(Math.sin(t), 3);
+          const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+          const z = (Math.random() - 0.5) * 6;
+          const scale = 0.55 * Math.sqrt(Math.random());
+          points.push({ x: x * scale, y: y * scale, z: z, ratio: (x + 16) / 32 });
+        }
+        return points;
+      }
+
+      function updateParticleColors(targetRatios) {
+        const colors = particles.geometry.attributes.color.array;
+        for (let i = 0; i < count; i++) {
+          const ratio = targetRatios[i] !== undefined ? targetRatios[i] : Math.random();
+          const color1 = new THREE.Color(0x9d00ff);
+          const color2 = new THREE.Color(0xff0000);
+          const blendedColor = color1.clone().lerp(color2, ratio);
+
+          gsap.to(colors, {
+            [i * 3]: blendedColor.r,
+            [i * 3 + 1]: blendedColor.g,
+            [i * 3 + 2]: blendedColor.b,
+            duration: 1.5,
+            onUpdate: () => { particles.geometry.attributes.color.needsUpdate = true; }
+          });
+        }
+      }
+
+      function resetSphereColors() {
+        const colors = particles.geometry.attributes.color.array;
+        for (let i = 0; i < count; i++) {
+          const depth = Math.random();
+          const color = new THREE.Color();
+          color.setHSL(0.5 + depth * 0.2, 0.7, 0.4 + depth * 0.3);
+
+          gsap.to(colors, {
+            [i * 3]: color.r,
+            [i * 3 + 1]: color.g,
+            [i * 3 + 2]: color.b,
+            duration: 2,
+            onUpdate: () => { particles.geometry.attributes.color.needsUpdate = true; }
+          });
+        }
+      }
+
+      function morphToText(text) {
+        clearTimeout(morphTimeout);
+        currentState = 'text';
+        const textPoints = createTextPoints(text);
+        const ratios = [];
+
+        gsap.to(particles.rotation, { x: 0, y: 0, z: 0, duration: 0.5 });
+
+        for (let i = 0; i < count; i++) {
+          let targetX, targetY, targetZ;
+          if (i < textPoints.length) {
+            targetX = textPoints[i].x;
+            targetY = textPoints[i].y;
+            targetZ = 0;
+            ratios.push(textPoints[i].ratio);
+          } else {
+            const angle = Math.random() * Math.PI * 2;
+            const radius = Math.random() * 25 + 12;
+            targetX = Math.cos(angle) * radius;
+            targetY = Math.sin(angle) * radius;
+            targetZ = (Math.random() - 0.5) * 10;
+            ratios.push(Math.random());
+          }
+
+          gsap.to(particles.geometry.attributes.position.array, {
+            [i * 3]: targetX,
+            [i * 3 + 1]: targetY,
+            [i * 3 + 2]: targetZ,
+            duration: 2,
+            ease: "power2.inOut",
+            onUpdate: () => { particles.geometry.attributes.position.needsUpdate = true; }
+          });
+        }
+
+        updateParticleColors(ratios);
+        morphTimeout = setTimeout(morphToCircle, 6000);
+      }
+
+      function morphToHeart() {
+        clearTimeout(morphTimeout);
+        currentState = 'heart';
+        const heartPoints = createHeartPoints();
+        const ratios = [];
+
+        gsap.to(particles.rotation, { x: 0, y: 0, z: 0, duration: 0.5 });
+
+        for (let i = 0; i < count; i++) {
+          ratios.push(heartPoints[i].ratio);
+          gsap.to(particles.geometry.attributes.position.array, {
+            [i * 3]: heartPoints[i].x,
+            [i * 3 + 1]: heartPoints[i].y,
+            [i * 3 + 2]: heartPoints[i].z,
+            duration: 2,
+            ease: "power2.inOut",
+            onUpdate: () => { particles.geometry.attributes.position.needsUpdate = true; }
+          });
+        }
+
+        updateParticleColors(ratios);
+        morphTimeout = setTimeout(morphToCircle, 6000);
+      }
+
+      function morphToCircle() {
+        if (isGirlPageActive) return;
+        currentState = 'sphere';
+        const positions = particles.geometry.attributes.position.array;
+
+        for (let i = 0; i < count; i++) {
+          const phi = Math.acos(-1 + (2 * i) / count);
+          const theta = Math.sqrt(count * Math.PI) * phi;
+
+          const targetX = 8 * Math.cos(theta) * Math.sin(phi);
+          const targetY = 8 * Math.sin(theta) * Math.sin(phi);
+          const targetZ = 8 * Math.cos(phi);
+
+          gsap.to(positions, {
+            [i * 3]: targetX,
+            [i * 3 + 1]: targetY,
+            [i * 3 + 2]: targetZ,
+            duration: 2,
+            ease: "power2.inOut",
+            onUpdate: () => { particles.geometry.attributes.position.needsUpdate = true; }
+          });
+        }
+
+        resetSphereColors();
+      }
+
+      function animate() {
+        if (isGirlPageActive) return;
+        animationId = requestAnimationFrame(animate);
+        if (currentState === 'sphere' || currentState === 'heart') {
+          particles.rotation.y += 0.003;
+        }
+        renderer.render(scene, camera);
+      }
+
+      function launchMainIndexApp(receiverOnly = false) {
+        applyPhotosInPattern1234();
+
+        editorSection.classList.add('is-hidden');
+        mainAppSection.classList.add('active');
+        document.body.style.background = '#000';
+        document.body.style.overflow = 'hidden';
+
+        const indexSection = document.getElementById('index-section');
+        const girlSection = document.getElementById('girl-section');
+        const greetingText = document.getElementById('greetingText');
+
+        isGirlPageActive = false;
+        currentState = 'sphere';
+        indexSection.style.display = 'block';
+        indexSection.classList.remove('hidden');
+        girlSection.classList.remove('active');
+
+        if (greetingText) {
+          greetingText.classList.remove('fade-out');
+          clearTimeout(greetingTimeout);
+          greetingTimeout = setTimeout(() => {
+            greetingText.classList.add('fade-out');
+          }, 5000);
+        }
+
+        if (!isMainAppInitialized) {
+          setupIndexListeners();
+          isMainAppInitialized = true;
+        }
+
+        const editorBackBtn = document.getElementById('editorBackBtn');
+        const appBackBtn = document.getElementById('appBackBtn');
+        const exportActionButtons = document.getElementById('exportActionButtons');
+        const customTextWrapper = document.getElementById('customTextWrapper');
+
+        if (receiverOnly) {
+          if (editorBackBtn) editorBackBtn.style.display = 'none';
+          if (appBackBtn) appBackBtn.style.display = 'none';
+          if (exportActionButtons) exportActionButtons.style.display = 'none';
+          if (customTextWrapper) customTextWrapper.style.display = 'none';
+        } else {
+          if (editorBackBtn) editorBackBtn.style.display = 'none';
+          if (appBackBtn) appBackBtn.style.display = 'inline-flex';
+        }
+
+        if (animationId) cancelAnimationFrame(animationId);
+        initParticleScene();
+      }
+
+      function returnToEditorSection() {
+        isGirlPageActive = false;
+        clearTimeout(morphTimeout);
+        clearTimeout(greetingTimeout);
+        if (animationId) cancelAnimationFrame(animationId);
+
+        const audio = document.getElementById('bgMusic');
+        if (audio) {
+          audio.pause();
+          audio.currentTime = 0;
+        }
+
+        const indexSection = document.getElementById('index-section');
+        const girlSection = document.getElementById('girl-section');
+        if (indexSection) {
+          indexSection.style.display = 'none';
+          indexSection.classList.add('hidden');
+        }
+        if (girlSection) {
+          girlSection.classList.remove('active');
+        }
+
+        mainAppSection.classList.remove('active');
+        editorSection.classList.remove('is-hidden');
+        document.body.style.background = 'linear-gradient(180deg, #ffa2a4 0%, #ffb7b5 50%, #ffd3ce 100%)';
+        document.body.style.overflow = 'auto';
+
+        const editorBackBtn = document.getElementById('editorBackBtn');
+        const appBackBtn = document.getElementById('appBackBtn');
+        if (editorBackBtn) editorBackBtn.style.display = 'inline-flex';
+        if (appBackBtn) appBackBtn.style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      const appBackBtnEl = document.getElementById('appBackBtn');
+      if (appBackBtnEl) {
+        appBackBtnEl.addEventListener('click', returnToEditorSection);
+      }
+
+      startBtn.addEventListener('click', async () => {
+        hideToast();
+
+        // If any photo was compressed but not yet uploaded to Cloudinary, upload it before starting
+        const pendingUploads = photos.map(async (item, idx) => {
+          if (item && item.dataUrl && !item.url) {
+            try {
+              const uploadedUrl = await uploadCompressedImageToCloudinary(item.dataUrl, idx);
+              photos[idx] = { ...item, url: uploadedUrl, uploading: false };
+            } catch (e) {
+              console.warn(`Retry upload failed for photo ${idx + 1}:`, e);
+            }
+          }
+        });
+
+        await Promise.all(pendingUploads);
+        launchMainIndexApp(false);
+      });
+
+      // Generate file & link, save to sessionStorage as 'file' & 'link', then go to success.html (NO direct download)
+      downloadBlobBtn.addEventListener('click', async () => {
+        const originalText = downloadBlobBtn.innerHTML;
+        downloadBlobBtn.innerHTML = '⏳ Saving...';
+        downloadBlobBtn.disabled = true;
+
+        try {
+          const htmlContent = generateStandaloneHtmlString();
+          let shareLinkValue = '';
+
+          try {
+            shareLinkValue = await buildDynamicWebsiteUrl();
+          } catch (linkErr) {
+            shareLinkValue = window.location.href;
+          }
+
+          sessionStorage.setItem('file', htmlContent);
+          sessionStorage.setItem('link', shareLinkValue);
+
+          window.location.href = 'payment.html';
+        } catch (err) {
+          console.error('Session storage save error:', err);
+          alert('Session storage ထဲ သိမ်းဆည်းရာတွင် အဆင်မပြေပါ။');
+          downloadBlobBtn.innerHTML = originalText;
+          downloadBlobBtn.disabled = false;
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (!isGirlPageActive && camera && renderer) {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+      });
+
+      applyDynamicAudioSource();
+      isSharedMode = checkIncomingDynamicUrl();
+
+      if (isSharedMode) {
+        launchMainIndexApp(true);
+      } else {
+        renderPhotoSlots();
+        updatePhotoCounter();
+      }
+    })();
+  </script>
+</body>
+</html>

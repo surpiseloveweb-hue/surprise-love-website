@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Surprise Combined</title><style>
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+
+.start { position: absolute; font-size: 30px; cursor: pointer; animation: blink 1s infinite; z-index: 10; }
+@keyframes blink { 50% { opacity: 0.3; } }
+
+.container-1 { position: relative; width: 420px; height: 300px; display: none; }
+.character-1 { position: absolute; left: 10px; bottom: 10px; width: 120px; }
+.hand { transform-origin: center; animation: point 0.8s infinite alternate; }
+@keyframes point { from { transform: rotate(0deg); } to { transform: rotate(10deg); } }
+
+.heart-block { position: absolute; width: 15px; height: 15px; background: red; transform: rotate(45deg); opacity: 0; animation: pop 0.3s forwards; box-shadow: 0 0 10px red; }
+.heart-block::before, .heart-block::after { content: ''; position: absolute; width: 15px; height: 15px; background: red; border-radius: 50%; }
+.heart-block::before { top: -7px; }
+.heart-block::after { left: -7px; }
+@keyframes pop { to { opacity: 1; transform: scale(1) rotate(45deg); } }
+
+.float { position: absolute; color: pink; animation: floatUp 3s linear infinite; }
+@keyframes floatUp { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-200px); opacity: 0; } }
+
+#second-part { display: none; flex-direction: column; align-items: center; width: 100%; }
+body.light-bg { background-color: #ffebee; color: black; transition: 1.5s; }
+
+#animation-container { display: flex; flex-direction: column; align-items: center; }
+#character-2 { font-size: 60px; margin-bottom: 20px; animation: bounce 1.5s infinite; }
+
+#heart-grid { display: grid; grid-template-columns: repeat(10, 25px); gap: 5px; justify-content: center; }
+.heart-mini { color: #e91e63; font-size: 20px; opacity: 0; transform: scale(0); animation: popIn 0.5s forwards; }
+
+#message-box { display: none; background: white; padding: 40px; border-radius: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); width: 320px; text-align: center; border: 2px solid #ff80ab; position: relative; }
+
+.content-wrapper { display: flex; align-items: center; justify-content: space-between; min-height: 100px; }
+
+#message-text { font-size: 1.1rem; color: #444; line-height: 1.6; margin: 0 15px; flex: 1; }
+
+#finalNextBtn { text-decoration: none; margin-top: 30px; padding: 12px 35px; background: #ff80ab; color: white; border: none; border-radius: 30px; font-size: 18px; font-weight: bold; cursor: pointer; display: none; box-shadow: 0 5px 15px rgba(255, 128, 171, 0.4); transition: 0.3s; }
+#finalNextBtn:hover { background: #f06292; transform: scale(1.05); text-decoration: none; }
+
+.nav-btn { background: #ff80ab; color: white; border: none; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+.hidden-btn { visibility: hidden; }
+
+@keyframes popIn { to { opacity: 1; transform: scale(1); } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+@keyframes fadeOut { to { opacity: 0; transform: scale(0.9); } }
+#musicToggle {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 99999;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+</style></head>
+<body>
+    <audio id="bgMusic" autoplay loop>
+    <source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1798034942/Letter.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" onclick="toggleMusic()">
+    🔊
+</button>
+<!-- 🔙 Back -->
+<a href="index.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+<div class="start" id="startBtn" onclick="startFirstPart()">💖 Click Me 💖</div><div class="container-1" id="container1">
+    <svg class="character-1" viewBox="0 0 120 120">
+      <circle cx="60" cy="40" r="25" fill="white"/>
+      <circle cx="50" cy="35" r="3" fill="black"/>
+      <circle cx="70" cy="35" r="3" fill="black"/>
+      <path d="M50 45 Q60 55 70 45" stroke="black" fill="none" stroke-width="2"/>
+      <line x1="60" y1="65" x2="60" y2="100" stroke="white" stroke-width="4"/>
+      <line x1="60" y1="75" x2="40" y2="85" stroke="white" stroke-width="4"/>
+      <line class="hand" x1="60" y1="75" x2="95" y2="65" stroke="white" stroke-width="4"/>
+    </svg>
+</div><div id="second-part">
+    <div id="animation-container">
+        <div id="character-2">😊<br><span style="font-size: 15px;">အရမ်းချစ်တယ် ❤️😘</span></div>
+        <div id="heart-grid"></div>
+    </div><div id="message-box">
+    <div style="font-size: 30px; margin-bottom: 15px;">✉️</div>
+    <div class="content-wrapper">
+        <button id="prevBtn" class="nav-btn hidden-btn">❮</button>
+        <div id="message-text"></div>
+        <button id="nextBtn" class="nav-btn">❯</button>
+    </div>
+    <div style="margin-top: 15px; font-size: 12px; color: #aaa;" id="page-num"></div>
+</div>
+
+<a id="finalNextBtn" href="Letter 11.html">Customize</a>
+
+</div><audio id="music" src="https://www.bensound.com/bensound-music/bensound-love.mp3"></audio>
+
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Relationship";
+  const MINI_TITLE = "Surprise Gift";
+  const TEMPLATE_NO = 1; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+<script>
+function goBack() {
+  window.location.href = "index.html"; // change page here
+}
+
+const container1 = document.getElementById("container1");
+const music = document.getElementById("music");
+const secondPart = document.getElementById("second-part");
+
+let i = 0;
+
+function startFirstPart() {
+    document.getElementById("startBtn").style.display = "none";
+    container1.style.display = "block";
+    music.play();
+    setInterval(() => {
+        if(container1.style.display !== "none") {
+            let f = document.createElement("div");
+            f.className = "float"; f.innerHTML = "💗";
+            f.style.left = Math.random() * 400 + "px";
+            f.style.top = "250px";
+            container1.appendChild(f);
+            setTimeout(() => f.remove(), 3000);
+        }
+    }, 500);
+    buildHeart();
+}
+
+function buildHeart() {
+    for (let t = 0; t < Math.PI * 2; t += 0.2) {
+        let x = 260 + 80 * Math.pow(Math.sin(t), 3);
+        let y = 150 - (60 * Math.cos(t) - 25 * Math.cos(2 * t) - 10 * Math.cos(3 * t) - 5 * Math.cos(4 * t));
+        setTimeout(() => {
+            const div = document.createElement("div");
+            div.className = "heart-block";
+            div.style.left = x + "px";
+            div.style.top = y + "px";
+            container1.appendChild(div);
+        }, i * 80);
+        i++;
+    }
+    setTimeout(() => {
+        container1.style.transition = "1.5s";
+        container1.style.opacity = "0";
+        setTimeout(goToSecondPart, 1500);
+    }, i * 80 + 1000);
+}
+
+function goToSecondPart() {
+    container1.style.display = "none";
+    document.body.classList.add("light-bg");
+    secondPart.style.display = "flex";
+    initHeartsPart2();
+}
+
+const messages = [
+    "ဟိုင်း... ပထမဆုံးအနေနဲ့ ဒီ surprise လေးကို လက်ခံပေးလို့ ကျေးဇူးပါပဲ။ ✨",
+    "မင်းက ငါ့အတွက်တော့ အမြဲတမ်း အထူးခြားဆုံးလူသားလေး ဖြစ်နေမှာပါ။ ❤️",
+    "စိတ်ညစ်စရာရှိရင်လည်း အားမငယ်နဲ့နော်၊ အနားမှာ အမြဲရှိပေးမယ်။ 😊",
+    "ဒီနေ့တစ်နေ့လုံးလည်း ကံကောင်းခြင်းတွေ ပြည့်နှက်ပါစေလို့ ဆုတောင်းပေးပါတယ်။ 🌸",
+    "နောက်ဆုံးတစ်ခုကတော့... တကယ်ကို ချစ်တယ်နော်! အမြဲတမ်းပဲ။ 💖"
+];
+let currentIndex = 0;
+
+function initHeartsPart2() {
+    const heartGrid = document.getElementById('heart-grid');
+    for (let j = 0; j < 60; j++) {
+        const h = document.createElement('div');
+        h.className = 'heart-mini';
+        h.innerText = '❤';
+        h.style.animationDelay = `${j * 0.08}s`;
+        heartGrid.appendChild(h);
+    }
+    setTimeout(() => {
+        document.getElementById('animation-container').style.animation = "fadeOut 1s forwards";
+        setTimeout(() => {
+            document.getElementById('animation-container').style.display = 'none';
+            document.getElementById('message-box').style.display = 'block';
+            updateDisplay();
+            document.getElementById('finalNextBtn').style.display = "block";
+        }, 1000);
+    }, 6000);
+}
+
+function updateDisplay() {
+    document.getElementById('message-text').innerText = messages[currentIndex];
+    document.getElementById('page-num').innerText = `${currentIndex + 1} / ${messages.length}`;
+    document.getElementById('prevBtn').classList.toggle('hidden-btn', currentIndex === 0);
+    document.getElementById('nextBtn').classList.toggle('hidden-btn', currentIndex === messages.length - 1);
+}
+
+document.getElementById('nextBtn').onclick = () => { if (currentIndex < messages.length - 1) { currentIndex++; updateDisplay(); } };
+document.getElementById('prevBtn').onclick = () => { if (currentIndex > 0) { currentIndex--; updateDisplay(); } };
+const bgMusic = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+function toggleMusic() {
+
+    if (bgMusic.paused) {
+        bgMusic.play();
+        musicToggle.innerHTML = "🔊";
+    } else {
+        bgMusic.pause();
+        musicToggle.innerHTML = "🔇";
+    }
+
+}
+</script>
+</body>
+</html>

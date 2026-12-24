@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170d20">
+<title>တစ်ကနေ ပြန်စကြမယ်လား… ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap');
+:root{--pink:#ff8eae;--rose:#ffb7c9;--cream:#fff2f5;--muted:#d7b9c6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:'Noto Sans Myanmar','DM Sans',sans-serif;background:radial-gradient(ellipse at 50% 0%,#51243d 0%,#241326 48%,#100d19 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.glow{position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(90px);opacity:.18;pointer-events:none;z-index:0}
+.g1{background:#ff5d91;top:8%;left:-180px}.g2{background:#a75cff;right:-190px;bottom:5%}
+main{position:relative;z-index:1;width:min(900px,92%);margin:auto;padding:34px 0 70px}
+.top{display:flex;justify-content:center;align-items:center;gap:10px;color:#f8b8cb;font-size:13px;letter-spacing:2px;margin:8px 0 48px}
+.top span{width:28px;height:1px;background:#b86b89}
+.hero{text-align:center;padding:12px 10px 42px}
+.heart{font-size:54px;display:inline-block;filter:drop-shadow(0 0 20px #ff78a5);animation:beat 1.5s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.16)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+.eyebrow{color:#ffb5c9;font-size:13px;letter-spacing:2px;margin:16px 0}
+h1{font-size:clamp(32px,7vw,62px);line-height:1.5;margin:8px auto 18px;font-weight:700;background:linear-gradient(110deg,#fff4f7,#ff9db9,#ffd6e1);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 10px 50px #ff75a322}
+.subtitle{color:#e4c6d1;font-size:clamp(14px,2.8vw,17px);line-height:2.1;max-width:620px;margin:0 auto}
+.card{position:relative;max-width:720px;margin:0 auto;padding:clamp(24px,5vw,48px);border:1px solid #ffb5ca3d;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:0 25px 90px #0005,inset 0 1px #ffffff18;backdrop-filter:blur(14px)}
+.card:before{content:"“";position:absolute;top:5px;left:22px;font-family:Georgia,serif;font-size:100px;color:#ff9db522;line-height:1}
+.message{font-size:clamp(15px,2.7vw,18px);line-height:2.25;color:#f8e5eb;position:relative}
+.message p{margin:0 0 19px}.message p:last-child{margin-bottom:0}
+.message strong{color:#ffb4c9;font-weight:600}
+.signature{text-align:right;color:#ffb7cb;margin-top:28px;font-size:15px}
+.divider{display:flex;align-items:center;gap:16px;max-width:500px;margin:42px auto;color:#ff9fba}
+.divider:before,.divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#d77c9c,transparent)}
+.promise{text-align:center;max-width:650px;margin:0 auto 40px}
+.promise h2{font-size:clamp(23px,5vw,34px);line-height:1.6;color:#ffd5e0;margin:0 0 18px}
+.promise p{color:#e3c4d0;line-height:2.1;font-size:15px}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 42px}
+.point{border:1px solid #ffb5ca30;background:#ffffff08;border-radius:18px;padding:20px 12px;text-align:center}
+.point .ico{font-size:25px;margin-bottom:10px}.point b{display:block;color:#ffc1d2;font-size:14px;margin-bottom:6px}.point small{color:#d7bdc8;line-height:1.8;font-size:12px}
+.cta{text-align:center;padding:10px 0 30px}
+.cta h2{font-size:clamp(24px,5vw,36px);line-height:1.6;color:#ffe2e9;margin:0 0 12px}
+.cta p{color:#d9bac7;font-size:14px;line-height:2;margin:0 auto 24px;max-width:550px}
+button{font-family:inherit;border:0;cursor:pointer;color:#42182b;font-weight:700;font-size:15px;padding:16px 30px;border-radius:999px;background:linear-gradient(110deg,#ffd4df,#ff8eae);box-shadow:0 10px 35px #ff6b9b44;transition:.25s}
+button:hover{transform:translateY(-3px);box-shadow:0 15px 40px #ff6b9b66}
+#answer{display:none;margin:25px auto 0;max-width:590px;padding:24px;border:1px solid #ffb5ca55;background:#ff9fba12;border-radius:20px;color:#ffe8ee;line-height:2.1;animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+footer{text-align:center;color:#a98b99;font-size:12px;margin-top:45px;line-height:2}
+.float{position:fixed;bottom:-30px;z-index:0;pointer-events:none;animation:floatUp linear forwards;opacity:0;color:#ff9db9;text-shadow:0 0 12px #ff78a5}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.7}85%{opacity:.45}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@media(max-width:600px){main{padding-top:20px}.top{margin-bottom:34px}.points{grid-template-columns:1fr;gap:9px}.point{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 18px}.point .ico{margin:0}.point small{display:block}.card{border-radius:22px}.heart{font-size:48px}}
+
+.memory-section{max-width:780px;margin:52px auto 10px;text-align:center}
+.memory-kicker{color:#ffb5c9;font-size:12px;letter-spacing:2px;margin-bottom:10px}
+.memory-section h2{font-size:clamp(24px,5vw,36px);line-height:1.6;color:#ffe0e9;margin:0 0 12px}
+.memory-intro{color:#dfc3ce;font-size:14px;line-height:2;max-width:590px;margin:0 auto 28px}
+.memory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.memory-card{background:linear-gradient(145deg,#fff 0%,#fff8fa 100%);padding:11px 11px 18px;border-radius:7px;box-shadow:0 18px 40px #0005;transform:rotate(-2deg);transition:transform .3s;overflow:hidden}
+.memory-card:nth-child(2){transform:rotate(2deg);margin-top:24px}.memory-card:nth-child(3){transform:rotate(-1deg)}
+.memory-card:hover{transform:translateY(-7px) rotate(0deg)}
+.memory-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#f4dce4}
+.memory-caption{color:#694354;font-size:13px;line-height:1.8;padding:13px 4px 0}
+.memory-caption b{display:block;color:#9e4d70;font-size:14px;margin-bottom:5px}
+.memory-note{color:#d9b9c7;font-size:13px;line-height:2;margin:25px auto 0;max-width:600px}
+@media(max-width:600px){.memory-grid{grid-template-columns:1fr;max-width:300px;margin:auto;gap:16px}.memory-card,.memory-card:nth-child(2),.memory-card:nth-child(3){transform:rotate(0);margin:0}.memory-card img{aspect-ratio:5/4}.memory-section{margin-top:40px}}
+/* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+.download-row{text-align:center;margin:50px auto 10px}
+</style>
+</head>
+<body>
+  <!-- 🔙 Back -->
+<a href="index.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+<div class="glow g1"></div><div class="glow g2"></div>
+<main>
+  <div class="top"><span></span> A LETTER FROM MY HEART <span></span></div>
+  <section class="hero">
+    <div class="heart">♡</div>
+    <div class="eyebrow">သတိရနေတဲ့သူလေးဆီသို့</div>
+    <h1>တစ်ကနေ ပြန်စကြမယ်လား…</h1>
+    <p class="subtitle">ဒီစာလေးက မင်းဆီကို ပြောချင်နေခဲ့တဲ့ စကားတွေပါ။<br>အပြစ်တင်ဖို့ မဟုတ်ဘူး၊ ရင်ထဲက အမှန်တရားလေးတွေ ပြောပြချင်လို့ပါ။</p>
+  </section>
+
+  <section class="card">
+    <div class="message">
+      <p>ချစ်ရတဲ့ မင်းရေ…</p>
+      <p>အရင်ဆုံး <strong>တောင်းပန်ပါတယ်</strong>။ ကိုယ့်ကြောင့် မင်းစိတ်ညစ်ခဲ့ရတာတွေ၊ ဝမ်းနည်းခဲ့ရတာတွေ၊ မျက်ရည်ကျခဲ့ရတာတွေ ရှိခဲ့ရင် ကိုယ်တကယ် စိတ်မကောင်းပါဘူး။ ကိုယ်လုပ်ခဲ့မိတဲ့ အမှားတွေကို အကြောင်းပြချက်တွေနဲ့ ဖုံးကွယ်မနေချင်တော့ဘူး။</p>
+      <p>မင်းကို မချစ်တော့လို့ မဟုတ်ဘူးနော်။ အခုထိ မင်းကို သတိရနေတုန်းပဲ။ မင်းနဲ့အတူ ရယ်ခဲ့တဲ့အချိန်တွေ၊ စကားတွေ အများကြီးပြောခဲ့ကြတဲ့ ညတွေ၊ သာမန်နေ့လေးတွေတောင် ပျော်စရာဖြစ်ခဲ့တာတွေကို မကြာခဏ ပြန်သတိရမိတယ်။</p>
+      <p>မင်းမရှိတော့တဲ့နောက်မှ မင်းရဲ့တန်ဖိုးကို ပိုနားလည်လာတယ်။ မင်းကို ချစ်တယ်ဆိုတဲ့ စကားတစ်ခွန်းထက် မင်းကို နားလည်ပေးတာ၊ ဂရုစိုက်ပေးတာ၊ မင်းခံစားချက်တွေကို လေးစားပေးတာက ပိုအရေးကြီးတယ်ဆိုတာလည်း သိလာတယ်။</p>
+      <p>အရင်ကလို အမှားတွေကို ထပ်မလုပ်ဘဲ စကားနဲ့မဟုတ်ဘဲ လုပ်ရပ်တွေနဲ့ ပြောင်းလဲပြချင်တယ်။ မင်းရဲ့စိတ်ကို အလျင်မလိုဘဲ နားထောင်ပေးမယ်။ မင်းလိုအပ်တဲ့ အချိန်နဲ့ နေရာကိုလည်း လေးစားပေးမယ်။</p>
+      <p>ကိုယ် မင်းကို ပြန်လာဖို့ အတင်းမတောင်းဆိုပါဘူး။ ဒါပေမဲ့ မင်းရင်ထဲမှာ အခွင့်အရေးလေး တစ်ခုခု ကျန်သေးတယ်ဆိုရင်… <strong>တစ်ကနေ ပြန်စကြည့်ချင်တယ်</strong>။ ဒီတစ်ခါ ပိုနားလည်မှုရှိရှိ၊ ပိုရိုးသားစွာနဲ့ တစ်ယောက်ကိုတစ်ယောက် ပိုဂရုစိုက်ရင်းပေါ့။</p>
+      <p>မင်းကို အရင်ကလည်း ချစ်ခဲ့တယ်။ အခုလည်း ချစ်နေတုန်းပဲ။ မင်းကို သတိရနေတယ်။ အဆင်ပြေမယ်ဆိုရင် ကိုယ်တို့ရဲ့ ဇာတ်လမ်းလေးကို စာမျက်နှာအသစ်ကနေ ပြန်ရေးခွင့်ရချင်တယ်။</p>
+    </div>
+    <div class="signature">အမြဲသတိရနေတဲ့သူဆီက ♡</div>
+  </section>
+
+
+  <section class="memory-section" aria-label="အမှတ်တရပုံရိပ်များ">
+    <div class="memory-kicker">LITTLE MEMORIES I STILL KEEP</div>
+    <h2>မင်းပုံလေးတွေကို အခုထိ သိမ်းထားတုန်းပဲ…</h2>
+    <p class="memory-intro">တစ်ခါတလေ ပုံလေးတွေကို ပြန်ကြည့်မိတယ်။ အဲဒီအချိန်လေးတွေကို ပြန်မရနိုင်တော့ပေမဲ့ ရင်ထဲမှာတော့ အမှတ်တရအဖြစ် သိမ်းထားတုန်းပါပဲ။</p>
+    <div class="memory-grid">
+      <figure class="memory-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/590ba181b8a79b19e294fe50/1504407119988-S76USLFOVXMNM2V98RUW/IMG_0739.JPG" alt="ပန်းပွင့်လေးတွေနဲ့ အမှတ်တရ Polaroid ဓာတ်ပုံများ" loading="lazy">
+        <figcaption class="memory-caption"><b>အမှတ်တရလေးတွေ</b>ပုံလေးတွေထဲမှာ အချိန်တွေကို ပြန်သိမ်းထားတယ်။</figcaption>
+      </figure>
+      <figure class="memory-card">
+        <img src="https://radiotrek.rv.ua/uploads/media/29/c5/29c59fcf3d0cc82c533a66176b267c68_w960.jpg" alt="နေဝင်ချိန်မှာ အတူရှိနေတဲ့ ချစ်သူနှစ်ဦးရဲ့ အရိပ်ပုံ" loading="lazy">
+        <figcaption class="memory-caption"><b>အတူရှိခဲ့တဲ့နေ့တွေ</b>ပြန်တွေးမိတိုင်း လွမ်းမိနေတုန်းပဲ။</figcaption>
+      </figure>
+      <figure class="memory-card">
+        <img src="https://cdn.prod.website-files.com/6517dfb9456364205cd44af5/67ecff2a88f172839a086753_thumbnail.jpeg" alt="နှင်းဆီပန်းလေးနဲ့ ရေးထားတဲ့ အချစ်စာ" loading="lazy">
+        <figcaption class="memory-caption"><b>မပြောဖြစ်ခဲ့တဲ့စကားတွေ</b>မင်းကို သတိရနေတယ်ဆိုတာ သိစေချင်တယ်။</figcaption>
+      </figure>
+    </div>
+    <p class="memory-note">ဒီပုံတွေက အမှတ်တရ mood ကို ဖော်ပြဖို့ ရွေးထားတဲ့ နမူနာပုံလေးတွေပါ။ မင်းနဲ့ ကိုယ့်ရဲ့ တကယ့်ပုံတွေ မဟုတ်ပေမဲ့ ကိုယ့်ရင်ထဲက လွမ်းဆွတ်မှုကို ကိုယ်စားပြုနေပါတယ်။ ♡</p>
+  </section>
+
+  <div class="divider">✧</div>
+  <section class="promise">
+    <h2>ဒီတစ်ခါ ကိုယ်ပြောချင်တာက…</h2>
+    <p>အချစ်ဆိုတာ ပြန်စဖို့ ဆုံးဖြတ်လိုက်ရုံနဲ့ မပြီးဘူးဆိုတာ ကိုယ်သိပါတယ်။ ယုံကြည်မှုကို ပြန်တည်ဆောက်ရမယ်၊ နားလည်မှုကို ပြန်သင်ယူရမယ်။ အဲဒီအတွက် ကိုယ် စိတ်ရှည်ရှည်နဲ့ ကြိုးစားချင်တယ်။</p>
+  </section>
+  <section class="points">
+    <div class="point"><div class="ico">🌷</div><div><b>ပိုနားလည်ပေးမယ်</b><small>မင်းရဲ့ခံစားချက်တွေကို အလေးထားမယ်။</small></div></div>
+    <div class="point"><div class="ico">🤍</div><div><b>ပိုဂရုစိုက်မယ်</b><small>စကားထက် လုပ်ရပ်နဲ့ သက်သေပြမယ်။</small></div></div>
+    <div class="point"><div class="ico">✨</div><div><b>ယုံကြည်မှု ပြန်တည်ဆောက်မယ်</b><small>အလျင်မလိုဘဲ တစ်ဆင့်ချင်း ကြိုးစားမယ်။</small></div></div>
+  </section>
+  <section class="cta">
+    <h2>ကိုယ်တို့ ပြန်စကြည့်ခွင့်ရှိမလား…?</h2>
+    <p>မင်းရဲ့ဆုံးဖြတ်ချက် ဘယ်လိုပဲဖြစ်ဖြစ် ကိုယ်လေးစားပါမယ်။<br>ဒါပေမဲ့ ကိုယ့်ရင်ထဲက ဆန္ဒလေးတစ်ခုကိုတော့ မင်းသိစေချင်တယ်။</p>
+    <button id="revealBtn" type="button">မင်းကို ပြောချင်တာလေး… ♡</button>
+    <div id="answer">မင်းကို ပြန်ချစ်ခွင့်ရမယ်ဆိုရင် ဒီတစ်ခါ ပိုကောင်းတဲ့သူတစ်ယောက်ဖြစ်အောင် ကြိုးစားပါ့မယ်။ အတိတ်ကို ပြန်ပြင်လို့မရပေမဲ့ နောင်လာမယ့်နေ့တွေကိုတော့ အတူတူ ပိုလှပအောင် တည်ဆောက်ကြည့်ချင်တယ်။<br><strong>ကိုယ် မင်းကို တကယ်ချစ်တယ်။ သတိလည်း အရမ်းရနေတယ်။ ♡</strong></div>
+  </section>
+  <footer>Made with love, honesty & a little hope ♡<br>မင်းရဲ့စိတ်အေးချမ်းမှုက အရေးအကြီးဆုံးပါ။</footer>
+  <div class="download-row"><button type="button" id="downloadBtn">customize ♡</button></div>
+
+</main>
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Relationship";
+  const MINI_TITLE = "For EX";
+  const TEMPLATE_NO = 1; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+<script>
+const btn=document.getElementById('revealBtn');
+const answer=document.getElementById('answer');
+btn.addEventListener('click',()=>{
+  const opened=answer.style.display==='block';
+  answer.style.display=opened?'none':'block';
+  btn.textContent=opened?'မင်းကို ပြောချင်တာလေး… ♡':'ရင်ထဲက စကားလေး ♡';
+  if(!opened) answer.scrollIntoView({behavior:'smooth',block:'center'});
+});
+function makeHeart(){
+  const el=document.createElement('span');
+  el.className='float';
+  el.textContent=Math.random()>.35?'♡':'✧';
+  el.style.left=(Math.random()*100)+'vw';
+  el.style.fontSize=(12+Math.random()*18)+'px';
+  const duration=8+Math.random()*9;
+  el.style.animationDuration=duration+'s';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),duration*1000);
+}
+setInterval(makeHeart,950);
+const downloadButton=document.getElementById('downloadBtn');
+if(downloadButton) downloadButton.addEventListener('click',()=>{
+window.location.href="ex_apology1.html";
+});
+</script>
+</body>
+</html>

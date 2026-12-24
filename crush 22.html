@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160914">
+<title>A Little Place in My Heart ♥</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@300;400;500;600&display=swap');
+:root{--pink:#ff79ad;--rose:#ffb1c9;--cream:#fff0f5;--bg:#160914}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Poppins, sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 10%,#54213d 0%,#24101f 42%,#100910 100%)}
+#stars,.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;opacity:.5;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{50%{opacity:1;transform:scale(1.8)}}
+main{position:relative;z-index:1}
+section{min-height:100svh;padding:90px 22px;display:flex;align-items:center;justify-content:center;text-align:center}
+.wrap{width:min(760px,100%);margin:auto}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;font-size:11px;color:#ffb5ce}
+h1,h2{font-family:"DM Serif Display",serif;font-weight:400}
+h1{font-size:clamp(48px,10vw,92px);line-height:1.02;margin:20px 0}
+h2{font-size:clamp(36px,7vw,60px);margin:0 0 18px}
+p{line-height:1.9;color:#f4dce7;font-size:15px}
+.glow{color:#ffb0ce;text-shadow:0 0 18px #ff4c91,0 0 45px #ff4c9180}
+.btn{border:1px solid #ff9cbd;background:linear-gradient(135deg,#ff78a9,#c83e79);color:white;border-radius:999px;padding:14px 27px;font:500 13px Poppins;letter-spacing:1px;cursor:pointer;box-shadow:0 0 25px #ff4b8a55;transition:.25s;text-decoration:none;display:inline-block}
+.btn:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 0 35px #ff4b8a99}
+.btn:disabled{opacity:.65;cursor:not-allowed}
+.heart{font-size:46px;display:inline-block;filter:drop-shadow(0 0 15px #ff4b8a);animation:heartbeat 1.25s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+#intro .wrap{animation:rise 1.3s both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.hidden{opacity:0;transform:translateY(35px);transition:1s}
+.hidden.show{opacity:1;transform:none}
+.photo-frame{width:min(300px,75vw);margin:30px auto 24px;padding:10px;border:1px solid #ff9dbd;border-radius:180px 180px 24px 24px;background:linear-gradient(145deg,#ffffff22,#ff8db522);box-shadow:0 0 35px #ff5a9a55, inset 0 0 20px #fff1}
+.photo-frame img{width:100%;height:370px;object-fit:cover;border-radius:170px 170px 17px 17px;display:block}
+.caption{font-family:"DM Serif Display",serif;font-size:24px;color:#ffc0d5}
+.letter{margin:30px auto;padding:30px 26px;max-width:620px;text-align:left;border:1px solid #ff9fbd66;border-radius:22px;background:linear-gradient(135deg,#ffffff12,#ff8db510);box-shadow:0 15px 50px #0005;backdrop-filter:blur(10px)}
+.letter p{font-size:15px}
+.type{min-height:100px;white-space:pre-line}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px auto;max-width:650px}
+.gallery img{width:100%;height:180px;object-fit:cover;border-radius:15px;border:1px solid #ffb0c855;box-shadow:0 8px 25px #0005}
+.choice{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.choice .btn.secondary{background:#ffffff12;border-color:#ff9cbd88}
+#answer{min-height:30px;color:#ffc0d5;margin-top:22px}
+footer{padding:20px 15px 55px;text-align:center;color:#c99aad;font-size:11px;letter-spacing:2px;position:relative;z-index:1}
+.float-heart{position:fixed;bottom:-30px;z-index:0;pointer-events:none;animation:floatUp linear forwards;opacity:.7}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+
+/* Custom Setup Panel Styles */
+#setup{min-height:auto;padding:50px 22px 20px}
+.setup-card{margin:0 auto;padding:28px 24px;max-width:620px;text-align:left;border:1px solid #ff9fbd66;border-radius:22px;background:linear-gradient(135deg,#ffffff14,#ff8db514);box-shadow:0 15px 50px #0006;backdrop-filter:blur(10px)}
+.setup-card h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:26px;color:#ffb0ce;margin:0 0 6px;text-align:center}
+.setup-card .sub{font-size:13px;color:#e5c3d3;text-align:center;margin:0 0 22px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:13px;font-weight:500;color:#ffc0d5;margin-bottom:8px}
+.form-control{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #ff9fbd66;background:#1d0c19cc;color:#fff0f5;font-family:Poppins,sans-serif;font-size:14px;line-height:1.7;outline:none;transition:.2s}
+.form-control:focus{border-color:#ff79ad;box-shadow:0 0 12px #ff4b8a44}
+textarea.form-control{resize:vertical;min-height:95px}
+.file-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type="file"].form-control{padding:9px 12px;cursor:pointer}
+.setup-next-wrap{margin-top:24px;text-align:center}
+.create-link-wrap{padding:0px 22px 12px;text-align:center;position:relative;z-index:1}
+.create-status{margin-top:10px;font-size:13px;color:#ffc0d5;min-height:18px}
+
+@media(max-width:520px){section{padding:75px 18px}.photo-frame img{height:330px}.gallery img{height:125px}.letter,.setup-card{padding:22px 18px}}
+/* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+.createLinkBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 4px auto 6px;
+    max-width: 100%;
+    transform: translateY(-102px);
+}
+</style>
+</head>
+<body>
+<!-- 🔙 Back -->
+<a href="crush 2.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+<div id="stars"></div><div class="petals" id="petals"></div>
+<main>
+
+<!-- Input Setup Section -->
+<section id="setup">
+ <div class="wrap">
+  <div class="setup-card">
+   <div class="eyebrow" style="text-align:center;margin-bottom:6px">customize your surprise</div>
+   <h3>Edit Photo &amp; Letter ✨</h3>
+   <p class="sub">ပုံနှင့် မြန်မာစာသားများကို ပြင်ဆင်ပြီး ရှေ့ဆက်ကြည့်ရှုနိုင်ပါသည်</p>
+   
+   <div class="form-group">
+    <label for="photoUpload">Photo ရွေးရန် (သို့) Image URL ထည့်ရန်</label>
+    <div class="file-row">
+     <input type="file" id="photoUpload" accept="image/*" class="form-control">
+     <input type="text" id="photoUrlInput" class="form-control" placeholder="https://..." value="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85">
+    </div>
+   </div>
+
+   <div class="form-group">
+    <label for="mmText1">စာပိုဒ် (၁) - မြန်မာစာသား</label>
+    <textarea id="mmText1" class="form-control" rows="3">မင်းကို သဘောကျမိတာဟာ အကြောင်းပြချက်တစ်ခုတည်းကြောင့် မဟုတ်ဘူး။ မင်းရဲ့အပြုံး၊ မင်းရဲ့စကားသံ၊ မင်းရှိနေတဲ့အရာလေးတွေကပဲ ငါ့နေ့ရက်တွေကို ပိုလှပစေတယ်။</textarea>
+   </div>
+
+   <div class="form-group" style="margin-bottom:0">
+    <label for="mmText2">စာပိုဒ် (၂) - မြန်မာစာသား</label>
+    <textarea id="mmText2" class="form-control" rows="3">မင်းကို အလျင်လိုပြီး ဘာမှဆုံးဖြတ်စေချင်တာ မဟုတ်ပါဘူး။ ကိုယ့်ခံစားချက်လေးကို ရိုးရိုးသားသား သိစေချင်တာပါ။ မင်းပျော်ရွှင်နေဖို့က အရေးကြီးဆုံးပါ။</textarea>
+   </div>
+  </div>
+
+  <!-- Next Button below Input Section -->
+  <div class="setup-next-wrap">
+   <button class="btn" type="button" onclick="document.querySelector('#intro').scrollIntoView({behavior:'smooth'})">NEXT / PREVIEW&nbsp; ✨</button>
+  </div>
+ </div>
+</section>
+
+<section id="intro">
+ <div class="wrap">
+  <div class="eyebrow">a little something for you</div>
+  <div class="heart">♥</div>
+  <h1 class="glow">Hey, <span id="herName">Beautiful</span>...</h1>
+  <p>There is something I've been wanting to tell you.<br>So I made this little corner of the internet, just for you.</p>
+  <button class="btn" type="button" onclick="document.querySelector('#portrait').scrollIntoView({behavior:'smooth'})">OPEN YOUR SURPRISE&nbsp; ✨</button>
+ </div>
+</section>
+
+<section id="portrait">
+ <div class="wrap hidden">
+  <div class="eyebrow">a face that makes my day brighter</div>
+  <h2>One of my <span class="glow">favorite views</span></h2>
+  <div class="photo-frame"><img id="mainPhoto" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85" alt="A beautiful portrait"></div>
+  <div class="caption">Some smiles stay in your mind. Yours does. ♡</div>
+  
+  <button class="btn" type="button" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">READ MY LETTER&nbsp; 💌</button>
+ </div>
+</section>
+
+<section id="letter">
+ <div class="wrap hidden">
+  <div class="eyebrow">words from my heart</div>
+  <h2>A little <span class="glow">confession</span></h2>
+  <div class="letter">
+   <div class="caption">Dear you,</div>
+   <p class="type" id="typed"></p>
+   <p id="letterPara1">မင်းကို သဘောကျမိတာဟာ အကြောင်းပြချက်တစ်ခုတည်းကြောင့် မဟုတ်ဘူး။ မင်းရဲ့အပြုံး၊ မင်းရဲ့စကားသံ၊ မင်းရှိနေတဲ့အရာလေးတွေကပဲ ငါ့နေ့ရက်တွေကို ပိုလှပစေတယ်။</p>
+   <p id="letterPara2">မင်းကို အလျင်လိုပြီး ဘာမှဆုံးဖြတ်စေချင်တာ မဟုတ်ပါဘူး။ ကိုယ့်ခံစားချက်လေးကို ရိုးရိုးသားသား သိစေချင်တာပါ။ မင်းပျော်ရွှင်နေဖို့က အရေးကြီးဆုံးပါ။</p>
+   <div class="caption" style="text-align:right">— Someone who thinks you're special ♡</div>
+  </div>
+  <button class="btn" type="button" onclick="document.querySelector('#final').scrollIntoView({behavior:'smooth'})">ONE LAST THING&nbsp; 💗</button>
+ </div>
+</section>
+
+<section id="final">
+ <div class="wrap hidden">
+  <div class="heart">💗</div>
+  <div class="eyebrow">this is my little question</div>
+  <h2>Would you let me <span class="glow">know you more?</span></h2>
+  <p>မင်းအဆင်ပြေမယ်ဆိုရင် တစ်ယောက်နဲ့တစ်ယောက် ပိုသိကျွမ်းခွင့်ရချင်တယ်။<br>မင်းရဲ့အဖြေ ဘယ်လိုပဲဖြစ်ဖြစ် လေးစားပေးမှာပါ။</p>
+  <div class="choice">
+   <button class="btn" type="button" onclick="reply('That made my day! Thank you for giving me a chance. ❤️')">I'd like that ♡</button>
+   <button class="btn secondary" type="button" onclick="reply('Thank you for being honest. I respect your feelings, always. 🌷')">I need some time</button>
+  </div>
+  <div id="answer"></div>
+ </div>
+</section>
+
+</main>
+
+<!-- Create Link Button right above Footer text -->
+<div class="create-link-wrap" id="createLinkWrap">
+ <button class="btn createLinkBtn" type="button" id="createLinkBtn" onclick="createLink()">Claim Website</button>
+ <div class="create-status" id="createStatus"></div>
+</div>
+
+<footer>MADE WITH A LITTLE COURAGE & A LOT OF HEART ♥</footer>
+
+<script>
+const CLOUDINARY_CLOUD_NAME = "ho26csck";
+const CLOUDINARY_UPLOAD_PRESET = "Love website upload";
+
+// Live bindings for Photo & Myanmar Letter inputs
+const photoUpload = document.getElementById('photoUpload');
+const photoUrlInput = document.getElementById('photoUrlInput');
+const mainPhoto = document.getElementById('mainPhoto');
+const mmText1 = document.getElementById('mmText1');
+const mmText2 = document.getElementById('mmText2');
+const letterPara1 = document.getElementById('letterPara1');
+const letterPara2 = document.getElementById('letterPara2');
+const createStatus = document.getElementById('createStatus');
+
+let pickedPhotoFile = null;
+
+function applyRecipientData(data) {
+  if (!data) return;
+  if (data.name && document.getElementById('herName')) {
+    document.getElementById('herName').textContent = data.name;
+  }
+  if (data.photo && mainPhoto) {
+    mainPhoto.src = data.photo;
+    if (photoUrlInput) photoUrlInput.value = data.photo;
+  }
+  if (typeof data.mmText1 === 'string' && letterPara1) {
+    letterPara1.textContent = data.mmText1;
+    if (mmText1) mmText1.value = data.mmText1;
+  }
+  if (typeof data.mmText2 === 'string' && letterPara2) {
+    letterPara2.textContent = data.mmText2;
+    if (mmText2) mmText2.value = data.mmText2;
+  }
+
+  // Remove input section, back button, and create link button from user view
+  const setupEl = document.getElementById('setup');
+  const backBtnEl = document.querySelector('.back-btn');
+  const createWrapEl = document.getElementById('createLinkWrap');
+  if (setupEl) setupEl.remove();
+  if (backBtnEl) backBtnEl.remove();
+  if (createWrapEl) createWrapEl.remove();
+}
+
+function bytesToBase64Url(bytes) {
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64UrlToBytes(value) {
+  const padded = value.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((value.length + 3) % 4);
+  const binary = atob(padded);
+  return Uint8Array.from(binary, char => char.charCodeAt(0));
+}
+
+async function encodeData(data) {
+  const bytes = new TextEncoder().encode(JSON.stringify(data));
+  if ('CompressionStream' in window) {
+    const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+    return 'g.' + bytesToBase64Url(new Uint8Array(await new Response(stream).arrayBuffer()));
+  }
+  return 'j.' + bytesToBase64Url(bytes);
+}
+
+async function decodeData(value) {
+  const mode = value.slice(0, 2);
+  const bytes = base64UrlToBytes(value.slice(2));
+  if (mode === 'g.' && 'DecompressionStream' in window) {
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return JSON.parse(await new Response(stream).text());
+  }
+  if (mode === 'j.') {
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  throw new Error('Invalid encoded data');
+}
+
+function safeJson(value) {
+  return JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
+async function checkEmbeddedOrHashData() {
+  if (window.__SURPRISE_DATA__) {
+    applyRecipientData(window.__SURPRISE_DATA__);
+    return;
+  }
+  const params = new URLSearchParams(window.location.search);
+  const queryPayload = params.get('data');
+  const hashPayload = window.location.hash && window.location.hash.startsWith('#data=')
+    ? window.location.hash.slice(6)
+    : null;
+  const encoded = queryPayload || hashPayload;
+  if (encoded) {
+    try {
+      const parsed = await decodeData(encoded);
+      applyRecipientData(parsed);
+    } catch (e) {
+      console.error(e);
+    }
+  }
+}
+
+checkEmbeddedOrHashData();
+
+if (photoUpload) {
+  photoUpload.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      pickedPhotoFile = file;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        mainPhoto.src = evt.target.result;
+        photoUrlInput.value = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+}
+
+if (photoUrlInput) {
+  photoUrlInput.addEventListener('input', function() {
+    pickedPhotoFile = null;
+    if (this.value.trim()) {
+      mainPhoto.src = this.value.trim();
+    }
+  });
+}
+
+if (mmText1) {
+  mmText1.addEventListener('input', function() {
+    letterPara1.textContent = this.value;
+  });
+}
+
+if (mmText2) {
+  mmText2.addEventListener('input', function() {
+    letterPara2.textContent = this.value;
+  });
+}
+
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('Failed to load image'));
+    img.src = src;
+  });
+}
+
+async function compressPhoto(fileOrSrc, maxWidth = 1080, quality = 0.78) {
+  let tempUrl = '';
+  let src = '';
+  if (fileOrSrc instanceof File) {
+    tempUrl = URL.createObjectURL(fileOrSrc);
+    src = tempUrl;
+  } else {
+    src = fileOrSrc;
+  }
+
+  try {
+    const img = await loadImage(src);
+    let w = img.naturalWidth || img.width;
+    let h = img.naturalHeight || img.height;
+    if (w > maxWidth) {
+      h = Math.round((h * maxWidth) / w);
+      w = maxWidth;
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, w, h);
+
+    return await new Promise((resolve, reject) => {
+      canvas.toBlob(blob => {
+        if (blob) resolve(blob);
+        else reject(new Error('Image compression failed'));
+      }, 'image/jpeg', quality);
+    });
+  } finally {
+    if (tempUrl) URL.revokeObjectURL(tempUrl);
+  }
+}
+
+async function uploadToCloudinary(blob) {
+  const url = `https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUDINARY_CLOUD_NAME)}/image/upload`;
+  const formData = new FormData();
+  formData.append('file', blob, 'surprise.jpg');
+  formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+
+  const res = await fetch(url, {
+    method: 'POST',
+    body: formData
+  });
+  if (!res.ok) {
+    throw new Error('Cloudinary upload failed');
+  }
+  const json = await res.json();
+  if (!json.secure_url) {
+    throw new Error('Missing secure_url from Cloudinary');
+  }
+  return json.secure_url;
+}
+
+function buildCleanUserFileHtml(payload) {
+  const clone = document.documentElement.cloneNode(true);
+  const setupEl = clone.querySelector('#setup');
+  const backBtnEl = clone.querySelector('.back-btn');
+  const createWrapEl = clone.querySelector('#createLinkWrap');
+
+  if (setupEl) setupEl.remove();
+  if (backBtnEl) backBtnEl.remove();
+  if (createWrapEl) createWrapEl.remove();
+
+  if (clone.querySelector('#herName')) {
+    clone.querySelector('#herName').textContent = payload.name;
+  }
+  if (clone.querySelector('#mainPhoto')) {
+    clone.querySelector('#mainPhoto').src = payload.photo;
+  }
+  if (clone.querySelector('#letterPara1')) {
+    clone.querySelector('#letterPara1').textContent = payload.mmText1;
+  }
+  if (clone.querySelector('#letterPara2')) {
+    clone.querySelector('#letterPara2').textContent = payload.mmText2;
+  }
+
+  const scriptTag = clone.ownerDocument.createElement('script');
+  scriptTag.textContent = `window.__SURPRISE_DATA__=${safeJson(payload)};`;
+  clone.querySelector('head').appendChild(scriptTag);
+
+  return '<!DOCTYPE html>\n' + clone.outerHTML;
+}
+
+function getDynamicWebsiteUrl() {
+  const current = new URL(window.location.href);
+  current.hash = '';
+  return current.toString();
+}
+
+async function createLink() {
+  const btn = document.getElementById('createLinkBtn');
+  if (btn) btn.disabled = true;
+
+  try {
+    if (createStatus) createStatus.textContent = 'Compressing photo...';
+    const rawPhoto = pickedPhotoFile || (photoUrlInput && photoUrlInput.value.trim()) || mainPhoto.src;
+    let uploadedUrl = rawPhoto;
+
+    try {
+      const compressedBlob = await compressPhoto(rawPhoto, 1080, 0.78);
+      if (createStatus) createStatus.textContent = 'Uploading to Cloudinary...';
+      uploadedUrl = await uploadToCloudinary(compressedBlob);
+    } catch (err) {
+      console.warn('Cloudinary fallback:', err);
+      if (typeof rawPhoto === 'string' && /^https?:\/\//i.test(rawPhoto)) {
+        uploadedUrl = rawPhoto;
+      } else {
+        throw err;
+      }
+    }
+
+    mainPhoto.src = uploadedUrl;
+    if (photoUrlInput) photoUrlInput.value = uploadedUrl;
+
+    const payload = {
+      name: (document.getElementById('herName') && document.getElementById('herName').textContent.trim()) || 'Beautiful',
+      photo: uploadedUrl,
+      mmText1: (mmText1 && mmText1.value) || (letterPara1 && letterPara1.textContent) || '',
+      mmText2: (mmText2 && mmText2.value) || (letterPara2 && letterPara2.textContent) || ''
+    };
+
+    if (createStatus) createStatus.textContent = 'Creating file & dynamic link...';
+    const encoded = await encodeData(payload);
+    const dynamicLink = `${getDynamicWebsiteUrl()}#data=${encoded}`;
+
+    const standaloneHtml = buildCleanUserFileHtml(payload);
+    const fileDataUrl = 'data:text/html;charset=utf-8,' + encodeURIComponent(standaloneHtml);
+
+    sessionStorage.setItem('file', fileDataUrl);
+    sessionStorage.setItem('link', dynamicLink);
+
+    window.location.href = new URL('payment.html', window.location.href).toString();
+  } catch (err) {
+    console.error(err);
+    if (createStatus) createStatus.textContent = err.message || 'Failed to create link.';
+    if (btn) btn.disabled = false;
+  }
+}
+
+// Change this name to the name you want to show.
+document.getElementById('herName').textContent = 'Beautiful';
+
+// English message remains fixed
+const message = "I don't know exactly when it happened, but you slowly became someone I look forward to seeing. Even ordinary moments feel a little brighter when you're around. I just wanted you to know that.";
+let index=0, started=false;
+const typed=document.getElementById('typed');
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+ if(e.isIntersecting){e.target.classList.add('show');
+  if(e.target.closest('#letter')&&!started){started=true;typeNext();}
+ }
+}),{threshold:.2});
+document.querySelectorAll('.hidden').forEach(el=>observer.observe(el));
+function typeNext(){if(index<message.length){typed.textContent+=message.charAt(index++);setTimeout(typeNext, thirtyFive());}}
+function thirtyFive(){return thirtyFiveValue;}
+const thirtyFiveValue=34;
+function reply(text){document.getElementById('answer').textContent=text;burstHearts();}
+function burstHearts(){for(let i=0;i<24;i++){const h=document.createElement('div');h.className='float-heart';h.textContent=['♥','♡','💗','✨'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*24)+'px';h.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6500);}}
+setInterval(()=>{const h=document.createElement('div');h.className='float-heart';h.textContent=Math.random()>.5?'♥':'♡';h.style.left=Math.random()*100+'vw';h.style.color=Math.random()>.5?'#ff8eb8':'#ffd2e2';h.style.fontSize=(12+Math.random()*18)+'px';h.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),14000)},900);
+const stars=document.getElementById('stars');for(let i=0;i<65;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';stars.appendChild(s);}
+</script>
+</body>
+</html>

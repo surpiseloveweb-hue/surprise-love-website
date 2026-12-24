@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160914">
+<title>A Little Place in My Heart ♥</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@300;400;500;600&display=swap');
+:root{--pink:#ff79ad;--rose:#ffb1c9;--cream:#fff0f5;--bg:#160914}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Poppins, sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 10%,#54213d 0%,#24101f 42%,#100910 100%)}
+#stars,.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;opacity:.5;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{50%{opacity:1;transform:scale(1.8)}}
+main{position:relative;z-index:1}
+section{min-height:100svh;padding:90px 22px;display:flex;align-items:center;justify-content:center;text-align:center}
+.wrap{width:min(760px,100%);margin:auto}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;font-size:11px;color:#ffb5ce}
+h1,h2{font-family:"DM Serif Display",serif;font-weight:400}
+h1{font-size:clamp(48px,10vw,92px);line-height:1.02;margin:20px 0}
+h2{font-size:clamp(36px,7vw,60px);margin:0 0 18px}
+p{line-height:1.9;color:#f4dce7;font-size:15px}
+.glow{color:#ffb0ce;text-shadow:0 0 18px #ff4c91,0 0 45px #ff4c9180}
+.btn{border:1px solid #ff9cbd;background:linear-gradient(135deg,#ff78a9,#c83e79);color:white;border-radius:999px;padding:14px 27px;font:500 13px Poppins;letter-spacing:1px;cursor:pointer;box-shadow:0 0 25px #ff4b8a55;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 35px #ff4b8a99}
+.heart{font-size:46px;display:inline-block;filter:drop-shadow(0 0 15px #ff4b8a);animation:heartbeat 1.25s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+#intro .wrap{animation:rise 1.3s both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.hidden{opacity:0;transform:translateY(35px);transition:1s}
+.hidden.show{opacity:1;transform:none}
+.photo-frame{width:min(300px,75vw);margin:30px auto 24px;padding:10px;border:1px solid #ff9dbd;border-radius:180px 180px 24px 24px;background:linear-gradient(145deg,#ffffff22,#ff8db522);box-shadow:0 0 35px #ff5a9a55, inset 0 0 20px #fff1}
+.photo-frame img{width:100%;height:370px;object-fit:cover;border-radius:170px 170px 17px 17px;display:block}
+.caption{font-family:"DM Serif Display",serif;font-size:24px;color:#ffc0d5}
+.letter{margin:30px auto;padding:30px 26px;max-width:620px;text-align:left;border:1px solid #ff9fbd66;border-radius:22px;background:linear-gradient(135deg,#ffffff12,#ff8db510);box-shadow:0 15px 50px #0005;backdrop-filter:blur(10px)}
+.letter p{font-size:15px}
+.type{min-height:100px;white-space:pre-line}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px auto;max-width:650px}
+.gallery img{width:100%;height:180px;object-fit:cover;border-radius:15px;border:1px solid #ffb0c855;box-shadow:0 8px 25px #0005}
+.choice{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.choice .btn.secondary{background:#ffffff12;border-color:#ff9cbd88}
+#answer{min-height:30px;color:#ffc0d5;margin-top:22px}
+footer{padding:35px 15px 55px;text-align:center;color:#c99aad;font-size:11px;letter-spacing:2px}
+.float-heart{position:fixed;bottom:-30px;z-index:0;pointer-events:none;animation:floatUp linear forwards;opacity:.7}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+@media(max-width:520px){section{padding:75px 18px}.photo-frame img{height:330px}.gallery img{height:125px}.letter{padding:24px 20px}}
+/* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+#createLinkBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 24px auto 8px;
+    max-width: 100%;
+}
+</style>
+</head>
+<body>
+    <!-- 🔙 Back -->
+<a href="index.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+<div id="stars"></div><div class="petals" id="petals"></div>
+<main>
+<section id="intro">
+ <div class="wrap">
+  <div class="eyebrow">a little something for you</div>
+  <div class="heart">♥</div>
+  <h1 class="glow">Hey, <span id="herName">Beautiful</span>...</h1>
+  <p>There is something I've been wanting to tell you.<br>So I made this little corner of the internet, just for you.</p>
+  <button class="btn" onclick="document.querySelector('#portrait').scrollIntoView({behavior:'smooth'})">OPEN YOUR SURPRISE&nbsp; ✨</button>
+ </div>
+</section>
+<section id="portrait">
+ <div class="wrap hidden">
+  <div class="eyebrow">a face that makes my day brighter</div>
+  <h2>One of my <span class="glow">favorite views</span></h2>
+  <div class="photo-frame"><img id="mainPhoto" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85" alt="A beautiful portrait"></div>
+  <div class="caption">Some smiles stay in your mind. Yours does. ♡</div>
+  
+  <button class="btn" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">READ MY LETTER&nbsp; 💌</button>
+ </div>
+</section>
+<section id="letter">
+ <div class="wrap hidden">
+  <div class="eyebrow">words from my heart</div>
+  <h2>A little <span class="glow">confession</span></h2>
+  <div class="letter">
+   <div class="caption">Dear you,</div>
+   <p class="type" id="typed"></p>
+   <p>မင်းကို သဘောကျမိတာဟာ အကြောင်းပြချက်တစ်ခုတည်းကြောင့် မဟုတ်ဘူး။ မင်းရဲ့အပြုံး၊ မင်းရဲ့စကားသံ၊ မင်းရှိနေတဲ့အရာလေးတွေကပဲ ငါ့နေ့ရက်တွေကို ပိုလှပစေတယ်။</p>
+   <p>မင်းကို အလျင်လိုပြီး ဘာမှဆုံးဖြတ်စေချင်တာ မဟုတ်ပါဘူး။ ကိုယ့်ခံစားချက်လေးကို ရိုးရိုးသားသား သိစေချင်တာပါ။ မင်းပျော်ရွှင်နေဖို့က အရေးကြီးဆုံးပါ။</p>
+   <div class="caption" style="text-align:right">— Someone who thinks you're special ♡</div>
+  </div>
+  <button class="btn" onclick="document.querySelector('#final').scrollIntoView({behavior:'smooth'})">ONE LAST THING&nbsp; 💗</button>
+ </div>
+</section>
+<section id="final">
+ <div class="wrap hidden">
+  <div class="heart">💗</div>
+  <div class="eyebrow">this is my little question</div>
+  <h2>Would you let me <span class="glow">know you more?</span></h2>
+  <p>မင်းအဆင်ပြေမယ်ဆိုရင် တစ်ယောက်နဲ့တစ်ယောက် ပိုသိကျွမ်းခွင့်ရချင်တယ်။<br>မင်းရဲ့အဖြေ ဘယ်လိုပဲဖြစ်ဖြစ် လေးစားပေးမှာပါ။</p>
+  <div class="choice">
+   <button class="btn" onclick="reply('That made my day! Thank you for giving me a chance. ❤️')">I'd like that ♡</button>
+   <button class="btn secondary" onclick="reply('Thank you for being honest. I respect your feelings, always. 🌷')">I need some time</button>
+  </div>
+  <div id="answer"></div>
+   <button class="btn" type="button" id="createLinkBtn" onclick="window.location.href='crush 22.html'">CUSTOMIZE</button>
+
+ </div>
+</section>
+</main>
+
+<footer>MADE WITH A LITTLE COURAGE & A LOT OF HEART ♥</footer>
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Relationship";
+  const MINI_TITLE = "For Crush";
+  const TEMPLATE_NO = 2; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+<script>
+// Change this name to the name you want to show.
+document.getElementById('herName').textContent = 'Beautiful';
+
+// Replace the image URL above with her own photo URL when you have one.
+const message = "I don't know exactly when it happened, but you slowly became someone I look forward to seeing. Even ordinary moments feel a little brighter when you're around. I just wanted you to know that.";
+let index=0, started=false;
+const typed=document.getElementById('typed');
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+ if(e.isIntersecting){e.target.classList.add('show');
+  if(e.target.closest('#letter')&&!started){started=true;typeNext();}
+ }
+}),{threshold:.2});
+document.querySelectorAll('.hidden').forEach(el=>observer.observe(el));
+function typeNext(){if(index<message.length){typed.textContent+=message.charAt(index++);setTimeout(typeNext, thirtyFive());}}
+function thirtyFive(){return  thirtyFiveValue;}
+const thirtyFiveValue=34;
+function reply(text){document.getElementById('answer').textContent=text;burstHearts();}
+function burstHearts(){for(let i=0;i<24;i++){const h=document.createElement('div');h.className='float-heart';h.textContent=['♥','♡','💗','✨'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*24)+'px';h.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6500);}}
+setInterval(()=>{const h=document.createElement('div');h.className='float-heart';h.textContent=Math.random()>.5?'♥':'♡';h.style.left=Math.random()*100+'vw';h.style.color=Math.random()>.5?'#ff8eb8':'#ffd2e2';h.style.fontSize=(12+Math.random()*18)+'px';h.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),14000)},900);
+const stars=document.getElementById('stars');for(let i=0;i<65;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';stars.appendChild(s);}
+</script>
+</body>
+</html>

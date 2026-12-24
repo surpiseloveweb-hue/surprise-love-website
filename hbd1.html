@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love</title>
+    <style>
+        /* စာလုံးအလှအတွက် Google Font */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #0a0e27;
+            font-family: 'Segoe UI', "Pyidaungsu", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* --- ML Section Styles --- */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            transition: opacity 1s ease-in-out;
+        }
+        canvas { display: block; }
+
+        /* --- CC Section Styles --- */
+        #calendar-section {
+            display: none; /* စစချင်း ဖျောက်ထားမယ် */
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .card {
+            width: 350px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            padding: 25px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            position: relative;
+            margin-top: -50px; /* Box ကို အပေါ်နည်းနည်းတင်ထားသည် */
+            animation: fadeIn 1.5s ease-in-out forwards;
+        }
+
+        /* Customize Button Style */
+        .customize-btn {
+            margin-top: 30px;
+            padding: 12px 30px;
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+            transition: transform 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .customize-btn:hover { transform: scale(1.1); background-color: #ff6b81; }
+
+        /* Calendar & Table styles from original Cc.html */
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.7rem; margin-bottom: 10px; text-shadow: 2px 2px 8px rgba(0,0,0,0.6); animation: glow 2s ease-in-out infinite alternate; }
+        .calendar { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(8px); border-radius: 15px; padding: 15px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.2); }
+        .days-header { display: grid; grid-template-columns: repeat(7, 1fr); font-weight: bold; font-size: 0.8rem; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 5px; }
+        .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+        .day { font-size: 1rem; padding: 5px; }
+        .birthday-circle { border: 2px solid #ff4757; border-radius: 50%; background: rgba(255, 71, 87, 0.5); font-weight: bold; animation: pulse-red 1.5s infinite; }
+        .photo-section { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+        .profile-img { width: 140px; height: 180px; border: 5px solid white; object-fit: cover; border-radius: 10px; animation: float 3s ease-in-out infinite; }
+        .wish-text { text-align: right; flex: 1; }
+        .date-big { font-size: 3.5rem; font-weight: bold; color: #fffa65; animation: heartbeat 2s ease-in-out infinite; }
+        .month-big { font-size: 1.5rem; text-transform: uppercase; letter-spacing: 3px; }
+        .best-wishes { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #ff4757; animation: wiggle 2.5s ease-in-out infinite; display: inline-block; }
+
+        /* Animations */
+        @keyframes pulse-red { 0% { transform: scale(0.95); } 70% { transform: scale(1.1); } 100% { transform: scale(0.95); } }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+        @keyframes wiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+        @keyframes glow { from { text-shadow: 0 0 5px #fff, 0 0 10px #ff4757; } to { text-shadow: 0 0 15px #fff, 0 0 25px #ff4757; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        /* 🔙 Back Arrow */
+/* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+    </style>
+</head>
+<body>
+
+<!-- 🔙 Back -->
+<a href="ATitleBirthday.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+    <div id="canvas-container">
+        <canvas id="c"></canvas>
+    </div>
+
+    <div id="calendar-section">
+        <div class="card">
+            <h1>Happy Birthday</h1>
+            <div class="calendar">
+                <div class="days-header">
+                    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                </div>
+                <div class="days-grid">
+                    <div class="day"></div><div class="day"></div><div class="day">1</div><div class="day">2</div>
+                    <div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day">6</div>
+                    <div class="day">7</div><div class="day">8</div><div class="day">9</div><div class="day">10</div>
+                    <div class="day">11</div><div class="day">12</div><div class="day">13</div><div class="day">14</div>
+                    <div class="day">15</div><div class="day">16</div><div class="day">17</div>
+                    <div class="day birthday-circle">18</div>
+                    <div class="day">19</div><div class="day">20</div><div class="day">21</div><div class="day">22</div>
+                    <div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div>
+                    <div class="day">27</div><div class="day">28</div><div class="day">29</div><div class="day">30</div>
+                </div>
+            </div>
+            <div class="photo-section">
+                <img src="1.jpg" alt="Birthday Person" class="profile-img">
+                <div class="wish-text">
+                    <div class="date-big">18</div>
+                    <div class="month-big">APRIL</div>
+                    <div class="best-wishes">Best Wishes ♥</div>
+                </div>
+            </div>
+        </div>
+        <a href="hbd11.html" class="customize-btn">Customize</a>
+    </div>
+    <script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Birthday";
+  const MINI_TITLE = "For Girlfriend";
+  const TEMPLATE_NO = 3; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+    <script>
+        // --- ML.html Logic ---
+        var w = c.width = window.innerWidth,
+            h = c.height = window.innerHeight,
+            ctx = c.getContext( '2d' ),
+            hw = w / 2, hh = h / 2,
+            opts = {
+              strings: [ 'HAPPY', 'BIRTHDAY!', 'MY LOVE' ],
+              secondStrings: [ 'အ ', 'ရမ်း', 'ချစ် ','တယ်', 'အာ ','ဘွား ','😘' ],
+              charSize: 45, charSpacing: 80, lineHeight: 70,
+              fireworkPrevPoints: 10, fireworkBaseLineWidth: 5, fireworkAddedLineWidth: 8,
+              fireworkSpawnTime: 200, fireworkBaseReachTime: 30, fireworkAddedReachTime: 30,
+              fireworkCircleBaseSize: 20, fireworkCircleAddedSize: 10, fireworkCircleBaseTime: 30,
+              fireworkCircleAddedTime: 30, fireworkCircleFadeBaseTime: 10, fireworkCircleFadeAddedTime: 5,
+              fireworkBaseShards: 5, fireworkAddedShards: 5, fireworkShardPrevPoints: 3,
+              fireworkShardBaseVel: 4, fireworkShardAddedVel: 2, fireworkShardBaseSize: 3,
+              fireworkShardAddedSize: 3, gravity: .1, upFlow: -.1,
+              letterContemplatingWaitTime: 360, balloonSpawnTime: 20,
+              balloonBaseInflateTime: 10, balloonAddedInflateTime: 10,
+              balloonBaseSize: 25, balloonAddedSize: 20, balloonBaseVel: .4,
+              balloonAddedVel: .4, balloonBaseRadian: -( Math.PI / 2 - .5 ),
+              balloonAddedRadian: -1,
+            },
+            Tau = Math.PI * 2, TauQuarter = Tau / 4,
+            letters = [], confetti = [], sparkles = [], hearts = [],
+            currentSet = 1, animationRunning = true;
+
+        ctx.font = opts.charSize + 'px "Pyidaungsu", "Verdana", sans-serif';
+
+        function Confetti() {
+          this.x = Math.random() * w - hw; this.y = -hh;
+          this.vx = (Math.random() - 0.5) * 4; this.vy = Math.random() * 2 - 3;
+          this.life = 1; this.decay = Math.random() * 0.015 + 0.015;
+          this.color = 'hsl(' + Math.random() * 360 + ', 100%, 50%)';
+        }
+        Confetti.prototype.step = function() { this.x += this.vx; this.y += this.vy; this.vy += 0.1; this.life -= this.decay; };
+        Confetti.prototype.draw = function() {
+          ctx.save(); ctx.globalAlpha = this.life; ctx.translate(this.x, this.y); ctx.fillStyle = this.color;
+          ctx.fillRect(-2, -2, 4, 4); ctx.restore();
+        };
+
+        function Sparkle() {
+          this.x = Math.random() * w - hw; this.y = Math.random() * h - hh;
+          this.size = Math.random() * 2 + 1; this.life = Math.random() * 0.5 + 0.5;
+          this.color = 'hsl(' + [45, 60, 300][Math.floor(Math.random() * 3)] + ', 100%, 70%)';
+        }
+        Sparkle.prototype.step = function() { this.life -= 0.02; };
+        Sparkle.prototype.draw = function() {
+          ctx.save(); ctx.globalAlpha = Math.max(0, this.life); ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Tau); ctx.fill(); ctx.restore();
+        };
+
+        function Heart() {
+          this.x = Math.random() * w - hw; this.y = Math.random() * h - hh;
+          this.vx = (Math.random() - 0.5) * 2; this.vy = Math.random() * 1 - 2;
+          this.size = Math.random() * 8 + 4; this.life = 1; this.decay = Math.random() * 0.008 + 0.006;
+        }
+        Heart.prototype.step = function() { this.x += this.vx; this.y += this.vy; this.vy += 0.05; this.life -= this.decay; };
+        Heart.prototype.draw = function() {
+          ctx.save(); ctx.globalAlpha = this.life; ctx.translate(this.x, this.y); ctx.fillStyle = '#FF1493';
+          var s = this.size; ctx.beginPath(); ctx.moveTo(0, -s/2); ctx.quadraticCurveTo(-s/2,-s,-s/2,-s/3); ctx.quadraticCurveTo(-s/2,0,0,s/2); ctx.quadraticCurveTo(s/2,0,s/2,-s/3); ctx.quadraticCurveTo(s/2,-s,0,-s/2); ctx.fill(); ctx.restore();
+        };
+
+        function Letter( char, x, y ){
+          this.char = char; this.x = x; this.y = y;
+          this.dx = -ctx.measureText( char ).width / 2; this.dy = +opts.charSize / 2;
+          this.fireworkDy = this.y - hh;
+          var hue = (x + hw) / w * 360;
+          this.alphaColor = 'hsla(hue,80%,50%,alp)'.replace( 'hue', hue );
+          this.lightColor = 'hsl(hue,80%,70%)'.replace( 'hue', hue );
+          this.reset();
+        }
+        Letter.prototype.reset = function(){
+          this.phase = 'firework'; this.tick = 0; this.spawned = false;
+          this.spawningTime = opts.fireworkSpawnTime * Math.random() |0;
+          this.reachTime = opts.fireworkBaseReachTime + opts.fireworkAddedReachTime * Math.random() |0;
+          this.lineWidth = opts.fireworkBaseLineWidth + opts.fireworkAddedLineWidth * Math.random();
+          this.prevPoints = [ [ 0, hh, 0 ] ];
+        }
+        Letter.prototype.step = function(){
+          if( this.phase === 'firework' ){
+            if( !this.spawned ){ ++this.tick; if( this.tick >= this.spawningTime ){ this.tick = 0; this.spawned = true; } }
+            else {
+              ++this.tick;
+              var lp = this.tick / this.reachTime, ap = Math.sin( lp * TauQuarter ), x = lp * this.x, y = hh + ap * this.fireworkDy;
+              if( this.prevPoints.length > opts.fireworkPrevPoints ) this.prevPoints.shift();
+              this.prevPoints.push( [ x, y, lp * this.lineWidth ] );
+              for( var i = 1; i < this.prevPoints.length; ++i ){
+                ctx.strokeStyle = this.alphaColor.replace( 'alp', i / this.prevPoints.length );
+                ctx.lineWidth = this.prevPoints[ i ][ 2 ] * (1 / ( this.prevPoints.length - 1 )) * i;
+                ctx.beginPath(); ctx.moveTo( this.prevPoints[i][0], this.prevPoints[i][1] ); ctx.lineTo( this.prevPoints[i-1][0], this.prevPoints[i-1][1] ); ctx.stroke();
+              }
+              if( this.tick >= this.reachTime ){
+                this.phase = 'contemplate'; this.tick = 0; this.shards = [];
+                var sc = opts.fireworkBaseShards;
+                for( var i = 0; i < sc; ++i ) this.shards.push( new Shard( this.x, this.y, Math.cos(Tau/sc * i), Math.sin(Tau/sc * i), this.alphaColor ) );
+              }
+            }
+          } else if( this.phase === 'contemplate' ){
+            ++this.tick;
+            ctx.fillStyle = this.lightColor; ctx.fillText( this.char, this.x + this.dx, this.y + this.dy );
+            for( var i = 0; i < this.shards.length; ++i ){ this.shards[ i ].step(); if( !this.shards[ i ].alive ) this.shards.splice( i, 1 ); }
+            if( this.tick > opts.letterContemplatingWaitTime ){
+              this.phase = 'balloon'; this.tick = 0; this.size = opts.balloonBaseSize;
+              var rad = opts.balloonBaseRadian + opts.balloonAddedRadian * Math.random();
+              this.vx = Math.cos( rad ) * opts.balloonBaseVel; this.vy = Math.sin( rad ) * opts.balloonBaseVel;
+            }
+          } else if( this.phase === 'balloon' ){
+              this.cx = (this.cx || this.x) + this.vx; this.cy = (this.cy || this.y) + (this.vy += opts.upFlow);
+              ctx.fillStyle = this.alphaColor.replace( 'alp', 0.6 ); ctx.beginPath(); 
+              var x=this.cx, y=this.cy, s=this.size;
+              ctx.moveTo( x, y ); ctx.bezierCurveTo( x - s, y - s, x - s/2, y - s * 2, x, y - s * 2 ); ctx.bezierCurveTo( x + s/2, y - s * 2, x + s, y - s, x, y );
+              ctx.fill();
+              ctx.fillStyle = this.lightColor; ctx.fillText( this.char, this.cx + this.dx, this.cy + this.dy + this.size );
+              if( this.cy + this.size < -hh ) this.phase = 'done';
+          }
+        }
+
+        function Shard( x, y, vx, vy, color ){
+          this.vx = vx * 4; this.vy = vy * 4; this.x = x; this.y = y;
+          this.prevPoints = [ [ x, y ] ]; this.color = color; this.alive = true;
+        }
+        Shard.prototype.step = function(){
+          this.x += this.vx; this.y += this.vy += opts.gravity;
+          if( this.prevPoints.length > 5 ) this.prevPoints.shift();
+          this.prevPoints.push( [ this.x, this.y ] );
+          for( var k = 0; k < this.prevPoints.length - 1; ++k ){
+            ctx.strokeStyle = this.color.replace( 'alp', k / this.prevPoints.length );
+            ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo( this.prevPoints[k][0], this.prevPoints[k][1] ); ctx.lineTo( this.prevPoints[k+1][0], this.prevPoints[k+1][1] ); ctx.stroke();
+          }
+          if( this.prevPoints[ 0 ][ 1 ] > hh ) this.alive = false;
+        }
+
+        function initLetters(stringsArray) {
+          letters = [];
+          for( var i = 0; i < stringsArray.length; ++i ){
+            var line = stringsArray[i];
+            var words = (currentSet === 1) ? line.split('') : [line]; 
+            if (currentSet === 1) {
+                for(var j=0; j<line.length; j++) {
+                    letters.push(new Letter(line[j], j * 35 - (line.length * 35 / 2), i * opts.lineHeight - (stringsArray.length * opts.lineHeight / 2)));
+                }
+            } else {
+                letters.push(new Letter(line, 0, i * opts.lineHeight - (stringsArray.length * opts.lineHeight / 2)));
+            }
+          }
+        }
+
+        function anim(){
+          if(!animationRunning) return;
+          window.requestAnimationFrame( anim );
+          ctx.fillStyle = '#0a0e27'; ctx.fillRect( 0, 0, w, h );
+          if (Math.random() < 0.2) sparkles.push(new Sparkle());
+          if (Math.random() < 0.1) hearts.push(new Heart());
+          
+          [sparkles, hearts, confetti].forEach(group => {
+            for (var i = group.length - 1; i >= 0; i--) {
+              group[i].step(); group[i].draw();
+              if (group[i].life <= 0) group.splice(i, 1);
+            }
+          });
+          
+          ctx.translate( hw, hh );
+          var allDone = true;
+          for( var l = 0; l < letters.length; ++l ){
+            letters[ l ].step();
+            if( letters[ l ].phase !== 'done' ) allDone = false;
+          }
+          ctx.translate( -hw, -hh );
+          
+          if( allDone ) {
+            if(currentSet === 1) { 
+                currentSet = 2; 
+                initLetters(opts.secondStrings); 
+            } else { 
+                // အားလုံးပြီးရင် Cc.html အပိုင်းကို ပြောင်းမယ်
+                animationRunning = false;
+                transitionToCalendar();
+            }
+          }
+        }
+
+        function transitionToCalendar() {
+            var canvasDiv = document.getElementById('canvas-container');
+            var calendarDiv = document.getElementById('calendar-section');
+            
+            canvasDiv.style.opacity = '0';
+            setTimeout(function() {
+                canvasDiv.style.display = 'none';
+                calendarDiv.style.display = 'flex';
+                setTimeout(function() {
+                    calendarDiv.style.opacity = '1';
+                    document.body.style.overflow = 'auto'; // Calendar ရောက်ရင် scroll ပြန်ဖွင့်ပေးမယ်
+                    document.body.style.backgroundColor = '#f0f0f0';
+                }, 100);
+            }, 1000);
+        }
+
+        initLetters(opts.strings);
+        anim();
+
+        window.addEventListener('resize', function(){
+          w = c.width = window.innerWidth; h = c.height = window.innerHeight;
+          hw = w / 2; hh = h / 2;
+          ctx.font = opts.charSize + 'px "Pyidaungsu", "Verdana", sans-serif';
+        });
+    </script>
+</body>
+</html>

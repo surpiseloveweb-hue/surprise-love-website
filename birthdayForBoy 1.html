@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ချစ်သူ 💕</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Pyidaungsu', 'Myanmar Text', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #533483 100%);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Twinkling stars */
+  .star {
+    position: absolute;
+    color: #fff;
+    animation: twinkle 2s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.3); }
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    font-size: 22px;
+    animation: floatUp linear infinite;
+    opacity: 0.6;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.7; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+  }
+
+  /* Start screen */
+  .start-screen {
+    text-align: center;
+    z-index: 10;
+    transition: all 0.8s ease;
+  }
+
+  .gift {
+    font-size: 120px;
+    cursor: pointer;
+    display: inline-block;
+    animation: heartPulse 1.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px #ff4d8d);
+  }
+
+  @keyframes heartPulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 25px #ff4d8d); }
+    50% { transform: scale(1.15); filter: drop-shadow(0 0 50px #ff9ecd); }
+  }
+
+  .start-text {
+    color: #ff9ecd;
+    font-size: 22px;
+    margin-top: 20px;
+    text-shadow: 0 0 15px #ff4d8d;
+    font-weight: bold;
+  }
+
+  /* Card screen */
+  .card-screen {
+    display: none;
+    background: rgba(26, 26, 46, 0.96);
+    max-width: 520px;
+    width: 90%;
+    border-radius: 25px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 0 45px rgba(255, 77, 141, 0.5);
+    z-index: 10;
+    animation: cardIn 0.9s ease;
+    border: 2px solid #ff4d8d;
+    position: relative;
+  }
+
+  @keyframes cardIn {
+    from { transform: scale(0.5) rotate(-6deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .rose {
+    font-size: 70px;
+    animation: sway 2.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #ff4d8d);
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+  }
+
+  h1 {
+    color: #ff9ecd;
+    font-size: 30px;
+    margin: 18px 0 8px;
+    text-shadow: 0 0 18px rgba(255, 77, 141, 0.8);
+  }
+
+  .subtitle {
+    color: #ff4d8d;
+    font-size: 20px;
+    margin-bottom: 22px;
+    font-weight: bold;
+    text-shadow: 0 0 12px rgba(255, 77, 141, 0.7);
+  }
+
+  .message {
+    color: #f0e6ff;
+    font-size: 17px;
+    line-height: 2;
+    background: rgba(255, 77, 141, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    border-left: 5px solid #ff4d8d;
+    text-align: left;
+    margin-bottom: 22px;
+  }
+
+  .btn {
+    background: linear-gradient(135deg, #ff4d8d, #c471ed);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 25px rgba(255, 77, 141, 0.6);
+    letter-spacing: 1px;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 45px rgba(255, 77, 141, 0.9);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  /* Final screen */
+  .final-screen {
+    display: none;
+    background: rgba(26, 26, 46, 0.96);
+    max-width: 520px;
+    width: 90%;
+    border-radius: 25px;
+    padding: 50px 30px;
+    text-align: center;
+    box-shadow: 0 0 45px rgba(255, 77, 141, 0.5);
+    z-index: 10;
+    animation: cardIn 0.9s ease;
+    border: 2px solid #ff4d8d;
+  }
+
+  .final-screen h1 {
+    font-size: 27px;
+    color: #ff4d8d;
+    text-shadow: 0 0 18px rgba(255, 77, 141, 0.8);
+  }
+
+  .big-heart {
+    font-size: 85px;
+    animation: heartbeat 1.3s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px #ff4d8d);
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.15); }
+  }
+
+  .final-text {
+    color: #f0e6ff;
+    font-size: 18px;
+    line-height: 2.1;
+    margin: 22px 0;
+  }
+
+  .signature {
+    color: #ff9ecd;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 18px;
+    text-shadow: 0 0 12px rgba(255, 77, 141, 0.6);
+  }
+
+  /* Falling petals */
+  .petal {
+    position: absolute;
+    top: -20px;
+    z-index: 5;
+    animation: petalFall linear forwards;
+  }
+
+  @keyframes petalFall {
+    to { transform: translateY(100vh) rotate(720deg); opacity: 0.3; }
+  }
+  /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+  .buttomPadding{
+    position: relative;
+    bottom: -20px;
+  }
+</style>
+</head>
+<body>
+<!-- 🔙 Back -->
+<a href="ATitleBirthday.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+<!-- Start Screen -->
+<div class="start-screen" id="startScreen">
+  <div class="gift" onclick="openCard()">💝</div>
+  <p class="start-text">မင်းအတွက် လက်ဆောင်လေး ရှိတယ်...<br>နှိပ်ကြည့်ပါ 💕</p>
+</div>
+
+<!-- Card Screen -->
+<div class="card-screen" id="cardScreen">
+  <div class="rose">🌹</div>
+  <h1>မွေးနေ့မင်္ဂလာပါ ချစ်သူ</h1>
+  <p class="subtitle">Happy Birthday, My Love! 💕</p>
+  <div class="message">
+    ငါ့ချစ်သူ မွေးနေ့မှာ ပျော်ရွှင်ပါစေ။<br><br>
+    မင်းကို ငါ့ဘဝထဲ ရောက်လာတဲ့နေ့ကစပြီး
+    ငါ့ရဲ့ နေ့တိုင်းဟာ ပိုပြီး အဓိပ္ပာယ်ရှိလာတယ်။
+    မင်းရဲ့ အပြုံးလေးက ငါ့အတွက် အကောင်းဆုံးပါပဲ။ 💖
+  </div>
+  <button class="btn" onclick="showFinal()">ဆက်ကြည့်ရန် 💌</button>
+</div>
+
+<!-- Final Screen -->
+<div class="final-screen" id="finalScreen">
+  <div class="big-heart">❤️</div>
+  <h1>မင်းကို အရမ်းချစ်တယ်</h1>
+  <p class="final-text">
+    မင်းက ငါ့ဘဝရဲ့ အကောင်းဆုံး လက်ဆောင်ပါ။<br>
+    မင်းနဲ့အတူ ဖြတ်သန်းရတဲ့ အချိန်တိုင်းကို
+    ငါ အမြဲတမ်း တန်ဖိုးထားတယ်။<br><br>
+    ဒီနှစ်မွေးနေ့ကစပြီး နောက်နှစ်တွေမှာလည်း
+    မင်း အမြဲပျော်ရွှင်ပြီး ကျန်းမာနေပါစေ။
+    ငါ အမြဲတမ်း မင်းအနားမှာ ရှိနေမှာပါ။ 🌹
+  </p>
+  <p class="signature">— မင်းကို ချစ်တဲ့ ကောင်မလေး —</p>
+      <button class="btn buttomPadding"  onclick="window.location.href='birthdayForBoy 11.html'">Customize 🌸</button>
+
+</div>
+  <script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Birthday";
+  const MINI_TITLE = "For Boyfriend";
+  const TEMPLATE_NO = 1; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+<script>
+  // Open card
+  function openCard() {
+    document.getElementById('startScreen').style.display = 'none';
+    document.getElementById('cardScreen').style.display = 'block';
+    createPetals();
+  }
+
+  // Show final screen
+  function showFinal() {
+    document.getElementById('cardScreen').style.display = 'none';
+    document.getElementById('finalScreen').style.display = 'block';
+    createPetals();
+  }
+
+  // Petal falling effect
+  function createPetals() {
+    const petals = ['🌹', '❤️', '💕', '💖', '🌸', '💗', '✨'];
+    for (let i = 0; i < 45; i++) {
+      setTimeout(() => {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.textContent = petals[Math.floor(Math.random() * petals.length)];
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.fontSize = (Math.random() * 15 + 15) + 'px';
+        petal.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), 6000);
+      }, i * 55);
+    }
+  }
+
+  // Twinkling stars background
+  function createStars() {
+    for (let i = 0; i < 40; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.textContent = '✦';
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.top = Math.random() * 100 + 'vh';
+      star.style.fontSize = (Math.random() * 10 + 6) + 'px';
+      star.style.animationDelay = Math.random() * 2 + 's';
+      document.body.appendChild(star);
+    }
+  }
+  createStars();
+
+  // Floating hearts
+  const hearts = ['❤️', '💕', '💖', '💗', '💝', '🌹', '✨'];
+  function spawnHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 6 + 7) + 's';
+    heart.style.fontSize = (Math.random() * 18 + 16) + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 14000);
+  }
+  setInterval(spawnHeart, 800);
+</script>
+
+</body>
+</html>

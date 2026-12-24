@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>သီတင်းကျွတ် မီးပုံပျံချစ်ခြင်း</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #ffd25a;
+    --gold-bright: #fff0a8;
+    --amber: #ff8c24;
+    --crimson: #ff3b5c;
+    --panel-bg: rgba(18, 12, 38, 0.88);
+    --panel-border: rgba(255, 210, 90, 0.65);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #090617;
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    color: #fff8e7;
+    user-select: none;
+  }
+
+  /* ပုံစံတူ Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+  .back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+      0 6px 15px rgba(255, 71, 142, 0.45),
+      inset 0 3px 5px rgba(255, 255, 255, 0.8),
+      inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+  }
+  .back-btn:hover {
+    transform: scale(1.04);
+    box-shadow:
+      0 8px 18px rgba(255, 71, 142, 0.55),
+      inset 0 3px 5px rgba(255, 255, 255, 0.9),
+      inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+  }
+  .back-btn:active {
+    transform: scale(0.96);
+  }
+  .btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+  }
+
+  .create-link-btn {
+    position: fixed;
+    bottom: 58px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 15;
+    background: linear-gradient(90deg, #ff7b29, #ffd25a);
+    color: #260d04;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(255, 180, 55, 0.45);
+  }
+
+  /* Generated / Shared Link Mode တွင် Input Section, Back, Create Button များကို ဖျောက်ထားရန် */
+  body.generated-mode #setup-overlay,
+  body.generated-mode #setupBackBtn,
+  body.generated-mode #lanternBackBtn,
+  body.generated-mode .back-btn,
+  body.generated-mode #create-link-btn,
+  body.generated-mode .create-link-btn {
+    display: none !important;
+  }
+
+  #game-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 1;
+  }
+
+  /* User Customization Setup Screen (Front Part) */
+  #setup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, rgba(28, 16, 58, 0.96) 0%, rgba(7, 4, 18, 0.99) 100%);
+    padding: 16px;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+  }
+
+  #setup-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .setup-card {
+    width: min(460px, 95vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: linear-gradient(165deg, rgba(30, 17, 58, 0.96), rgba(14, 9, 30, 0.98));
+    border: 2px solid var(--gold);
+    border-radius: 22px;
+    padding: 22px 20px;
+    box-shadow: 0 0 36px rgba(255, 175, 55, 0.3), 0 18px 42px rgba(0, 0, 0, 0.7);
+    user-select: text;
+  }
+
+  .setup-card::-webkit-scrollbar {
+    width: 5px;
+  }
+  .setup-card::-webkit-scrollbar-thumb {
+    background: rgba(255, 210, 90, 0.4);
+    border-radius: 999px;
+  }
+
+  .setup-header {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .setup-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+
+  .setup-desc {
+    font-size: 13px;
+    color: rgba(255, 244, 214, 0.78);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .form-input, .form-textarea {
+    width: 100%;
+    background: rgba(10, 6, 24, 0.75);
+    border: 1.5px solid rgba(255, 210, 90, 0.4);
+    border-radius: 12px;
+    padding: 9px 12px;
+    color: #fff8e7;
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(255, 210, 90, 0.25);
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 62px;
+    line-height: 1.55;
+  }
+
+  .msg-item-box {
+    background: rgba(255, 210, 90, 0.06);
+    border: 1px solid rgba(255, 210, 90, 0.24);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+  .msg-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: var(--gold-bright);
+    font-weight: 600;
+  }
+
+  .msg-title-input {
+    margin-bottom: 6px;
+    font-weight: 600;
+    padding: 7px 10px;
+  }
+
+  .setup-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .btn-reset {
+    flex: 1;
+    padding: 11px 14px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(255, 210, 90, 0.5);
+    background: rgba(255, 210, 90, 0.12);
+    color: var(--gold-bright);
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .btn-reset:hover {
+    background: rgba(255, 210, 90, 0.22);
+  }
+
+  .btn-start {
+    flex: 2;
+    padding: 11px 18px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(90deg, #ff7b29, #ffd25a);
+    color: #260d04;
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(255, 180, 55, 0.45);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-start:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 22px rgba(255, 195, 70, 0.65);
+  }
+
+  .btn-start:active, .btn-reset:active {
+    transform: scale(0.97);
+  }
+
+  /* 3-second Game Intro Overlay */
+  #intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, rgba(24, 14, 52, 0.92) 0%, rgba(7, 4, 18, 0.98) 100%);
+    transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
+    padding: 24px;
+    text-align: center;
+  }
+
+  #intro-overlay.hidden {
+    opacity: 0;
+    transform: scale(1.06);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .pixel-badge {
+    font-family: 'Silkscreen', monospace;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    color: var(--gold);
+    background: rgba(255, 210, 90, 0.12);
+    border: 1.5px solid rgba(255, 210, 90, 0.45);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    display: inline-block;
+  }
+
+  .intro-title {
+    font-size: clamp(22px, 5.2vw, 32px);
+    font-weight: 700;
+    color: var(--gold-bright);
+    text-shadow: 0 0 18px rgba(255, 175, 50, 0.65), 0 3px 0 #5c2400;
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+
+  .intro-sub {
+    font-size: clamp(13px, 3.4vw, 15px);
+    color: rgba(255, 244, 214, 0.85);
+    margin-bottom: 24px;
+    max-width: 340px;
+    line-height: 1.6;
+  }
+
+  .loader-track {
+    width: min(280px, 78vw);
+    height: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+    padding: 2px;
+    box-shadow: 0 0 20px rgba(255, 190, 60, 0.25);
+    overflow: hidden;
+  }
+
+  .loader-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff6a3d, #ffd25a, #fff3b0);
+    box-shadow: 0 0 12px rgba(255, 210, 90, 0.85);
+    transition: width 0.06s linear;
+  }
+
+  .loader-meta {
+    margin-top: 12px;
+    font-family: 'Silkscreen', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  /* Top Right Controls (Music) */
+  .top-controls {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 20;
+    display: flex;
+    gap: 10px;
+  }
+
+  .circle-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: rgba(20, 12, 42, 0.78);
+    backdrop-filter: blur(8px);
+    color: var(--gold-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(255, 195, 70, 0.35), inset 0 0 10px rgba(255, 210, 90, 0.15);
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .circle-btn:hover {
+    transform: scale(1.07);
+    background: rgba(38, 22, 72, 0.9);
+  }
+
+  .circle-btn:active {
+    transform: scale(0.94);
+  }
+
+  #music-btn.playing {
+    box-shadow: 0 0 24px rgba(255, 210, 90, 0.75), inset 0 0 12px rgba(255, 140, 36, 0.35);
+    animation: pulseGlow 2s infinite ease-in-out;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 16px rgba(255, 210, 90, 0.5); }
+    50% { box-shadow: 0 0 28px rgba(255, 190, 70, 0.9); }
+  }
+
+  /* Bottom Hint Pill */
+  #hint-pill {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 15;
+    background: rgba(16, 10, 34, 0.72);
+    border: 1px solid rgba(255, 210, 90, 0.42);
+    backdrop-filter: blur(6px);
+    color: var(--gold-bright);
+    font-size: 13px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Love Note Modal */
+  #love-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(6, 3, 15, 0.62);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+  }
+
+  #love-modal.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .love-card {
+    position: relative;
+    width: min(390px, 92vw);
+    background: linear-gradient(165deg, rgba(32, 18, 62, 0.95), rgba(16, 10, 34, 0.96));
+    border: 2px solid var(--gold);
+    border-radius: 22px;
+    padding: 28px 24px 24px;
+    text-align: center;
+    box-shadow: 0 0 36px rgba(255, 175, 55, 0.35), 0 18px 40px rgba(0, 0, 0, 0.65);
+    transform: scale(0.88) translateY(14px);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #love-modal.active .love-card {
+    transform: scale(1) translateY(0);
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 210, 90, 0.65);
+    background: rgba(255, 65, 95, 0.22);
+    color: #ffd6de;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .close-btn:hover {
+    transform: scale(1.08);
+    background: rgba(255, 65, 95, 0.42);
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--gold);
+    background: rgba(255, 210, 90, 0.14);
+    border: 1px solid rgba(255, 210, 90, 0.38);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .card-heart {
+    font-size: 34px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 0 12px rgba(255, 80, 120, 0.65));
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .card-message {
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: #fff9ec;
+    margin-bottom: 18px;
+    min-height: 78px;
+  }
+
+  .card-footer-note {
+    font-size: 12.5px;
+    color: rgba(255, 224, 150, 0.78);
+    border-top: 1px dashed rgba(255, 210, 90, 0.28);
+    padding-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+  <a href="LightingFestival 2.html" id="setupBackBtn" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+  </a>
+
+  <div id="lanternBackBtn" class="back-btn" style="display: none;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+  </div>
+
+  <!-- User Input / Customization Overlay (Front Section) -->
+  <div id="setup-overlay">
+    <div class="setup-card">
+      <div class="setup-header">
+        <div class="pixel-badge">CUSTOMIZE LANTERNS</div>
+        <div class="setup-title">မီးပုံပျံစာသားများ ပြင်ဆင်ရန်</div>
+        <div class="setup-desc">စာသားတွေကို အဆင်သင့် ဖြည့်ပေးထားပါတယ် — စိတ်ကြိုက်ပြင်ဆင်ပြီး မီးပုံပျံလွှတ်တင်နိုင်ပါပြီ ✨</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-intro-title">အဖွင့်ခေါင်းစဉ်</label>
+        <input type="text" id="input-intro-title" class="form-input">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-intro-sub">အဖွင့်စာသားအကျဉ်း</label>
+        <input type="text" id="input-intro-sub" class="form-input">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-footer-note">ကတ်အောက်ခြေ အမှတ်တရစာသား</label>
+        <input type="text" id="input-footer-note" class="form-input">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">မီးပုံပျံထဲမှ ချစ်ခြင်းစာတိုများ (၇ ခု)</label>
+        <div id="messages-editor"></div>
+      </div>
+
+      <div class="setup-actions">
+        <button type="button" class="btn-reset" id="reset-defaults-btn">မူလအတိုင်းပြန်ထား</button>
+        <button type="button" class="btn-start" id="start-lanterns-btn">မီးပုံပျံလွှတ်တင်မည် 🏮</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Second Game Entry Screen -->
+  <div id="intro-overlay" class="hidden" aria-live="polite">
+    <div class="pixel-badge">THADINGYUT LANTERN REALM</div>
+    <div class="intro-title" id="display-intro-title">သီတင်းကျွတ် မီးပုံပျံကမ္ဘာထဲ ဝင်နေပါပြီ</div>
+    <div class="intro-sub" id="display-intro-sub">ကိုယ်ချစ်ရတဲ့သူအတွက် နှစ်သက်စကားနဲ့ ချစ်ခြင်းလေးတွေ ဖွက်ထားတဲ့ မီးပုံပျံလေးတွေဆီ...</div>
+    <div class="loader-track">
+      <div class="loader-fill" id="loader-fill"></div>
+    </div>
+    <div class="loader-meta">
+      <span id="loader-status">ENTERING WORLD</span>
+      <span id="loader-percent">0%</span>
+    </div>
+  </div>
+
+  <!-- Top Right Controls -->
+  <div class="top-controls">
+    <!-- Music Button -->
+    <button id="music-btn" class="circle-btn" title="တေးဂီတ ဖွင့်/ပိတ်" aria-label="Toggle Music">
+      <svg id="icon-sound-on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="icon-music-off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Main Interactive Sky & Pagoda Canvas -->
+  <canvas id="game-canvas"></canvas>
+
+  <button type="button" id="create-link-btn" class="create-link-btn">Claim Website</button>
+
+  <!-- Subtle Bottom Instruction -->
+  <div id="hint-pill">✨ မီးပုံပျံလေးတွေကို နှိပ်ပြီး ချစ်ခြင်းစကားလေးတွေ ဖတ်ကြည့်ပါ</div>
+
+  <!-- Love Message Pop-up Card -->
+  <div id="love-modal" role="dialog" aria-modal="true" aria-labelledby="card-title">
+    <div class="love-card">
+      <button class="close-btn" id="close-modal" aria-label="ပိတ်ရန်">&times;</button>
+      <div class="card-tag" id="card-tag">သီတင်းကျွတ် ချစ်ခြင်းမီးပုံပျံ</div>
+      <div class="card-heart" id="card-heart">🏮💛</div>
+      <div class="card-title" id="card-title">ကိုယ်ချစ်ရတဲ့သူအတွက်</div>
+      <div class="card-message" id="card-message"></div>
+      <div class="card-footer-note" id="card-footer-note">မီးပုံပျံတိုင်းမှာ ကိုယ့်ရဲ့ ရင်ထဲက ချစ်ခြင်းတွေ ပါဝင်နေပါတယ် ✨</div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const EMBEDDED_USER_DATA = null;
+
+  function toUrlSafeBase64(uint8Array) {
+    let binary = '';
+    const chunkSize = 0x8000;
+    for (let i = 0; i < uint8Array.length; i += chunkSize) {
+      binary += String.fromCharCode.apply(null, uint8Array.subarray(i, i + chunkSize));
+    }
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function fromUrlSafeBase64(str) {
+    let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const binary = atob(b64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  async function encodeCompressedData(obj) {
+    const minifiedJson = JSON.stringify(obj);
+    const inputBytes = new TextEncoder().encode(minifiedJson);
+    if (typeof CompressionStream !== 'undefined') {
+      const cs = new CompressionStream('gzip');
+      const writer = cs.writable.getWriter();
+      writer.write(inputBytes);
+      writer.close();
+      const compressedBuf = await new Response(cs.readable).arrayBuffer();
+      return toUrlSafeBase64(new Uint8Array(compressedBuf));
+    }
+    return toUrlSafeBase64(inputBytes);
+  }
+
+  async function decodeCompressedData(raw) {
+    if (!raw) return null;
+    try {
+      const trimmed = raw.trim();
+      if (trimmed.startsWith('{')) {
+        return JSON.parse(trimmed);
+      }
+      const bytes = fromUrlSafeBase64(trimmed);
+      if (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b && typeof DecompressionStream !== 'undefined') {
+        const ds = new DecompressionStream('gzip');
+        const writer = ds.writable.getWriter();
+        writer.write(bytes);
+        writer.close();
+        const decompressedText = await new Response(ds.readable).text();
+        return JSON.parse(decompressedText);
+      }
+      const plainText = new TextDecoder().decode(bytes);
+      return JSON.parse(plainText);
+    } catch (e) {
+      console.error('Unable to decode compressed loveData:', e);
+      return null;
+    }
+  }
+
+  async function readSharedData() {
+    if (EMBEDDED_USER_DATA && typeof EMBEDDED_USER_DATA === 'object') {
+      return EMBEDDED_USER_DATA;
+    }
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get('loveData');
+      if (raw) {
+        const parsed = await decodeCompressedData(raw);
+        if (parsed) return parsed;
+      }
+    } catch (e) {
+      console.error('Unable to parse loveData query:', e);
+    }
+    try {
+      const hash = window.location.hash || '';
+      const match = hash.match(/loveData=([^&]+)/);
+      if (match) {
+        const parsed = await decodeCompressedData(decodeURIComponent(match[1]));
+        if (parsed) return parsed;
+      }
+    } catch (e) {
+      console.error('Unable to parse loveData hash:', e);
+    }
+    return null;
+  }
+
+  const canvas = document.getElementById('game-canvas');
+  const ctx = canvas.getContext('2d');
+
+  // Default Pre-filled Data (Auto-fill)
+  const DEFAULT_CONFIG = {
+    introTitle: 'သီတင်းကျွတ် မီးပုံပျံကမ္ဘာထဲ ဝင်နေပါပြီ',
+    introSub: 'ကိုယ်ချစ်ရတဲ့သူအတွက် နှစ်သက်စကားနဲ့ ချစ်ခြင်းလေးတွေ ဖွက်ထားတဲ့ မီးပုံပျံလေးတွေဆီ...',
+    footerNote: 'မီးပုံပျံတိုင်းမှာ ကိုယ့်ရဲ့ ရင်ထဲက ချစ်ခြင်းတွေ ပါဝင်နေပါတယ် ✨',
+    messages: [
+      {
+        tag: 'သီတင်းကျွတ် အလင်းရောင်',
+        heart: '🏮💛',
+        title: 'မင်းလေးအတွက် အလင်းတစ်ခု',
+        text: 'သီတင်းကျွတ်မီးပုံပျံတွေ ကောင်းကင်မှာ လင်းလက်နေသလိုပဲ ကိုယ့်ဘဝထဲမှာလည်း မင်းရှိနေလို့ အမြဲလင်းလက်နေရတာပါ။'
+      },
+      {
+        tag: 'ရင်ထဲက ချစ်ခြင်း',
+        heart: '💖✨',
+        title: 'အမြဲတမ်း သတိရနေသူ',
+        text: 'မီးပုံပျံလေးတွေ လွှတ်တင်တိုင်း ဆုတောင်းမိတာက မင်းလေး ပျော်ရွှင်ကျန်းမာပြီး ကိုယ့်ဘေးမှာပဲ အမြဲရှိနေပေးဖို့ပါ။'
+      },
+      {
+        tag: 'သီတင်းကျွတ် နှစ်သက်စကား',
+        heart: '🌸🧡',
+        title: 'ကိုယ့်ရဲ့ အချစ်ဆုံးသူ',
+        text: 'ဒီသီတင်းကျွတ်မှာ မီးရောင်စုံတွေကြားထဲ ကိုယ်အကြိုက်ဆုံး အလင်းရောင်ကတော့ မင်းပြုံးလိုက်တဲ့ အပြုံးလေးပါပဲ။'
+      },
+      {
+        tag: 'ထာဝရ ချစ်ခြင်း',
+        heart: '🌙💕',
+        title: 'ကောင်းကင်အောက်က နှလုံးသား',
+        text: 'မီးပုံပျံတွေ ဘယ်လောက်ပဲ မြင့်မြင့်ပျံသွားပါစေ ကိုယ့်ရဲ့ ချစ်ခြင်းတွေကတော့ မင်းဆီမှာပဲ အမြဲရပ်တည်နေမှာပါ။'
+      },
+      {
+        tag: 'ဆုတောင်းမေတ္တာ',
+        heart: '🕯️💛',
+        title: 'ချစ်ရသူရဲ့ နေ့ရက်တိုင်း',
+        text: 'သီတင်းကျွတ်အခါသမယမှာ စိတ်ချမ်းသာ ကိုယ်ကျန်းမာပြီး မင်းလိုချင်တဲ့ အိပ်မက်လေးတွေ အကောင်အထည်ပေါ်ပါစေလို့ ဆုတောင်းပေးလိုက်တယ်နော်။'
+      },
+      {
+        tag: 'မပြောင်းလဲတဲ့ ချစ်ခြင်း',
+        heart: '✨❤️',
+        title: 'ကိုယ်နဲ့ မင်း',
+        text: 'ရာသီတွေ ဘယ်လိုပဲ ပြောင်းလဲသွားပါစေ မင်းအပေါ်ထားတဲ့ ကိုယ့်ချစ်ခြင်းကတော့ မီးပုံပျံထဲက မီးတောက်လေးလို နွေးထွေးနေဆဲပါ။'
+      },
+      {
+        tag: 'သီတင်းကျွတ် လက်ဆောင်',
+        heart: '🎁💛',
+        title: 'မင်းအတွက် သီးသန့်',
+        text: 'ဒီမီးပုံပျံလေးကို ဖွင့်ကြည့်နေတဲ့ မင်းလေး အခုချိန်မှာ ပြုံးနေမယ်လို့ မျှော်လင့်တယ်... ကိုယ်က မင်းကို အရမ်းချစ်တယ်နော်။'
+      }
+    ]
+  };
+
+  let LOVE_MESSAGES = JSON.parse(JSON.stringify(DEFAULT_CONFIG.messages));
+
+  // Setup Form Elements
+  const setupOverlay = document.getElementById('setup-overlay');
+  const inputIntroTitle = document.getElementById('input-intro-title');
+  const inputIntroSub = document.getElementById('input-intro-sub');
+  const inputFooterNote = document.getElementById('input-footer-note');
+  const messagesEditor = document.getElementById('messages-editor');
+  const resetDefaultsBtn = document.getElementById('reset-defaults-btn');
+  const startLanternsBtn = document.getElementById('start-lanterns-btn');
+  const createLinkBtn = document.getElementById('create-link-btn');
+
+  const displayIntroTitle = document.getElementById('display-intro-title');
+  const displayIntroSub = document.getElementById('display-intro-sub');
+  const cardFooterNote = document.getElementById('card-footer-note');
+
+  function populateSetupForm(configData) {
+    inputIntroTitle.value = configData.introTitle;
+    inputIntroSub.value = configData.introSub;
+    inputFooterNote.value = configData.footerNote;
+
+    messagesEditor.innerHTML = '';
+    configData.messages.forEach((item, idx) => {
+      const box = document.createElement('div');
+      box.className = 'msg-item-box';
+      box.innerHTML = `
+        <div class="msg-item-head">
+          <span>${item.heart} မီးပုံပျံ #${idx + 1}</span>
+          <span>${item.tag}</span>
+        </div>
+        <input type="text" class="form-input msg-title-input" data-idx="${idx}" placeholder="ခေါင်းစဉ်">
+        <textarea class="form-textarea msg-text-input" data-idx="${idx}" placeholder="ချစ်ခြင်းစာသား"></textarea>
+      `;
+      box.querySelector('.msg-title-input').value = item.title;
+      box.querySelector('.msg-text-input').value = item.text;
+      messagesEditor.appendChild(box);
+    });
+  }
+
+  // Auto-fill form immediately on load
+  populateSetupForm(DEFAULT_CONFIG);
+
+  resetDefaultsBtn.addEventListener('click', () => {
+    populateSetupForm(DEFAULT_CONFIG);
+  });
+
+  function getCurrentCustomConfig() {
+    const titleVal = inputIntroTitle.value.trim() || DEFAULT_CONFIG.introTitle;
+    const subVal = inputIntroSub.value.trim() || DEFAULT_CONFIG.introSub;
+    const footerVal = inputFooterNote.value.trim() || DEFAULT_CONFIG.footerNote;
+
+    const titleInputs = messagesEditor.querySelectorAll('.msg-title-input');
+    const textInputs = messagesEditor.querySelectorAll('.msg-text-input');
+
+    const messages = DEFAULT_CONFIG.messages.map((defItem, idx) => {
+      const customTitle = titleInputs[idx] ? titleInputs[idx].value.trim() : '';
+      const customText = textInputs[idx] ? textInputs[idx].value.trim() : '';
+      return {
+        tag: defItem.tag,
+        heart: defItem.heart,
+        title: customTitle || defItem.title,
+        text: customText || defItem.text
+      };
+    });
+
+    return {
+      introTitle: titleVal,
+      introSub: subVal,
+      footerNote: footerVal,
+      messages
+    };
+  }
+
+  function escapeForScript(obj) {
+    return JSON.stringify(obj)
+      .replace(/</g, '\\u003c')
+      .replace(/>/g, '\\u003e')
+      .replace(/&/g, '\\u0026')
+      .replace(/\u2028/g, '\\u2028')
+      .replace(/\u2029/g, '\\u2029');
+  }
+
+  // Standalone HTML file တည်ဆောက်ခြင်း (input section, back, create button များ မပါဝင်စေရန်)
+  function buildGeneratedHTML(config) {
+    let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    html = html.replace(
+      '<body>',
+      '<body class="generated-mode">'
+    );
+    html = html.replace(
+      'const EMBEDDED_USER_DATA = null;',
+      'const EMBEDDED_USER_DATA = ' + escapeForScript(config) + ';'
+    );
+    return html;
+  }
+
+  // Create Link Button Action: Dynamic Website URL & Standalone File ဖန်တီးပြီး sessionStorage ထဲသိမ်းကာ success.html သို့သွားမည်
+  if (createLinkBtn) {
+    createLinkBtn.addEventListener('click', async () => {
+      try {
+        const currentConfig = getCurrentCustomConfig();
+        const userFileHtml = buildGeneratedHTML(currentConfig);
+
+        const encoded = await encodeCompressedData(currentConfig);
+        const dynamicUrl = window.location.origin + window.location.pathname + '?loveData=' + encoded;
+
+        sessionStorage.setItem('file', userFileHtml);
+        sessionStorage.setItem('link', dynamicUrl);
+
+        window.location.href = 'payment.html';
+      } catch (error) {
+        console.error('Create Link failed:', error);
+        alert('File နဲ့ Link ဖန်တီးရာမှာ အမှားဖြစ်နေပါတယ်။ Browser storage ကို စစ်ဆေးပေးပါ။');
+      }
+    });
+  }
+
+  // 3-Second Game Entry Sequence
+  const INTRO_DURATION = 3000;
+  const introOverlay = document.getElementById('intro-overlay');
+  const loaderFill = document.getElementById('loader-fill');
+  const loaderPercent = document.getElementById('loader-percent');
+  const loaderStatus = document.getElementById('loader-status');
+  let introStart = null;
+  let introRunning = false;
+  let introFinished = false;
+  let hasPlayedIntroOnce = false;
+
+  const setupBackBtn = document.getElementById('setupBackBtn');
+  const lanternBackBtn = document.getElementById('lanternBackBtn');
+
+  function showSetupBack() {
+    if (setupBackBtn) setupBackBtn.style.display = 'inline-flex';
+    if (lanternBackBtn) lanternBackBtn.style.display = 'none';
+  }
+
+  function showLanternBack() {
+    if (setupBackBtn) setupBackBtn.style.display = 'none';
+    if (lanternBackBtn) lanternBackBtn.style.display = 'inline-flex';
+  }
+
+  function launchLanternExperience(config, isSharedView = false) {
+    if (displayIntroTitle) displayIntroTitle.textContent = config.introTitle || DEFAULT_CONFIG.introTitle;
+    if (displayIntroSub) displayIntroSub.textContent = config.introSub || DEFAULT_CONFIG.introSub;
+    if (cardFooterNote) cardFooterNote.textContent = config.footerNote || DEFAULT_CONFIG.footerNote;
+    LOVE_MESSAGES = Array.isArray(config.messages) && config.messages.length
+      ? config.messages
+      : JSON.parse(JSON.stringify(DEFAULT_CONFIG.messages));
+
+    messageCursor = 0;
+    initLanterns();
+
+    if (setupOverlay) setupOverlay.classList.add('hidden');
+    if (isSharedView) {
+      document.body.classList.add('generated-mode');
+      if (setupOverlay) setupOverlay.style.display = 'none';
+      if (createLinkBtn) createLinkBtn.style.display = 'none';
+    } else {
+      showLanternBack();
+    }
+
+    if (!hasPlayedIntroOnce) {
+      hasPlayedIntroOnce = true;
+      if (introOverlay) {
+        introOverlay.classList.remove('hidden');
+        introOverlay.style.display = 'flex';
+      }
+      introStart = performance.now();
+      introRunning = true;
+      introFinished = false;
+    } else {
+      introFinished = true;
+    }
+  }
+
+  function applyCustomInputsAndStart() {
+    const config = getCurrentCustomConfig();
+    launchLanternExperience(config, false);
+  }
+
+  if (lanternBackBtn) {
+    lanternBackBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeLoveModal();
+      introRunning = false;
+      introOverlay.classList.add('hidden');
+      setupOverlay.classList.remove('hidden');
+      showSetupBack();
+    });
+  }
+
+  startLanternsBtn.addEventListener('click', applyCustomInputsAndStart);
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    initStars();
+  }
+
+  // Stars & Sparkles
+  let stars = [];
+  function initStars() {
+    const count = Math.max(45, Math.floor((width * height) / 9500));
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * (height * 0.72),
+      r: Math.random() * 1.7 + 0.5,
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * 0.03 + 0.012
+    }));
+  }
+
+  // Floating Particles (warm embers / hearts)
+  const sparkles = [];
+  function spawnSparkles(x, y, color = '#ffd25a', count = 14) {
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const speed = Math.random() * 2.4 + 0.8;
+      sparkles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 0.7,
+        alpha: 1,
+        size: Math.random() * 3.2 + 1.8,
+        color
+      });
+    }
+  }
+
+  // Lanterns State
+  const LANTERN_COLORS = [
+    { body: '#ff7b29', glow: 'rgba(255, 135, 45, 0.45)', accent: '#ffd25a' },
+    { body: '#ff4766', glow: 'rgba(255, 75, 110, 0.42)', accent: '#ffbe6b' },
+    { body: '#ffb32c', glow: 'rgba(255, 190, 55, 0.48)', accent: '#fff0a8' },
+    { body: '#ff9436', glow: 'rgba(255, 155, 55, 0.45)', accent: '#ffe184' }
+  ];
+
+  let lanterns = [];
+  let messageCursor = 0;
+
+  function createLantern(initialY = null) {
+    const palette = LANTERN_COLORS[Math.floor(Math.random() * LANTERN_COLORS.length)];
+    const scale = Math.random() * 0.32 + 0.84;
+    const baseW = 42 * scale;
+    const baseH = 54 * scale;
+    const margin = Math.max(46, baseW);
+    const x = margin + Math.random() * Math.max(60, width - margin * 2);
+    const y = initialY !== null ? initialY : height - 75 + Math.random() * 60;
+    const msgObj = LOVE_MESSAGES[messageCursor % LOVE_MESSAGES.length];
+    messageCursor++;
+
+    return {
+      x,
+      y,
+      w: baseW,
+      h: baseH,
+      vy: -(Math.random() * 0.34 + 0.24),
+      swayAmp: Math.random() * 14 + 8,
+      swaySpeed: Math.random() * 0.012 + 0.007,
+      phase: Math.random() * Math.PI * 2,
+      palette,
+      msg: msgObj,
+      pulse: Math.random() * Math.PI * 2
+    };
+  }
+
+  function initLanterns() {
+    lanterns = [];
+    const total = width < 520 ? 7 : 10;
+    for (let i = 0; i < total; i++) {
+      const spreadY = height * (0.18 + (i / total) * 0.65);
+      lanterns.push(createLantern(spreadY));
+    }
+  }
+
+  // Web Audio Soft Thadingyut Chime & Ambient Pad
+  let audioCtx = null;
+  let musicPlaying = false;
+  let musicInterval = null;
+  let noteStep = 0;
+
+  const musicBtn = document.getElementById('music-btn');
+  const iconSoundOn = document.getElementById('icon-sound-on');
+  const iconMusicOff = document.getElementById('icon-music-off');
+
+  const MELODY_NOTES = [
+    523.25, 659.25, 783.99, 880.00,
+    783.99, 659.25, 587.33, 523.25,
+    659.25, 783.99, 1046.50, 880.00,
+    783.99, 659.25, 587.33, 440.00
+  ];
+
+  function playSoftBell(freq, duration = 1.6, volume = 0.045) {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+
+    const osc = audioCtx.createOscillator();
+    const overtone = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+
+    overtone.type = 'triangle';
+    overtone.frequency.setValueAtTime(freq * 2, now);
+
+    const overtoneGain = audioCtx.createGain();
+    overtoneGain.gain.setValueAtTime(volume * 0.22, now);
+    overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.5);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(volume, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    osc.connect(gain);
+    overtone.connect(overtoneGain);
+    overtoneGain.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(now);
+    overtone.start(now);
+    osc.stop(now + duration + 0.05);
+    overtone.stop(now + duration + 0.05);
+  }
+
+  function startMusic() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    musicPlaying = true;
+    musicBtn.classList.add('playing');
+    iconSoundOn.style.display = 'block';
+    iconMusicOff.style.display = 'none';
+
+    playSoftBell(MELODY_NOTES[noteStep % MELODY_NOTES.length], 1.8, 0.045);
+    noteStep++;
+
+    clearInterval(musicInterval);
+    musicInterval = setInterval(() => {
+      if (!musicPlaying) return;
+      playSoftBell(MELODY_NOTES[noteStep % MELODY_NOTES.length], 1.8, 0.04);
+      noteStep++;
+    }, 680);
+  }
+
+  function stopMusic() {
+    musicPlaying = false;
+    musicBtn.classList.remove('playing');
+    iconSoundOn.style.display = 'none';
+    iconMusicOff.style.display = 'block';
+    clearInterval(musicInterval);
+  }
+
+  musicBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (musicPlaying) {
+      stopMusic();
+    } else {
+      startMusic();
+    }
+  });
+
+  // Modal Controls
+  const loveModal = document.getElementById('love-modal');
+  const closeModalBtn = document.getElementById('close-modal');
+  const cardTag = document.getElementById('card-tag');
+  const cardHeart = document.getElementById('card-heart');
+  const cardTitle = document.getElementById('card-title');
+  const cardMessage = document.getElementById('card-message');
+
+  function openLoveModal(msgObj) {
+    cardTag.textContent = msgObj.tag;
+    cardHeart.textContent = msgObj.heart;
+    cardTitle.textContent = msgObj.title;
+    cardMessage.textContent = msgObj.text;
+    loveModal.classList.add('active');
+    if (audioCtx && musicPlaying) {
+      playSoftBell(987.77, 0.9, 0.035);
+    }
+  }
+
+  function closeLoveModal() {
+    loveModal.classList.remove('active');
+  }
+
+  closeModalBtn.addEventListener('click', closeLoveModal);
+  loveModal.addEventListener('click', (e) => {
+    if (e.target === loveModal) {
+      closeLoveModal();
+    }
+  });
+
+  // Hit Test on Lanterns
+  function handleCanvasTap(clientX, clientY) {
+    if (!introFinished || !setupOverlay.classList.contains('hidden') || loveModal.classList.contains('active')) return;
+
+    for (let i = lanterns.length - 1; i >= 0; i--) {
+      const l = lanterns[i];
+      const hitPadX = l.w * 0.72;
+      const hitPadY = l.h * 0.72;
+      if (
+        Math.abs(clientX - l.x) <= hitPadX &&
+        Math.abs(clientY - l.y) <= hitPadY
+      ) {
+        spawnSparkles(l.x, l.y, l.palette.accent, 18);
+        openLoveModal(l.msg);
+
+        lanterns.splice(i, 1);
+        lanterns.push(createLantern(height + 50));
+        return;
+      }
+    }
+
+    spawnSparkles(clientX, clientY, '#ffd25a', 7);
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    handleCanvasTap(e.clientX, e.clientY);
+  });
+
+  // Drawing Helpers
+  function drawSky() {
+    const grad = ctx.createLinearGradient(0, 0, 0, height);
+    grad.addColorStop(0, '#070414');
+    grad.addColorStop(0.45, '#150d33');
+    grad.addColorStop(0.82, '#2d1546');
+    grad.addColorStop(1, '#491e3c');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const horizonGlow = ctx.createRadialGradient(
+      width * 0.5, height * 0.88, 20,
+      width * 0.5, height * 0.88, Math.max(width, height) * 0.65
+    );
+    horizonGlow.addColorStop(0, 'rgba(255, 155, 55, 0.24)');
+    horizonGlow.addColorStop(0.5, 'rgba(255, 95, 60, 0.08)');
+    horizonGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = horizonGlow;
+    ctx.fillRect(0, 0, width, height);
+
+    for (const s of stars) {
+      s.phase += s.speed;
+      const alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
+      ctx.fillStyle = `rgba(255, 246, 215, ${alpha.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawPagodaSilhouette() {
+    const baseY = height - 24;
+    const centerX = width * 0.52;
+    const scale = Math.min(1.05, Math.max(0.68, width / 460));
+
+    ctx.save();
+    ctx.translate(centerX, baseY);
+    ctx.scale(scale, scale);
+
+    const pagodaGrad = ctx.createLinearGradient(0, -240, 0, 25);
+    pagodaGrad.addColorStop(0, '#ffd466');
+    pagodaGrad.addColorStop(0.55, '#c97a22');
+    pagodaGrad.addColorStop(1, '#2b1320');
+    ctx.fillStyle = pagodaGrad;
+
+    ctx.fillRect(-width, 0, width * 2, 40);
+
+    ctx.beginPath();
+    ctx.moveTo(-82, 0);
+    ctx.quadraticCurveTo(-68, -68, -34, -108);
+    ctx.lineTo(-14, -155);
+    ctx.lineTo(-6, -215);
+    ctx.lineTo(0, -248);
+    ctx.lineTo(6, -215);
+    ctx.lineTo(14, -155);
+    ctx.lineTo(34, -108);
+    ctx.quadraticCurveTo(68, -68, 82, 0);
+    ctx.closePath();
+    ctx.fill();
+
+    const tiers = [-52, -84, -116, -146];
+    for (let i = 0; i < tiers.length; i++) {
+      const ty = tiers[i];
+      const tw = 64 - i * 11;
+      ctx.beginPath();
+      ctx.moveTo(-tw - 10, ty + 6);
+      ctx.quadraticCurveTo(0, ty - 6, tw + 10, ty + 6);
+      ctx.lineTo(tw, ty + 12);
+      ctx.quadraticCurveTo(0, ty + 2, -tw, ty + 12);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    const sides = [-135, 135];
+    for (const sx of sides) {
+      ctx.beginPath();
+      ctx.moveTo(sx - 36, 0);
+      ctx.quadraticCurveTo(sx - 24, -42, sx - 9, -76);
+      ctx.lineTo(sx, -105);
+      ctx.lineTo(sx + 9, -76);
+      ctx.quadraticCurveTo(sx + 24, -42, sx + 36, 0);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    const palms = [-215, 215];
+    for (const px of palms) {
+      ctx.strokeStyle = '#3b1b24';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(px, 4);
+      ctx.quadraticCurveTo(px + (px < 0 ? 8 : -8), -32, px + (px < 0 ? 16 : -16), -62);
+      ctx.stroke();
+
+      const tipX = px + (px < 0 ? 16 : -16);
+      const tipY = -62;
+      for (let a = -2.4; a <= 0.6; a += 0.6) {
+        ctx.beginPath();
+        ctx.moveTo(tipX, tipY);
+        ctx.quadraticCurveTo(
+          tipX + Math.cos(a) * 14,
+          tipY + Math.sin(a) * 14 - 4,
+          tipX + Math.cos(a) * 26,
+          tipY + Math.sin(a) * 18 + 6
+        );
+        ctx.stroke();
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function drawLantern(l) {
+    l.phase += l.swaySpeed;
+    l.pulse += 0.045;
+    l.y += l.vy;
+    const drawX = l.x + Math.sin(l.phase) * l.swayAmp;
+    const drawY = l.y;
+
+    if (l.y < -l.h - 30) {
+      const fresh = createLantern(height + 40);
+      Object.assign(l, fresh);
+      return;
+    }
+
+    const hw = l.w * 0.5;
+    const hh = l.h * 0.5;
+    const pulseScale = 1 + Math.sin(l.pulse) * 0.04;
+
+    ctx.save();
+    ctx.translate(drawX, drawY);
+    ctx.rotate(Math.sin(l.phase) * 0.06);
+    ctx.scale(pulseScale, pulseScale);
+
+    const aura = ctx.createRadialGradient(0, 0, hw * 0.2, 0, 0, l.h * 1.15);
+    aura.addColorStop(0, l.palette.glow);
+    aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(0, 0, l.h * 1.15, 0, Math.PI * 2);
+    ctx.fill();
+
+    const bodyGrad = ctx.createLinearGradient(0, -hh, 0, hh);
+    bodyGrad.addColorStop(0, '#fff4bd');
+    bodyGrad.addColorStop(0.35, l.palette.accent);
+    bodyGrad.addColorStop(0.8, l.palette.body);
+    bodyGrad.addColorStop(1, '#b82e14');
+
+    ctx.fillStyle = bodyGrad;
+    ctx.beginPath();
+    ctx.moveTo(-hw * 0.62, -hh);
+    ctx.quadraticCurveTo(hw * 0, -hh * 1.12, hw * 0.62, -hh);
+    ctx.quadraticCurveTo(hw * 1.15, 0, hw * 0.72, hh);
+    ctx.lineTo(-hw * 0.72, hh);
+    ctx.quadraticCurveTo(-hw * 1.15, 0, -hw * 0.62, -hh);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(120, 28, 10, 0.25)';
+    ctx.lineWidth = 1;
+    for (const rx of [-hw * 0.35, 0, hw * 0.35]) {
+      ctx.beginPath();
+      ctx.moveTo(rx * 0.85, -hh * 0.95);
+      ctx.quadraticCurveTo(rx * 1.15, 0, rx * 0.95, hh * 0.95);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = '#3a1408';
+    ctx.fillRect(-hw * 0.45, hh - 2, hw * 0.9, 4);
+
+    ctx.fillStyle = '#fff9d6';
+    ctx.beginPath();
+    ctx.arc(0, hh * 0.45, hw * 0.22, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawSparkles() {
+    for (let i = sparkles.length - 1; i >= 0; i--) {
+      const p = sparkles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.alpha -= 0.024;
+      if (p.alpha <= 0) {
+        sparkles.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function updateIntro(now) {
+    if (!introRunning || introFinished) return;
+    const elapsed = now - introStart;
+    const progress = Math.min(1, elapsed / INTRO_DURATION);
+    const pct = Math.floor(progress * 100);
+
+    loaderFill.style.width = `${pct}%`;
+    loaderPercent.textContent = `${pct}%`;
+
+    if (pct < 35) {
+      loaderStatus.textContent = 'IGNITING LANTERNS';
+    } else if (pct < 75) {
+      loaderStatus.textContent = 'LOADING LOVE NOTES';
+    } else {
+      loaderStatus.textContent = 'READY';
+    }
+
+    if (elapsed >= INTRO_DURATION) {
+      introFinished = true;
+      introRunning = false;
+      introOverlay.classList.add('hidden');
+    }
+  }
+
+  function loop(now) {
+    updateIntro(now);
+    drawSky();
+    drawPagodaSilhouette();
+    for (const l of lanterns) {
+      drawLantern(l);
+    }
+    drawSparkles();
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  initLanterns();
+
+  // Shared Dynamic URL သို့မဟုတ် Standalone User File ဖြစ်ပါက Setup UI မပြဘဲ တိုက်ရိုက်စတင်မည်
+  (async () => {
+    const incomingUserData = await readSharedData();
+    if (incomingUserData) {
+      launchLanternExperience(incomingUserData, true);
+    }
+  })();
+
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support & Custom Service Chat</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Pyidaungsu', sans-serif; }
+        body {
+            background-color: #eef2f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .chat-container {
+            width: 400px;
+            max-width: 95%;
+            height: 620px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .chat-header {
+            background: #0088cc;
+            color: white;
+            padding: 16px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .reset-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .reset-btn:hover { background: rgba(255,255,255,0.3); }
+        .chat-box {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #f8fafc;
+        }
+        .message {
+            max-width: 82%;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 14px;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+        .user-msg {
+            background: #0088cc;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+        .bot-msg {
+            background: #e2e8f0;
+            color: #1e293b;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+        .bot-msg:has(.guide-grid) {
+    max-width: 95%;
+    width: 95%;
+}
+        /* Button Options */
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-self: flex-start;
+            width: 85%;
+        }
+        .option-btn {
+            background: #ffffff;
+            color: #0088cc;
+            border: 1.5px solid #0088cc;
+            padding: 9px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 13.5px;
+            transition: all 0.2s;
+        }
+        .option-btn:hover {
+            background: #0088cc;
+            color: white;
+        }
+        /* Guide Grid (4 Images) */
+        .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* ၂ ကော်လံ ညီညာစေရန် */
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.guide-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.guide-card img {
+    width: 100%;
+    height:170px;
+    object-fit: cover;
+}
+
+.guide-card p {
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 7px 2px 2px;
+    color: #1e293b;
+    word-break: break-word;
+}
+        /* Telegram Action Button */
+        .tg-btn {
+            display: inline-block;
+            margin-top: 8px;
+            background: #24A1DE;
+            color: white;
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .tg-btn:hover { background: #1d8ec4; }
+        /* Input Area */
+        .input-area {
+            display: flex;
+            border-top: 1px solid #cbd5e1;
+            padding: 10px;
+            background: white;
+            gap: 8px;
+        }
+        input[type="text"] {
+            flex: 1;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+        button.send-btn {
+            background: #0088cc;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button.send-btn:hover { background: #0077b3; }
+        .file-upload-box {
+            margin-top: 8px;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px dashed #0088cc;
+        }
+        .preview-img {
+            max-width: 100%;
+            max-height: 150px;
+            border-radius: 6px;
+            margin-top: 6px;
+        }
+        /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+    </style>
+</head>
+<body>
+<!-- 🔙 Back -->
+<a href="javascript:void(0)" onclick="goBack()" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+<div class="chat-container">
+    <div class="chat-header">
+        <span>🤖 ဝန်ဆောင်မှု Help Desk</span>
+        <button class="reset-btn" onclick="resetChat()">အစမှ ပြန်စမည်</button>
+    </div>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="စာရိုက်ထည့်ပါ..." onkeypress="handleKeyPress(event)">
+        <button class="send-btn" onclick="handleTextSubmit()">ပို့မည်</button>
+    </div>
+</div>
+
+<script>
+    const TELEGRAM_USER = "surpriseloveweb";
+    const chatBox = document.getElementById("chatBox");
+    const userInput = document.getElementById("userInput");
+
+    // လက်ရှိ User ရောက်နေတဲ့ အဆင့် (State)
+    let currentState = "MAIN_MENU";
+    let customData = {
+        websiteType: "",
+        designChoice: ""
+    };
+
+    // စစချင်း ပေါ်မယ့် Menu
+    window.onload = () => {
+        showMainMenu();
+    };
+
+    function resetChat() {
+        chatBox.innerHTML = "";
+        currentState = "MAIN_MENU";
+        customData = { websiteType: "", designChoice: "" };
+        showMainMenu();
+    }
+
+    function showMainMenu() {
+        addBotMessage("မင်္ဂလာပါ! သိရှိလိုသော အကြောင်းအရာကို အောက်ပါခလုတ်များမှ ရွေးချယ်ပေးပါခင်ဗျာ။");
+        addButtons([
+            { text: "1. အသုံးပြုပုံ", action: () => handleMainChoice(1, "အသုံးပြုပုံ") },
+            { text: "2. Payment Error", action: () => handleMainChoice(2, "Payment Error") },
+            { text: "3. ပိုမိုစိတ်ကြိုက်ပြင်ဆင်မယ်", action: () => handleMainChoice(3, "ပိုမိုစိတ်ကြိုက်ပြင်ဆင်မယ်") },
+            { text: "4. အခြားအကြောင်းအရာ", action: () => handleMainChoice(4, "အခြားအကြောင်းအရာ") }
+        ]);
+    }
+
+    // Main Menu ရွေးချယ်မှုများ
+    function handleMainChoice(choice, label) {
+        removeButtons();
+        addUserMessage(label);
+
+        if (choice === 1) {
+            // 1. အသုံးပြုပုံ (ပုံ ၄ ပုံနှင့် စာသား)
+            currentState = "MAIN_MENU";
+            const guideHTML = `
+                <div>အသုံးပြုပုံ အဆင့်ဆင့်မှာ အောက်ပါအတိုင်း ဖြစ်ပါသည်-</div>
+                <div class="guide-grid">
+                    <div class="guide-car1d">
+                        <img src="photo_2026-12-11_19-11-09.jpg" alt="Step 1">
+                        <p>၁။ မိမိကြိုက်နှစ်သက်ရာ template ထဲသို့ ဝင်ပါ</p>
+                    </div>
+                    <div class="guide-card">
+                        <img src="photo_2026-12-11_23-10-20.jpg" alt="Step 2">
+                        <p>၂။ သက်ဆိုင်ရာ template ရဲ့ customize button ကို နှိပ်ပါ</p>
+                    </div>
+                    <div class="guide-card">
+                        <img src="photo_2026-12-11_23-18-03.jpg" alt="Step 3">
+                        <p>၃။ သက်ဆိုင်ရာ input တွေကိုထည့်ပြီး start ကိုနှိပ်ပါ</p>
+                    </div>
+                    <div class="guide-card">
+                        <img src="photo_2026-12-11_23-20-38.jpg" alt="Step 4">
+                        <p>၄။ preview ကြည့်ပြီးနောက် Claim Website ကိုနှိပ်ပါ</p>
+                    </div>
+                    <div class="guide-card">
+                        <img src="photo_2026-12-11_23-23-49.jpg" alt="Step 4">
+                        <p>၄။ Ph.no ကို copy ယူပြီး ငွေလွှဲပါ။ပြေစာအား ထည့်သွင်းစစ်ဆေးပါ။</p>
+                    </div>
+                    <div class="guide-card">
+                        <img src="photo_2026-12-11_18-47-56.jpg" alt="Step 4">
+                        <p>၅။ Link ကို copy ယူ၍ဖြစ်စေ၊ file download ၍ဖြစ်စေ ရယူနိုင်ပါပြီ။<br>(ထွက်သွားပြီးလျှင် ပြန်ဝင်၍မရပါ)</p>
+                    </div>
+                </div>
+            `;
+            addBotHTML(guideHTML);
+            setTimeout(() => {
+                addBotMessage("အခြားသိလိုသည်များ ရှိပါက ထပ်မံရွေးချယ်နိုင်ပါသည်။");
+                showMainMenuButtonsOnly();
+            }, 600);
+
+        } else if (choice === 2) {
+            // 2. Payment Error
+            currentState = "PAYMENT_MENU";
+            addBotMessage("Payment Error နှင့် ပတ်သက်ပြီး ဖြစ်ပေါ်နေသော အခြေအနေကို ရွေးချယ်ပေးပါ-");
+            addButtons([
+                { text: "1. ပြေစာလက်မခံခြင်း", action: () => handlePaymentChoice(1, "ပြေစာလက်မခံခြင်း") },
+                { text: "2. အခြား", action: () => handlePaymentChoice(2, "အခြား") }
+            ]);
+
+        } else if (choice === 3) {
+            // 3. ပိုမိုစိတ်ကြိုက်ပြင်ဆင်မယ်
+            currentState = "CUSTOM_TYPE_SELECT";
+            addBotMessage("ဘယ်လို Website မျိုး ဖန်တီးချင်ပါသလဲ? (အောက်ပါတို့မှ ရွေးချယ်ပါ သို့မဟုတ် စာရိုက်ထည့်ပါ)");
+            addButtons([
+                { text: "🎂 Birthday Website", action: () => handleWebsiteType("Birthday") },
+                { text: "💍 Anniversary Website", action: () => handleWebsiteType("Anniversary") },
+                { text: "🎁 Special Gift / Other", action: () => handleWebsiteType("Special Gift / Other") }
+            ]);
+
+        } else if (choice === 4) {
+            // 4. အခြားအကြောင်းအရာ
+            currentState = "OTHER_GENERAL_INPUT";
+            addBotMessage("မေးမြန်းလိုသော အကြောင်းအရာကို အောက်တွင် စာရိုက်ပြီး ပို့ပေးပါခင်ဗျာ။");
+        }
+    }
+
+    // 2. Payment Error အခွဲများ
+    function handlePaymentChoice(choice, label) {
+        removeButtons();
+        addUserMessage(label);
+
+        if (choice === 1) {
+            currentState = "WAITING_RECEIPT_IMAGE";
+            const uploadHTML = `
+                <div>ပြေစာပုံ ပို့ပေးပါခင်ဗျာ။</div>
+                <div class="file-upload-box">
+                    <input type="file" accept="image/*" onchange="handleReceiptUpload(event)">
+                </div>
+            `;
+            addBotHTML(uploadHTML);
+        } else {
+            currentState = "PAYMENT_OTHER_INPUT";
+            addBotMessage("ကြုံတွေ့နေရသော Payment Error အကြောင်းအရာကို ရေးသားပေးပါခင်ဗျာ။");
+        }
+    }
+
+    // ပြေစာပုံ တင်ပြီး Telegram Link ထုတ်ပေးခြင်း
+    function handleReceiptUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            addUserHTML(`<div>ပြေစာပုံ ရွေးချယ်ပြီးပါပြီ-</div><img src="${e.target.result}" class="preview-img">`);
+            
+            const tgText = encodeURIComponent("Payment Error\n\nပြေစာလက်မခံခြင်း ပြဿနာဖြစ်နေပါသည်။ (ပြေစာပုံကို ဤနေရာတွင် တွဲပို့ပေးပါ)");
+            const tgUrl = `https://t.me/${TELEGRAM_USER}?text=${tgText}`;
+
+            const replyHTML = `
+                <div>ပြေစာပုံ ရရှိပါပြီ။ အောက်ပါခလုတ်ကို နှိပ်ပြီး Telegram (@${TELEGRAM_USER}) သို့ ပို့ပေးပါ (Telegram Chat Box ပွင့်လာလျှင် ပုံကို တစ်ပါတည်း တွဲပို့ပေးပါ)။</div>
+                <a href="${tgUrl}" target="_blank" class="tg-btn">✈️ Telegram သို့ ပို့မည်</a>
+            `;
+            addBotHTML(replyHTML);
+            currentState = "MAIN_MENU";
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // 3. ပိုမိုစိတ်ကြိုက်ပြင်ဆင်မယ် အဆင့် (၁) Website အမျိုးအစား
+    function handleWebsiteType(type) {
+        removeButtons();
+        addUserMessage(type);
+        customData.websiteType = type;
+        currentState = "CUSTOM_DESIGN_SELECT";
+
+        addBotMessage("ဒီဇိုင်းပိုင်းအတွက် ဘယ်လိုပုံစံ ဖန်တီးချင်ပါသလဲ?");
+        addButtons([
+            { text: "1. ကိုယ်ပိုင် design လုပ်မယ်", action: () => handleDesignChoice("ကိုယ်ပိုင် design လုပ်မယ်") },
+            { text: "2. Website ထဲက အခြား template တွေကို ပေါင်းမယ်", action: () => handleDesignChoice("Website ထဲက အခြား template တွေကို ပေါင်းမယ်") }
+        ]);
+    }
+
+    // 3. ပိုမိုစိတ်ကြိုက်ပြင်ဆင်မယ် အဆင့် (၂) Design ရွေးချယ်မှု
+    function handleDesignChoice(choice) {
+        removeButtons();
+        addUserMessage(choice);
+        customData.designChoice = choice;
+        currentState = "CUSTOM_DETAILS_INPUT";
+
+        addBotMessage("ထပ်မံဖြည့်စွက် ပြောကြားလိုသော အသေးစိတ်အချက်အလက်များ ရှိပါက ရေးသားပေးပါ (မရှိပါက 'ပို့မည်' ဟု ရိုက်ထည့်ပါ)-");
+    }
+
+    // User စာရိုက်ထည့်ပြီး ပို့လိုက်တဲ့အခါ စစ်ဆေးခြင်း
+    function handleTextSubmit() {
+        const text = userInput.value.trim();
+        if (text === "") return;
+
+        addUserMessage(text);
+        userInput.value = "";
+
+        // User က Menu မရွေးဘဲ စာရိုက်လာရင်
+        if (currentState === "MAIN_MENU") {
+            removeButtons();
+            addBotMessage("⚠️ ကျေးဇူးပြု၍ အောက်ပါ ခလုတ် (၄) ခုထဲမှ တစ်ခုကို အရင်ရွေးချယ်ပေးပါခင်ဗျာ။");
+            showMainMenuButtonsOnly();
+            return;
+        }
+
+        // Payment Error -> အခြား အတွက် စာရိုက်ထည့်ခြင်း
+        if (currentState === "PAYMENT_OTHER_INPUT") {
+            const tgText = encodeURIComponent(`Payment Error (အခြား)\n\nအကြောင်းအရာ: ${text}`);
+            const tgUrl = `https://t.me/${TELEGRAM_USER}?text=${tgText}`;
+            addBotHTML(`
+                <div>အချက်အလက်များကို Telegram သို့ ပို့ရန် အသင့်ဖြစ်ပါပြီ-</div>
+                <a href="${tgUrl}" target="_blank" class="tg-btn">✈️ Telegram (@${TELEGRAM_USER}) သို့ ပို့မည်</a>
+            `);
+            currentState = "MAIN_MENU";
+            return;
+        }
+
+        // စိတ်ကြိုက်ပြင်ဆင်မယ် -> Website အမျိုးအစားကို စာနဲ့ ရိုက်ထည့်ရင်
+        if (currentState === "CUSTOM_TYPE_SELECT") {
+            removeButtons();
+            customData.websiteType = text;
+            currentState = "CUSTOM_DESIGN_SELECT";
+            addBotMessage("ဒီဇိုင်းပိုင်းအတွက် ဘယ်လိုပုံစံ ဖန်တီးချင်ပါသလဲ?");
+            addButtons([
+                { text: "1. ကိုယ်ပိုင် design လုပ်မယ်", action: () => handleDesignChoice("ကိုယ်ပိုင် design လုပ်မယ်") },
+                { text: "2. Website ထဲက အခြား template တွေကို ပေါင်းမယ်", action: () => handleDesignChoice("Website ထဲက အခြား template တွေကို ပေါင်းမယ်") }
+            ]);
+            return;
+        }
+
+        // စိတ်ကြိုက်ပြင်ဆင်မယ် -> အသေးစိတ်အချက်အလက် ရေးပြီး Telegram ပို့ခြင်း
+        if (currentState === "CUSTOM_DETAILS_INPUT") {
+            const summary = `ပိုမိုစိတ်ကြိုက်ပြင်ဆင်မယ် (Custom Website)\n\n• Website အမျိုးအစား: ${customData.websiteType}\n• ဒီဇိုင်းရွေးချယ်မှု: ${customData.designChoice}\n• အသေးစိတ်မှတ်ချက်: ${text}`;
+            const tgText = encodeURIComponent(summary);
+            const tgUrl = `https://t.me/${TELEGRAM_USER}?text=${tgText}`;
+            
+            addBotHTML(`
+                <div>သင်ရွေးချယ်ထားသော အချက်အလက်များကို Telegram သို့ ပို့ရန် အသင့်ဖြစ်ပါပြီ-</div>
+                <a href="${tgUrl}" target="_blank" class="tg-btn">✈️ Telegram (@${TELEGRAM_USER}) သို့ ပို့မည်</a>
+            `);
+            currentState = "MAIN_MENU";
+            return;
+        }
+
+        // 4. အခြားအကြောင်းအရာ စာရိုက်ထည့်ခြင်း
+        if (currentState === "OTHER_GENERAL_INPUT") {
+            const tgText = encodeURIComponent(`အခြားအကြောင်းအရာ\n\nမေးမြန်းချက်: ${text}`);
+            const tgUrl = `https://t.me/${TELEGRAM_USER}?text=${tgText}`;
+            
+            addBotHTML(`
+                <div>သင့်မေးမြန်းချက်ကို Telegram သို့ ပို့ရန် အသင့်ဖြစ်ပါပြီ-</div>
+                <a href="${tgUrl}" target="_blank" class="tg-btn">✈️ Telegram (@${TELEGRAM_USER}) သို့ ပို့မည်</a>
+            `);
+            currentState = "MAIN_MENU";
+            return;
+        }
+    }
+
+    // Helper Functions
+    function showMainMenuButtonsOnly() {
+        addButtons([
+            { text: "1. အသုံးပြုပုံ", action: () => handleMainChoice(1, "အသုံးပြုပုံ") },
+            { text: "2. Payment Error", action: () => handleMainChoice(2, "Payment Error") },
+            { text: "3. ပိုမိုစိတ်ကြိုက်ပြင်ဆင်မယ်", action: () => handleMainChoice(3, "ပိုမိုစိတ်ကြိုက်ပြင်ဆင်မယ်") },
+            { text: "4. အခြားအကြောင်းအရာ", action: () => handleMainChoice(4, "အခြားအကြောင်းအရာ") }
+        ]);
+    }
+
+    function addBotMessage(text) {
+        const div = document.createElement("div");
+        div.className = "message bot-msg";
+        div.innerText = text;
+        chatBox.appendChild(div);
+        scrollToBottom();
+    }
+
+    function addBotHTML(html) {
+        const div = document.createElement("div");
+        div.className = "message bot-msg";
+        div.innerHTML = html;
+        chatBox.appendChild(div);
+        scrollToBottom();
+    }
+
+    function addUserMessage(text) {
+        const div = document.createElement("div");
+        div.className = "message user-msg";
+        div.innerText = text;
+        chatBox.appendChild(div);
+        scrollToBottom();
+    }
+
+    function addUserHTML(html) {
+        const div = document.createElement("div");
+        div.className = "message user-msg";
+        div.innerHTML = html;
+        chatBox.appendChild(div);
+        scrollToBottom();
+    }
+
+    function addButtons(buttonsList) {
+        const container = document.createElement("div");
+        container.className = "options-container";
+        container.id = "activeOptions";
+
+        buttonsList.forEach(btn => {
+            const button = document.createElement("button");
+            button.className = "option-btn";
+            button.innerText = btn.text;
+            button.onclick = btn.action;
+            container.appendChild(button);
+        });
+
+        chatBox.appendChild(container);
+        scrollToBottom();
+    }
+
+    function removeButtons() {
+        const active = document.getElementById("activeOptions");
+        if (active) active.remove();
+    }
+
+    function handleKeyPress(e) {
+        if (e.key === "Enter") handleTextSubmit();
+    }
+
+    function scrollToBottom() {
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+    function viewFullImage(src) {
+    window.open(src, "_blank");
+}
+    function goBack() {
+    if (window.history.length > 1) {
+        window.history.back();
+    } else {
+        window.location.href = "index.html";
+    }
+}
+</script>
+
+</body>
+</html>

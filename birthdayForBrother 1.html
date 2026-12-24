@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday အကို 🏍️</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Pyidaungsu', 'Myanmar Text', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #232526 0%, #414345 50%, #1c1c1c 100%);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Floating embers */
+  .ember {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ff6b35;
+    box-shadow: 0 0 12px #ff6b35;
+    animation: rise linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes rise {
+    0% { transform: translateY(100vh); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(-100px); opacity: 0; }
+  }
+
+  /* Start screen */
+  .start-screen {
+    text-align: center;
+    z-index: 10;
+    transition: all 0.8s ease;
+  }
+
+  .helmet {
+    font-size: 120px;
+    cursor: pointer;
+    display: inline-block;
+    animation: rev 1.8s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px #ff6b35);
+  }
+
+  @keyframes rev {
+    0%, 100% { transform: translateY(0) rotate(-5deg); filter: drop-shadow(0 0 20px #ff6b35); }
+    50% { transform: translateY(-12px) rotate(5deg); filter: drop-shadow(0 0 45px #ffb347); }
+  }
+
+  .start-text {
+    color: #ffb347;
+    font-size: 22px;
+    margin-top: 20px;
+    text-shadow: 0 0 15px #ff6b35;
+    font-weight: bold;
+  }
+
+  /* Card screen */
+  .card-screen {
+    display: none;
+    background: rgba(30, 30, 32, 0.97);
+    max-width: 520px;
+    width: 90%;
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 0 45px rgba(255, 107, 53, 0.5);
+    z-index: 10;
+    animation: cardIn 0.9s ease;
+    border: 2px solid #ff6b35;
+    position: relative;
+  }
+
+  @keyframes cardIn {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .trophy {
+    font-size: 75px;
+    animation: bounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #ffb347);
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  h1 {
+    color: #ffb347;
+    font-size: 30px;
+    margin: 18px 0 8px;
+    text-shadow: 0 0 16px rgba(255, 107, 53, 0.8);
+  }
+
+  .subtitle {
+    color: #ff6b35;
+    font-size: 20px;
+    margin-bottom: 22px;
+    font-weight: bold;
+    text-shadow: 0 0 12px rgba(255, 107, 53, 0.7);
+  }
+
+  .message {
+    color: #e8e0d5;
+    font-size: 17px;
+    line-height: 2;
+    background: rgba(255, 107, 53, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    border-left: 5px solid #ff6b35;
+    text-align: left;
+    margin-bottom: 22px;
+  }
+
+  .btn {
+    background: linear-gradient(135deg, #ff6b35, #ffb347);
+    color: #1c1c1c;
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 25px rgba(255, 107, 53, 0.6);
+    letter-spacing: 0.5px;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 45px rgba(255, 179, 71, 0.9);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  /* Final screen */
+  .final-screen {
+    display: none;
+    background: rgba(30, 30, 32, 0.97);
+    max-width: 520px;
+    width: 90%;
+    border-radius: 20px;
+    padding: 50px 30px;
+    text-align: center;
+    box-shadow: 0 0 45px rgba(255, 179, 71, 0.5);
+    z-index: 10;
+    animation: cardIn 0.9s ease;
+    border: 2px solid #ffb347;
+  }
+
+  .final-screen h1 {
+    font-size: 27px;
+    color: #ff6b35;
+    text-shadow: 0 0 16px rgba(255, 107, 53, 0.8);
+  }
+
+  .big-icon {
+    font-size: 80px;
+    animation: roar 2.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #ffb347);
+  }
+
+  @keyframes roar {
+    0%, 100% { transform: scale(1) rotate(-4deg); }
+    50% { transform: scale(1.12) rotate(4deg); }
+  }
+
+  .final-text {
+    color: #e8e0d5;
+    font-size: 18px;
+    line-height: 2.1;
+    margin: 22px 0;
+  }
+
+  .signature {
+    color: #ffb347;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 18px;
+    text-shadow: 0 0 12px rgba(255, 107, 53, 0.6);
+  }
+
+  /* Sparks */
+  .spark {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    top: -10px;
+    z-index: 5;
+    animation: sparkFall linear forwards;
+  }
+
+  @keyframes sparkFall {
+    to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+  /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+  .buttomPadding{
+    position: relative;
+    bottom: -20px;
+  }
+</style>
+</head>
+<body>
+<!-- 🔙 Back -->
+<a href="ATitleBirthday.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+<!-- Start Screen -->
+<div class="start-screen" id="startScreen">
+  <div class="helmet" onclick="openCard()">🏍️</div>
+  <p class="start-text">အကိုအတွက် လက်ဆောင်လေး ရှိတယ်...<br>နှိပ်ကြည့်ပါ 🔥</p>
+</div>
+
+<!-- Card Screen -->
+<div class="card-screen" id="cardScreen">
+  <div class="trophy">🏆</div>
+  <h1>မွေးနေ့မင်္ဂလာပါ အကို</h1>
+  <p class="subtitle">Happy Birthday, Bro! 🏍️</p>
+  <div class="message">
+    အကို မွေးနေ့မှာ ပျော်ရွှင်ပါစေ။<br><br>
+    အကိုက ကျွန်တော်/ကျွန်မအတွက် အမြဲတမ်း အားကိုးရတဲ့ သူပါ။
+    အကို့ရဲ့ ခွန်အား၊ ရဲစွမ်းသတ္တိနဲ့ ဂရုစိုက်မှုတွေက
+    ကျွန်တော်/ကျွန်မအတွက် အမြဲတမ်း စံပြပါပဲ။ 🔥
+  </div>
+  <button class="btn" onclick="showFinal()">ဆက်သွားရန် ⚡</button>
+</div>
+
+<!-- Final Screen -->
+<div class="final-screen" id="finalScreen">
+  <div class="big-icon">🚀</div>
+  <h1>အကိုက အကောင်းဆုံးပဲ</h1>
+  <p class="final-text">
+    အကို့ရဲ့ အနာဂတ်က တောက်ပနေပါစေ။<br>
+    ဘယ်အခက်အခဲမဆို အကိုအတွက် ခွန်အားဖြစ်ပါစေ။<br><br>
+    ဒီနှစ်မွေးနေ့ကစပြီး နောက်နှစ်တွေမှာလည်း
+    အကို အမြဲကျန်းမာပျော်ရွှင်ပြီး အောင်မြင်နေပါစေ။ 🌟
+  </p>
+  <p class="signature">— ချစ်တဲ့ ညီ/ညီမ —</p>
+      <button class="btn buttomPadding"  onclick="window.location.href='birthdayForBrother 11.html'">Customize 🌸</button>
+
+</div>
+  <script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Birthday";
+  const MINI_TITLE = "For Brother";
+  const TEMPLATE_NO = 1; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+<script>
+  // Open card
+  function openCard() {
+    document.getElementById('startScreen').style.display = 'none';
+    document.getElementById('cardScreen').style.display = 'block';
+    createSparks();
+  }
+
+  // Show final screen
+  function showFinal() {
+    document.getElementById('cardScreen').style.display = 'none';
+    document.getElementById('finalScreen').style.display = 'block';
+    createSparks();
+  }
+
+  // Spark effect
+  function createSparks() {
+    const colors = ['#ff6b35', '#ffb347', '#ffd93d', '#ff2e63', '#ffffff'];
+    for (let i = 0; i < 60; i++) {
+      setTimeout(() => {
+        const spark = document.createElement('div');
+        spark.className = 'spark';
+        spark.style.left = Math.random() * 100 + 'vw';
+        spark.style.background = colors[Math.floor(Math.random() * colors.length)];
+        spark.style.boxShadow = '0 0 12px ' + spark.style.background;
+        spark.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 5000);
+      }, i * 45);
+    }
+  }
+
+  // Floating embers background
+  function spawnEmber() {
+    const ember = document.createElement('div');
+    ember.className = 'ember';
+    ember.style.left = Math.random() * 100 + 'vw';
+    ember.style.animationDuration = (Math.random() * 5 + 6) + 's';
+    const size = Math.random() * 5 + 3;
+    ember.style.width = size + 'px';
+    ember.style.height = size + 'px';
+    document.body.appendChild(ember);
+    setTimeout(() => ember.remove(), 12000);
+  }
+  setInterval(spawnEmber, 400);
+</script>
+
+</body>
+</html>

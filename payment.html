@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KBZ Pay Receipt Verification System</title>
+    <!-- Tesseract.js OCR Library CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@v5/dist/tesseract.min.js"></script>
+    <!-- Firebase App (Core) CDN -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <!-- Firebase Firestore CDN -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Pyidaungsu', sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+        }
+        h2 {
+            color: #002D62;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .payment-info {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .payment-info p {
+            margin: 8px 0;
+            font-size: 15px;
+            color: #333;
+        }
+        .copy-btn {
+            background: #e2e8f0;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 5px;
+            color: #002D62;
+            font-weight: bold;
+        }
+        .copy-btn:hover {
+            background: #cbd5e1;
+        }
+        .highlight-amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d97706;
+            background: #fef3c7;
+            padding: 4px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            letter-spacing: 1px;
+        }
+        .upload-box {
+            border: 2px dashed #002D62;
+            padding: 25px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #fafbfc;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        .upload-box:hover {
+            background: #f0f4f8;
+        }
+        .upload-box p {
+            margin: 0;
+            color: #555;
+            font-size: 15px;
+        }
+        .upload-box input[type="file"] {
+            display: none;
+        }
+        .file-name {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #002D62;
+            font-weight: bold;
+        }
+        button.verify-btn {
+            background: #002D62;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        button.verify-btn:hover {
+            background: #004080;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: left;
+            word-break: break-all;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .pending {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        .loading {
+            background: #e2e3e5;
+            color: #383d41;
+            text-align: center;
+        }
+        .contact-chat-btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 14px;
+            background-color: #002D62;
+            color: #ffffff !important;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .contact-chat-btn:hover {
+            background-color: #004080;
+        }
+        /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+        .back-btn {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 22px;
+            background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 
+                0 6px 15px rgba(255, 71, 142, 0.45),
+                inset 0 3px 5px rgba(255, 255, 255, 0.8),
+                inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+            cursor: pointer;
+            z-index: 9999;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            user-select: none;
+        }
+        .back-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 
+                0 8px 18px rgba(255, 71, 142, 0.55),
+                inset 0 3px 5px rgba(255, 255, 255, 0.9),
+                inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+        }
+        .back-btn:active {
+            transform: scale(0.96);
+        }
+        .btn-heart {
+            position: absolute;
+            top: -8px;
+            right: -7px;
+            width: 24px;
+            height: 24px;
+            pointer-events: none;
+            filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+        }
+    </style>
+</head>
+<body>
+<!-- 🔙 Back -->
+<a href="javascript:void(0)" onclick="goBack()" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+<div class="container">
+    <h2>surprise file ရယူရန် ငွေပေးချေမည်</h2>
+    
+    <!-- ငွေလွှဲရန် အချက်အလက်များ -->
+    <div class="payment-info">
+        <p><b>ဖုန်းနံပါတ်:</b> <span id="phoneNumber">09680584801</span> <button class="copy-btn" onclick="copyPhoneNumber()">Copy ယူရန်</button></p>
+        <p><b>ပမာဏ:</b> <span class="highlight-amount">5000 ကျပ်</span></p>
+        <p><b>လက်ခံသူအမည်:</b> Khant Zaw Shein</p>
+    </div>
+
+    <div style="margin-bottom: 15px; text-align: left;">
+        <label style="font-size: 13px; color: #555; font-weight: bold;">Your Name:</label>
+        <input type="text" id="googleNameInput" placeholder="သင့် အမည်ကို ထည့်ပါ" style="width: 100%; padding: 10px; margin-top: 5px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px; outline: none;">
+    </div>
+
+    <div class="upload-box" onclick="document.getElementById('receiptInput').click();">
+        <p>📂 <b>ပြေစာ ပုံကို ထည့်သွင်းပါ</b><br><small>(ပြေစာပုံကို ထည့်သွင်း၍ စစ်ဆေးမည်ကို နှိပ်ပါ။)</small></p>
+        <input type="file" id="receiptInput" accept=".jpg,image/jpeg" onchange="displayFileName()">
+        <div id="fileName" class="file-name"></div>
+    </div>
+
+    <button class="verify-btn" onclick="verifyReceipt()">ပြေစာ စစ်ဆေးမည်</button>
+    <div id="result"></div>
+</div>
+
+<script>
+    // Firebase Configuration Initialization
+    const firebaseConfig = {
+        apiKey: "AIzaSyCAwnX6uPquj-k_QlmsUT3bhUJGA1wF-uE",
+        projectId: "khant-gyi-5b4d9",
+        storageBucket: "khant-gyi-5b4d9.firebasestorage.app",
+        appId: "1:958443450063:android:f096b885de5cd3dc3611ba",
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // Supabase Edge Function Configuration (ပုံပို့၍ Backend စစ်ဆေးရန်)
+    const SUPABASE_VERIFY_URL = "https://mqvyzjsooymweznbdoci.supabase.co/functions/v1/verify-receipt";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ";
+
+    async function verifyWithSupabaseBackend(receiptData) {
+        const response = await fetch(SUPABASE_VERIFY_URL, {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+                "apikey": SUPABASE_PUBLISHABLE_KEY,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                transactionId: receiptData.transactionId,
+                date: receiptData.date,
+                time: receiptData.time,
+                rawText: receiptData.rawText,
+                receiptImage: receiptData.receiptImg
+            })
+        });
+
+        let payload = {};
+        try {
+            payload = await response.json();
+        } catch (e) {
+            payload = {};
+        }
+
+        if (!response.ok) {
+            return {
+                verified: false,
+                reason: payload.reason || "Backend စစ်ဆေးရာတွင် အမှားအယွင်း ဖြစ်ပေါ်ပါသည်။"
+            };
+        }
+
+        return payload;
+    }
+
+    // ဖုန်းနံပါတ် Copy ကူးရန် Function
+    function copyPhoneNumber() {
+        const phoneText = document.getElementById('phoneNumber').innerText;
+        navigator.clipboard.writeText(phoneText).then(() => {
+            alert('ဖုန်းနံပါတ် ကူးယူပြီးပါပြီ: ' + phoneText);
+        }).catch(err => {
+            console.error('Copy လုပ်၍ မရပါ: ', err);
+        });
+    }
+
+    // ပုံအဟောင်း/အသစ် စစ်ဆေးရန် Variables
+    let lastSelectedFile = null;
+    let cachedBase64Image = null;
+    let activeAdminUnsubscribe = null;
+
+    function isJpgFile(file) {
+        if (!file) return false;
+        const lowerName = (file.name || "").toLowerCase();
+        const lowerType = (file.type || "").toLowerCase();
+        return lowerName.endsWith(".jpg") && lowerType === "image/jpeg";
+    }
+
+    function displayFileName() {
+        const input = document.getElementById('receiptInput');
+        const fileNameDiv = document.getElementById('fileName');
+        const resultDiv = document.getElementById('result');
+        if (input.files.length > 0) {
+            const currentFile = input.files[0];
+
+            if (!isJpgFile(currentFile)) {
+                lastSelectedFile = null;
+                cachedBase64Image = null;
+                fileNameDiv.innerText = "ရွေးချယ်ထားသောဖိုင်: " + currentFile.name;
+                resultDiv.className = 'error';
+                resultDiv.innerText = "လုပ်ဆောင်မှု မအောင်မြင်ပါ: .jpg ပုံအမျိုးအစားကိုသာ လက်ခံပါသည်။ အခြားပုံအမျိုးအစားများ တင်သွင်း၍ မရပါ။";
+                return;
+            }
+
+            resultDiv.className = '';
+            resultDiv.innerText = '';
+            
+            // ပုံအသစ်ပြောင်းလဲမှသာ Base64 ကို အသစ်ပြန်လုပ်မည် (ပုံတူဆိုလျှင် ပုံအဟောင်းကိုသာ ဆက်သုံးမည်)
+            if (!lastSelectedFile || lastSelectedFile.name !== currentFile.name || lastSelectedFile.size !== currentFile.size) {
+                lastSelectedFile = currentFile;
+                cachedBase64Image = null; // Reset cached image
+            }
+            
+            fileNameDiv.innerText = "ရွေးချယ်ထားသောဖိုင်: " + currentFile.name;
+        }
+    }
+
+    async function checkUniqueTransactionId(txId) {
+        try {
+            const docRef = await db.collection("user_submissions").doc(txId).get();
+            if (docRef.exists) {
+                let data = docRef.data();
+                if (data.status === 'success' || data.accessGranted === true) {
+                    return false; 
+                }
+            }
+            return true;
+        } catch (error) {
+            console.error("Error checking unique ID:", error);
+            return true;
+        }
+    }
+
+    async function sendToAdminBackend(receiptData, status, accessGranted) {
+        receiptData.status = status;
+        receiptData.accessGranted = accessGranted;
+        receiptData.timestamp = firebase.firestore.FieldValue.serverTimestamp();
+        
+        try {
+            await db.collection("user_submissions").doc(receiptData.transactionId).set(receiptData, { merge: true });
+            console.log("Firebase 'user_submissions' သို့ ဒေတာ အောင်မြင်စွာ ပို့ပြီးပါပြီ။");
+        } catch (error) {
+            console.error("Firebase သို့ ပို့ရာတွင် အမှားအယွင်းရှိသည်: ", error);
+        }
+    }
+
+    function watchAdminApproval(submissionId, fallbackReceiptData = {}) {
+        if (activeAdminUnsubscribe) {
+            activeAdminUnsubscribe();
+            activeAdminUnsubscribe = null;
+        }
+
+        const docRef = db.collection("invalid_submissions").doc(submissionId);
+        activeAdminUnsubscribe = docRef.onSnapshot(async (snap) => {
+            if (!snap.exists) return;
+            const data = snap.data();
+
+            if (data.adminApproved === true || data.status === "approved") {
+                activeAdminUnsubscribe();
+                activeAdminUnsubscribe = null;
+                localStorage.removeItem("pending_receipt_sub_id");
+
+                const merged = { ...fallbackReceiptData, ...data };
+                const txKey = (merged.transactionId && merged.transactionId !== "UNKNOWN")
+                    ? merged.transactionId
+                    : submissionId;
+
+                try {
+                    await db.collection("user_submissions").doc(txKey).set({
+                        googleName: merged.googleName || "Anonymous User",
+                        date: merged.date || "မတွေ့ရှိရပါ",
+                        time: merged.time || "မတွေ့ရှိရပါ",
+                        transactionId: txKey,
+                        acceptorName: merged.acceptorName || "Khant Zaw Shein",
+                        number: merged.number || "4801",
+                        amount: merged.amount || "5,000.00",
+                        status: "success",
+                        accessGranted: true,
+                        approvedBy: "admin_console",
+                        approvedFromSubmissionId: submissionId,
+                        approvedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true });
+                } catch (e) {
+                    console.error("Failed to record admin approval in user_submissions:", e);
+                }
+
+                const resultDiv = document.getElementById("result");
+                resultDiv.className = "success";
+                resultDiv.innerHTML = `
+                    <b>✅ Admin မှ ခွင့်ပြုပေးလိုက်ပါပြီ!</b><br>
+                    - အခြားစာမျက်နှာသို့ အလိုအလျောက် လွှဲပြောင်းနေပါပြီ...
+                `;
+
+                setTimeout(() => {
+                    window.location.href = "success.html";
+                }, 1500);
+            }
+        }, (err) => {
+            console.error("Admin approval watch error:", err);
+        });
+    }
+
+    async function sendInvalidToBackend(receiptData, errorMessages) {
+        const submissionId = "sub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+        receiptData.submissionId = submissionId;
+        receiptData.status = 'failed';
+        receiptData.accessGranted = false;
+        receiptData.adminApproved = false;
+        receiptData.errorReasons = errorMessages;
+        receiptData.timestamp = firebase.firestore.FieldValue.serverTimestamp();
+        
+        try {
+            await db.collection("invalid_submissions").doc(submissionId).set(receiptData);
+            localStorage.setItem("pending_receipt_sub_id", submissionId);
+            watchAdminApproval(submissionId, receiptData);
+            console.log("Firebase 'invalid_submissions' သို့ အမှားဒေတာ သိမ်းဆည်းပြီးပါပြီ။ Doc ID:", submissionId);
+        } catch (error) {
+            console.error("Invalid data သို့ ပို့ရာတွင် အမှားအယွင်းရှိသည်: ", error);
+        }
+        return submissionId;
+    }
+
+    function convertFileToBase64(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = error => reject(error);
+        });
+    }
+
+    async function verifyReceipt() {
+        const fileInput = document.getElementById('receiptInput');
+        const resultDiv = document.getElementById('result');
+        const googleName = document.getElementById('googleNameInput').value.trim() || "Anonymous User";
+
+        if (fileInput.files.length === 0) {
+            resultDiv.className = 'error';
+            resultDiv.innerText = "လုပ်ဆောင်မှု မအောင်မြင်ပါ: ကျေးဇူးပြု၍ ပြေစာပုံ ထည့်သွင်းပါ။";
+            return;
+        }
+
+        const file = fileInput.files[0];
+
+        // User တင်သွင်းလိုက်သော ပုံကို အရင်ဆုံး စစ်ဆေးခြင်း (.jpg ပုံကိုသာ လက်ခံမည်)
+        if (!isJpgFile(file)) {
+            resultDiv.className = 'error';
+            resultDiv.innerText = "လုပ်ဆောင်မှု မအောင်မြင်ပါ: .jpg ပုံကိုသာ လက်ခံပါသည်။ အခြားပုံအမျိုးအစား (.png, .jpeg, .webp စသည်) ဖြစ်နေပါသဖြင့် ပြန်လည်ရွေးချယ်ပါ။";
+            return;
+        }
+
+        resultDiv.className = 'loading';
+        resultDiv.innerText = "ပြေစာပုံကို OCR ဖြင့် စစ်ဆေးနေပါပြီ... ခေတ္တစောင့်ဆိုင်းပါ";
+
+        try {
+            // ပုံကို တူညီစွာ ထပ်ထပ်စစ်ဆေးပါက Firebase သို့ ပုံအသစ်ထပ်မပို့ဘဲ Cached လုပ်ထားသော ပုံကိုသာ သုံးမည်
+            let base64Image;
+            if (cachedBase64Image) {
+                base64Image = cachedBase64Image;
+            } else {
+                base64Image = await convertFileToBase64(file);
+                cachedBase64Image = base64Image; // Cache တွင် သိမ်းထားမည်
+            }
+
+            const { data: { text } } = await Tesseract.recognize(file, 'eng');
+            
+            let errors = [];      // Firebase တွင် အသေးစိတ် သိမ်းဆည်းရန်
+            let userErrors = [];  // User ကို ပြသမည့် အကြောင်းအရာများသာ
+
+            const addUserError = (msg) => {
+                if (!userErrors.includes(msg)) {
+                    userErrors.push(msg);
+                }
+            };
+
+            // ၁။ တရားဝင် ပြေစာ မဟုတ်ခြင်း
+            if (!text.includes("KBZ") && !text.includes("E-Receipt") && !text.includes("Transfer")) {
+                errors.push("• တရားဝင် KBZ E-Receipt ပြေစာ မဟုတ်ပါ။");
+                addUserError("• တရားဝင် ပြေစာ မဟုတ်ပါ။");
+            }
+
+            const dateMatch = text.match(/\b\d{2}\/\d{2}\/\d{4}\b/);
+            const timeMatch = text.match(/\b\d{2}:\d{2}:\d{2}\b/);
+            const receiptDate = dateMatch ? dateMatch[0] : "မတွေ့ရှိရပါ";
+            const receiptTime = timeMatch ? timeMatch[0] : "မတွေ့ရှိရပါ";
+            if (!dateMatch || !timeMatch) {
+                errors.push("• ရက်စွဲ သို့မဟုတ် အချိန် မမှန်ကန်ပါ။");
+                addUserError("• ပြေစာအချက်အလက် မှားယွင်းနေပါသည်။");
+            }
+
+            const txMatch = text.match(/\b\d{20}\b/) || text.match(/(?:လုပ်ဆောင်မှုအမှတ်|Transaction ID)[:\s]*([0-9A-Za-z]{15,})/i);
+            let transactionId = txMatch ? (txMatch[1] || txMatch[0]) : "";
+
+            if (transactionId.length !== 20) {
+                errors.push(`• Transaction ID အလုံးအရေအတွက် မမှန်ကန်ပါ (အမျိုးအစား: အတိအကျ ၂၀ ဖြစ်ရမည်)။`);
+                addUserError("• ပြေစာအချက်အလက် မှားယွင်းနေပါသည်။");
+            }
+
+            if (transactionId.length === 20) {
+                let isUnique = await checkUniqueTransactionId(transactionId);
+                if (!isUnique) {
+                    errors.push(`• ဤ Transaction ID မှာ ယခင်က အသုံးပြုပြီးသား ဖြစ်နေပါသည်။`);
+                    addUserError("• ဤ Transaction ID မှာ အသုံးပြုပြီးသား ဖြစ်နေပါသည်။");
+                }
+            }
+
+            const nameRegex = /khant\s*zaw\s*shein/i;
+            if (!nameRegex.test(text)) {
+                errors.push("• လက်ခံမည့်သူအမည် မမှန်ကန်ပါ။");
+                addUserError("• ပြေစာအချက်အလက် မှားယွင်းနေပါသည်။");
+            }
+
+            if (!text.includes("4801")) {
+                errors.push("• နံပါတ် (4801) မမှန်ကန်ပါ။");
+                addUserError("• ပြေစာအချက်အလက် မှားယွင်းနေပါသည်။");
+            }
+
+            // ၂။ ငွေပမာဏ မမှန်ခြင်း
+            const amountMatch = text.includes("5,000.00") || text.includes("5000");
+            if (!amountMatch) {
+                errors.push("• ငွေပမာဏ မမှန်ကန်ပါ။");
+                addUserError("• ငွေပမာဏ မမှန်ကန်ပါ။");
+            }
+
+            let receiptData = {
+                googleName: googleName,
+                date: receiptDate,
+                time: receiptTime,
+                transactionId: transactionId || "UNKNOWN",
+                acceptorName: "Khant Zaw Shein",
+                number: "4801",
+                amount: "5,000.00",
+                receiptImg: base64Image,
+                rawText: text
+            };
+
+            if (errors.length > 0) {
+                const subId = await sendInvalidToBackend(receiptData, errors);
+                resultDiv.className = 'pending';
+                resultDiv.innerHTML = `
+                    <b>⚠️ ပြေစာအချက်အလက် မှားယွင်းနေပါသည်။<br>
+                    <small>(Admin အတည်ပြုချက်ကို စောင့်နေပါသည်...)</small><br><br>
+                    သူငယ်ချင်းဘက်မှ လိမ်ညာခြင်းမရှိပဲ မှားယွင်းနေပါက အောက်ပါအတိုင်းဆက်သွယ်နိုင်ပါသည်။
+                    <br><a href="Chat.html" class="contact-chat-btn">💬 တိုက်ရိုက် ဆက်သွယ်ရန်</a>`;
+                return;
+            }
+
+            // ဖိုင်ထဲမှာ စစ်ဆေးမှု + Firebase unique check အားလုံးမှန်သွားမှ Supabase ကို ပုံပို့၍ ထပ်စစ်မည်
+            resultDiv.className = 'loading';
+            resultDiv.innerText = "ပုံကို Supabase ဘက်သို့ ပို့ပြီး ထပ်မံစစ်ဆေးနေပါပြီ... ခေတ္တစောင့်ဆိုင်းပါ";
+
+            const supabaseRes = await verifyWithSupabaseBackend(receiptData);
+
+            if (!supabaseRes || supabaseRes.verified !== true) {
+                const backendErrorMsg = (supabaseRes && supabaseRes.reason)
+                    ? supabaseRes.reason
+                    : "Supabase စစ်ဆေးချက် မအောင်မြင်ပါ။";
+
+                const subId = await sendInvalidToBackend(receiptData, [`• Supabase Backend: ${backendErrorMsg}`]);
+                resultDiv.className = 'pending';
+                resultDiv.innerHTML = `
+                    <b>⚠️ ${backendErrorMsg}</b><br><br>
+                    <small>Request ID: <b>${subId}</b> (Admin အတည်ပြုချက်ကို စောင့်နေပါသည်...)</small><br>
+                    သူငယ်ချင်းဘက်မှ လိမ်ညာခြင်းမရှိပဲ မှားယွင်းနေပါက အောက်ပါအတိုင်းဆက်သွယ်နိုင်ပါသည်။
+                    <br><a href="Chat.html" class="contact-chat-btn">💬 တိုက်ရိုက် ဆက်သွယ်ရန်</a>`;
+                return;
+            }
+
+            await sendToAdminBackend(receiptData, 'success', true);
+
+            resultDiv.className = 'success';
+            resultDiv.innerHTML = `
+                <b>✅ လုပ်ဆောင်ချက် အောင်မြင်ပါသည်!</b><br>
+                - အခြားစာမျက်နှာသို့ အလိုအလျောက် လွှဲပြောင်းနေပါပြီ...
+            `;
+
+            setTimeout(() => {
+                window.location.href = "success.html";
+            }, 2000);
+
+        } catch (error) {
+            resultDiv.className = 'error';
+            resultDiv.innerText = "လုပ်ဆောင်မှု မအောင်မြင်ပါ (စနစ်အမှားအယွင်း ရှိနေပါသည်)";
+            console.error(error);
+        }
+    }
+
+    function goBack() {
+        if (window.history.length > 1) {
+            window.history.back();
+        } else {
+            window.location.href = "index.html";
+        }
+    }
+
+    (function resumePendingApproval() {
+        const savedId = localStorage.getItem("pending_receipt_sub_id");
+        if (!savedId) return;
+        db.collection("invalid_submissions").doc(savedId).get().then((doc) => {
+            if (doc.exists && doc.data().adminApproved !== true && doc.data().status !== "approved") {
+                const resultDiv = document.getElementById("result");
+                resultDiv.className = "pending";
+                resultDiv.innerHTML = `
+                    <b>⏳ Admin ၏ ခွင့်ပြုချက်ကို စောင့်ဆိုင်းနေပါသည်...</b><br>
+                `;
+                watchAdminApproval(savedId, doc.data());
+            }
+        }).catch(() => {});
+    })();
+</script>
+<script>
+    window.onerror = function(message, source, lineno, colno, error) {
+        alert("Error: " + message + " (Line: " + lineno + ")");
+    };
+</script>
+
+</body>
+</html>
