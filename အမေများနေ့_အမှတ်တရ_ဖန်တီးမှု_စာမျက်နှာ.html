@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="my" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="doc-title">သားတစ်ယောက်ရဲ့ ရင်ထဲက အမေများနေ့ အမှတ်တရ</title>
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Burmese script fonts: Padauk & Noto Sans Myanmar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@300;400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            myanmar: ['"Noto Sans Myanmar"', '"Padauk"', 'sans-serif'],
+            padauk: ['"Padauk"', '"Noto Sans Myanmar"', 'sans-serif'],
+          },
+          colors: {
+            twilight: '#1a1210',
+            twilightCard: '#2b1c18',
+            ivoryWarm: '#f5ebe0',
+            peachGlow: '#e6b89c',
+            terracotta: '#d48c70',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base typography & line-height tuned for Burmese script */
+    body {
+      font-family: 'Noto Sans Myanmar', 'Padauk', sans-serif;
+      background-color: #1a1210;
+      color: #f5ebe0;
+      line-height: 1.95;
+      overflow-x: hidden;
+    }
+
+    /* Gentle Ken Burns slow zoom & pan for memory photos */
+    @keyframes kenBurnsGentle {
+      0% {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+      50% {
+        transform: scale(1.07) translate3d(-1.2%, -1%, 0);
+      }
+      100% {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+    }
+
+    .ken-burns-photo {
+      animation: kenBurnsGentle 18s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .group:hover .ken-burns-photo {
+      animation-play-state: paused;
+      transform: scale(1.09);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Soft floating ambient glow */
+    @keyframes ambientDrift {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+        opacity: 0.45;
+      }
+      50% {
+        transform: translateY(-20px) scale(1.06);
+        opacity: 0.68;
+      }
+    }
+
+    .ambient-drift {
+      animation: ambientDrift 9s ease-in-out infinite;
+    }
+
+    /* Candle flame flicker */
+    @keyframes gentleFlame {
+      0%, 100% {
+        transform: scale(1) rotate(-1.5deg);
+        opacity: 0.96;
+      }
+      30% {
+        transform: scale(1.07, 0.95) rotate(2deg);
+        opacity: 1;
+      }
+      65% {
+        transform: scale(0.96, 1.05) rotate(-1deg);
+        opacity: 0.9;
+      }
+    }
+
+    @keyframes candleHalo {
+      0%, 100% {
+        transform: scale(0.94);
+        opacity: 0.4;
+      }
+      50% {
+        transform: scale(1.15);
+        opacity: 0.72;
+      }
+    }
+
+    .flame-lit {
+      animation: gentleFlame 2.4s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    .halo-lit {
+      animation: candleHalo 3.5s ease-in-out infinite;
+    }
+
+    /* Scroll-reveal transition */
+    .reveal-node {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-node.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Warm keepsake surface */
+    .keepsake-panel {
+      background: linear-gradient(150deg, rgba(43, 28, 24, 0.92), rgba(26, 18, 16, 0.96));
+      border: 1px solid rgba(230, 184, 156, 0.2);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(245, 235, 224, 0.06);
+    }
+
+    .keepsake-panel:hover {
+      border-color: rgba(230, 184, 156, 0.38);
+    }
+
+    /* Fullscreen ambient dust & petal canvas */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+.floating-brand {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(30, 58, 138, 0.85);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    text-decoration: none;
+    pointer-events: auto;
+    transition: 0.3s;
+}
+.floating-brand:hover {
+    background: rgba(30, 58, 138, 1);
+    transform: scale(1.05);
+}
+  </style>
+</head>
+
+<body class="antialiased selection:bg-terracotta/30 selection:text-ivoryWarm">
+  <a href="https://surpriseloveweb.netlify.app/" target="_blank" class="floating-brand">
+    @surpriseloveweb
+</a>
+  <!-- 🔙 Back -->
+<a href="ATitleSpecialDay.html" class="back-btn creator-only">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+  <!-- Floating golden dust & flower petals canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation & Gentle Lullaby Toggle -->
+  <header class="fixed top-0 inset-x-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between rounded-b-2xl bg-twilight/80 backdrop-blur-md border-b border-peachGlow/15">
+      <a href="#hero-letter" class="flex items-center gap-2.5 text-ivoryWarm hover:text-peachGlow transition">
+        <span class="w-2.5 h-2.5 rounded-full bg-terracotta shadow-[0_0_12px_rgba(212,140,112,0.9)]"></span>
+        <span id="nav-brand-text" class="font-padauk font-bold text-sm sm:text-base tracking-wide">အမေ့အတွက် သားရင်ခွင်</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm text-ivoryWarm/75">
+        <a href="#longing" class="hover:text-peachGlow transition">လွမ်းဆွတ်ခြင်း</a>
+        <a href="#mother-grace" id="nav-grace-link" class="hover:text-peachGlow transition">အမေ့မေတ္တာ</a>
+        <a href="#photo-keepsakes" id="nav-photo-link" class="hover:text-peachGlow transition">အမေ့ပုံရိပ်လေးများ</a>
+        <a href="#wish-candle" class="hover:text-peachGlow transition">ဆီမီးနှင့် ဆုတောင်း</a>
+      </nav>
+
+      <!-- Web Audio API Ambient Lullaby Toggle -->
+      <button
+        type="button"
+        id="lullaby-toggle-btn"
+        aria-pressed="false"
+        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-twilightCard border border-peachGlow/30 text-peachGlow hover:bg-terracotta/20 transition cursor-pointer"
+      >
+        <span id="lullaby-icon" aria-hidden="true">♪</span>
+        <span id="lullaby-label">တေးသံ ဖွင့်မည်</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- CREATOR INPUT PANEL (Top Customization Section - Hidden in Shared Link & Downloaded File) -->
+  <section id="creator-control-panel" class="relative z-30 pt-20 px-4 sm:px-6 max-w-5xl mx-auto creator-only">
+    <div class="rounded-3xl bg-gradient-to-br from-[#33201b] via-[#261714] to-[#1e1310] border border-peachGlow/35 shadow-[0_24px_60px_rgba(0,0,0,0.65)] overflow-hidden">
+      <!-- Panel Header -->
+      <div class="px-5 sm:px-7 py-4 bg-peachGlow/10 border-b border-peachGlow/20 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-terracotta/25 border border-peachGlow/40 text-peachGlow text-xs font-bold">✎</span>
+          <div>
+            <h2 class="font-padauk font-bold text-base sm:text-lg text-peachGlow leading-snug">
+              စာသားနှင့် အချက်အလက်များ စိတ်ကြိုက်ပြင်ဆင်ရန် (Auto-Fill)
+            </h2>
+            <p class="text-[11px] sm:text-xs text-ivoryWarm/70">
+              ရွေးချယ်ပြင်ဆင်လိုက်သည်နှင့် အောက်ပါစာမျက်နှာတစ်ခုလုံးတွင် အလိုအလျောက် ပြောင်းလဲသွားပါမည်
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="toggle-panel-btn"
+          class="px-3.5 py-1.5 rounded-full bg-twilight/80 border border-peachGlow/25 text-xs text-peachGlow hover:bg-twilight transition cursor-pointer"
+        >
+          အကွက် ခေါက်သိမ်းမည် ▲
+        </button>
+      </div>
+
+      <!-- Collapsible Inputs Body -->
+      <div id="creator-panel-body" class="p-5 sm:p-7 space-y-5">
+        <!-- Row 1: Role Selector (သား / သမီး / သားသမီးများ) & Mother Calling Name -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Role Toggle -->
+          <div>
+            <label class="block text-xs sm:text-sm font-medium text-peachGlow mb-2">
+              ၁။ မည်သူ့ထံမှ ပေးပို့မှာလဲ ရွေးချယ်ပါ (အဓိက)
+            </label>
+            <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-twilight/90 border border-peachGlow/20" role="radiogroup" aria-label="ပေးပို့သူ အခန်းကဏ္ဍ">
+              <button
+                type="button"
+                data-role="son"
+                class="role-choice-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-gradient-to-r from-terracotta to-peachGlow text-twilight shadow"
+              >
+                သား
+              </button>
+              <button
+                type="button"
+                data-role="daughter"
+                class="role-choice-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-ivoryWarm/80 hover:text-peachGlow"
+              >
+                သမီး
+              </button>
+              <button
+                type="button"
+                data-role="children"
+                class="role-choice-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-ivoryWarm/80 hover:text-peachGlow"
+              >
+                သားသမီးများ
+              </button>
+            </div>
+          </div>
+
+          <!-- Mother Calling Name with Quick Chips -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="input-mom-call" class="block text-xs sm:text-sm font-medium text-peachGlow">
+                ၂။ အမေ့ကို ခေါ်ဝေါ်သည့် နာမ်စား
+              </label>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-mom="အမေ" class="mom-chip-btn px-2.5 py-0.5 rounded-full text-[11px] bg-peachGlow/20 text-peachGlow border border-peachGlow/30 hover:bg-peachGlow/30 cursor-pointer">အမေ</button>
+                <button type="button" data-mom="မေမေ" class="mom-chip-btn px-2.5 py-0.5 rounded-full text-[11px] bg-twilight text-ivoryWarm/75 border border-peachGlow/20 hover:text-peachGlow cursor-pointer">မေမေ</button>
+                <button type="button" data-mom="မာမီ" class="mom-chip-btn px-2.5 py-0.5 rounded-full text-[11px] bg-twilight text-ivoryWarm/75 border border-peachGlow/20 hover:text-peachGlow cursor-pointer">မာမီ</button>
+              </div>
+            </div>
+            <input
+              type="text"
+              id="input-mom-call"
+              value="အမေ"
+              placeholder="ဥပမာ - အမေ / မေမေ / မာမီ"
+              class="w-full rounded-2xl bg-twilight/90 border border-peachGlow/25 px-4 py-2.5 text-sm text-ivoryWarm placeholder:text-ivoryWarm/35 focus:outline-none focus:border-peachGlow transition"
+            />
+          </div>
+        </div>
+
+        <!-- Row 2: Sender Name & Hero Highlight Headline -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label for="input-sender-name" class="block text-xs sm:text-sm font-medium text-peachGlow mb-1.5">
+              ၃။ ပေးပို့သူ နာမည် (Auto-fill)
+            </label>
+            <input
+              type="text"
+              id="input-sender-name"
+              placeholder="ဥပမာ - အမေ့ရဲ့ ချစ်သား မောင်မောင်"
+              class="w-full rounded-2xl bg-twilight/90 border border-peachGlow/25 px-4 py-2.5 text-sm text-ivoryWarm placeholder:text-ivoryWarm/35 focus:outline-none focus:border-peachGlow transition"
+            />
+          </div>
+
+          <div>
+            <label for="input-hero-highlight" class="block text-xs sm:text-sm font-medium text-peachGlow mb-1.5">
+              ၄။ အဓိက ခေါင်းစဉ် စာကြောင်း (Auto-fill)
+            </label>
+            <input
+              type="text"
+              id="input-hero-highlight"
+              class="w-full rounded-2xl bg-twilight/90 border border-peachGlow/25 px-4 py-2.5 text-sm text-ivoryWarm placeholder:text-ivoryWarm/35 focus:outline-none focus:border-peachGlow transition"
+            />
+          </div>
+        </div>
+
+        <!-- Row 3: Opening Paragraph & Wish Message -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label for="input-hero-body" class="block text-xs sm:text-sm font-medium text-peachGlow mb-1.5">
+              ၅။ အဖွင့် ရင်တွင်းစကား (Auto-fill)
+            </label>
+            <textarea
+              id="input-hero-body"
+              rows="3"
+              class="w-full rounded-2xl bg-twilight/90 border border-peachGlow/25 px-4 py-2.5 text-xs sm:text-sm text-ivoryWarm leading-relaxed focus:outline-none focus:border-peachGlow transition"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="input-wish-message" class="block text-xs sm:text-sm font-medium text-peachGlow mb-1.5">
+              ၆။ အမေ့အတွက် ဆုတောင်းစကား (Auto-fill)
+            </label>
+            <textarea
+              id="input-wish-message"
+              rows="3"
+              class="w-full rounded-2xl bg-twilight/90 border border-peachGlow/25 px-4 py-2.5 text-xs sm:text-sm text-ivoryWarm leading-relaxed focus:outline-none focus:border-peachGlow transition"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Quick Reset Defaults Button -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-peachGlow/15 text-xs text-ivoryWarm/70">
+          <span>💡 အောက်ပါ စာမျက်နှာတွင် ပြောင်းလဲသွားပုံကို တိုက်ရိုက် ကြည့်ရှုနိုင်ပါသည်။</span>
+          <button
+            type="button"
+            id="reset-defaults-btn"
+            class="px-3.5 py-1.5 rounded-full bg-twilight border border-peachGlow/25 text-ivoryWarm/80 hover:text-peachGlow transition cursor-pointer"
+          >
+            မူလစာသားများ ပြန်ဖြည့်မည် (Auto-Fill Reset)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="relative z-10">
+
+    <!-- 1. HERO / OPENING LETTER ON MOTHER'S DAY -->
+    <section id="hero-letter" class="relative min-h-[88vh] flex items-center justify-center px-4 sm:px-8 pt-20 pb-16 overflow-hidden">
+      <!-- Warm parallax glow -->
+      <div id="hero-parallax-orb" class="absolute w-72 h-72 sm:w-[28rem] sm:h-[28rem] rounded-full bg-terracotta/15 blur-3xl ambient-drift pointer-events-none" style="top: 16%; left: 50%; transform: translateX(-50%);"></div>
+
+      <div class="max-w-3xl mx-auto text-center relative z-10">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-twilightCard/90 border border-peachGlow/25 text-peachGlow text-xs sm:text-sm mb-7 reveal-node is-visible">
+          <span>✦</span>
+          <span id="hero-badge-text">သားတစ်ယောက်ရဲ့ ရင်ထဲက အမေများနေ့ အမှတ်တရ</span>
+          <span>✦</span>
+        </div>
+
+        <h1 class="font-padauk font-bold text-3xl sm:text-5xl md:text-6xl text-ivoryWarm leading-snug sm:leading-tight mb-6 reveal-node is-visible">
+          <span id="hero-title-top">အမေ... ဒီနေ့ အမေများနေ့မှာ</span><br />
+          <span id="hero-title-highlight" class="bg-gradient-to-r from-peachGlow via-ivoryWarm to-terracotta bg-clip-text text-transparent">
+            သား အမေ့ကို အရမ်းသတိရတယ်
+          </span>
+        </h1>
+
+        <p id="hero-body-text" class="text-ivoryWarm/85 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-9 leading-relaxed reveal-node is-visible">
+          ပြက္ခဒိန်ပေါ်က နေ့ရက်တွေ ဘယ်လိုပဲ ပြောင်းသွားပါစေ၊ အမေများနေ့ ရောက်တိုင်း သားရင်ထဲမှာ
+          အမေ့အသံလေး၊ အမေ့အပြုံးလေးနဲ့ အမေရှိနေတဲ့ အိမ်လေးရဲ့ နွေးထွေးမှုက အဦးဆုံး ပေါ်လာမြဲပါ။
+          အမေ့အနားမှာ တိတ်တဆိတ် ထိုင်ပြီး အမေ့လက်လေးကို ကိုင်ထားချင်လိုက်တာ အမေရယ်။
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal-node is-visible">
+          <a href="#photo-keepsakes" id="hero-cta-photos" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-terracotta to-peachGlow text-twilight font-semibold text-sm sm:text-base shadow-[0_12px_30px_rgba(212,140,112,0.3)] hover:shadow-[0_16px_38px_rgba(212,140,112,0.45)] hover:-translate-y-0.5 transition">
+            အမေ့ပုံရိပ်လေးတွေ ကြည့်မယ်
+          </a>
+          <a href="#wish-candle" id="hero-cta-candle" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-twilightCard/85 border border-peachGlow/30 text-ivoryWarm text-sm sm:text-base hover:bg-twilightCard transition">
+            အမေ့အတွက် ဆီမီးထွန်းမယ်
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CONFESSION & LONGING -->
+    <section id="longing" class="py-20 sm:py-28 px-4 sm:px-8 max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal-node">
+        <span class="text-peachGlow/85 text-xs sm:text-sm tracking-widest block mb-2">ရင်ထဲက တမ်းတသံ</span>
+        <h2 id="longing-heading" class="font-padauk font-bold text-2xl sm:text-4xl text-ivoryWarm mb-4">
+          သားရင်ထဲက အမေ့ကို လွမ်းဆွတ်ခြင်း
+        </h2>
+        <p id="longing-subtitle" class="text-ivoryWarm/75 text-sm sm:text-base">
+          ကြီးပြင်းလာပြီး ကိုယ့်ခြေထောက်ပေါ် ကိုယ်ရပ်တည်နေရပေမယ့်၊ အမေ့ရှေ့မှာတော့ သားက အမြဲတမ်း
+          အမေ့ရဲ့ ချစ်သားလေး ဖြစ်နေချင်တုန်းပါပဲ။
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+        <div class="keepsake-panel rounded-3xl p-6 sm:p-7 reveal-node">
+          <p id="card1-title" class="text-peachGlow font-padauk font-bold text-lg mb-3">
+            “သား... ထမင်းစားပြီးပြီလား”
+          </p>
+          <p id="card1-body" class="text-ivoryWarm/80 text-sm sm:text-base leading-relaxed">
+            ဖုန်းခေါ်တိုင်း၊ အိမ်ပြန်ရောက်တိုင်း အမေ အမြဲမေးတတ်တဲ့ အဲဒီစကားလေးကို အရမ်းလွမ်းတယ်။
+            အခုတော့ ကိုယ့်ဘာသာ ထမင်းစားဖြစ်တဲ့ နေ့တွေတိုင်းမှာ အမေ့အသံကို နားထဲမှာ ကြားယောင်နေမိတယ်။
+          </p>
+        </div>
+
+        <div class="keepsake-panel rounded-3xl p-6 sm:p-7 reveal-node" style="transition-delay: 110ms;">
+          <p id="card2-title" class="text-peachGlow font-padauk font-bold text-lg mb-3">
+            နူးညံ့ပြီး ကြင်နာတတ်တဲ့ အမေ့မျက်ဝန်း
+          </p>
+          <p id="card2-body" class="text-ivoryWarm/80 text-sm sm:text-base leading-relaxed">
+            သား စိတ်ညစ်နေတဲ့ အချိန်တွေ၊ ပင်ပန်းနွမ်းနယ်နေတဲ့ ညနေခင်းတွေမှာ ဘာမှ မပြောဘဲ
+            နားလည်မှုအပြည့်နဲ့ ကြည့်ပေးတတ်တဲ့ အမေ့မျက်ဝန်းတွေကို ပြန်မြင်ချင်လိုက်တာ အမေရယ်။
+          </p>
+        </div>
+
+        <div class="keepsake-panel rounded-3xl p-6 sm:p-7 reveal-node" style="transition-delay: 220ms;">
+          <p id="card3-title" class="text-peachGlow font-padauk font-bold text-lg mb-3">
+            အမေချက်တဲ့ ဟင်းပွဲနဲ့ အိမ်ရဲ့နွေးထွေးမှု
+          </p>
+          <p id="card3-body" class="text-ivoryWarm/80 text-sm sm:text-base leading-relaxed">
+            ရိုးရိုးရှင်းရှင်း ဟင်းတစ်ခွက်ဖြစ်ပါစေ၊ အမေ့လက်ရာနဲ့ အမေ့မေတ္တာ ပါဝင်နေတဲ့အတွက်
+            ဘယ်နေရာမှာမှ မရနိုင်တဲ့ အရသာနဲ့ လုံခြုံမှုကို သား အမြဲ တမ်းတနေမိတယ်။
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MOTHER'S GRACE -->
+    <section id="mother-grace" class="py-16 sm:py-24 px-4 sm:px-8 max-w-4xl mx-auto">
+      <div class="keepsake-panel rounded-[2rem] p-7 sm:p-11 reveal-node">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="text-terracotta text-xs sm:text-sm tracking-widest block">ဦးညွှတ်ဂါရဝ</span>
+            <h2 id="grace-heading" class="font-padauk font-bold text-2xl sm:text-3xl text-ivoryWarm mt-1">
+              အမေ့မေတ္တာနဲ့ ဂုဏ်ကျေးဇူး
+            </h2>
+          </div>
+          <span class="inline-flex items-center self-start sm:self-auto px-3.5 py-1 rounded-full text-xs bg-peachGlow/10 border border-peachGlow/25 text-peachGlow">
+            အနှိုင်းမဲ့ ကျေးဇူးတရား
+          </span>
+        </div>
+
+        <p id="grace-body" class="text-ivoryWarm/85 text-sm sm:text-base md:text-lg leading-loose mb-4">
+          သား ကြီးပြင်းလာဖို့ အမေ ဘယ်လောက်တောင် တိတ်တဆိတ် ပင်ပန်းခဲ့ရသလဲဆိုတာ သား အသိဆုံးပါ။
+          ကိုယ်ပင်ပန်းနေတာကို မပြောဘဲ သားပျော်ရွှင်ဖို့၊ သားအဆင်ပြေဖို့ကိုပဲ အမြဲ ရှေ့တန်းတင်ခဲ့တဲ့
+          အမေ့ရဲ့ ခွင့်လွှတ်မှုနဲ့ ခွန်အားတွေဟာ သားဘဝအတွက် အလင်းပြ ကြယ်စင်တစ်ခုပါပဲ။
+        </p>
+        <p id="grace-quote" class="text-peachGlow/90 font-padauk text-base sm:text-lg">
+          “အမေ့ကျေးဇူးကို တစ်သက်လုံး ဆပ်လို့ ကုန်နိုင်မှာ မဟုတ်ပေမယ့်၊ သားရဲ့ အချစ်နဲ့ ဂရုစိုက်မှုတွေကိုတော့ အမေ့အတွက် အမြဲ အသင့်ရှိနေစေပါ့မယ် အမေ။”
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. MOTHER'S PHOTO KEEPSAKES -->
+    <section id="photo-keepsakes" class="py-20 sm:py-28 px-4 sm:px-8 max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-node">
+        <div class="max-w-2xl">
+          <span class="text-peachGlow/85 text-xs sm:text-sm tracking-widest block mb-2">အမှတ်တရ ပုံရိပ်များ</span>
+          <h2 id="photo-section-heading" class="font-padauk font-bold text-2xl sm:text-4xl text-ivoryWarm mb-3">
+            အမေ့ပုံလေးတွေနဲ့ အမှတ်တရ
+          </h2>
+          <p id="photo-section-desc" class="text-ivoryWarm/75 text-sm sm:text-base">
+            ပုံလေးတွေကို နှိပ်ပြီး ကြည်လင်ပြတ်သားစွာ ကြည့်ရှုနိုင်ပါတယ်။
+          </p>
+        </div>
+
+        <!-- Upload Mom's Photo & Reset Controls (Hidden in Shared Link & Downloaded File) -->
+        <div id="photo-creator-controls" class="flex flex-wrap items-center gap-3 shrink-0 creator-only">
+          <label
+            for="mom-photo-upload"
+            id="upload-photo-label"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-terracotta to-peachGlow text-twilight font-semibold text-xs sm:text-sm shadow-lg hover:opacity-95 transition cursor-pointer"
+          >
+            <span>+ ကိုယ့်အမေပုံ ထည့်မယ်</span>
+          </label>
+          <input
+            type="file"
+            id="mom-photo-upload"
+            accept="image/*"
+            multiple
+            class="sr-only"
+          />
+
+          <button
+            type="button"
+            id="reset-photos-btn"
+            class="px-4 py-3 rounded-full bg-twilightCard border border-peachGlow/25 text-ivoryWarm/80 text-xs sm:text-sm hover:bg-twilightCard/80 transition cursor-pointer"
+          >
+            မူလပုံများ ပြန်ထားမယ်
+          </button>
+        </div>
+      </div>
+
+      <!-- Status / Toast feedback message -->
+      <div id="photo-feedback" class="hidden mb-6 px-4 py-3 rounded-2xl bg-peachGlow/15 border border-peachGlow/35 text-peachGlow text-xs sm:text-sm"></div>
+
+      <!-- Photo Cards Grid -->
+      <div id="photo-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </section>
+
+    <!-- 5. INTERACTIVE MOTHER'S DAY WISH & CANDLE -->
+    <section id="wish-candle" class="py-20 sm:py-28 px-4 sm:px-8 max-w-4xl mx-auto">
+      <div class="keepsake-panel rounded-[2rem] p-6 sm:p-10 md:p-12 text-center reveal-node">
+        <span class="text-peachGlow text-xs sm:text-sm tracking-widest block mb-2">အမေများနေ့ ဆုတောင်း</span>
+        <h2 id="wish-section-heading" class="font-padauk font-bold text-2xl sm:text-4xl text-ivoryWarm mb-3">
+          အမေ့အတွက် ဆုတောင်းနဲ့ ချစ်ခြင်းမေတ္တာ
+        </h2>
+        <p id="wish-section-desc" class="text-ivoryWarm/75 text-sm sm:text-base max-w-xl mx-auto mb-8">
+          အမေ့အတွက် ဆီမီးလေး ထွန်းညှိပြီး ရင်ထဲက ဆုတောင်းစကားလေးကို အတူတကွ ဖတ်ရှုခံစားနိုင်ပါတယ်။
+        </p>
+
+        <!-- Interactive Candle (Click candle to toggle light too!) -->
+        <div class="flex flex-col items-center justify-center my-5">
+          <button
+            type="button"
+            id="candle-click-area"
+            aria-label="ဆီမီးထွန်းညှိရန် နှိပ်ပါ"
+            class="relative w-28 h-40 flex items-end justify-center select-none cursor-pointer group focus:outline-none"
+          >
+            <div id="tribute-halo" class="absolute top-1 w-24 h-24 rounded-full bg-peachGlow/30 blur-2xl opacity-0 transition-opacity duration-700"></div>
+
+            <div id="tribute-flame" class="absolute top-3 opacity-0 scale-75 transition-all duration-500">
+              <svg class="w-9 h-12" viewBox="0 0 36 48" fill="none">
+                <path d="M18 3C18 3 30 18 30 29C30 36.732 24.6274 43 18 43C11.3726 43 6 36.732 6 29C6 18 18 3 18 3Z" fill="url(#warmCandleGrad)" />
+                <path d="M18 18C18 18 24 25 24 31C24 34.866 21.3137 38 18 38C14.6863 38 12 34.866 12 31C12 25 18 18 18 18Z" fill="#FFFBEB" />
+                <defs>
+                  <linearGradient id="warmCandleGrad" x1="18" y1="3" x2="18" y2="43" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FDE68A" />
+                    <stop offset="0.55" stop-color="#E6B89C" />
+                    <stop offset="1" stop-color="#D48C70" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <div class="w-12 h-24 rounded-t-xl rounded-b-md bg-gradient-to-b from-ivoryWarm via-peachGlow to-terracotta/85 border border-ivoryWarm/30 shadow-inner group-hover:brightness-105 transition"></div>
+          </button>
+
+          <p id="tribute-candle-status" class="mt-3 text-xs sm:text-sm text-peachGlow/85">
+            ဆီမီးလေးကို နှိပ်ပြီး ထွန်းညှိနိုင်ပါတယ်
+          </p>
+        </div>
+
+        <!-- Saved / Active Personal Message Display (Always visible to Recipient & Creator) -->
+        <div id="saved-wish-card" class="max-w-lg mx-auto mt-6 p-6 sm:p-7 rounded-2xl bg-peachGlow/10 border border-peachGlow/30 text-left">
+          <p class="text-xs text-peachGlow/80 mb-2">✦ အမေ့အတွက် ရင်တွင်းဆုတောင်း ✦</p>
+          <p id="saved-wish-text" class="font-padauk text-base sm:text-lg text-ivoryWarm leading-relaxed"></p>
+          <p id="saved-wish-author" class="mt-3 text-xs sm:text-sm text-peachGlow text-right font-medium"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM ACTION BAR: CREATE SHORT SHARE LINK & DOWNLOAD HTML FILE (Hidden in Shared Link & Downloaded File) -->
+    <section id="creator-action-bar" class="pb-16 px-4 sm:px-8 max-w-4xl mx-auto creator-only">
+      <div class="rounded-3xl bg-gradient-to-br from-[#33201b] to-[#211411] border border-peachGlow/35 p-6 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+        <div class="text-center max-w-xl mx-auto mb-6">
+          <span class="text-peachGlow text-xs tracking-widest block mb-1">အဆင်သင့်ဖြစ်ပြီဆိုရင်</span>
+          <h3 class="font-padauk font-bold text-xl sm:text-2xl text-ivoryWarm mb-2">
+            လင့်ခ်အတို ဖန်တီးမည် (သို့) ဖိုင်အဖြစ် သိမ်းဆည်းမည်
+          </h3>
+          <p class="text-ivoryWarm/75 text-xs sm:text-sm leading-relaxed">
+            မျှဝေမည့် လင့်ခ်နှင့် Download ဖိုင်ထဲတွင် Back ခလုတ်၊ အပေါ်က ပြင်ဆင်သည့် Input အကွက်များနှင့် ဤခလုတ်များ လုံးဝ မပါဝင်ဘဲ သန့်ရှင်းစွာ မြင်တွေ့ရပါမည်။
+          </p>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button
+            type="button"
+            id="create-short-link-btn"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-terracotta to-peachGlow text-twilight font-bold text-sm sm:text-base shadow-[0_12px_30px_rgba(212,140,112,0.35)] hover:opacity-95 hover:-translate-y-0.5 transition cursor-pointer"
+          >
+            <span>🔗</span>
+            <span>Create Short Link (လင့်ခ်အတို ယူမည်)</span>
+          </button>
+
+          <button
+            type="button"
+            id="download-html-btn"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-twilight border border-peachGlow/45 text-peachGlow font-bold text-sm sm:text-base hover:bg-peachGlow/15 hover:-translate-y-0.5 transition cursor-pointer"
+          >
+            <span>⬇</span>
+            <span>Download HTML File (ဖိုင်သိမ်းမည်)</span>
+          </button>
+        </div>
+
+        <!-- Generated Short Link Box -->
+        <div id="short-link-result-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl bg-twilight/90 border border-peachGlow/30">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-medium text-peachGlow">✦ အခြားသူထံ ပေးပို့နိုင်သော Dynamic Short Link ✦</span>
+            <span id="link-length-badge" class="text-[11px] text-ivoryWarm/60"></span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <input
+              type="text"
+              id="generated-short-url-input"
+              readonly
+              class="flex-1 rounded-xl bg-twilightCard border border-peachGlow/20 px-3.5 py-2.5 text-xs sm:text-sm text-ivoryWarm select-all focus:outline-none"
+            />
+            <button
+              type="button"
+              id="copy-short-url-btn"
+              class="px-5 py-2.5 rounded-xl bg-peachGlow text-twilight font-semibold text-xs sm:text-sm hover:opacity-90 transition cursor-pointer shrink-0"
+            >
+              Copy Link
+            </button>
+          </div>
+
+          <p id="action-toast-msg" class="mt-2.5 text-xs text-peachGlow/90"></p>
+          <p class="mt-1.5 text-[11px] text-ivoryWarm/55">
+            * မှတ်ချက် - Link ကို အတိုဆုံးဖြစ်စေရန် စာသားပြင်ဆင်ချက်များကိုသာ Link ထဲတွင် ချုံ့ထည့်ထားပါသည်။ ကိုယ်ပိုင်ဓာတ်ပုံများပါ တစ်ပါတည်း ပါဝင်စေလိုပါက <b>Download HTML File</b> ကို အသုံးပြုပါ။
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-peachGlow/15 py-8 px-4 text-center text-xs sm:text-sm text-ivoryWarm/60">
+    <p id="footer-text">သားတစ်ယောက်ရဲ့ ရင်ထဲက အမေများနေ့ အမှတ်တရ — အမေ့မေတ္တာကို အစဉ်လွမ်းဆွတ် ဦးညွှတ်လျက်</p>
+  </footer>
+
+  <!-- Soft Lightbox Modal for Enlarged Photo Keepsakes -->
+  <div
+    id="photo-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm"
+  >
+    <div class="relative max-w-3xl w-full keepsake-panel rounded-3xl overflow-hidden">
+      <button
+        type="button"
+        id="close-lightbox-btn"
+        aria-label="ပိတ်ရန်"
+        class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-twilight/85 border border-peachGlow/30 text-ivoryWarm hover:text-peachGlow flex items-center justify-center text-lg transition cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <div class="bg-twilight flex items-center justify-center max-h-[65vh] overflow-hidden">
+        <img id="lightbox-img" src="" alt="" class="w-full max-h-[65vh] object-contain" />
+      </div>
+
+      <div class="p-5 sm:p-6">
+        <h3 id="lightbox-title" class="font-padauk font-bold text-lg sm:text-xl text-peachGlow mb-1"></h3>
+        <p id="lightbox-caption" class="text-ivoryWarm/85 text-sm sm:text-base leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+    <script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Special Day";
+  const MINI_TITLE = "Mother Day";
+  const TEMPLATE_NO = 1; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+  <!-- Main Interactive Script -->
+  <script>
+    (function () {
+      // =========================================================================
+      // 1. JSON MINIFY + GZIP COMPRESSION + BASE64 URL-SAFE CODEC
+      // =========================================================================
+      const GzipUrlCodec = (function () {
+        function uint8ToBase64Url(bytes) {
+          let binary = '';
+          const chunkSize = 0x8000;
+          for (let i = 0; i < bytes.length; i += chunkSize) {
+            binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+          }
+          return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function base64UrlToUint8(b64url) {
+          let b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4 !== 0) {
+            b64 += '=';
+          }
+          const binary = atob(b64);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          return bytes;
+        }
+
+        async function compressJsonToBase64Url(dataObj) {
+          // 1) JSON Minify (no whitespace)
+          const minifiedJson = JSON.stringify(dataObj);
+          const inputBytes = new TextEncoder().encode(minifiedJson);
+
+          // 2) GZIP Compression via native CompressionStream
+          if (typeof CompressionStream !== 'undefined') {
+            const cs = new CompressionStream('gzip');
+            const writer = cs.writable.getWriter();
+            writer.write(inputBytes);
+            writer.close();
+            const compressedBuf = await new Response(cs.readable).arrayBuffer();
+            // 3) Base64 URL-safe
+            return uint8ToBase64Url(new Uint8Array(compressedBuf));
+          }
+          // Fallback if CompressionStream is unavailable
+          return 'u.' + uint8ToBase64Url(inputBytes);
+        }
+
+        async function decompressBase64UrlToJson(encodedStr) {
+          if (!encodedStr) return null;
+          if (encodedStr.startsWith('u.')) {
+            const rawBytes = base64UrlToUint8(encodedStr.slice(2));
+            return JSON.parse(new TextDecoder().decode(rawBytes));
+          }
+          const compressedBytes = base64UrlToUint8(encodedStr);
+          if (typeof DecompressionStream !== 'undefined') {
+            const ds = new DecompressionStream('gzip');
+            const writer = ds.writable.getWriter();
+            writer.write(compressedBytes);
+            writer.close();
+            const decompressedBuf = await new Response(ds.readable).arrayBuffer();
+            const jsonStr = new TextDecoder().decode(decompressedBuf);
+            return JSON.parse(jsonStr);
+          }
+          return null;
+        }
+
+        return {
+          compressJsonToBase64Url,
+          decompressBase64UrlToJson,
+        };
+      })();
+
+      // =========================================================================
+      // 2. ROLE & MOTHER NAME AUTO-FILL TEMPLATES
+      // =========================================================================
+      const ROLE_PROFILES = {
+        son: {
+          code: '0',
+          pronoun: 'သား',
+          badgePrefix: 'သားတစ်ယောက်ရဲ့ ရင်ထဲက',
+          embrace: 'သားရင်ခွင်',
+          dearChild: 'ချစ်သားလေး',
+          defaultSender: 'အမေ့ရဲ့ ချစ်သား',
+        },
+        daughter: {
+          code: '1',
+          pronoun: 'သမီး',
+          badgePrefix: 'သမီးတစ်ယောက်ရဲ့ ရင်ထဲက',
+          embrace: 'သမီးရင်ခွင်',
+          dearChild: 'ချစ်သမီးလေး',
+          defaultSender: 'အမေ့ရဲ့ ချစ်သမီး',
+        },
+        children: {
+          code: '2',
+          pronoun: 'သားသမီးတွေ',
+          badgePrefix: 'သားသမီးတွေရဲ့ ရင်ထဲက',
+          embrace: 'သားသမီးတို့ရင်ခွင်',
+          dearChild: 'ချစ်သားသမီးလေးတွေ',
+          defaultSender: 'အမေ့ရဲ့ ချစ်သားသမီးများ',
+        },
+      };
+
+      const CODE_TO_ROLE = { '0': 'son', '1': 'daughter', '2': 'children' };
+
+      function getPossessiveMom(momCall) {
+        const clean = (momCall || 'အမေ').trim() || 'အမေ';
+        if (clean === 'အမေ') return 'အမေ့';
+        return clean + 'ရဲ့';
+      }
+
+      function buildAutoFillTexts(roleKey, momCallInput) {
+        const r = ROLE_PROFILES[roleKey] || ROLE_PROFILES.son;
+        const m = (momCallInput || 'အမေ').trim() || 'အမေ';
+        const mp = getPossessiveMom(m);
+
+        return {
+          senderName: r.defaultSender.replace('အမေ့', mp),
+          heroHighlight: `${r.pronoun} ${mp}ကို အရမ်းသတိရတယ်`,
+          heroBody: `ပြက္ခဒိန်ပေါ်က နေ့ရက်တွေ ဘယ်လိုပဲ ပြောင်းသွားပါစေ၊ အမေများနေ့ ရောက်တိုင်း ${r.pronoun}ရင်ထဲမှာ ${mp}အသံလေး၊ ${mp}အပြုံးလေးနဲ့ ${m}ရှိနေတဲ့ အိမ်လေးရဲ့ နွေးထွေးမှုက အဦးဆုံး ပေါ်လာမြဲပါ။ ${mp}အနားမှာ တိတ်တဆိတ် ထိုင်ပြီး ${mp}လက်လေးကို ကိုင်ထားချင်လိုက်တာ ${m}ရယ်။`,
+          wishMessage: `${m} ကျန်းမာပျော်ရွှင်ပြီး စိတ်ချမ်းသာစွာ နေနိုင်ပါစေ။ ${r.pronoun} ${mp}ကို အမြဲ သတိရချစ်ခင်နေပါတယ် ${m}။`,
+        };
+      }
+
+      // Application State
+      const state = {
+        role: 'son',
+        momCall: 'အမေ',
+        senderName: '',
+        heroHighlight: '',
+        heroBody: '',
+        wishMessage: '',
+        isReceiverMode: false,
+        customEdited: {
+          senderName: false,
+          heroHighlight: false,
+          heroBody: false,
+          wishMessage: false,
+        },
+      };
+
+      // Initialize default auto-fill texts
+      const initialAuto = buildAutoFillTexts(state.role, state.momCall);
+      state.senderName = initialAuto.senderName;
+      state.heroHighlight = initialAuto.heroHighlight;
+      state.heroBody = initialAuto.heroBody;
+      state.wishMessage = initialAuto.wishMessage;
+
+      // =========================================================================
+      // 3. PARSE SHARED LINK HASH (#s=...) OR EMBEDDED EXPORT DATA
+      // =========================================================================
+      function applyDecodedPayloadArray(arr) {
+        if (!Array.isArray(arr)) return false;
+        const decodedRole = CODE_TO_ROLE[arr[0]] || 'son';
+        const decodedMom = arr[1] || 'အမေ';
+        const auto = buildAutoFillTexts(decodedRole, decodedMom);
+
+        state.role = decodedRole;
+        state.momCall = decodedMom;
+        state.senderName = arr[2] || auto.senderName;
+        state.heroHighlight = arr[3] || auto.heroHighlight;
+        state.heroBody = arr[4] || auto.heroBody;
+        state.wishMessage = arr[5] || auto.wishMessage;
+        state.isReceiverMode = true;
+        return true;
+      }
+
+      // Immediately flag receiver mode synchronously if #s=... or baked export is present
+      // so creator-only UI (including Back button) is removed without flicker
+      (function detectReceiverModeImmediately() {
+        if (window.__BAKED_TRIBUTE_STATE__) {
+          const b = window.__BAKED_TRIBUTE_STATE__;
+          state.role = b.role || 'son';
+          state.momCall = b.momCall || 'အမေ';
+          const auto = buildAutoFillTexts(state.role, state.momCall);
+          state.senderName = b.senderName || auto.senderName;
+          state.heroHighlight = b.heroHighlight || auto.heroHighlight;
+          state.heroBody = b.heroBody || auto.heroBody;
+          state.wishMessage = b.wishMessage || auto.wishMessage;
+          state.isReceiverMode = true;
+          return;
+        }
+        const hash = window.location.hash || '';
+        if (/(?:^#|&)s=([^&]+)/.test(hash)) {
+          state.isReceiverMode = true;
+        }
+      })();
+
+      // =========================================================================
+      // 4. APPLY STATE TO ALL PAGE ELEMENTS & INPUTS
+      // =========================================================================
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function renderPageContent() {
+        const r = ROLE_PROFILES[state.role] || ROLE_PROFILES.son;
+        const m = (state.momCall || 'အမေ').trim() || 'အမေ';
+        const mp = getPossessiveMom(m);
+
+        // Document title & Top Nav
+        const docTitle = `${r.badgePrefix} အမေများနေ့ အမှတ်တရ`;
+        document.title = docTitle;
+        setText('nav-brand-text', `${mp}အတွက် ${r.embrace}`);
+        setText('nav-grace-link', `${mp}မေတ္တာ`);
+        setText('nav-photo-link', `${mp}ပုံရိပ်လေးများ`);
+
+        // Hero Section
+        setText('hero-badge-text', `${r.badgePrefix} အမေများနေ့ အမှတ်တရ`);
+        setText('hero-title-top', `${m}... ဒီနေ့ အမေများနေ့မှာ`);
+        setText('hero-title-highlight', state.heroHighlight);
+        setText('hero-body-text', state.heroBody);
+        setText('hero-cta-photos', `${mp}ပုံရိပ်လေးတွေ ကြည့်မယ်`);
+        setText('hero-cta-candle', `${mp}အတွက် ဆီမီးထွန်းမယ်`);
+
+        // Longing Section
+        setText('longing-heading', `${r.pronoun}ရင်ထဲက ${mp}ကို လွမ်းဆွတ်ခြင်း`);
+        setText(
+          'longing-subtitle',
+          `ကြီးပြင်းလာပြီး ကိုယ့်ခြေထောက်ပေါ် ကိုယ်ရပ်တည်နေရပေမယ့်၊ ${mp}ရှေ့မှာတော့ ${r.pronoun}က အမြဲတမ်း ${mp}ရဲ့ ${r.dearChild} ဖြစ်နေချင်တုန်းပါပဲ။`
+        );
+
+        setText('card1-title', `“${r.pronoun}... ထမင်းစားပြီးပြီလား”`);
+        setText(
+          'card1-body',
+          `ဖုန်းခေါ်တိုင်း၊ အိမ်ပြန်ရောက်တိုင်း ${m} အမြဲမေးတတ်တဲ့ အဲဒီစကားလေးကို အရမ်းလွမ်းတယ်။ အခုတော့ ကိုယ့်ဘာသာ ထမင်းစားဖြစ်တဲ့ နေ့တွေတိုင်းမှာ ${mp}အသံကို နားထဲမှာ ကြားယောင်နေမိတယ်။`
+        );
+
+        setText('card2-title', `နူးညံ့ပြီး ကြင်နာတတ်တဲ့ ${mp}မျက်ဝန်း`);
+        setText(
+          'card2-body',
+          `${r.pronoun} စိတ်ညစ်နေတဲ့ အချိန်တွေ၊ ပင်ပန်းနွမ်းနယ်နေတဲ့ ညနေခင်းတွေမှာ ဘာမှ မပြောဘဲ နားလည်မှုအပြည့်နဲ့ ကြည့်ပေးတတ်တဲ့ ${mp}မျက်ဝန်းတွေကို ပြန်မြင်ချင်လိုက်တာ ${m}ရယ်။`
+        );
+
+        setText('card3-title', `${m}ချက်တဲ့ ဟင်းပွဲနဲ့ အိမ်ရဲ့နွေးထွေးမှု`);
+        setText(
+          'card3-body',
+          `ရိုးရိုးရှင်းရှင်း ဟင်းတစ်ခွက်ဖြစ်ပါစေ၊ ${mp}လက်ရာနဲ့ ${mp}မေတ္တာ ပါဝင်နေတဲ့အတွက် ဘယ်နေရာမှာမှ မရနိုင်တဲ့ အရသာနဲ့ လုံခြုံမှုကို ${r.pronoun} အမြဲ တမ်းတနေမိတယ်။`
+        );
+
+        // Mother's Grace Section
+        setText('grace-heading', `${mp}မေတ္တာနဲ့ ဂုဏ်ကျေးဇူး`);
+        setText(
+          'grace-body',
+          `${r.pronoun} ကြီးပြင်းလာဖို့ ${m} ဘယ်လောက်တောင် တိတ်တဆိတ် ပင်ပန်းခဲ့ရသလဲဆိုတာ ${r.pronoun} အသိဆုံးပါ။ ကိုယ်ပင်ပန်းနေတာကို မပြောဘဲ ${r.pronoun}ပျော်ရွှင်ဖို့၊ ${r.pronoun}အဆင်ပြေဖို့ကိုပဲ အမြဲ ရှေ့တန်းတင်ခဲ့တဲ့ ${mp}ခွင့်လွှတ်မှုနဲ့ ခွန်အားတွေဟာ ${r.pronoun}ဘဝအတွက် အလင်းပြ ကြယ်စင်တစ်ခုပါပဲ။`
+        );
+        setText(
+          'grace-quote',
+          `“${mp}ကျေးဇူးကို တစ်သက်လုံး ဆပ်လို့ ကုန်နိုင်မှာ မဟုတ်ပေမယ့်၊ ${r.pronoun}ရဲ့ အချစ်နဲ့ ဂရုစိုက်မှုတွေကိုတော့ ${mp}အတွက် အမြဲ အသင့်ရှိနေစေပါ့မယ် ${m}။”`
+        );
+
+        // Photo Section Headings
+        setText('photo-section-heading', `${mp}ပုံလေးတွေနဲ့ အမှတ်တရ`);
+        const uploadSpan = document.querySelector('#upload-photo-label span');
+        if (uploadSpan) uploadSpan.textContent = `+ ကိုယ့်${m}ပုံ ထည့်မယ်`;
+
+        // Wish Section
+        setText('wish-section-heading', `${mp}အတွက် ဆုတောင်းနဲ့ ချစ်ခြင်းမေတ္တာ`);
+        setText('saved-wish-text', `“${state.wishMessage}”`);
+        setText('saved-wish-author', `— ${state.senderName}`);
+
+        // Footer
+        setText('footer-text', `${r.badgePrefix} အမေများနေ့ အမှတ်တရ — ${mp}မေတ္တာကို အစဉ်လွမ်းဆွတ် ဦးညွှတ်လျက်`);
+      }
+
+      // Sync Inputs with State (when in Creator Mode)
+      function syncCreatorInputs() {
+        const momInput = document.getElementById('input-mom-call');
+        const senderInput = document.getElementById('input-sender-name');
+        const highlightInput = document.getElementById('input-hero-highlight');
+        const bodyInput = document.getElementById('input-hero-body');
+        const wishInput = document.getElementById('input-wish-message');
+
+        if (momInput && momInput.value !== state.momCall) momInput.value = state.momCall;
+        if (senderInput && senderInput.value !== state.senderName) senderInput.value = state.senderName;
+        if (highlightInput && highlightInput.value !== state.heroHighlight) highlightInput.value = state.heroHighlight;
+        if (bodyInput && bodyInput.value !== state.heroBody) bodyInput.value = state.heroBody;
+        if (wishInput && wishInput.value !== state.wishMessage) wishInput.value = state.wishMessage;
+
+        // Update Role buttons visual active state
+        document.querySelectorAll('.role-choice-btn').forEach((btn) => {
+          const isSelected = btn.getAttribute('data-role') === state.role;
+          if (isSelected) {
+            btn.className =
+              'role-choice-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-gradient-to-r from-terracotta to-peachGlow text-twilight shadow';
+          } else {
+            btn.className =
+              'role-choice-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-ivoryWarm/80 hover:text-peachGlow';
+          }
+        });
+
+        // Update Mother Calling chips active state
+        document.querySelectorAll('.mom-chip-btn').forEach((chip) => {
+          const isMatch = chip.getAttribute('data-mom') === state.momCall.trim();
+          chip.className = isMatch
+            ? 'mom-chip-btn px-2.5 py-0.5 rounded-full text-[11px] bg-peachGlow/25 text-peachGlow border border-peachGlow/40 cursor-pointer'
+            : 'mom-chip-btn px-2.5 py-0.5 rounded-full text-[11px] bg-twilight text-ivoryWarm/75 border border-peachGlow/20 hover:text-peachGlow cursor-pointer';
+        });
+      }
+
+      // Hide all Creator UI (including Back button) if opened via Shared Link or Downloaded HTML File
+      if (state.isReceiverMode) {
+        document.querySelectorAll('.creator-only').forEach((el) => el.remove());
+      } else {
+        syncCreatorInputs();
+      }
+
+      renderPageContent();
+
+      // Asynchronously decompress GZIP + Base64 URL-safe payload from hash (#s=...)
+      (async function hydrateFromGzipHash() {
+        if (window.__BAKED_TRIBUTE_STATE__) return;
+        const hash = window.location.hash || '';
+        const match = hash.match(/(?:^#|&)s=([^&]+)/);
+        if (match && match[1]) {
+          try {
+            const arr = await GzipUrlCodec.decompressBase64UrlToJson(match[1]);
+            if (applyDecodedPayloadArray(arr)) {
+              renderPageContent();
+              if (typeof updateCandleVisual === 'function') updateCandleVisual();
+            }
+          } catch (err) {
+            console.warn('Could not decode GZIP shared link payload:', err);
+          }
+        }
+      })();
+
+      // =========================================================================
+      // 5. CREATOR PANEL INTERACTIONS & AUTO-FILL LOGIC
+      // =========================================================================
+      if (!state.isReceiverMode) {
+        function refreshAutoFilledFields() {
+          const auto = buildAutoFillTexts(state.role, state.momCall);
+          if (!state.customEdited.senderName) state.senderName = auto.senderName;
+          if (!state.customEdited.heroHighlight) state.heroHighlight = auto.heroHighlight;
+          if (!state.customEdited.heroBody) state.heroBody = auto.heroBody;
+          if (!state.customEdited.wishMessage) state.wishMessage = auto.wishMessage;
+          syncCreatorInputs();
+          renderPageContent();
+        }
+
+        // Role selection buttons (သား / သမီး / သားသမီးများ)
+        document.querySelectorAll('.role-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chosen = btn.getAttribute('data-role');
+            if (!chosen || !ROLE_PROFILES[chosen]) return;
+            state.role = chosen;
+            refreshAutoFilledFields();
+          });
+        });
+
+        // Mother calling quick chips
+        document.querySelectorAll('.mom-chip-btn').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            state.momCall = chip.getAttribute('data-mom') || 'အမေ';
+            refreshAutoFilledFields();
+          });
+        });
+
+        // Mother calling text input
+        const momInput = document.getElementById('input-mom-call');
+        if (momInput) {
+          momInput.addEventListener('input', (e) => {
+            state.momCall = e.target.value;
+            refreshAutoFilledFields();
+          });
+        }
+
+        // Sender Name input
+        const senderInput = document.getElementById('input-sender-name');
+        if (senderInput) {
+          senderInput.addEventListener('input', (e) => {
+            state.customEdited.senderName = true;
+            state.senderName = e.target.value;
+            renderPageContent();
+          });
+        }
+
+        // Hero Highlight input
+        const highlightInput = document.getElementById('input-hero-highlight');
+        if (highlightInput) {
+          highlightInput.addEventListener('input', (e) => {
+            state.customEdited.heroHighlight = true;
+            state.heroHighlight = e.target.value;
+            renderPageContent();
+          });
+        }
+
+        // Hero Body textarea
+        const bodyInput = document.getElementById('input-hero-body');
+        if (bodyInput) {
+          bodyInput.addEventListener('input', (e) => {
+            state.customEdited.heroBody = true;
+            state.heroBody = e.target.value;
+            renderPageContent();
+          });
+        }
+
+        // Wish Message textarea
+        const wishInput = document.getElementById('input-wish-message');
+        if (wishInput) {
+          wishInput.addEventListener('input', (e) => {
+            state.customEdited.wishMessage = true;
+            state.wishMessage = e.target.value;
+            renderPageContent();
+          });
+        }
+
+        // Reset defaults button
+        const resetDefaultsBtn = document.getElementById('reset-defaults-btn');
+        if (resetDefaultsBtn) {
+          resetDefaultsBtn.addEventListener('click', () => {
+            state.customEdited = {
+              senderName: false,
+              heroHighlight: false,
+              heroBody: false,
+              wishMessage: false,
+            };
+            refreshAutoFilledFields();
+          });
+        }
+
+        // Collapse / Expand top panel
+        const togglePanelBtn = document.getElementById('toggle-panel-btn');
+        const panelBody = document.getElementById('creator-panel-body');
+        let panelExpanded = true;
+        if (togglePanelBtn && panelBody) {
+          togglePanelBtn.addEventListener('click', () => {
+            panelExpanded = !panelExpanded;
+            panelBody.classList.toggle('hidden', !panelExpanded);
+            togglePanelBtn.textContent = panelExpanded ? 'အကွက် ခေါက်သိမ်းမည် ▲' : 'အကွက် ပြန်ဖွင့်မည် ▼';
+          });
+        }
+      }
+
+      // =========================================================================
+      // 6. PHOTO KEEPSAKES GALLERY (With Baked Export Support)
+      // =========================================================================
+      function createKeepsakeSvgDataUrl(theme) {
+        const palettes = {
+          warmHome: { bg1: '#3b241d', bg2: '#1d120f', accent: '#e6b89c', glow: '#f4a261' },
+          gentleSmile: { bg1: '#422622', bg2: '#1e1312', accent: '#f5ebe0', glow: '#e5989b' },
+          blossomMemory: { bg1: '#36231c', bg2: '#18100d', accent: '#f6bd60', glow: '#f28482' },
+        };
+        const p = palettes[theme] || palettes.warmHome;
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${p.bg1}" />
+                <stop offset="100%" stop-color="${p.bg2}" />
+              </linearGradient>
+              <radialGradient id="lampGlow" cx="50%" cy="42%" r="45%">
+                <stop offset="0%" stop-color="${p.glow}" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="${p.glow}" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="800" height="560" fill="url(#skyGrad)" />
+            <circle cx="400" cy="235" r="240" fill="url(#lampGlow)" />
+            <path d="M240 460 V230 A160 160 0 0 1 560 230 V460" fill="none" stroke="${p.accent}" stroke-opacity="0.28" stroke-width="2" />
+            <path d="M400 325 C340 280 305 232 325 190 C340 158 378 162 400 192 C422 162 460 158 475 190 C495 232 460 280 400 325 Z" fill="${p.accent}" fill-opacity="0.18" stroke="${p.accent}" stroke-opacity="0.55" stroke-width="2" />
+            <circle cx="400" cy="235" r="8" fill="${p.accent}" fill-opacity="0.8" />
+            <line x1="220" y1="460" x2="580" y2="460" stroke="${p.accent}" stroke-opacity="0.22" stroke-width="1.5" />
+          </svg>
+        `.trim();
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      const defaultKeepsakes = [
+        {
+          id: 'memory-1',
+          title: 'ကြင်နာနွေးထွေးသော အပြုံးရိပ်',
+          caption: 'ဘယ်လောက်ပဲ စိတ်ပင်ပန်းနေပါစေ၊ အပြုံးလေးကို မြင်လိုက်တာနဲ့ စိတ်ထဲမှာ အေးချမ်းသွားတတ်တယ်။',
+          src: createKeepsakeSvgDataUrl('gentleSmile'),
+        },
+        {
+          id: 'memory-2',
+          title: 'အိမ်လေးရဲ့ နွေးထွေးသော ညနေခင်း',
+          caption: 'ညနေစောင်းတိုင်း အိမ်ရှေ့ကနေ အပြန်လမ်းကို မျှော်ကြည့်နေတတ်တဲ့ ပုံရိပ်လေးကို အမြဲလွမ်းနေမိတယ်။',
+          src: createKeepsakeSvgDataUrl('warmHome'),
+        },
+        {
+          id: 'memory-3',
+          title: 'အမေများနေ့ အမှတ်တရ ပန်းပွင့်လေးများ',
+          caption: 'အမေများနေ့မှာ လက်ထဲ ထည့်ပေးချင်တဲ့ ပန်းပွင့်လေးတွေလိုပဲ၊ ချစ်ခြင်းမေတ္တာတွေ အမြဲလန်းဆန်းနေပါစေ။',
+          src: createKeepsakeSvgDataUrl('blossomMemory'),
+        },
+      ];
+
+      let activePhotos = Array.isArray(window.__BAKED_PHOTOS__)
+        ? window.__BAKED_PHOTOS__
+        : defaultKeepsakes.slice();
+
+      const galleryGrid = document.getElementById('photo-gallery-grid');
+      const uploadInput = document.getElementById('mom-photo-upload');
+      const resetPhotosBtn = document.getElementById('reset-photos-btn');
+      const photoFeedback = document.getElementById('photo-feedback');
+
+      const lightbox = document.getElementById('photo-lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+
+      function showPhotoFeedback(text) {
+        if (!photoFeedback) return;
+        photoFeedback.textContent = text;
+        photoFeedback.classList.remove('hidden');
+      }
+
+      function openLightbox(item) {
+        if (!lightbox || !lightboxImg || !lightboxTitle || !lightboxCaption) return;
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.title;
+        lightboxTitle.textContent = item.title;
+        lightboxCaption.textContent = item.caption;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      }
+
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      }
+
+      function renderGallery() {
+        if (!galleryGrid) return;
+        galleryGrid.innerHTML = '';
+
+        activePhotos.forEach((item) => {
+          const card = document.createElement('article');
+          card.className =
+            'group keepsake-panel rounded-3xl overflow-hidden flex flex-col transition duration-300 cursor-pointer';
+
+          const frameWrap = document.createElement('div');
+          frameWrap.className = 'relative aspect-[4/3] w-full overflow-hidden bg-twilight';
+
+          const img = document.createElement('img');
+          img.src = item.src;
+          img.alt = item.title;
+          img.className = 'w-full h-full object-cover ken-burns-photo';
+          img.onerror = function () {
+            this.onerror = null;
+            this.src = createKeepsakeSvgDataUrl('warmHome');
+          };
+
+          frameWrap.appendChild(img);
+
+          const body = document.createElement('div');
+          body.className = 'p-5 sm:p-6 flex-1 flex flex-col justify-between';
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'font-padauk font-bold text-lg text-peachGlow mb-2';
+          titleEl.textContent = item.title;
+
+          const capEl = document.createElement('p');
+          capEl.className = 'text-ivoryWarm/80 text-xs sm:text-sm leading-relaxed';
+          capEl.textContent = item.caption;
+
+          const hintEl = document.createElement('span');
+          hintEl.className = 'mt-4 inline-block text-xs text-terracotta group-hover:text-peachGlow transition';
+          hintEl.textContent = 'ပုံကြီးချဲ့ကြည့်ရန် နှိပ်ပါ →';
+
+          body.appendChild(titleEl);
+          body.appendChild(capEl);
+          body.appendChild(hintEl);
+
+          card.appendChild(frameWrap);
+          card.appendChild(body);
+          card.addEventListener('click', () => openLightbox(item));
+          galleryGrid.appendChild(card);
+        });
+      }
+
+      if (uploadInput) {
+        uploadInput.addEventListener('change', (e) => {
+          const files = Array.from(e.target.files || []);
+          if (files.length === 0) return;
+
+          const r = ROLE_PROFILES[state.role] || ROLE_PROFILES.son;
+          const m = (state.momCall || 'အမေ').trim() || 'အမေ';
+          const mp = getPossessiveMom(m);
+          let processed = 0;
+
+          files.forEach((file, idx) => {
+            if (!file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+              const dataUrl = event.target && event.target.result;
+              if (typeof dataUrl === 'string') {
+                activePhotos.unshift({
+                  id: 'upload-' + Date.now() + '-' + idx,
+                  title: `${r.pronoun}ချစ်တဲ့ ${mp}ပုံရိပ်`,
+                  caption: `${mp}ရဲ့ ချစ်စရာ ပုံလေးကို အမြဲ သတိရလွမ်းဆွတ်လျက် — အမေများနေ့ အမှတ်တရ။`,
+                  src: dataUrl,
+                });
+              }
+              processed++;
+              if (processed === files.length) {
+                renderGallery();
+                showPhotoFeedback(`${mp}ပုံလေးကို ထည့်သွင်းပြီးပါပြီ။ Download HTML File နှိပ်ပါက ဤပုံပါ တစ်ပါတည်း ပါဝင်သွားပါမည်။`);
+                uploadInput.value = '';
+              }
+            };
+            reader.readAsDataURL(file);
+          });
+        });
+      }
+
+      if (resetPhotosBtn) {
+        resetPhotosBtn.addEventListener('click', () => {
+          activePhotos = defaultKeepsakes.slice();
+          renderGallery();
+          showPhotoFeedback('မူလ အမှတ်တရ ပုံရိပ်လေးများသို့ ပြန်လည်ထားရှိပြီးပါပြီ။');
+        });
+      }
+
+      if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      renderGallery();
+
+      // =========================================================================
+      // 7. SHORT DYNAMIC LINK GENERATOR & STANDALONE HTML DOWNLOADER
+      // =========================================================================
+      function copyTextSafely(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(tempInput);
+        return ok;
+      }
+
+      async function buildShortShareUrl() {
+        const r = ROLE_PROFILES[state.role] || ROLE_PROFILES.son;
+        const auto = buildAutoFillTexts(state.role, state.momCall);
+
+        // Omit fields that still match defaults before JSON Minify + GZIP + Base64 URL-safe
+        const compactArray = [
+          r.code,
+          state.momCall === 'အမေ' ? '' : state.momCall,
+          state.senderName === auto.senderName ? '' : state.senderName,
+          state.heroHighlight === auto.heroHighlight ? '' : state.heroHighlight,
+          state.heroBody === auto.heroBody ? '' : state.heroBody,
+          state.wishMessage === auto.wishMessage ? '' : state.wishMessage,
+        ];
+
+        // Trim trailing empty strings
+        while (compactArray.length > 1 && compactArray[compactArray.length - 1] === '') {
+          compactArray.pop();
+        }
+
+        const packed = await GzipUrlCodec.compressJsonToBase64Url(compactArray);
+        const baseUrl = window.location.href.split('#')[0];
+        return `${baseUrl}#s=${packed}`;
+      }
+
+      const createShortLinkBtn = document.getElementById('create-short-link-btn');
+      const shortLinkResultBox = document.getElementById('short-link-result-box');
+      const generatedShortUrlInput = document.getElementById('generated-short-url-input');
+      const copyShortUrlBtn = document.getElementById('copy-short-url-btn');
+      const actionToastMsg = document.getElementById('action-toast-msg');
+      const linkLengthBadge = document.getElementById('link-length-badge');
+
+      if (createShortLinkBtn) {
+        createShortLinkBtn.addEventListener('click', async () => {
+          const shortUrl = await buildShortShareUrl();
+          if (shortLinkResultBox) shortLinkResultBox.classList.remove('hidden');
+          if (generatedShortUrlInput) generatedShortUrlInput.value = shortUrl;
+          if (linkLengthBadge) linkLengthBadge.textContent = `အရှည်: ${shortUrl.length} characters`;
+
+          const copied = copyTextSafely(shortUrl);
+          if (actionToastMsg) {
+            actionToastMsg.textContent = copied
+              ? '✓ Dynamic Short Link ကို Copy ကူးပြီးပါပြီ! သူငယ်ချင်း (သို့) မိသားစုထံ ပေးပို့နိုင်ပါပြီ။'
+              : '✓ Short Link ဖန်တီးပြီးပါပြီ။ အောက်ပါ Copy Link ခလုတ်ကို နှိပ်၍ ကူးယူပါ။';
+          }
+        });
+      }
+
+      if (copyShortUrlBtn && generatedShortUrlInput) {
+        copyShortUrlBtn.addEventListener('click', () => {
+          const copied = copyTextSafely(generatedShortUrlInput.value);
+          if (actionToastMsg) {
+            actionToastMsg.textContent = copied
+              ? '✓ Link ကို Clipboard သို့ ထပ်မံ Copy ကူးပြီးပါပြီ!'
+              : 'Link စာသားကို Select မှတ်ပြီး Copy ကူးပေးပါ။';
+          }
+        });
+      }
+
+      // Download Clean Standalone HTML File (Strips ALL Creator Inputs & Buttons)
+      const downloadHtmlBtn = document.getElementById('download-html-btn');
+      if (downloadHtmlBtn) {
+        downloadHtmlBtn.addEventListener('click', () => {
+          try {
+            // Clone current document to build a clean recipient-only HTML file
+            const docClone = document.documentElement.cloneNode(true);
+
+            // Remove all creator-only sections (top inputs, photo upload buttons, bottom action bar)
+            docClone.querySelectorAll('.creator-only').forEach((el) => el.remove());
+
+            // Clear dynamic runtime grids/canvases before saving so they initialize cleanly on open
+            const clonedGrid = docClone.querySelector('#photo-gallery-grid');
+            if (clonedGrid) clonedGrid.innerHTML = '';
+
+            // Inject baked state & custom photos so the standalone file needs zero inputs
+            const bakedScript = document.createElement('script');
+            const bakedPayload = {
+              role: state.role,
+              momCall: state.momCall,
+              senderName: state.senderName,
+              heroHighlight: state.heroHighlight,
+              heroBody: state.heroBody,
+              wishMessage: state.wishMessage,
+            };
+            bakedScript.textContent = `window.__BAKED_TRIBUTE_STATE__ = ${JSON.stringify(bakedPayload)};\nwindow.__BAKED_PHOTOS__ = ${JSON.stringify(activePhotos)};`;
+
+            const clonedHead = docClone.querySelector('head');
+            if (clonedHead) {
+              clonedHead.insertBefore(bakedScript, clonedHead.firstChild);
+            }
+
+            const finalHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+            const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+            const downloadUrl = URL.createObjectURL(blob);
+
+            const r = ROLE_PROFILES[state.role] || ROLE_PROFILES.son;
+            const fileName = `Surprise_Love_Web.html`;
+
+            const a = document.createElement('a');
+            a.href = downloadUrl;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(downloadUrl), 2000);
+
+            if (shortLinkResultBox) shortLinkResultBox.classList.remove('hidden');
+            if (actionToastMsg) {
+              actionToastMsg.textContent = `✓ "${fileName}" ဖိုင်ကို Input နှင့် ခလုတ်များ မပါဝင်ဘဲ သန့်ရှင်းစွာ Download ပြုလုပ်ပြီးပါပြီ!`;
+            }
+          } catch (err) {
+            console.error('HTML download error:', err);
+          }
+        });
+      }
+
+      // =========================================================================
+      // 8. INTERACTIVE CANDLE LIGHTING
+      // =========================================================================
+      const candleClickArea = document.getElementById('candle-click-area');
+      const flameEl = document.getElementById('tribute-flame');
+      const haloEl = document.getElementById('tribute-halo');
+      const statusEl = document.getElementById('tribute-candle-status');
+      let isCandleLit = true;
+
+      function updateCandleVisual() {
+        const m = (state.momCall || 'အမေ').trim() || 'အမေ';
+        const mp = getPossessiveMom(m);
+        if (isCandleLit) {
+          if (flameEl) {
+            flameEl.classList.remove('opacity-0', 'scale-75');
+            flameEl.classList.add('opacity-100', 'scale-100', 'flame-lit');
+          }
+          if (haloEl) {
+            haloEl.classList.remove('opacity-0');
+            haloEl.classList.add('halo-lit');
+          }
+          if (statusEl) {
+            statusEl.textContent = `${mp}အတွက် ဆီမီးလေး နွေးနွေးထွေးထွေး လင်းနေပါပြီ`;
+          }
+        } else {
+          if (flameEl) {
+            flameEl.classList.remove('opacity-100', 'scale-100', 'flame-lit');
+            flameEl.classList.add('opacity-0', 'scale-75');
+          }
+          if (haloEl) {
+            haloEl.classList.remove('halo-lit');
+            haloEl.classList.add('opacity-0');
+          }
+          if (statusEl) {
+            statusEl.textContent = 'ဆီမီးလေးကို နှိပ်ပြီး ပြန်လည်ထွန်းညှိနိုင်ပါတယ်';
+          }
+        }
+      }
+
+      updateCandleVisual();
+      if (candleClickArea) {
+        candleClickArea.addEventListener('click', () => {
+          isCandleLit = !isCandleLit;
+          updateCandleVisual();
+        });
+      }
+
+      // =========================================================================
+      // 9. FLOATING GOLDEN DUST & PETALS CANVAS
+      // =========================================================================
+      try {
+        const canvas = document.getElementById('ambient-canvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        let particles = [];
+        let w = 0;
+        let h = 0;
+
+        function syncCanvasSize() {
+          if (!canvas) return;
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }
+
+        function buildParticles() {
+          const total = window.innerWidth < 640 ? 18 : 30;
+          particles = [];
+          for (let i = 0; i < total; i++) {
+            const isPetal = i % 2 === 0;
+            particles.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              rx: isPetal ? 4.5 + Math.random() * 4.5 : 1.5 + Math.random() * 2,
+              ry: isPetal ? 2.5 + Math.random() * 3 : 1.5 + Math.random() * 2,
+              vy: 0.35 + Math.random() * 0.65,
+              vx: (Math.random() - 0.5) * 0.5,
+              phase: Math.random() * Math.PI * 2,
+              angle: Math.random() * Math.PI * 2,
+              vAngle: (Math.random() - 0.5) * 0.02,
+              alpha: 0.22 + Math.random() * 0.42,
+              isPetal,
+            });
+          }
+        }
+
+        function renderParticles() {
+          if (!ctx) return;
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < particles.length; i++) {
+            const pt = particles[i];
+            pt.phase += 0.014;
+            pt.y += pt.vy;
+            pt.x += Math.sin(pt.phase) * 0.4 + pt.vx;
+            pt.angle += pt.vAngle;
+
+            if (pt.y > h + 20) {
+              pt.y = -20;
+              pt.x = Math.random() * w;
+            }
+            if (pt.x > w + 20) pt.x = -20;
+            if (pt.x < -20) pt.x = w + 20;
+
+            ctx.save();
+            ctx.translate(pt.x, pt.y);
+            ctx.rotate(pt.angle);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, pt.rx, pt.ry, 0, 0, Math.PI * 2);
+            ctx.fillStyle = pt.isPetal
+              ? `rgba(230, 184, 156, ${pt.alpha})`
+              : `rgba(245, 235, 224, ${pt.alpha * 0.85})`;
+            ctx.fill();
+            ctx.restore();
+          }
+          requestAnimationFrame(renderParticles);
+        }
+
+        syncCanvasSize();
+        buildParticles();
+        renderParticles();
+        window.addEventListener('resize', () => {
+          syncCanvasSize();
+          buildParticles();
+        });
+      } catch (err) {
+        console.error('Ambient canvas error:', err);
+      }
+
+      // =========================================================================
+      // 10. PARALLAX & SCROLL REVEAL
+      // =========================================================================
+      try {
+        const heroOrb = document.getElementById('hero-parallax-orb');
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!heroOrb) return;
+            heroOrb.style.transform = `translate(-50%, ${window.scrollY * 0.14}px)`;
+          },
+          { passive: true }
+        );
+
+        const revealNodes = document.querySelectorAll('.reveal-node');
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+          );
+          revealNodes.forEach((el) => io.observe(el));
+        } else {
+          revealNodes.forEach((el) => el.classList.add('is-visible'));
+        }
+      } catch (err) {
+        console.error('Scroll reveal error:', err);
+      }
+
+      // =========================================================================
+      // 11. WEB AUDIO API LULLABY SYNTHESIZER
+      // =========================================================================
+      try {
+        const lullabyBtn = document.getElementById('lullaby-toggle-btn');
+        const lullabyIcon = document.getElementById('lullaby-icon');
+        const lullabyLabel = document.getElementById('lullaby-label');
+
+        let audioCtx = null;
+        let masterGain = null;
+        let isPlaying = false;
+        let noteTimer = null;
+        let stepIndex = 0;
+        const lullabyNotes = [261.63, 329.63, 392.0, 440.0, 392.0, 329.63, 293.66, 392.0];
+
+        function playSoftBellNote(freq) {
+          if (!audioCtx || !masterGain || !isPlaying) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const overtone = audioCtx.createOscillator();
+          const noteGain = audioCtx.createGain();
+          const overtoneGain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          overtone.type = 'triangle';
+          overtone.frequency.setValueAtTime(freq * 2, now);
+
+          noteGain.gain.setValueAtTime(0.0001, now);
+          noteGain.gain.exponentialRampToValueAtTime(0.14, now + 0.18);
+          noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+          overtoneGain.gain.setValueAtTime(0.0001, now);
+          overtoneGain.gain.exponentialRampToValueAtTime(0.025, now + 0.12);
+          overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.3);
+
+          osc.connect(noteGain);
+          overtone.connect(overtoneGain);
+          noteGain.connect(masterGain);
+          overtoneGain.connect(masterGain);
+
+          osc.start(now);
+          overtone.start(now);
+          osc.stop(now + 2.5);
+          overtone.stop(now + 1.4);
+        }
+
+        function startLullaby() {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(0.45, audioCtx.currentTime);
+            masterGain.connect(audioCtx.destination);
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          isPlaying = true;
+          if (lullabyBtn) lullabyBtn.setAttribute('aria-pressed', 'true');
+          if (lullabyIcon) lullabyIcon.textContent = '❚❚';
+          if (lullabyLabel) lullabyLabel.textContent = 'တေးသံ ပိတ်မည်';
+
+          playSoftBellNote(lullabyNotes[stepIndex % lullabyNotes.length]);
+          stepIndex++;
+
+          clearInterval(noteTimer);
+          noteTimer = setInterval(() => {
+            if (!isPlaying) return;
+            playSoftBellNote(lullabyNotes[stepIndex % lullabyNotes.length]);
+            stepIndex++;
+          }, 1650);
+        }
+
+        function stopLullaby() {
+          isPlaying = false;
+          clearInterval(noteTimer);
+          if (lullabyBtn) lullabyBtn.setAttribute('aria-pressed', 'false');
+          if (lullabyIcon) lullabyIcon.textContent = '♪';
+          if (lullabyLabel) lullabyLabel.textContent = 'တေးသံ ဖွင့်မည်';
+        }
+
+        if (lullabyBtn) {
+          lullabyBtn.addEventListener('click', () => {
+            if (isPlaying) stopLullaby();
+            else startLullaby();
+          });
+        }
+      } catch (err) {
+        console.error('Lullaby audio error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>

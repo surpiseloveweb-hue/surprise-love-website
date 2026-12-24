@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="my" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ | မောင်အောင်ကိုကို နှင့် မမြတ်နိုးအေး</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Padauk, Noto Sans Myanmar & Playfair Display / Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Sans+Myanmar:wght@300;400;500;600;700&family=Padauk:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              DEFAULT: '#5C0F1A',
+              deep: '#3D070F',
+              light: '#7A1826',
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F3E5AB',
+              dark: '#A67C00',
+              muted: '#C5A059',
+            },
+            ivory: {
+              DEFAULT: '#FDFBF7',
+              warm: '#F6F0E4',
+              card: '#FFFDF9',
+            },
+          },
+          fontFamily: {
+            myanmar: ['"Padauk"', '"Noto Sans Myanmar"', 'sans-serif'],
+            serif: ['"Cinzel"', '"Playfair Display"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Traditional Paper Texture & Ornate Styling */
+    body {
+      font-family: 'Padauk', 'Noto Sans Myanmar', sans-serif;
+      background-color: #2c060b;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 45%),
+        linear-gradient(135deg, #3a080f 0%, #5c0f1a 50%, #2a050a 100%);
+      color: #3d070f;
+      overflow-x: hidden;
+    }
+
+    .ivory-paper {
+      background-color: #fdfbf7;
+      background-image:
+        radial-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 0),
+        linear-gradient(180deg, rgba(243, 229, 171, 0.18) 0%, rgba(253, 251, 247, 0.96) 15%, rgba(253, 251, 247, 0.96) 85%, rgba(243, 229, 171, 0.18) 100%);
+      background-size: 24px 24px, 100% 100%;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #a67c00 0%, #d4af37 35%, #f3e5ab 50%, #d4af37 65%, #996515 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #a67c00 0%, #d4af37 50%, #f3e5ab 100%);
+      background-size: 200% auto;
+      transition: all 0.4s ease;
+    }
+
+    .gold-btn:hover {
+      background-position: right center;
+      box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .double-gold-frame {
+      border: 2px solid #d4af37;
+      box-shadow:
+        inset 0 0 0 6px #fdfbf7,
+        inset 0 0 0 8px #c5a059,
+        0 25px 60px -15px rgba(0, 0, 0, 0.55);
+    }
+
+    .maroon-frame {
+      border: 1.5px solid #d4af37;
+      box-shadow:
+        inset 0 0 0 5px #5c0f1a,
+        inset 0 0 0 6.5px rgba(243, 229, 171, 0.7);
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Envelope Cover Transition */
+    #cover-overlay {
+      transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), visibility 0.8s;
+    }
+
+    #cover-overlay.opened {
+      opacity: 0;
+      transform: translateY(-100%);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Music Equalizer Bars */
+    @keyframes eqBounce {
+      0%, 100% { height: 6px; }
+      50% { height: 18px; }
+    }
+    .eq-bar {
+      width: 3px;
+      background-color: #f3e5ab;
+      border-radius: 9999px;
+      height: 6px;
+    }
+    .playing .eq-bar:nth-child(1) { animation: eqBounce 0.8s infinite ease-in-out; }
+    .playing .eq-bar:nth-child(2) { animation: eqBounce 0.6s infinite ease-in-out 0.2s; }
+    .playing .eq-bar:nth-child(3) { animation: eqBounce 0.9s infinite ease-in-out 0.4s; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #3d070f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d4af37;
+      border-radius: 9999px;
+    }
+    /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-royal-deep">
+  <!-- 🔙 Back -->
+<a href="index.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+<audio id="bg-music" loop preload="auto">
+  <source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1798034942/Anniversary.mp3" type="audio/mpeg" />
+</audio>
+  <!-- Background Floating Golden Petals & Sparkles Canvas -->
+  <canvas id="petals-canvas" class="fixed inset-0 pointer-events-none z-0 w-full h-full"></canvas>
+
+  <!-- Floating Music Control Button -->
+  <button
+    id="music-toggle"
+    aria-label="Toggle Background Music"
+    class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-royal-deep/90 border border-gold text-gold-light shadow-2xl backdrop-blur-md hover:bg-royal transition-all duration-300"
+  >
+    <div id="eq-bars" class="flex items-end gap-[3px] h-5">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </div>
+    <span id="music-label" class="text-xs sm:text-sm font-medium tracking-wide">တေးဂီတ ဖွင့်ရန်</span>
+  </button>
+
+  <!-- Reusable SVG Kanote Corner Definition -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <g id="kanote-corner">
+        <path d="M4 4 C28 4, 42 14, 42 36 C42 22, 32 14, 18 14 C14 14, 14 18, 14 22 C14 34, 24 44, 38 44 C18 44, 4 30, 4 4 Z" fill="url(#goldGrad)" opacity="0.92"/>
+        <path d="M6 6 L64 6 C54 12, 46 12, 38 6 M6 6 L6 64 C12 54, 12 46, 6 38" stroke="url(#goldGrad)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="3" fill="#D4AF37"/>
+        <circle cx="52" cy="11" r="2" fill="#D4AF37"/>
+        <circle cx="11" cy="52" r="2" fill="#D4AF37"/>
+        <path d="M28 28 Q42 18 52 28 Q38 38 28 28 Z" fill="url(#goldGrad)" opacity="0.75"/>
+      </g>
+      <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#A67C00"/>
+        <stop offset="45%" stop-color="#D4AF37"/>
+        <stop offset="70%" stop-color="#F3E5AB"/>
+        <stop offset="100%" stop-color="#A67C00"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Interactive Opening Envelope / Cover Overlay -->
+  <div id="cover-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-[#2b050a] via-royal to-[#1e0307]">
+    <div class="relative w-full max-w-lg rounded-3xl maroon-frame bg-royal-deep/95 p-7 sm:p-10 text-center shadow-2xl overflow-hidden">
+      <!-- Corner Kanote Ornaments -->
+      <svg class="absolute top-3 left-3 w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 70 70"><use href="#kanote-corner"/></svg>
+      <svg class="absolute top-3 right-3 w-16 h-16 sm:w-20 sm:h-20 -scale-x-100" viewBox="0 0 70 70"><use href="#kanote-corner"/></svg>
+      <svg class="absolute bottom-3 left-3 w-16 h-16 sm:w-20 sm:h-20 -scale-y-100" viewBox="0 0 70 70"><use href="#kanote-corner"/></svg>
+      <svg class="absolute bottom-3 right-3 w-16 h-16 sm:w-20 sm:h-20 -scale-x-100 -scale-y-100" viewBox="0 0 70 70"><use href="#kanote-corner"/></svg>
+
+      <!-- Blessing Top -->
+      <p class="text-gold-light text-sm sm:text-base tracking-wider mb-3 font-medium">
+        မင်္ဂလာအပေါင်းနှင့် ပြည့်စုံပါစေ
+      </p>
+
+      <!-- Golden Lotus Monogram -->
+      <div class="relative mx-auto w-28 h-28 sm:w-32 sm:h-32 mb-5 flex items-center justify-center">
+        <svg class="w-full h-full drop-shadow-[0_0_15px_rgba(212,175,55,0.45)]" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="60" cy="60" r="46" fill="rgba(92,15,26,0.9)" stroke="url(#goldGrad)" stroke-width="2"/>
+          <!-- Lotus petals top -->
+          <path d="M60 18 C54 28, 54 34, 60 38 C66 34, 66 28, 60 18 Z" fill="url(#goldGrad)"/>
+          <path d="M46 24 C45 33, 49 38, 56 39 C53 32, 51 28, 46 24 Z" fill="url(#goldGrad)" opacity="0.85"/>
+          <path d="M74 24 C75 33, 71 38, 64 39 C67 32, 69 28, 74 24 Z" fill="url(#goldGrad)" opacity="0.85"/>
+          <!-- Bottom lotus flourish -->
+          <path d="M38 88 Q60 98 82 88 Q60 80 38 88 Z" fill="url(#goldGrad)" opacity="0.85"/>
+          <text x="60" y="66" text-anchor="middle" fill="#F3E5AB" font-family="Cinzel, serif" font-size="23" font-weight="700" letter-spacing="2">A &amp; M</text>
+        </svg>
+      </div>
+
+      <h1 class="text-gold-light/90 text-base sm:text-lg mb-2">မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ</h1>
+
+      <div class="my-5 space-y-1">
+        <p class="text-2xl sm:text-3xl font-bold gold-gradient-text leading-relaxed">မောင်အောင်ကိုကို</p>
+        <p class="text-gold-light text-sm font-serif italic">&amp;</p>
+        <p class="text-2xl sm:text-3xl font-bold gold-gradient-text leading-relaxed">မမြတ်နိုးအေး</p>
+      </div>
+
+      <p class="text-gold-light/80 text-xs sm:text-sm mb-8 leading-relaxed">
+        ၂၀၂၇ ခုနှစ်၊ ဇန်နဝါရီလ (၁၇) ရက်၊ တနင်္ဂနွေနေ့<br />
+        မန္တလေးဟေးလ် ရီဆော့တ် ဟိုတယ်၊ မန္တလေးမြို့
+      </p>
+
+      <button
+        id="open-invitation-btn"
+        class="gold-btn text-royal-deep font-bold text-sm sm:text-base px-8 py-3.5 rounded-full shadow-xl border border-gold-light/80 inline-flex items-center gap-2.5 cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 19V5a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6" />
+        </svg>
+        <span>ဖိတ်စာဖွင့်ဖတ်ရန်</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Card Container -->
+  <main class="relative z-10 max-w-4xl mx-auto px-3 sm:px-6 py-6 sm:py-12">
+    <div class="ivory-paper double-gold-frame rounded-3xl overflow-hidden relative">
+
+      <!-- Global Top Kanote Corners -->
+      <svg class="absolute top-3 left-3 sm:top-5 sm:left-5 w-16 h-16 sm:w-24 sm:h-24 pointer-events-none z-20" viewBox="0 0 70 70"><use href="#kanote-corner"/></svg>
+      <svg class="absolute top-3 right-3 sm:top-5 sm:right-5 w-16 h-16 sm:w-24 sm:h-24 -scale-x-100 pointer-events-none z-20" viewBox="0 0 70 70"><use href="#kanote-corner"/></svg>
+
+      <!-- 1. HERO / COVER SECTION -->
+      <section class="relative px-6 sm:px-12 pt-16 sm:pt-20 pb-12 text-center border-b border-gold/30">
+        <p class="inline-block px-5 py-1.5 rounded-full bg-royal/5 border border-gold/50 text-royal text-xs sm:text-sm font-medium tracking-wide mb-4">
+          မင်္ဂလာအပေါင်းနှင့် ပြည့်စုံပါစေ
+        </p>
+
+        <h1 class="text-xl sm:text-2xl font-bold text-royal mb-6 tracking-wide">
+          မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ
+        </h1>
+
+        <!-- Golden Lotus Divider SVG -->
+        <div class="flex items-center justify-center gap-3 my-4">
+          <span class="h-[1px] w-16 sm:w-28 bg-gradient-to-r from-transparent to-gold"></span>
+          <svg class="w-10 h-10 text-gold" viewBox="0 0 64 40" fill="currentColor">
+            <path d="M32 2 C27 12, 27 20, 32 26 C37 20, 37 12, 32 2 Z"/>
+            <path d="M18 10 C18 20, 22 25, 30 27 C27 18, 24 13, 18 10 Z" opacity="0.85"/>
+            <path d="M46 10 C46 20, 42 25, 34 27 C37 18, 40 13, 46 10 Z" opacity="0.85"/>
+            <path d="M6 20 C12 29, 22 31, 32 30 C22 24, 15 20, 6 20 Z" opacity="0.65"/>
+            <path d="M58 20 C52 29, 42 31, 32 30 C42 24, 49 20, 58 20 Z" opacity="0.65"/>
+            <circle cx="32" cy="35" r="2.5"/>
+          </svg>
+          <span class="h-[1px] w-16 sm:w-28 bg-gradient-to-l from-transparent to-gold"></span>
+        </div>
+
+        <!-- Couple Names -->
+        <div class="my-6 space-y-2">
+          <div>
+            <span class="text-xs sm:text-sm text-gold-dark font-medium block mb-0.5">သတို့သား</span>
+            <h2 class="text-3xl sm:text-5xl font-bold text-royal leading-snug">မောင်အောင်ကိုကို</h2>
+          </div>
+          <div class="py-1 flex items-center justify-center gap-3">
+            <span class="h-[1px] w-10 bg-gold/60"></span>
+            <span class="text-gold-dark font-semibold text-base sm:text-lg">နှင့်</span>
+            <span class="h-[1px] w-10 bg-gold/60"></span>
+          </div>
+          <div>
+            <span class="text-xs sm:text-sm text-gold-dark font-medium block mb-0.5">သတို့သမီး</span>
+            <h2 class="text-3xl sm:text-5xl font-bold text-royal leading-snug">မမြတ်နိုးအေး</h2>
+          </div>
+        </div>
+
+        <!-- Wedding Hero Photo Frame -->
+        <div class="mt-8 mb-6 max-w-2xl mx-auto">
+          <div class="p-2 sm:p-2.5 rounded-2xl bg-gradient-to-br from-gold-dark via-gold to-gold-light shadow-xl">
+            <div class="relative rounded-xl overflow-hidden aspect-[16/10] bg-royal-deep">
+              <img
+                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85"
+                onerror="this.src='https://placehold.co/1200x750/5C0F1A/F3E5AB?text=Aung+Ko+Ko+%26+Myat+Noe+Aye'"
+                alt="မောင်အောင်ကိုကို နှင့် မမြတ်နိုးအေး"
+                class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-royal-deep/65 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-0 right-0 text-center px-4">
+                <p class="font-serif text-gold-light tracking-widest text-xs sm:text-sm uppercase drop-shadow">
+                  17 . 01 . 2027 &nbsp;|&nbsp; Mandalay, Myanmar
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formal Blessing Opening -->
+        <p class="max-w-xl mx-auto text-sm sm:text-base text-royal-deep/90 leading-loose mt-6">
+          သာယာလှပသော မင်္ဂလာအချိန်အခါသမယတွင် နှစ်ဦးသဘောတူ လက်ထပ်ထိမ်းမြားမည့်
+          မင်္ဂလာဧည့်ခံပွဲ အခမ်းအနားသို့ လူကြီးမင်းတို့ မိသားစုနှင့်တကွ ကြွရောက်ချီးမြှင့်ပေးပါရန်
+          ရိုသေလေးစားစွာ ဖိတ်ကြားအပ်ပါသည်။
+        </p>
+      </section>
+
+      <!-- 2. PARENTS & FAMILY SECTION (နှစ်ဖက်မိဘများ) -->
+      <section class="reveal px-6 sm:px-12 py-12 sm:py-16 bg-ivory-warm/60 border-b border-gold/30 text-center">
+        <p class="font-serif text-xs tracking-[0.25em] text-gold-dark uppercase mb-1">With The Blessings Of</p>
+        <h3 class="text-2xl sm:text-3xl font-bold text-royal mb-8">နှစ်ဖက်မိဘများ</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+          <!-- Groom's Parents -->
+          <div class="rounded-2xl bg-ivory-card border border-gold/50 p-6 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+            <div class="w-10 h-1 bg-gold mx-auto rounded-full mb-4"></div>
+            <p class="text-xs sm:text-sm text-gold-dark font-semibold mb-2">သတို့သားမိဘများ</p>
+            <p class="text-lg sm:text-xl font-bold text-royal leading-relaxed">
+              ဦးကျော်စွာ + ဒေါ်ခင်မာလာ
+            </p>
+            <p class="text-sm text-royal-deep/75 mt-1">မန္တလေးမြို့</p>
+          </div>
+
+          <!-- Bride's Parents -->
+          <div class="rounded-2xl bg-ivory-card border border-gold/50 p-6 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+            <div class="w-10 h-1 bg-gold mx-auto rounded-full mb-4"></div>
+            <p class="text-xs sm:text-sm text-gold-dark font-semibold mb-2">သတို့သမီးမိဘများ</p>
+            <p class="text-lg sm:text-xl font-bold text-royal leading-relaxed">
+              ဦးသိန်းထိုက် + ဒေါ်နွယ်နီ
+            </p>
+            <p class="text-sm text-royal-deep/75 mt-1">မန္တလေးမြို့</p>
+          </div>
+        </div>
+
+        <p class="max-w-xl mx-auto text-sm sm:text-base text-royal-deep/85 leading-loose mt-8">
+          သားနှင့်သမီးတို့၏ မင်္ဂလာဦးဆွမ်းကျွေးနှင့် ဧည့်ခံပွဲ အခမ်းအနားသို့
+          ခင်မင်ရင်းနှီးသော ဆွေမျိုးမိတ်သင်္ဂဟ အပေါင်းတို့အား အတူတကွ ပျော်ရွှင်စွာ
+          ပါဝင်ဆင်နွှဲပေးပါရန် လှိုက်လှဲစွာ ဖိတ်ကြားအပ်ပါသည်။
+        </p>
+      </section>
+
+      <!-- 3. EVENT DETAILS & SCHEDULE + COUNTDOWN -->
+      <section class="reveal px-6 sm:px-12 py-12 sm:py-16 border-b border-gold/30 text-center">
+        <p class="font-serif text-xs tracking-[0.25em] text-gold-dark uppercase mb-1">Save The Date</p>
+        <h3 class="text-2xl sm:text-3xl font-bold text-royal mb-8">မင်္ဂလာအခမ်းအနား အစီအစဉ်</h3>
+
+        <!-- Ornate Maroon Card for Date & Venue -->
+        <div class="max-w-2xl mx-auto rounded-3xl bg-royal text-ivory p-7 sm:p-10 maroon-frame shadow-xl">
+          <!-- Date Info -->
+          <div class="pb-6 border-b border-gold/30">
+            <p class="text-gold-light text-xs sm:text-sm mb-2">နေ့ရက်</p>
+            <p class="text-xl sm:text-2xl font-bold text-white leading-relaxed">
+              ၂၀၂၇ ခုနှစ်၊ ဇန်နဝါရီလ (၁၇) ရက်၊ တနင်္ဂနွေနေ့
+            </p>
+            <p class="font-serif text-gold-light/90 text-sm tracking-widest mt-1">17 January 2027 (Sunday)</p>
+            <p class="text-gold-light text-xs sm:text-sm mt-2 bg-royal-deep/60 inline-block px-4 py-1.5 rounded-full border border-gold/30">
+              မြန်မာသက္ကရာဇ် ၁၃၈၈ ခုနှစ်၊ ပြာသိုလဆန်း (၁၀) ရက်
+            </p>
+          </div>
+
+          <!-- Time & Venue Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 text-center">
+            <div class="sm:border-r sm:border-gold/30 sm:pr-4">
+              <div class="w-10 h-10 rounded-full bg-gold/20 border border-gold/60 flex items-center justify-center mx-auto mb-3">
+                <svg class="w-5 h-5 text-gold-light" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/>
+                </svg>
+              </div>
+              <p class="text-gold-light text-xs mb-1">အချိန်</p>
+              <p class="text-base sm:text-lg font-bold text-white">နံနက် ၉:၀၀ နာရီ မှ</p>
+              <p class="text-base sm:text-lg font-bold text-white">၁၁:၃၀ နာရီ အထိ</p>
+            </div>
+
+            <div>
+              <div class="w-10 h-10 rounded-full bg-gold/20 border border-gold/60 flex items-center justify-center mx-auto mb-3">
+                <svg class="w-5 h-5 text-gold-light" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <p class="text-gold-light text-xs mb-1">နေရာ</p>
+              <p class="text-base sm:text-lg font-bold text-white leading-snug">မန္တလေးဟေးလ် ရီဆော့တ် ဟိုတယ်</p>
+              <p class="text-xs sm:text-sm text-gold-light/90 mt-0.5">အမရပူရ ခန်းမ၊ မန္တလေးမြို့</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Countdown Timer -->
+        <div class="mt-10">
+          <p class="text-sm sm:text-base font-medium text-royal mb-4">မင်္ဂလာအခမ်းအနားသို့ ကျန်ရှိသော အချိန်</p>
+          <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-lg mx-auto">
+            <div class="rounded-2xl bg-ivory-card border border-gold/60 py-4 px-2 shadow-sm">
+              <div id="cd-days" class="font-serif text-2xl sm:text-4xl font-bold text-royal">00</div>
+              <div class="text-[11px] sm:text-xs text-gold-dark font-medium mt-1">ရက်</div>
+            </div>
+            <div class="rounded-2xl bg-ivory-card border border-gold/60 py-4 px-2 shadow-sm">
+              <div id="cd-hours" class="font-serif text-2xl sm:text-4xl font-bold text-royal">00</div>
+              <div class="text-[11px] sm:text-xs text-gold-dark font-medium mt-1">နာရီ</div>
+            </div>
+            <div class="rounded-2xl bg-ivory-card border border-gold/60 py-4 px-2 shadow-sm">
+              <div id="cd-minutes" class="font-serif text-2xl sm:text-4xl font-bold text-royal">00</div>
+              <div class="text-[11px] sm:text-xs text-gold-dark font-medium mt-1">မိနစ်</div>
+            </div>
+            <div class="rounded-2xl bg-ivory-card border border-gold/60 py-4 px-2 shadow-sm">
+              <div id="cd-seconds" class="font-serif text-2xl sm:text-4xl font-bold text-royal">00</div>
+              <div class="text-[11px] sm:text-xs text-gold-dark font-medium mt-1">စက္ကန့်</div>
+            </div>
+          </div>
+          <p id="cd-status" class="text-xs text-gold-dark mt-3 hidden"></p>
+        </div>
+      </section>
+
+      <!-- 4. PHOTO GALLERY (အမှတ်တရ ပုံရိပ်များ) -->
+      <section class="reveal px-6 sm:px-12 py-12 sm:py-16 bg-ivory-warm/50 border-b border-gold/30 text-center">
+        <p class="font-serif text-xs tracking-[0.25em] text-gold-dark uppercase mb-1">Pre-Wedding Moments</p>
+        <h3 class="text-2xl sm:text-3xl font-bold text-royal mb-8">အမှတ်တရ ပုံရိပ်များ</h3>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
+          <button type="button" class="gallery-item group relative overflow-hidden rounded-2xl border-2 border-gold/40 aspect-[4/5] shadow-sm focus:outline-none focus:ring-2 focus:ring-gold">
+            <img
+              src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80"
+              onerror="this.src='https://placehold.co/600x750/5C0F1A/F3E5AB?text=Memory+1'"
+              alt="အမှတ်တရ ပုံရိပ် ၁"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-royal-deep/0 group-hover:bg-royal-deep/30 transition-colors"></div>
+          </button>
+
+          <button type="button" class="gallery-item group relative overflow-hidden rounded-2xl border-2 border-gold/40 aspect-[4/5] shadow-sm focus:outline-none focus:ring-2 focus:ring-gold">
+            <img
+              src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+              onerror="this.src='https://placehold.co/600x750/7A1826/F3E5AB?text=Memory+2'"
+              alt="အမှတ်တရ ပုံရိပ် ၂"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-royal-deep/0 group-hover:bg-royal-deep/30 transition-colors"></div>
+          </button>
+
+          <button type="button" class="gallery-item group relative overflow-hidden rounded-2xl border-2 border-gold/40 aspect-[4/5] shadow-sm focus:outline-none focus:ring-2 focus:ring-gold">
+            <img
+              src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=800&q=80"
+              onerror="this.src='https://placehold.co/600x750/3D070F/F3E5AB?text=Memory+3'"
+              alt="အမှတ်တရ ပုံရိပ် ၃"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-royal-deep/0 group-hover:bg-royal-deep/30 transition-colors"></div>
+          </button>
+
+          <button type="button" class="gallery-item group relative overflow-hidden rounded-2xl border-2 border-gold/40 aspect-[4/5] shadow-sm focus:outline-none focus:ring-2 focus:ring-gold">
+            <img
+              src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80"
+              onerror="this.src='https://placehold.co/600x750/5C0F1A/F3E5AB?text=Memory+4'"
+              alt="အမှတ်တရ ပုံရိပ် ၄"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-royal-deep/0 group-hover:bg-royal-deep/30 transition-colors"></div>
+          </button>
+
+          <button type="button" class="gallery-item group relative overflow-hidden rounded-2xl border-2 border-gold/40 aspect-[4/5] shadow-sm focus:outline-none focus:ring-2 focus:ring-gold">
+            <img
+              src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80"
+              onerror="this.src='https://placehold.co/600x750/7A1826/F3E5AB?text=Memory+5'"
+              alt="အမှတ်တရ ပုံရိပ် ၅"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-royal-deep/0 group-hover:bg-royal-deep/30 transition-colors"></div>
+          </button>
+
+          <button type="button" class="gallery-item group relative overflow-hidden rounded-2xl border-2 border-gold/40 aspect-[4/5] shadow-sm focus:outline-none focus:ring-2 focus:ring-gold">
+            <img
+              src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=800&q=80"
+              onerror="this.src='https://placehold.co/600x750/3D070F/F3E5AB?text=Memory+6'"
+              alt="အမှတ်တရ ပုံရိပ် ၆"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-royal-deep/0 group-hover:bg-royal-deep/30 transition-colors"></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. LOCATION & DIRECTIONS (လမ်းညွှန်) -->
+      <section class="reveal px-6 sm:px-12 py-12 sm:py-16 border-b border-gold/30 text-center">
+        <p class="font-serif text-xs tracking-[0.25em] text-gold-dark uppercase mb-1">Venue &amp; Directions</p>
+        <h3 class="text-2xl sm:text-3xl font-bold text-royal mb-6">ကျင်းပမည့်နေရာ လမ်းညွှန်</h3>
+
+        <div class="max-w-xl mx-auto rounded-2xl bg-ivory-card border border-gold/60 p-6 sm:p-8 shadow-sm">
+          <p class="text-lg sm:text-xl font-bold text-royal">မန္တလေးဟေးလ် ရီဆော့တ် ဟိုတယ်</p>
+          <p class="font-serif text-xs sm:text-sm text-gold-dark tracking-wider mt-0.5">Mandalay Hill Resort Hotel</p>
+          <p class="text-sm sm:text-base text-royal-deep/85 mt-3 leading-relaxed">
+            အမရပူရ ခန်းမ၊ အမှတ် (၉)၊ ကွမ်းခြံလမ်း၊ မန္တလေးတောင်ခြေ၊<br />
+            အောင်မြေသာစံမြို့နယ်၊ မန္တလေးမြို့။
+          </p>
+          <p class="text-xs sm:text-sm text-gold-dark mt-3">
+            (ဟိုတယ်အတွင်း ကားပါကင် ကျယ်ဝန်းစွာ စီစဉ်ထားပါသည်)
+          </p>
+
+          <!-- Current Location -> Venue Directions Button -->
+          <button
+            id="directions-btn"
+            type="button"
+            class="gold-btn mt-6 inline-flex items-center gap-2 px-7 py-3 rounded-full text-royal-deep font-bold text-sm shadow-md border border-gold-light/70 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+            </svg>
+            <span id="directions-label">မြေပုံကြည့်မည် (လက်ရှိနေရာမှ လမ်းညွှန်)</span>
+          </button>
+          <p id="directions-status" class="text-xs text-royal-deep/75 mt-2.5 min-h-[1.25rem]"></p>
+
+          <!-- Save Event Date to Calendar Feature (Directly Below Map Button) -->
+          <div class="mt-5 pt-5 border-t border-gold/30">
+            <p class="text-xs sm:text-sm font-semibold text-royal mb-3">
+              မင်္ဂလာပွဲရက် (၁၇.၁.၂၀၂၇) ကို Calendar ထဲ မှတ်သားရန်
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+              <a
+                id="google-calendar-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-royal text-gold-light border border-gold/60 text-xs sm:text-sm font-medium hover:bg-royal-light transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <span>Google Calendar တွင် ထည့်မည်</span>
+              </a>
+
+              <button
+                id="download-ics-btn"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ivory border border-gold text-royal text-xs sm:text-sm font-semibold hover:bg-gold/15 transition-colors cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                <span>iPhone / Outlook (.ics) သိမ်းမည်</span>
+              </button>
+            </div>
+            <p id="calendar-status" class="text-xs text-gold-dark mt-2 min-h-[1.1rem]"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. RSVP FORM & WISHES WALL -->
+      <section class="reveal px-6 sm:px-12 py-12 sm:py-16 bg-ivory-warm/60 border-b border-gold/30">
+        <div class="text-center mb-8">
+          <p class="font-serif text-xs tracking-[0.25em] text-gold-dark uppercase mb-1">R.S.V.P</p>
+          <h3 class="text-2xl sm:text-3xl font-bold text-royal">တက်ရောက်ကြောင်း အကြောင်းပြန်ရန်</h3>
+          <p class="text-sm text-royal-deep/80 mt-2">
+            မင်္ဂလာအခမ်းအနားသို့ တက်ရောက်မည့် အခြေအနေနှင့် ဆုမွန်ကောင်းစကားလေးများ ချန်ထားပေးနိုင်ပါသည်။
+          </p>
+        </div>
+
+        <form id="rsvp-form" class="max-w-xl mx-auto rounded-3xl bg-ivory-card border border-gold/60 p-6 sm:p-8 shadow-sm space-y-5">
+          <div>
+            <label for="guest-name" class="block text-sm font-semibold text-royal mb-1.5">အမည် *</label>
+            <input
+              id="guest-name"
+              type="text"
+              required
+              placeholder="ဥပမာ - ဦးမောင်မောင် နှင့် မိသားစု"
+              class="w-full px-4 py-3 rounded-xl border border-gold/50 bg-ivory focus:outline-none focus:ring-2 focus:ring-gold text-sm text-royal-deep"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="guest-phone" class="block text-sm font-semibold text-royal mb-1.5">ဖုန်းနံပါတ်</label>
+              <input
+                id="guest-phone"
+                type="tel"
+                placeholder="09xxxxxxxxx"
+                class="w-full px-4 py-3 rounded-xl border border-gold/50 bg-ivory focus:outline-none focus:ring-2 focus:ring-gold text-sm text-royal-deep"
+              />
+            </div>
+
+            <div>
+              <label for="guest-count" class="block text-sm font-semibold text-royal mb-1.5">လူဦးရေ</label>
+              <select
+                id="guest-count"
+                class="w-full px-4 py-3 rounded-xl border border-gold/50 bg-ivory focus:outline-none focus:ring-2 focus:ring-gold text-sm text-royal-deep"
+              >
+                <option value="၁ ဦး">၁ ဦး</option>
+                <option value="၂ ဦး" selected>၂ ဦး</option>
+                <option value="၃ ဦး">၃ ဦး</option>
+                <option value="၄ ဦး">၄ ဦး</option>
+                <option value="၅ ဦးနှင့်အထက်">၅ ဦးနှင့်အထက်</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Attendance Toggle -->
+          <div>
+            <span class="block text-sm font-semibold text-royal mb-2">တက်ရောက်မှု အခြေအနေ *</span>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="တက်ရောက်မည်" checked class="peer sr-only" />
+                <div class="text-center py-3 px-3 rounded-xl border border-gold/50 text-sm font-medium text-royal peer-checked:bg-royal peer-checked:text-gold-light peer-checked:border-gold transition-all">
+                  တက်ရောက်မည်
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="မတက်ရောက်နိုင်ပါ" class="peer sr-only" />
+                <div class="text-center py-3 px-3 rounded-xl border border-gold/50 text-sm font-medium text-royal peer-checked:bg-royal peer-checked:text-gold-light peer-checked:border-gold transition-all">
+                  မတက်ရောက်နိုင်ပါ
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="guest-wish" class="block text-sm font-semibold text-royal mb-1.5">ဆုမွန်ကောင်းစကား</label>
+            <textarea
+              id="guest-wish"
+              rows="3"
+              placeholder="သတို့သားနှင့် သတို့သမီးအတွက် ဆုမွန်ကောင်းစကား ရေးသားပေးပါ..."
+              class="w-full px-4 py-3 rounded-xl border border-gold/50 bg-ivory focus:outline-none focus:ring-2 focus:ring-gold text-sm text-royal-deep resize-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="gold-btn w-full py-3.5 rounded-full text-royal-deep font-bold text-sm sm:text-base shadow-lg border border-gold-light/80 cursor-pointer"
+          >
+            အကြောင်းပြန်ကြားရန် ပေးပို့မည်
+          </button>
+        </form>
+
+        <!-- Wishes Wall (ဆုမွန်ကောင်းများ) -->
+        <div class="max-w-2xl mx-auto mt-12">
+          <div class="flex items-center justify-center gap-3 mb-6">
+            <span class="h-[1px] w-12 bg-gold/60"></span>
+            <h4 class="text-lg sm:text-xl font-bold text-royal">ဆုမွန်ကောင်းများ</h4>
+            <span class="h-[1px] w-12 bg-gold/60"></span>
+          </div>
+
+          <div id="wishes-wall" class="space-y-4">
+            <!-- Initial Sample Wishes -->
+            <div class="rounded-2xl bg-ivory-card border border-gold/40 p-5 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <p class="font-bold text-royal text-sm sm:text-base">ဦးကျော်မင်း နှင့် ဒေါ်သီတာ</p>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-royal/10 text-royal font-medium">တက်ရောက်မည်</span>
+              </div>
+              <p class="text-sm text-royal-deep/85 leading-relaxed">
+                မင်္ဂလာအပေါင်းနှင့် ပြည့်စုံပြီး တစ်သက်တာလုံး စိတ်ချမ်းသာ ကိုယ်ကျန်းမာစွာဖြင့် ရာသက်ပန် ပေါင်းဖက်နိုင်ကြပါစေ။
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-ivory-card border border-gold/40 p-5 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <p class="font-bold text-royal text-sm sm:text-base">ကိုဇော်ထွန်း နှင့် မဆုမြတ်</p>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-royal/10 text-royal font-medium">တက်ရောက်မည်</span>
+              </div>
+              <p class="text-sm text-royal-deep/85 leading-relaxed">
+                ပျော်ရွှင်သာယာသော အိမ်ထောင်သည်ဘဝလေးကို တည်ဆောက်နိုင်ကြပါစေလို့ လှိုက်လှဲစွာ ဆုတောင်းပေးလိုက်ပါတယ်နော်။
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CLOSING FOOTER -->
+      <footer class="relative px-6 sm:px-12 pt-12 pb-20 text-center bg-royal text-ivory">
+        <!-- Bottom Kanote Corners -->
+        <svg class="absolute bottom-3 left-3 sm:bottom-5 sm:left-5 w-14 h-14 sm:w-20 sm:h-20 -scale-y-100 pointer-events-none" viewBox="0 0 70 70"><use href="#kanote-corner"/></svg>
+        <svg class="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 w-14 h-14 sm:w-20 sm:h-20 -scale-x-100 -scale-y-100 pointer-events-none" viewBox="0 0 70 70"><use href="#kanote-corner"/></svg>
+
+        <p class="text-gold-light text-base sm:text-lg font-medium leading-loose max-w-lg mx-auto">
+          ကြွရောက်ချီးမြှင့်ပေးပါရန် လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်။
+        </p>
+        <div class="my-4 flex items-center justify-center gap-3">
+          <span class="h-[1px] w-12 bg-gold/50"></span>
+          <span class="font-serif text-gold-light text-sm tracking-widest">A &amp; M</span>
+          <span class="h-[1px] w-12 bg-gold/50"></span>
+        </div>
+        <p class="text-xs text-gold-light/75">
+          မောင်အောင်ကိုကို နှင့် မမြတ်နိုးအေး · ၂၀၂၇ ခုနှစ်၊ ဇန်နဝါရီလ (၁၇) ရက်
+        </p>
+
+        <!-- Direct Telegram Inquiry CTA at the Very Bottom -->
+        <div class="mt-8 pt-6 border-t border-gold/25 max-w-md mx-auto">
+          <p class="text-xs sm:text-sm text-gold-light/95 mb-3">
+            ယခု Template ကို ကြိုက်နှစ်သက်ပါက တိုက်ရိုက် ဆက်သွယ်မှာယူနိုင်ပါသည်
+          </p>
+          <a
+            href="https://t.me/surpriseloveweb?text=မင်္ဂလာပါရှင်။ Myanmar Traditional Wedding Invitation template လေးကို ကြိုက်နှစ်သက်လို့ စုံစမ်းချင်ပါတယ်။"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gold-btn inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-royal-deep font-bold text-xs sm:text-sm shadow-lg border border-gold-light/80"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+            </svg>
+            <span>Telegram (@surpriseloveweb) သို့ စာပို့ရန်</span>
+          </a>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 backdrop-blur-sm">
+    <button
+      id="lightbox-close"
+      aria-label="Close Preview"
+      class="absolute top-5 right-5 w-11 h-11 rounded-full bg-royal border border-gold text-gold-light flex items-center justify-center text-2xl hover:bg-royal-light transition-colors"
+    >
+      &times;
+    </button>
+    <img id="lightbox-img" src="" alt="Gallery Preview" class="max-w-full max-h-[85vh] rounded-xl border-2 border-gold shadow-2xl object-contain" />
+  </div>
+
+  <!-- Golden Toast / Confirmation Modal -->
+  <div id="rsvp-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-3xl bg-ivory border-2 border-gold p-7 text-center shadow-2xl">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-royal flex items-center justify-center border border-gold">
+        <svg class="w-7 h-7 text-gold-light" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <h4 class="text-xl font-bold text-royal mb-2">ကျေးဇူးအထူးတင်ရှိပါသည်</h4>
+      <p id="rsvp-modal-text" class="text-sm text-royal-deep/85 leading-relaxed mb-6"></p>
+      <button id="rsvp-modal-close" class="gold-btn px-8 py-2.5 rounded-full text-royal-deep font-bold text-sm shadow">
+        ပိတ်ရန်
+      </button>
+    </div>
+  </div>
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Relationship";
+  const MINI_TITLE = "Wedding";
+  const TEMPLATE_NO = 1; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+  </script>
+  <script>
+    // 1. Cover Envelope Open Interaction
+    const coverOverlay = document.getElementById('cover-overlay');
+    const openBtn = document.getElementById('open-invitation-btn');
+
+    openBtn.addEventListener('click', () => {
+      coverOverlay.classList.add('opened');
+      if (!isMusicPlaying) {
+        toggleMusic();
+      }
+    });
+
+    // 2. Scroll Reveal Observer
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // 3. Live Countdown Timer to 17 January 2027, 09:00 AM MMT (+06:30)
+    const weddingDate = new Date('2027-01-17T09:00:00+06:30').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = weddingDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-minutes').textContent = '00';
+        document.getElementById('cd-seconds').textContent = '00';
+        const statusEl = document.getElementById('cd-status');
+        statusEl.textContent = 'မင်္ဂလာအခမ်းအနားနေ့ ရောက်ရှိလာပါပြီ။';
+        statusEl.classList.remove('hidden');
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 3b. Map Directions from Current Location -> Venue
+    const directionsBtn = document.getElementById('directions-btn');
+    const directionsLabel = document.getElementById('directions-label');
+    const directionsStatus = document.getElementById('directions-status');
+    const venueQuery = 'Mandalay Hill Resort Hotel, Mandalay, Myanmar';
+
+    directionsBtn.addEventListener('click', () => {
+      const fallbackUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venueQuery)}`;
+
+      if (!navigator.geolocation) {
+        directionsStatus.textContent = 'Browser တွင် GPS မရရှိပါ၊ ပွဲနေရာမြေပုံကို ဖွင့်ပေးနေပါသည်။';
+        window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      directionsBtn.disabled = true;
+      directionsLabel.textContent = 'လက်ရှိနေရာကို ရှာဖွေနေပါသည်...';
+      directionsStatus.textContent = 'Location ခွင့်ပြုချက်ကို ကြည့်နေပါသည်။';
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          const directionsUrl =
+            `https://www.google.com/maps/dir/?api=1` +
+            `&origin=${latitude},${longitude}` +
+            `&destination=${encodeURIComponent(venueQuery)}` +
+            `&travelmode=driving`;
+
+          directionsStatus.textContent = 'လက်ရှိနေရာမှ ခန်းမသို့ လမ်းညွှန်မြေပုံကို ဖွင့်ပေးလိုက်ပါပြီ။';
+          directionsLabel.textContent = 'မြေပုံကြည့်မည် (လက်ရှိနေရာမှ လမ်းညွှန်)';
+          directionsBtn.disabled = false;
+          window.open(directionsUrl, '_blank', 'noopener,noreferrer');
+        },
+        () => {
+          directionsStatus.textContent = 'Location ခွင့်မပြုထားသဖြင့် ပွဲနေရာမြေပုံကို ဖွင့်ပေးလိုက်ပါသည်။';
+          directionsLabel.textContent = 'မြေပုံကြည့်မည် (လက်ရှိနေရာမှ လမ်းညွှန်)';
+          directionsBtn.disabled = false;
+          window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+        },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+      );
+    });
+
+    // 3c. Calendar Save Feature (Google Calendar + .ics)
+    // 2027-01-17 09:00 to 11:30 MMT (+06:30) => UTC: 02:30 to 05:00
+    const eventTitle = 'မင်္ဂလာဧည့်ခံပွဲ - မောင်အောင်ကိုကို နှင့် မမြတ်နိုးအေး';
+    const eventLocation = 'အမရပူရ ခန်းမ၊ မန္တလေးဟေးလ် ရီဆော့တ် ဟိုတယ်၊ မန္တလေးမြို့';
+    const eventDetails = 'မောင်အောင်ကိုကို နှင့် မမြတ်နိုးအေး တို့၏ မင်္ဂလာဧည့်ခံပွဲ အခမ်းအနား (နံနက် ၉:၀၀ မှ ၁၁:၃၀ နာရီအထိ)';
+    const startUtc = '20270117T023000Z';
+    const endUtc = '20270117T050000Z';
+
+    const googleCalLink = document.getElementById('google-calendar-link');
+    googleCalLink.href =
+      `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+      `&text=${encodeURIComponent(eventTitle)}` +
+      `&dates=${startUtc}/${endUtc}` +
+      `&details=${encodeURIComponent(eventDetails)}` +
+      `&location=${encodeURIComponent(eventLocation)}`;
+
+    const downloadIcsBtn = document.getElementById('download-ics-btn');
+    const calendarStatus = document.getElementById('calendar-status');
+
+    downloadIcsBtn.addEventListener('click', () => {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//SurpriseLoveWeb//Myanmar Wedding Invitation//MY',
+        'BEGIN:VEVENT',
+        'UID:wedding-aung-myat-20270117@surpriseloveweb',
+        `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
+        `DTSTART:${startUtc}`,
+        `DTEND:${endUtc}`,
+        `SUMMARY:${eventTitle}`,
+        `DESCRIPTION:${eventDetails}`,
+        `LOCATION:${eventLocation}`,
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'wedding-invitation-2027-01-17.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      calendarStatus.textContent = '.ics ဖိုင်ကို သိမ်းဆည်းပြီးပါပြီ — ဖွင့်၍ Calendar ထဲ ထည့်သွင်းနိုင်ပါသည်။';
+    });
+
+    // 4. Gallery Lightbox Logic
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('.gallery-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        lightboxImg.src = img.src;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // 5. RSVP Form & Wishes Wall Logic
+    const rsvpForm = document.getElementById('rsvp-form');
+    const wishesWall = document.getElementById('wishes-wall');
+    const rsvpModal = document.getElementById('rsvp-modal');
+    const rsvpModalText = document.getElementById('rsvp-modal-text');
+    const rsvpModalClose = document.getElementById('rsvp-modal-close');
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const count = document.getElementById('guest-count').value;
+      const attendance = document.querySelector('input[name="attendance"]:checked').value;
+      const wish = document.getElementById('guest-wish').value.trim();
+
+      if (!name) return;
+
+      const wishCard = document.createElement('div');
+      wishCard.className = 'rounded-2xl bg-ivory-card border border-gold/60 p-5 shadow-sm';
+      const badgeClass =
+        attendance === 'တက်ရောက်မည်'
+          ? 'bg-royal/10 text-royal'
+          : 'bg-gold/20 text-gold-dark';
+
+      wishCard.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <p class="font-bold text-royal text-sm sm:text-base">${escapeHtml(name)}</p>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full font-medium ${badgeClass}">${escapeHtml(attendance)} (${escapeHtml(count)})</span>
+        </div>
+        <p class="text-sm text-royal-deep/85 leading-relaxed">
+          ${escapeHtml(wish || 'မင်္ဂလာအပေါင်းနှင့် ပြည့်စုံပါစေကြောင်း ဆုမွန်ကောင်းတောင်းအပ်ပါသည်။')}
+        </p>
+      `;
+
+      wishesWall.prepend(wishCard);
+
+      rsvpModalText.textContent = `${name} ၏ အကြောင်းပြန်ကြားချက် (${attendance}) ကို လက်ခံရရှိပါပြီ။ ဆုမွန်ကောင်းစကားအတွက် ကျေးဇူးအထူးတင်ရှိပါသည်။`;
+      rsvpModal.classList.remove('hidden');
+      rsvpModal.classList.add('flex');
+      rsvpForm.reset();
+    });
+
+    rsvpModalClose.addEventListener('click', () => {
+      rsvpModal.classList.add('hidden');
+      rsvpModal.classList.remove('flex');
+    });
+
+   // 6. Custom Background Music (<audio>)
+const musicToggleBtn = document.getElementById('music-toggle');
+const eqBars = document.getElementById('eq-bars');
+const musicLabel = document.getElementById('music-label');
+const bgMusic = document.getElementById('bg-music');
+let isMusicPlaying = false;
+
+function setMusicUi(playing) {
+  isMusicPlaying = playing;
+  eqBars.classList.toggle('playing', playing);
+  musicLabel.textContent = playing ? 'တေးဂီတ ပိတ်ရန်' : 'တေးဂီတ ဖွင့်ရန်';
+}
+
+async function toggleMusic() {
+  if (!bgMusic) return;
+
+  if (!isMusicPlaying) {
+    try {
+      await bgMusic.play();
+      setMusicUi(true);
+    } catch (err) {
+      // Browser autoplay/file load block ဖြစ်ရင် UI ကို မှားမပြစေရန်
+      setMusicUi(false);
+    }
+  } else {
+    bgMusic.pause();
+    setMusicUi(false);
+  }
+}
+
+musicToggleBtn.addEventListener('click', toggleMusic);
+
+    // 7. Subtle Floating Golden Petals & Sparkles Canvas
+    const canvas = document.getElementById('petals-canvas');
+    const ctx = canvas.getContext('2d');
+    let petals = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initPetals() {
+      petals = [];
+      const count = Math.min(36, Math.floor(window.innerWidth / 32));
+      for (let i = 0; i < count; i++) {
+        petals.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 3.5 + 1.5,
+          speedY: Math.random() * 0.65 + 0.25,
+          speedX: (Math.random() - 0.5) * 0.4,
+          opacity: Math.random() * 0.55 + 0.2,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.02,
+        });
+      }
+    }
+
+    function animatePetals() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      petals.forEach((p) => {
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.angle) * 0.25;
+        p.angle += p.spin;
+
+        if (p.y > canvas.height + 10) {
+          p.y = -10;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x > canvas.width + 10) p.x = -10;
+        if (p.x < -10) p.x = canvas.width + 10;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.fillStyle = `rgba(243, 229, 171, ${p.opacity})`;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r * 1.4, p.r * 0.7, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+      requestAnimationFrame(animatePetals);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initPetals();
+    });
+
+    window.onload = function () {
+      resizeCanvas();
+      initPetals();
+      animatePetals();
+    };
+  </script>
+</body>
+</html>

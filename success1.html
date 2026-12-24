@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="my">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+        <title>Your Surprise is Ready!</title>
+        <!-- Tailwind CSS CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+            :root {
+                --rose: #df668e;
+                --rose-deep: #aa4166;
+                --pink: #f5a9c0;
+                --blush: #fff4f7;
+                --paper: #fffdf9;
+                --ink: #593343;
+                --muted: #936f7d;
+            }
+            body {
+                background: radial-gradient(circle at 10% 5%, rgba(255,255,255,.96) 0 10%, transparent 32%),
+                            radial-gradient(circle at 88% 20%, rgba(245,169,192,.35), transparent 28%),
+                            linear-gradient(150deg, #fffafd, #fff0f5 52%, #fff8fb);
+                font-family: "Trebuchet MS", "Noto Sans Myanmar", sans-serif;
+                color: var(--ink);
+                min-height: 100vh;
+                margin: 0;
+                overflow-x: hidden;
+            }
+            .glass-card {
+                background: linear-gradient(145deg, rgba(255,255,255,0.88), rgba(255,245,249,0.78));
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255,255,255,0.94);
+                box-shadow: 0 24px 70px rgba(158,69,100,0.18);
+            }
+            @keyframes floatHeart {
+                0% { transform: translateY(0) rotate(45deg) scale(0.8); opacity: 0; }
+                50% { opacity: 0.8; }
+                100% { transform: translateY(-120px) rotate(45deg) scale(1.2); opacity: 0; }
+            }
+            .floating-heart {
+                position: absolute;
+                width: 16px;
+                height: 16px;
+                background: #f48fb1;
+                transform: rotate(45deg);
+                animation: floatHeart 4s ease-in-out infinite;
+            }
+            .floating-heart::before, .floating-heart::after {
+                content: "";
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                background: inherit;
+            }
+            .floating-heart::before { left: -50%; }
+            .floating-heart::after { top: -50%; }
+        </style>
+    </head>
+    <body class="relative flex flex-col items-center justify-center p-4 min-h-screen">
+
+        <!-- Top-left Back Button -->
+        <button id="backArrowBtn" class="absolute top-6 left-6 p-3 rounded-full bg-white/80 hover:bg-white shadow-md text-[#aa4166] transition transform hover:scale-105 flex items-center justify-center z-20" aria-label="Back">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+        </button>
+
+        <!-- Main Card Shell -->
+        <main class="w-full max-w-lg glass-card rounded-[32px] p-6 sm:p-8 text-center relative z-10 my-12">
+            
+            <!-- Header Section -->
+            <div class="mb-6">
+                <div class="inline-flex items-center justify-center gap-2 text-2xl sm:text-3xl font-serif font-bold text-[#6a3549]">
+                    <span>Your Surprise is Ready!</span>
+                    <span class="text-3xl">🎁</span>
+                </div>
+                <p class="text-sm text-[#936f7d] mt-2 font-medium">
+                    Generated Successfully ❤️<br>Send your private link or download the file.
+                </p>
+            </div>
+
+            <!-- Heartfelt Animation & Thank You Section (Replacing QR Code) -->
+            <div class="relative w-full aspect-square max-h-[260px] mx-auto mb-6 rounded-3xl bg-gradient-to-br from-pink-50 via-white to-rose-50 border border-pink-100 shadow-inner flex flex-col items-center justify-center overflow-hidden p-6">
+                <!-- Floating decorative hearts -->
+                <div class="floating-heart" style="top: 70%; left: 20%; animation-delay: 0s;"></div>
+                <div class="floating-heart" style="top: 80%; left: 70%; animation-delay: 1.5s; transform: scale(0.6);"></div>
+                <div class="floating-heart" style="top: 60%; left: 85%; animation-delay: 2.2s; transform: scale(0.9);"></div>
+                
+                <div class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center text-3xl shadow-md mb-3 animate-bounce">
+                    💌
+                </div>
+                <h3 class="font-serif font-bold text-lg text-[#783f56] mb-1">အထူးကျေးဇူးတင်ပါတယ်</h3>
+                <p class="text-xs sm:text-sm text-[#835c6b] max-w-[280px] leading-relaxed">
+                    ချစ်ရသူလေးကို တန်ဖိုးထားပြီး ဒီ Surprise လေး ဖန်တီးပေးတဲ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ်ဗျာ။ အမြဲပျော်ရွှင်ပါစေနော်❤️။ ✨
+                </p>
+            </div>
+
+            <!-- Link Display Box -->
+            <div class="flex items-center gap-2 mb-6 p-2.5 rounded-2xl bg-white border border-pink-200 shadow-sm text-left">
+                <span id="linkDisplay" class="flex-1 text-xs sm:text-sm text-[#805468] truncate px-2 font-mono">Loading link...</span>
+                <button id="inlineCopyBtn" class="p-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-[#aa4166] transition" title="Copy Link">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="8" y="8" width="11" height="11" rx="2"/>
+                        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Strictly TWO Buttons: Copy Link and Download File -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button id="copyLinkBtn" class="w-full py-3.5 px-4 rounded-2xl bg-white hover:bg-pink-50 text-[#754257] border border-pink-200 font-bold text-sm shadow-md transition transform hover:-translate-y-0.5">
+                    Copy Link
+                </button>
+                <button id="downloadFileBtn" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#ee92b0] to-[#d55582] hover:from-[#e87ca0] hover:to-[#c94c77] text-white font-bold text-sm shadow-lg shadow-pink-500/25 transition transform hover:-translate-y-0.5">
+                    Download File
+                </button>
+            </div>
+
+        </main>
+
+        <!-- Exit Confirmation Modal -->
+        <div id="exitModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+            <div class="w-full max-w-sm rounded-[28px] bg-white p-6 shadow-2xl text-center transform scale-95 transition-transform duration-300">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-pink-100 text-[#aa4166] flex items-center justify-center text-2xl">
+                    ⚠️
+                </div>
+                <h3 class="font-serif font-bold text-xl text-[#6a3549] mb-2">သတိပေးချက်</h3>
+                <p class="text-sm text-[#936f7d] mb-6">သင်ထွက်မှာ သေချာပြီလား ? <br>(ထွက်ပြီးလျှင် နောက်တစ်ကြိမ်ပြန်ဝင်၍ မရတော့ပါ …)</p>
+                <div class="grid grid-cols-2 gap-3">
+                    <button id="stayBtn" class="py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-[#754257] font-bold text-sm transition">
+                        မထွက်သေးပါ
+                    </button>
+                    <button id="leaveBtn" class="py-3 rounded-xl bg-gradient-to-r from-[#df668e] to-[#aa4166] text-white font-bold text-sm shadow-md transition">
+                        ထွက်ပါမည်
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-10 opacity-0 transition-all duration-300 z-50 py-2.5 px-5 rounded-full bg-[#67394b] text-white text-xs sm:text-sm font-bold shadow-xl"></div>
+       <script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  function getVisitorId() {
+    const key = "vt_visitor_id";
+    let id = localStorage.getItem(key);
+    if (!id) {
+      id = crypto.randomUUID();
+      localStorage.setItem(key, id);
+    }
+    return id;
+  }
+
+  function detectDevice() {
+    const ua = navigator.userAgent;
+    if (/ipad|tablet/i.test(ua)) return "tablet";
+    if (/mobi|android|iphone/i.test(ua)) return "mobile";
+    return "desktop";
+  }
+
+  function detectBrowser() {
+    const ua = navigator.userAgent;
+    if (/edg/i.test(ua)) return "Edge";
+    if (/chrome|crios/i.test(ua)) return "Chrome";
+    if (/safari/i.test(ua) && !/chrome|crios/i.test(ua)) return "Safari";
+    return "Other";
+  }
+
+  function detectOS() {
+    const ua = navigator.userAgent;
+    if (/android/i.test(ua)) return "Android";
+    if (/iphone|ipad|ipod/i.test(ua)) return "iOS";
+    if (/windows/i.test(ua)) return "Windows";
+    if (/mac os x/i.test(ua)) return "macOS";
+    return "Other";
+  }
+
+  window.trackSuccessEvent = async function (eventType) {
+    const { error } = await supabase.from("website_events").insert({
+      visitor_id: getVisitorId(),
+      device_type: detectDevice(),
+      browser: detectBrowser(),
+      os: detectOS(),
+      event_type: eventType, // 'create_link' | 'download_file'
+    });
+    if (error) console.error("website_events error:", error.message);
+  };
+</script>
+        <script>
+            (function() {
+                'use strict';
+
+                // Retrieve values from sessionStorage
+                const storedLink = sessionStorage.getItem('link') || window.location.href;
+                const storedFile = sessionStorage.getItem('file');
+
+                // Display link in UI
+                const linkDisplay = document.getElementById('linkDisplay');
+                linkDisplay.textContent = storedLink;
+
+                // Toast notification helper
+                function showToast(message) {
+                    const toast = document.getElementById('toast');
+                    toast.textContent = message;
+                    toast.classList.remove('translate-y-10', 'opacity-0');
+                    toast.classList.add('translate-y-0', 'opacity-100');
+                    setTimeout(() => {
+                        toast.classList.remove('translate-y-0', 'opacity-100');
+                        toast.classList.add('translate-y-10', 'opacity-0');
+                    }, 2500);
+                }
+
+                // Copy Link functionality
+                async function handleCopy() {
+                    window.trackSuccessEvent?.('create_link');
+                    try {
+                        await navigator.clipboard.writeText(storedLink);
+                        showToast('Link Copied Successfully! ❤️');
+                    } catch (e) {
+                        const area = document.createElement('textarea');
+                        area.value = storedLink;
+                        document.body.appendChild(area);
+                        area.select();
+                        document.execCommand('copy');
+                        area.remove();
+                        showToast('Link Copied Successfully! ❤️');
+                    }
+                }
+
+                document.getElementById('copyLinkBtn').addEventListener('click', handleCopy);
+                document.getElementById('inlineCopyBtn').addEventListener('click', handleCopy);
+
+                // Download File functionality
+                document.getElementById('downloadFileBtn').addEventListener('click', () => {
+                    window.trackSuccessEvent?.('download_file');
+                    if (!storedFile) {
+                        showToast('ဖိုင်အချက်အလက် မရှိသေးပါ။');
+                        return;
+                    }
+                    try {
+                        // Check if storedFile is base64 / data url or plain text
+                        let blob;
+                        if (storedFile.startsWith('data:')) {
+                            const arr = storedFile.split(',');
+                            const mime = arr[0].match(/:(.*?);/)[1];
+                            const bstr = atob(arr[1]);
+                            let n = bstr.length;
+                            const u8arr = new Uint8Array(n);
+                            while (n--) {
+                                u8arr[n] = bstr.charCodeAt(n);
+                            }
+                            blob = new Blob([u8arr], { type: mime });
+                        } else {
+                            blob = new Blob([storedFile], { type: 'text/html;charset=utf-8' });
+                        }
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'Surprise_Love_Web.html';
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                        setTimeout(() => URL.revokeObjectURL(url), 1000);
+                        showToast('File Downloaded! 🎀');
+                    } catch (err) {
+                        showToast('Download မလုပ်နိုင်ပါ။');
+                    }
+                });
+
+                // Exit Confirmation Modal Logic
+                const exitModal = document.getElementById('exitModal');
+                const modalBox = exitModal.querySelector('div > div');
+
+                function openModal(e) {
+                    if (e) e.preventDefault();
+                    exitModal.classList.remove('opacity-0', 'pointer-events-none');
+                    modalBox.classList.remove('scale-95');
+                    modalBox.classList.add('scale-100');
+                }
+
+                function closeModal() {
+                    modalBox.classList.remove('scale-100');
+                    modalBox.classList.add('scale-95');
+                    exitModal.classList.add('opacity-0', 'pointer-events-none');
+                }
+
+                // Top left back arrow
+                document.getElementById('backArrowBtn').addEventListener('click', openModal);
+                
+                // Stay button
+                document.getElementById('stayBtn').addEventListener('click', closeModal);
+
+                // Leave button -> Clear session storage and redirect
+                document.getElementById('leaveBtn').addEventListener('click', () => {
+                    sessionStorage.clear();
+                    // Redirect to home or another page
+                    window.location.href = 'index.html';
+                });
+
+                // Intercept browser back/popstate
+                window.history.pushState(null, '', window.location.href);
+                window.addEventListener('popstate', (e) => {
+                    window.history.pushState(null, '', window.location.href);
+                    openModal();
+                });
+
+            })();
+        </script>
+    </body>
+</html>

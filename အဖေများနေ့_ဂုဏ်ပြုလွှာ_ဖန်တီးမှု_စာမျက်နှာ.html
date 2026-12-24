@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>အဖေများနေ့ အမှတ်တရ ဂုဏ်ပြုလွှာ | Happy Father's Day</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts for Crisp Burmese & Elegant English Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@300;400;500;600;700&family=Padauk:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- html2canvas for High-Resolution Image Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        myanmar: ['"Noto Sans Myanmar"', '"Padauk"', 'sans-serif'],
+                        padauk: ['"Padauk"', '"Noto Sans Myanmar"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in': 'fadeIn 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Myanmar', 'Padauk', sans-serif;
+            line-height: 1.8;
+            background-color: #f8fafc;
+        }
+        
+        /* Burmese text rendering optimization */
+        .burmese-text {
+            font-family: 'Noto Sans Myanmar', 'Padauk', sans-serif;
+            line-height: 1.9;
+            letter-spacing: 0.01em;
+        }
+
+        /* Card Theme Backgrounds & Patterns */
+        .theme-royal-navy {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: #f8fafc;
+            border: 2px solid #d4af37;
+        }
+        .theme-royal-navy .accent-text { color: #fbbf24; }
+        .theme-royal-navy .sub-text { color: #cbd5e1; }
+        .theme-royal-navy .card-divider { border-color: rgba(251, 191, 36, 0.35); }
+        .theme-royal-navy .quote-box { background: rgba(255, 255, 255, 0.05); border-color: rgba(251, 191, 36, 0.3); }
+
+        .theme-warm-sunset {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
+            color: #451a03;
+            border: 2px solid #d97706;
+        }
+        .theme-warm-sunset .accent-text { color: #b45309; }
+        .theme-warm-sunset .sub-text { color: #78350f; }
+        .theme-warm-sunset .card-divider { border-color: rgba(180, 83, 9, 0.3); }
+        .theme-warm-sunset .quote-box { background: rgba(255, 255, 255, 0.65); border-color: rgba(217, 119, 6, 0.3); }
+
+        .theme-emerald-forest {
+            background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #022c22 100%);
+            color: #ecfdf5;
+            border: 2px solid #34d399;
+        }
+        .theme-emerald-forest .accent-text { color: #6ee7b7; }
+        .theme-emerald-forest .sub-text { color: #a7f3d0; }
+        .theme-emerald-forest .card-divider { border-color: rgba(110, 231, 183, 0.3); }
+        .theme-emerald-forest .quote-box { background: rgba(255, 255, 255, 0.07); border-color: rgba(110, 231, 183, 0.25); }
+
+        .theme-classic-maroon {
+            background: linear-gradient(135deg, #4c0519 0%, #881337 50%, #4c0519 100%);
+            color: #fff1f2;
+            border: 2px solid #fda4af;
+        }
+        .theme-classic-maroon .accent-text { color: #fecdd3; }
+        .theme-classic-maroon .sub-text { color: #ffe4e6; }
+        .theme-classic-maroon .card-divider { border-color: rgba(254, 205, 211, 0.3); }
+        .theme-classic-maroon .quote-box { background: rgba(255, 255, 255, 0.07); border-color: rgba(254, 205, 211, 0.25); }
+
+        /* Decorative corner flourishes */
+        .corner-ornament {
+            position: absolute;
+            width: 36px;
+            height: 36px;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-amber-900">
+<!-- 🔙 Back -->
+<a href="ATitleSpecialDay.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 text-white flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-crown text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg text-slate-900 leading-tight burmese-text">အဖေများနေ့ ဂုဏ်ပြုလွှာ</h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">Happy Father's Day Digital Tribute</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Toggle Recipient View Mode -->
+                <button id="toggle-view-btn" onclick="toggleSharedViewMode()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-eye"></i>
+                    <span id="toggle-view-text">လက်ခံရရှိသူ မြင်ကွင်း</span>
+                </button>
+                
+                <!-- Reset Button -->
+                <button id="reset-btn" onclick="resetForm()" class="p-2 sm:px-3 sm:py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 border border-slate-200 transition flex items-center gap-1.5" title="အစမှ ပြန်စရန်">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span class="hidden md:inline">အသစ်ပြန်လုပ်မည်</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Shared Recipient Banner (Shown when opened via Shared Link or Preview Mode) -->
+    <div id="recipient-banner" class="hidden bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 text-white py-3 px-4 text-center shadow-md animate-fade-in">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-3">
+            <p class="text-sm font-medium burmese-text">
+                <i class="fa-solid fa-gift mr-1.5"></i> သင့်အတွက် အထူးဖန်တီးပေးပို့ထားသော အဖေများနေ့ အမှတ်တရ ဂုဏ်ပြုလွှာ ဖြစ်ပါသည်။
+            </p>
+            <button onclick="exitSharedViewMode()" class="px-4 py-1.5 bg-white text-amber-800 rounded-full text-xs font-bold shadow hover:bg-amber-50 transition whitespace-nowrap">
+                <i class="fa-solid fa-pen-to-square mr-1"></i> ကိုယ်တိုင်ကတ်အသစ် ဖန်တီးမည်
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+        
+        <div id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- LEFT COLUMN: Input Section, Download Section & Dynamic Short Link Section -->
+            <div id="controls-column" class="lg:col-span-6 space-y-6">
+                
+                <!-- 1. INPUT SECTION (မူရင်းအချက်အလက် ထည့်သွင်းရန်အပိုင်း) -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 transition-all">
+                    <div class="flex items-center gap-2.5 pb-4 mb-5 border-b border-slate-100">
+                        <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-sm">၁</span>
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900 burmese-text">မူရင်းအချက်အလက် ထည့်သွင်းရန်အပိုင်း</h2>
+                            <p class="text-xs text-slate-500 burmese-text">အဖေ့အတွက် ရင်တွင်းစကားနှင့် ကတ်ဒီဇိုင်းကို စိတ်ကြိုက်ပြင်ဆင်ပါ</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Father's Name & Sender's Name Row -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="father-name" class="block text-sm font-semibold text-slate-700 mb-1.5 burmese-text">
+                                    အဖေ့အမည် / ခေါ်ဝေါ်ပုံ <span class="text-rose-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i class="fa-solid fa-user-tie text-sm"></i>
+                                    </span>
+                                    <input type="text" id="father-name" value="ချစ်ရပါသော ဖေဖေ" oninput="updateCard()" placeholder="ဥပမာ - ချစ်ရပါသော ဖေဖေ / ဦး..." 
+                                        class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 outline-none transition burmese-text">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="sender-name" class="block text-sm font-semibold text-slate-700 mb-1.5 burmese-text">
+                                    ပေးပို့သူအမည် <span class="text-rose-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i class="fa-solid fa-heart text-sm"></i>
+                                    </span>
+                                    <input type="text" id="sender-name" value="သား/သမီး" oninput="updateCard()" placeholder="ဥပမာ - သားကြီး / သမီးငယ်" 
+                                        class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 outline-none transition burmese-text">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick-Select Preset Wishes -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-2 burmese-text">
+                                <i class="fa-solid fa-wand-magic-sparkles text-amber-500 mr-1"></i> အသင့်သုံး ဆုတောင်းစာများ ရွေးချယ်ရန် (နှိပ်၍ထည့်နိုင်ပါသည်)
+                            </label>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="applyPreset(0)" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200/80 hover:bg-amber-100 transition burmese-text">
+                                    ကျေးဇူးတင်ဂုဏ်ပြုစကား
+                                </button>
+                                <button type="button" onclick="applyPreset(1)" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition burmese-text">
+                                    ကျန်းမာချမ်းသာ ဆုတောင်း
+                                </button>
+                                <button type="button" onclick="applyPreset(2)" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition burmese-text">
+                                    အဝေးရောက် သားသမီးထံမှ
+                                </button>
+                                <button type="button" onclick="applyPreset(3)" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition burmese-text">
+                                    တိုတိုနှင့် ထိမိသောစကား
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Heartfelt Message Textarea -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="message-input" class="block text-sm font-semibold text-slate-700 burmese-text">
+                                    ရင်တွင်းစကား / ဆုတောင်းစာ
+                                </label>
+                                <span id="char-count" class="text-xs text-slate-400">0 / 350</span>
+                            </div>
+                            <textarea id="message-input" rows="4" maxlength="350" oninput="updateCard()" placeholder="အဖေ့အတွက် ရင်ထဲက စကားလေးတွေ ရေးသားပါ..." 
+                                class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 outline-none transition burmese-text">မိသားစုအတွက် အမြဲတမ်း အရိပ်အာဝါသကောင်းပေးပြီး မမောမပန်း ကြိုးစားပေးခဲ့တဲ့ ဖေဖေ့ကို အထူးပဲ ကျေးဇူးတင်ပါတယ်။ ဖေဖေ သက်ရှည်ကျန်းမာပြီး စိတ်ချမ်းသာ ကိုယ်ကျန်းမာနဲ့ အမြဲပျော်ရွှင်ပါစေလို့ ဆုတောင်းပေးလိုက်ပါတယ်။</textarea>
+                        </div>
+
+                        <!-- Card Theme Selector -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2 burmese-text">
+                                ကတ်ဒီဇိုင်း အရောင်ရွေးချယ်ရန်
+                            </label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                <button type="button" onclick="selectTheme('theme-royal-navy')" data-theme="theme-royal-navy" class="theme-btn ring-2 ring-amber-500 ring-offset-2 p-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium flex flex-col items-center gap-1.5 transition shadow-sm">
+                                    <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-slate-900 to-amber-400 border border-amber-300"></span>
+                                    <span class="burmese-text">နက်ပြာရွှေရောင်</span>
+                                </button>
+                                <button type="button" onclick="selectTheme('theme-warm-sunset')" data-theme="theme-warm-sunset" class="theme-btn p-2.5 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 text-xs font-medium flex flex-col items-center gap-1.5 transition hover:bg-amber-200/70">
+                                    <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-200 border border-amber-600"></span>
+                                    <span class="burmese-text">ရွှေဝါနွေးထွေး</span>
+                                </button>
+                                <button type="button" onclick="selectTheme('theme-emerald-forest')" data-theme="theme-emerald-forest" class="theme-btn p-2.5 rounded-xl bg-emerald-900 text-emerald-50 text-xs font-medium flex flex-col items-center gap-1.5 transition hover:bg-emerald-800">
+                                    <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-emerald-900 to-emerald-400 border border-emerald-300"></span>
+                                    <span class="burmese-text">မြစိမ်းရောင်</span>
+                                </button>
+                                <button type="button" onclick="selectTheme('theme-classic-maroon')" data-theme="theme-classic-maroon" class="theme-btn p-2.5 rounded-xl bg-rose-950 text-rose-50 text-xs font-medium flex flex-col items-center gap-1.5 transition hover:bg-rose-900">
+                                    <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-rose-950 to-rose-400 border border-rose-300"></span>
+                                    <span class="burmese-text">ပတ္တမြားနီ</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Optional Photo Upload -->
+                        <div class="pt-1">
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5 burmese-text">
+                                အဖေ့ဓာတ်ပုံ ထည့်သွင်းရန် (မထည့်လည်း ရပါသည်)
+                            </label>
+                            <div class="flex items-center gap-3">
+                                <label for="photo-upload" class="cursor-pointer flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border-2 border-dashed border-slate-300 hover:border-amber-500 hover:bg-amber-50/50 text-slate-600 text-xs sm:text-sm font-medium transition burmese-text">
+                                    <i class="fa-solid fa-image text-amber-600"></i>
+                                    <span id="photo-label-text">ဓာတ်ပုံ ရွေးချယ်ရန် (JPG, PNG)</span>
+                                </label>
+                                <input type="file" id="photo-upload" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden">
+                                
+                                <button type="button" id="remove-photo-btn" onclick="removePhoto()" class="hidden px-3 py-2.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 text-xs font-medium transition" title="ဓာတ်ပုံဖယ်ရှားရန်">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1 burmese-text">* ဓာတ်ပုံသည် ဒေါင်းလုဒ်ဆွဲသည့်ပုံတွင် ပါဝင်မည်ဖြစ်ပြီး လင့်ခ်ထဲတွင် မပါဝင်ပါ။</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. DOWNLOAD FILE SECTION (ဒေါင်းလုဒ် ရယူရန်အပိုင်း) -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                    <div class="flex items-center gap-2.5 pb-4 mb-4 border-b border-slate-100">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">၂</span>
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900 burmese-text">ဒေါင်းလုဒ် ရယူရန်အပိုင်း</h2>
+                            <p class="text-xs text-slate-500 burmese-text">ဖန်တီးထားသော ကတ်ကို ပုံဖိုင် သို့မဟုတ် အမှတ်တရစာဖိုင်အဖြစ် သိမ်းဆည်းပါ</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Download PNG Image -->
+                        <button type="button" id="download-png-btn" onclick="downloadCardAsPNG()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-700 hover:to-amber-600 text-white font-semibold text-sm shadow-md shadow-amber-500/20 flex items-center justify-center gap-2 transition active:scale-[0.98] burmese-text">
+                            <i class="fa-solid fa-file-image text-base"></i>
+                            <span>ပုံအဖြစ် သိမ်းမည် (PNG)</span>
+                        </button>
+
+                        <!-- Download Standalone HTML Keepsake File -->
+                        <button type="button" onclick="downloadKeepsakeHTML()" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm shadow-md flex items-center justify-center gap-2 transition active:scale-[0.98] burmese-text">
+                            <i class="fa-solid fa-file-code text-base text-amber-400"></i>
+                            <span>အမှတ်တရ ဖိုင်သိမ်းမည် (HTML)</span>
+                        </button>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <!-- Download Text File -->
+                        <button type="button" onclick="downloadTextFile()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs sm:text-sm border border-slate-200 flex items-center justify-center gap-2 transition burmese-text">
+                            <i class="fa-solid fa-file-lines text-slate-500"></i>
+                            <span>ဆုတောင်းစာသား သီးသန့်ဒေါင်းလုဒ်ဆွဲရန် (.TXT)</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 3. DYNAMIC SHORT LINK SECTION (Dynamic Short Link ဖန်တီးရန်အပိုင်း) -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                    <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">၃</span>
+                            <div>
+                                <h2 class="text-lg font-bold text-slate-900 burmese-text">Dynamic Short Link ဖန်တီးရန်အပိုင်း</h2>
+                                <p class="text-xs text-slate-500 burmese-text">အဖေ့ထံ Viber / Messenger / Telegram မှ လင့်ခ်ပို့ပေးရန်</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <i class="fa-solid fa-bolt text-amber-500 mr-1"></i>Auto-Sync
+                        </span>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        <!-- Optional Custom Slug / Tag -->
+                        <div>
+                            <label for="custom-slug" class="block text-xs font-semibold text-slate-600 mb-1 burmese-text">
+                                လင့်ခ်အမည်တို သတ်မှတ်ရန် (Optional - ဥပမာ- ForMyDad)
+                            </label>
+                            <div class="flex gap-2">
+                                <input type="text" id="custom-slug" oninput="generateDynamicLink()" placeholder="ဥပမာ - BelovedDad2026" 
+                                    class="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 focus:bg-white focus:border-indigo-500 outline-none transition">
+                                <button type="button" id="shorten-api-btn" onclick="createShortLink()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5 whitespace-nowrap burmese-text">
+                                    <i class="fa-solid fa-link"></i>
+                                    <span>Short Link ထုတ်မည်</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Generated Link Output Box -->
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    <span id="link-status-label" class="burmese-text">အသင့်သုံး Dynamic Link</span>
+                                </span>
+                                <span id="link-type-badge" class="text-[10px] px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 font-medium">Self-Contained URL</span>
+                            </div>
+                            
+                            <div class="flex items-center gap-2">
+                                <input type="text" id="generated-link-input" readonly 
+                                    class="w-full bg-white px-3 py-2 rounded-lg border border-slate-200 text-xs text-slate-700 font-mono select-all focus:outline-none">
+                                
+                                <button type="button" onclick="copyDynamicLink()" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 transition shrink-0 burmese-text">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>လင့်ခ်ကူးယူရန်</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Share Buttons -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <span class="text-xs text-slate-500 burmese-text">တိုက်ရိုက်မျှဝေရန် -</span>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="shareToSocial('viber')" class="px-3 py-1.5 rounded-lg bg-[#7360f2]/10 text-[#7360f2] hover:bg-[#7360f2]/20 text-xs font-semibold flex items-center gap-1.5 transition">
+                                    <i class="fa-brands fa-viber"></i> Viber
+                                </button>
+                                <button type="button" onclick="shareToSocial('telegram')" class="px-3 py-1.5 rounded-lg bg-[#229ED9]/10 text-[#229ED9] hover:bg-[#229ED9]/20 text-xs font-semibold flex items-center gap-1.5 transition">
+                                    <i class="fa-brands fa-telegram"></i> Telegram
+                                </button>
+                                <button type="button" onclick="nativeShare()" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold flex items-center gap-1.5 transition burmese-text">
+                                    <i class="fa-solid fa-share-nodes"></i> အခြား
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- RIGHT COLUMN: Live Interactive Card Preview -->
+            <div id="preview-column" class="lg:col-span-6 lg:sticky lg:top-24 flex flex-col items-center">
+                
+                <div class="w-full max-w-lg mb-3 flex items-center justify-between px-1">
+                    <span class="text-xs font-semibold text-slate-500 flex items-center gap-1.5 burmese-text">
+                        <i class="fa-solid fa-sparkles text-amber-500"></i> တိုက်ရိုက်မြင်တွေ့ရမည့် ဂုဏ်ပြုလွှာပုံစံ
+                    </span>
+                    <span class="text-[11px] text-slate-400">Live Preview</span>
+                </div>
+
+                <!-- THE GREETING CARD (Captured by html2canvas) -->
+                <div id="greeting-card-capture" class="w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden transition-all duration-500 theme-royal-navy relative p-6 sm:p-10">
+                    
+                    <!-- Decorative Corner Ornaments -->
+                    <svg class="corner-ornament top-3 left-3 accent-text" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 20V2H20M2 2L14 14" />
+                    </svg>
+                    <svg class="corner-ornament top-3 right-3 accent-text" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M38 20V2H20M38 2L26 14" />
+                    </svg>
+                    <svg class="corner-ornament bottom-3 left-3 accent-text" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 20V38H20M2 38L14 26" />
+                    </svg>
+                    <svg class="corner-ornament bottom-3 right-3 accent-text" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M38 20V38H20M38 38L26 26" />
+                    </svg>
+
+                    <!-- Subtle Background Radial Glow -->
+                    <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
+                    <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
+
+                    <!-- Card Content Inner -->
+                    <div class="relative z-10 flex flex-col items-center text-center">
+                        
+                        <!-- Top Badge / Crown Emblem -->
+                        <div class="mb-4 flex flex-col items-center">
+                            <div class="w-12 h-12 rounded-full border border-current/30 bg-white/10 flex items-center justify-center mb-2 accent-text shadow-inner">
+                                <i class="fa-solid fa-crown text-xl"></i>
+                            </div>
+                            <span class="text-[11px] uppercase tracking-[0.25em] font-serif accent-text font-semibold">
+                                Happy Father's Day
+                            </span>
+                            <h3 class="text-sm sm:text-base font-bold mt-0.5 tracking-wide sub-text burmese-text">
+                                အဖေများနေ့ အမှတ်တရ ဂုဏ်ပြုလွှာ
+                            </h3>
+                        </div>
+
+                        <!-- Optional Uploaded Photo Frame -->
+                        <div id="card-photo-container" class="hidden mb-5">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 border-2 border-current accent-text shadow-lg mx-auto overflow-hidden bg-white/10">
+                                <img id="card-photo-img" src="" alt="Father's Photo" class="w-full h-full object-cover rounded-full">
+                            </div>
+                        </div>
+
+                        <!-- Divider -->
+                        <div class="w-24 border-t card-divider my-2"></div>
+
+                        <!-- Recipient (Father's Name) -->
+                        <div class="my-3">
+                            <p class="text-xs sub-text opacity-80 mb-1 burmese-text">သို့ —</p>
+                            <h2 id="preview-father-name" class="text-2xl sm:text-3xl font-bold accent-text leading-snug burmese-text">
+                                ချစ်ရပါသော ဖေဖေ
+                            </h2>
+                        </div>
+
+                        <!-- Heartfelt Message Box -->
+                        <div class="w-full quote-box rounded-2xl p-5 sm:p-6 my-3 border backdrop-blur-sm relative">
+                            <i class="fa-solid fa-quote-left text-lg opacity-25 absolute top-3 left-4 accent-text"></i>
+                            <p id="preview-message" class="text-sm sm:text-base leading-loose font-normal burmese-text whitespace-pre-line">
+                                မိသားစုအတွက် အမြဲတမ်း အရိပ်အာဝါသကောင်းပေးပြီး မမောမပန်း ကြိုးစားပေးခဲ့တဲ့ ဖေဖေ့ကို အထူးပဲ ကျေးဇူးတင်ပါတယ်။ ဖေဖေ သက်ရှည်ကျန်းမာပြီး စိတ်ချမ်းသာ ကိုယ်ကျန်းမာနဲ့ အမြဲပျော်ရွှင်ပါစေလို့ ဆုတောင်းပေးလိုက်ပါတယ်။
+                            </p>
+                            <i class="fa-solid fa-quote-right text-lg opacity-25 absolute bottom-3 right-4 accent-text"></i>
+                        </div>
+
+                        <!-- Divider -->
+                        <div class="w-16 border-t card-divider my-3"></div>
+
+                        <!-- Sender Signature -->
+                        <div class="mt-2">
+                            <p class="text-xs sub-text opacity-80 burmese-text">အစဉ်ချစ်ခင်လေးစားလျက် —</p>
+                            <p id="preview-sender-name" class="text-lg sm:text-xl font-bold mt-1 accent-text burmese-text">
+                                သား/သမီး
+                            </p>
+                        </div>
+
+                        <!-- Footer Date / Emblem -->
+                        <div class="mt-6 pt-3 border-t card-divider w-full flex items-center justify-between text-[11px] sub-text opacity-75">
+                            <span><i class="fa-solid fa-heart text-rose-400 mr-1"></i> With Love & Gratitude</span>
+                            <span id="card-year-display">2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipient Mode Action Bar (Only visible when viewing as recipient) -->
+                <div id="recipient-actions" class="hidden mt-6 w-full max-w-lg flex flex-col sm:flex-row gap-3 animate-fade-in">
+                    <button type="button" onclick="downloadCardAsPNG()" class="flex-1 py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm shadow-lg flex items-center justify-center gap-2 transition burmese-text">
+                        <i class="fa-solid fa-download"></i> ဂုဏ်ပြုလွှာပုံ သိမ်းဆည်းမည်
+                    </button>
+                    <button type="button" onclick="exitSharedViewMode()" class="flex-1 py-3 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition burmese-text">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-600"></i> ကိုယ်တိုင်ကတ် ဖန်တီးမည်
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white mt-12 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="burmese-text">ကမ္ဘာပေါ်ရှိ ဖခင်များအားလုံး ကျန်းမာချမ်းသာ ပျော်ရွှင်ကြပါစေ။ ❤️ Happy Father's Day!</p>
+        </div>
+    </footer>
+      <script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Special Day";
+  const MINI_TITLE = "Father Day";
+  const TEMPLATE_NO = 1; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+    <script>
+        // ==========================================
+        // 1. STATE & PRESET DATA (မူရင်းအချက်အလက်များ)
+        // ==========================================
+        const PRESET_WISHES = [
+            "မိသားစုအတွက် အမြဲတမ်း အရိပ်အာဝါသကောင်းပေးပြီး မမောမပန်း ကြိုးစားပေးခဲ့တဲ့ ဖေဖေ့ကို အထူးပဲ ကျေးဇူးတင်ပါတယ်။ ဖေဖေ သက်ရှည်ကျန်းမာပြီး စိတ်ချမ်းသာ ကိုယ်ကျန်းမာနဲ့ အမြဲပျော်ရွှင်ပါစေလို့ ဆုတောင်းပေးလိုက်ပါတယ်။",
+            "ပျော်ရွှင်ဖွယ် အဖေများနေ့ ဖြစ်ပါစေ ဖေဖေ။ ဖေဖေ့ရဲ့ မေတ္တာနဲ့ လမ်းညွှန်မှုတွေက သား/သမီးတို့ ဘဝအတွက် အကောင်းဆုံး အင်အားတွေပါပဲ။ အသက်ရာကျော် ရှည်ပါစေ ဖေဖေ။",
+            "အဝေးတစ်နေရာမှာ ရောက်နေပေမယ့် ဖေဖေ့ရဲ့ ကျေးဇူးတရားတွေကို အမြဲအမှတ်ရ ကျေးဇူးတင်နေပါတယ်။ ဖေဖေ ကျန်းမာရေး ဂရုစိုက်ပါနော်။ အမြဲတမ်း ချစ်ခင်လေးစားလျက်ပါ ဖေဖေ။",
+            "ကျွန်တော်/ကျွန်မ ဘဝရဲ့ အကောင်းဆုံး သူရဲကောင်းကြီး ဖေဖေ... Happy Father's Day ပါ။ အမြဲတမ်း ကျန်းမာပျော်ရွှင်ပါစေ။"
+        ];
+
+        let currentState = {
+            fatherName: "ချစ်ရပါသော ဖေဖေ",
+            senderName: "သား/သမီး",
+            message: PRESET_WISHES[0],
+            theme: "theme-royal-navy",
+            photoDataUrl: null,
+            isSharedView: false,
+            shortenedUrl: ""
+        };
+
+        // ==========================================
+        // 2. INITIALIZATION & URL PARAMETER DECODING
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('card-year-display').textContent = new Date().getFullYear();
+            
+            // Check if opened via a shared dynamic link
+            const hasSharedData = loadFromURL();
+            
+            updateCard();
+            generateDynamicLink();
+
+            if (hasSharedData) {
+                enterSharedViewMode();
+            }
+        });
+
+        // UTF-8 Safe Base64 Encode/Decode for Burmese Unicode
+        function encodeStateToBase64(obj) {
+            try {
+                const jsonStr = JSON.stringify(obj);
+                const utf8Bytes = new TextEncoder().encode(jsonStr);
+                let binary = '';
+                utf8Bytes.forEach(b => binary += String.fromCharCode(b));
+                return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            } catch (e) {
+                console.error("Encoding error:", e);
+                return "";
+            }
+        }
+
+        function decodeBase64ToState(base64Str) {
+            try {
+                let b64 = base64Str.replace(/-/g, '+').replace(/_/g, '/');
+                while (b64.length % 4) b64 += '=';
+                const binary = atob(b64);
+                const bytes = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) {
+                    bytes[i] = binary.charCodeAt(i);
+                }
+                const jsonStr = new TextDecoder().decode(bytes);
+                return JSON.parse(jsonStr);
+            } catch (e) {
+                console.error("Decoding error:", e);
+                return null;
+            }
+        }
+
+        function loadFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+            
+            const packedData = urlParams.get('d') || hashParams.get('d');
+            
+            if (packedData) {
+                const decoded = decodeBase64ToState(packedData);
+                if (decoded && (decoded.f || decoded.m || decoded.s)) {
+                    currentState.fatherName = decoded.f || currentState.fatherName;
+                    currentState.senderName = decoded.s || currentState.senderName;
+                    currentState.message = decoded.m || currentState.message;
+                    currentState.theme = decoded.t || currentState.theme;
+
+                    // Sync inputs
+                    document.getElementById('father-name').value = currentState.fatherName;
+                    document.getElementById('sender-name').value = currentState.senderName;
+                    document.getElementById('message-input').value = currentState.message;
+                    selectTheme(currentState.theme, false);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // ==========================================
+        // 3. LIVE CARD UPDATE & INPUT HANDLERS
+        // ==========================================
+        function updateCard() {
+            const fatherInput = document.getElementById('father-name').value;
+            const senderInput = document.getElementById('sender-name').value;
+            const messageInput = document.getElementById('message-input').value;
+
+            currentState.fatherName = fatherInput;
+            currentState.senderName = senderInput;
+            currentState.message = messageInput;
+
+            // Update Preview Texts with fallback placeholders
+            document.getElementById('preview-father-name').textContent = fatherInput.trim() || "ချစ်ရပါသော ဖေဖေ";
+            document.getElementById('preview-sender-name').textContent = senderInput.trim() || "သား/သမီး";
+            document.getElementById('preview-message').textContent = messageInput.trim() || "ပျော်ရွှင်ဖွယ် အဖေများနေ့ ဖြစ်ပါစေ ဖေဖေ...";
+
+            // Update character count
+            document.getElementById('char-count').textContent = `${messageInput.length} / 350`;
+
+            // Automatically refresh the self-contained dynamic link
+            generateDynamicLink();
+        }
+
+        function applyPreset(index) {
+            if (PRESET_WISHES[index]) {
+                const textarea = document.getElementById('message-input');
+                textarea.value = PRESET_WISHES[index];
+                updateCard();
+                showToast("အသင့်သုံး ဆုတောင်းစာ ထည့်သွင်းပြီးပါပြီ။", "success");
+            }
+        }
+
+        function selectTheme(themeClass, updateLink = true) {
+            currentState.theme = themeClass;
+            const card = document.getElementById('greeting-card-capture');
+            
+            // Remove old theme classes
+            card.classList.remove('theme-royal-navy', 'theme-warm-sunset', 'theme-emerald-forest', 'theme-classic-maroon');
+            card.classList.add(themeClass);
+
+            // Update active ring on theme buttons
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                if (btn.dataset.theme === themeClass) {
+                    btn.classList.add('ring-2', 'ring-amber-500', 'ring-offset-2');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-amber-500', 'ring-offset-2');
+                }
+            });
+
+            if (updateLink) {
+                generateDynamicLink();
+            }
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast("ကျေးဇူးပြု၍ ပုံဖိုင် (JPG, PNG) သာ ရွေးချယ်ပါ။", "error");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentState.photoDataUrl = e.target.result;
+                document.getElementById('card-photo-img').src = e.target.result;
+                document.getElementById('card-photo-container').classList.remove('hidden');
+                document.getElementById('remove-photo-btn').classList.remove('hidden');
+                document.getElementById('photo-label-text').textContent = file.name.slice(0, 22) + (file.name.length > 22 ? '...' : '');
+                showToast("အဖေ့ဓာတ်ပုံ ထည့်သွင်းပြီးပါပြီ။", "success");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removePhoto() {
+            currentState.photoDataUrl = null;
+            document.getElementById('photo-upload').value = "";
+            document.getElementById('card-photo-img').src = "";
+            document.getElementById('card-photo-container').classList.add('hidden');
+            document.getElementById('remove-photo-btn').classList.add('hidden');
+            document.getElementById('photo-label-text').textContent = "ဓာတ်ပုံ ရွေးချယ်ရန် (JPG, PNG)";
+            showToast("ဓာတ်ပုံ ဖယ်ရှားလိုက်ပါပြီ။", "info");
+        }
+
+        function resetForm() {
+            document.getElementById('father-name').value = "ချစ်ရပါသော ဖေဖေ";
+            document.getElementById('sender-name').value = "သား/သမီး";
+            document.getElementById('message-input').value = PRESET_WISHES[0];
+            document.getElementById('custom-slug').value = "";
+            removePhoto();
+            selectTheme('theme-royal-navy');
+            updateCard();
+            
+            // Clean URL without reloading
+            window.history.replaceState({}, document.title, window.location.pathname);
+            showToast("အချက်အလက်များကို အစမှ ပြန်လည်သတ်မှတ်ပြီးပါပြီ။", "info");
+        }
+
+        // ==========================================
+        // 4. DOWNLOAD FILE SECTION (PNG, HTML, TXT)
+        // ==========================================
+        async function downloadCardAsPNG() {
+            const btn = document.getElementById('download-png-btn');
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>ပုံဖန်တီးနေပါသည်...</span>`;
+
+            try {
+                const cardElement = document.getElementById('greeting-card-capture');
+                
+                // Wait for fonts to be ready
+                await document.fonts.ready;
+
+                const canvas = await html2canvas(cardElement, {
+                    scale: 3, // High resolution crisp Burmese font
+                    useCORS: true,
+                    backgroundColor: null,
+                    logging: false
+                });
+
+                const dataUrl = canvas.toDataURL('image/png', 1.0);
+                const link = document.createElement('a');
+                const safeName = (currentState.fatherName || 'Fathers_Day').replace(/[^a-zA-Z0-9\u1000-\u109F]/g, '_');
+                link.download = `Fathers_Day_${safeName}.png`;
+                link.href = dataUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                showToast("ဂုဏ်ပြုလွှာပုံ (PNG) ကို အောင်မြင်စွာ ဒေါင်းလုဒ်ဆွဲပြီးပါပြီ!", "success");
+            } catch (err) {
+                console.error("PNG generation error:", err);
+                showToast("ပုံဖန်တီးရာတွင် အခက်အခဲရှိနေပါသည်။ HTML ဖိုင်ဖြင့် သိမ်းဆည်းကြည့်ပါ။", "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+            }
+        }
+
+        function downloadKeepsakeHTML() {
+            const themeColors = {
+                'theme-royal-navy': { bg: '#0f172a', card: '#1e293b', text: '#f8fafc', accent: '#fbbf24', border: '#d4af37' },
+                'theme-warm-sunset': { bg: '#fef3c7', card: '#fffbeb', text: '#451a03', accent: '#b45309', border: '#d97706' },
+                'theme-emerald-forest': { bg: '#022c22', card: '#064e3b', text: '#ecfdf5', accent: '#6ee7b7', border: '#34d399' },
+                'theme-classic-maroon': { bg: '#4c0519', card: '#881337', text: '#fff1f2', accent: '#fecdd3', border: '#fda4af' }
+            };
+            const c = themeColors[currentState.theme] || themeColors['theme-royal-navy'];
+            const photoHtml = currentState.photoDataUrl 
+                ? `<img src="${currentState.photoDataUrl}" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid ${c.accent};margin:0 auto 16px;display:block;">` 
+                : '';
+
+            const standaloneHTML = `<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>အဖေများနေ့ အမှတ်တရ ဂုဏ်ပြုလွှာ - ${escapeHtml(currentState.fatherName)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; padding:24px; min-height:100vh; display:flex; align-items:center; justify-content:center; background:${c.bg}; font-family:'Noto Sans Myanmar', sans-serif; color:${c.text}; box-sizing:border-box; }
+  .card { max-width:520px; width:100%; background:${c.card}; border:2px solid ${c.border}; border-radius:24px; padding:40px 28px; text-align:center; box-shadow:0 20px 40px rgba(0,0,0,0.35); }
+  .subtitle { color:${c.accent}; font-size:14px; letter-spacing:2px; font-weight:bold; margin-bottom:12px; }
+  .father { color:${c.accent}; font-size:28px; font-weight:bold; margin:12px 0 20px; }
+  .msg { background:rgba(255,255,255,0.06); border:1px solid ${c.border}44; border-radius:16px; padding:22px; line-height:1.9; font-size:16px; white-space:pre-line; margin-bottom:24px; }
+  .sender-label { font-size:13px; opacity:0.8; }
+  .sender { color:${c.accent}; font-size:20px; font-weight:bold; margin-top:4px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="subtitle">HAPPY FATHER'S DAY • အဖေများနေ့ အမှတ်တရ</div>
+    ${photoHtml}
+    <div style="font-size:13px;opacity:0.8;">သို့ —</div>
+    <div class="father">${escapeHtml(currentState.fatherName)}</div>
+    <div class="msg">${escapeHtml(currentState.message)}</div>
+    <div class="sender-label">အစဉ်ချစ်ခင်လေးစားလျက် —</div>
+    <div class="sender">${escapeHtml(currentState.senderName)}</div>
+  </div>
+</body>
+</html>`;
+
+            const blob = new Blob([standaloneHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Fathers_Day_Keepsake.html`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast("အမှတ်တရ HTML ဖိုင်ကို ဒေါင်းလုဒ်ဆွဲပြီးပါပြီ။", "success");
+        }
+
+        function downloadTextFile() {
+            const textContent = `========================================
+   အဖေများနေ့ အမှတ်တရ ဂုဏ်ပြုလွှာ
+        HAPPY FATHER'S DAY
+========================================
+
+သို့ — ${currentState.fatherName}
+
+"${currentState.message}"
+
+အစဉ်ချစ်ခင်လေးစားလျက် —
+${currentState.senderName}
+========================================`;
+
+            const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Fathers_Day_Wish.txt`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast("ဆုတောင်းစာသား (.TXT) ဖိုင်ကို သိမ်းဆည်းပြီးပါပြီ။", "success");
+        }
+
+        // ==========================================
+        // 5. DYNAMIC SHORT LINK GENERATOR & SHARING
+        // ==========================================
+        function buildFullDynamicURL() {
+            const payload = {
+                f: currentState.fatherName.trim(),
+                s: currentState.senderName.trim(),
+                m: currentState.message.trim(),
+                t: currentState.theme
+            };
+            const encoded = encodeStateToBase64(payload);
+            const slug = document.getElementById('custom-slug').value.trim().replace(/[^a-zA-Z0-9-_]/g, '');
+            
+            const baseUrl = window.location.origin + window.location.pathname;
+            const slugPart = slug ? `to=${encodeURIComponent(slug)}&` : '';
+            
+            // If running inside a local/sandboxed iframe (about:srcdoc or file:), provide a clean shareable format
+            if (baseUrl.startsWith('about:') || baseUrl.startsWith('blob:') || baseUrl.startsWith('file:')) {
+                return `https://fathersday-tribute.app/?${slugPart}d=${encoded}`;
+            }
+            return `${baseUrl}?${slugPart}d=${encoded}`;
+        }
+
+        function generateDynamicLink() {
+            const fullUrl = buildFullDynamicURL();
+            currentState.shortenedUrl = fullUrl;
+            
+            const linkInput = document.getElementById('generated-link-input');
+            linkInput.value = fullUrl;
+            
+            document.getElementById('link-status-label').textContent = "အသင့်သုံး Dynamic Link";
+            document.getElementById('link-type-badge').textContent = "Instant Dynamic URL";
+            document.getElementById('link-type-badge').className = "text-[10px] px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 font-medium";
+        }
+
+        async function createShortLink() {
+            const btn = document.getElementById('shorten-api-btn');
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>ချုံ့နေသည်...</span>`;
+
+            const fullUrl = buildFullDynamicURL();
+            const linkInput = document.getElementById('generated-link-input');
+
+            try {
+                // Attempt public TinyURL API shortening (works for live http/https URLs)
+                if (fullUrl.startsWith('http://') || fullUrl.startsWith('https://')) {
+                    const response = await fetch(`https://tinyurl.com/api-create.php?url=${encodeURIComponent(fullUrl)}`);
+                    if (response.ok) {
+                        const shortUrl = await response.text();
+                        if (shortUrl && shortUrl.startsWith('http')) {
+                            currentState.shortenedUrl = shortUrl.trim();
+                            linkInput.value = currentState.shortenedUrl;
+                            document.getElementById('link-status-label').textContent = "Short Link အောင်မြင်စွာ ရရှိပါပြီ";
+                            document.getElementById('link-type-badge').textContent = "TinyURL Shortened";
+                            document.getElementById('link-type-badge').className = "text-[10px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-semibold";
+                            showToast("Short Link အတိုလေး ဖန်တီးပြီးပါပြီ!", "success");
+                            btn.disabled = false;
+                            btn.innerHTML = originalHTML;
+                            return;
+                        }
+                    }
+                }
+                throw new Error("Fallback to compact dynamic URL");
+            } catch (err) {
+                // Graceful fallback: Sync into browser hash & display compact dynamic link
+                const payload = {
+                    f: currentState.fatherName.trim(),
+                    s: currentState.senderName.trim(),
+                    m: currentState.message.trim(),
+                    t: currentState.theme
+                };
+                const encoded = encodeStateToBase64(payload);
+                try {
+                    window.history.replaceState(null, '', `#d=${encoded}`);
+                } catch(e) {}
+
+                currentState.shortenedUrl = fullUrl;
+                linkInput.value = fullUrl;
+                document.getElementById('link-status-label').textContent = "Dynamic Link အဆင်သင့်ဖြစ်ပါပြီ";
+                document.getElementById('link-type-badge').textContent = "Self-Contained Link";
+                showToast("အချက်အလက်အားလုံးပါဝင်သော Dynamic Link ကို ဖန်တီးပြီးပါပြီ။", "success");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+            }
+        }
+
+        function copyDynamicLink() {
+            const linkInput = document.getElementById('generated-link-input');
+            linkInput.select();
+            linkInput.setSelectionRange(0, 99999);
+
+            // Use execCommand('copy') for reliable iFrame & cross-browser copying
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast("လင့်ခ်ကို ကူးယူပြီးပါပြီ! အဖေ့ထံ ပေးပို့နိုင်ပါပြီ။", "success");
+                } else {
+                    throw new Error("execCommand failed");
+                }
+            } catch (err) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(linkInput.value).then(() => {
+                        showToast("လင့်ခ်ကို ကူးယူပြီးပါပြီ!", "success");
+                    }).catch(() => {
+                        showToast("လင့်ခ်ကို Select မှတ်ပြီး ကူးယူပေးပါ။", "info");
+                    });
+                } else {
+                    showToast("လင့်ခ်ကို Select မှတ်ပြီး ကူးယူပေးပါ။", "info");
+                }
+            }
+        }
+
+        function shareToSocial(platform) {
+            const url = encodeURIComponent(currentState.shortenedUrl || buildFullDynamicURL());
+            const text = encodeURIComponent(`${currentState.fatherName} အတွက် အဖေများနေ့ အမှတ်တရ ဂုဏ်ပြုလွှာလေး ဖန်တီးထားပါတယ် ❤️`);
+            
+            let shareUrl = "";
+            if (platform === 'viber') {
+                shareUrl = `viber://forward?text=${text}%20${url}`;
+            } else if (platform === 'telegram') {
+                shareUrl = `https://t.me/share/url?url=${url}&text=${text}`;
+            }
+            
+            window.open(shareUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function nativeShare() {
+            const shareUrl = currentState.shortenedUrl || buildFullDynamicURL();
+            if (navigator.share) {
+                navigator.share({
+                    title: 'အဖေများနေ့ အမှတ်တရ ဂုဏ်ပြုလွှာ',
+                    text: `${currentState.fatherName} အတွက် အဖေများနေ့ အမှတ်တရ ဂုဏ်ပြုလွှာ`,
+                    url: shareUrl
+                }).catch(() => {});
+            } else {
+                copyDynamicLink();
+            }
+        }
+
+        // ==========================================
+        // 6. RECIPIENT VIEW MODE TOGGLE
+        // ==========================================
+        function toggleSharedViewMode() {
+            if (currentState.isSharedView) {
+                exitSharedViewMode();
+            } else {
+                enterSharedViewMode();
+            }
+        }
+
+        function enterSharedViewMode() {
+            currentState.isSharedView = true;
+            document.getElementById('controls-column').classList.add('hidden');
+            document.getElementById('recipient-banner').classList.remove('hidden');
+            document.getElementById('recipient-actions').classList.remove('hidden');
+            
+            const previewCol = document.getElementById('preview-column');
+            previewCol.classList.remove('lg:col-span-6');
+            previewCol.classList.add('lg:col-span-12', 'py-4');
+
+            document.getElementById('toggle-view-text').textContent = "ပြင်ဆင်သည့်မုဒ်သို့ ပြန်သွားရန်";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function exitSharedViewMode() {
+            currentState.isSharedView = false;
+            document.getElementById('controls-column').classList.remove('hidden');
+            document.getElementById('recipient-banner').classList.add('hidden');
+            document.getElementById('recipient-actions').classList.add('hidden');
+
+            const previewCol = document.getElementById('preview-column');
+            previewCol.classList.remove('lg:col-span-12', 'py-4');
+            previewCol.classList.add('lg:col-span-6');
+
+            document.getElementById('toggle-view-text').textContent = "လက်ခံရရှိသူ မြင်ကွင်း";
+        }
+
+        // ==========================================
+        // 7. UTILITIES (TOAST & ESCAPING)
+        // ==========================================
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const styles = {
+                success: "bg-emerald-900 text-white border-emerald-700",
+                error: "bg-rose-900 text-white border-rose-700",
+                info: "bg-slate-900 text-white border-slate-700"
+            };
+            const icons = {
+                success: "fa-circle-check text-emerald-400",
+                error: "fa-circle-exclamation text-rose-400",
+                info: "fa-circle-info text-amber-400"
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 burmese-text ${styles[type] || styles.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+
+            // Animate in
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            // Auto dismiss
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return "";
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ချစ်သူလေးအတွက် ချော့စာလေး 💖</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@300;400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Base reset & lock viewport to prevent scrolling */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Noto Sans Myanmar', 'Padauk', sans-serif;
+      background: linear-gradient(145deg, #fff5f7 0%, #ffe4ec 48%, #fff0e6 100%);
+      color: #4a2334;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* Soft ambient floating hearts & sparkles */
+    @keyframes floatSlow {
+      0% {
+        transform: translateY(105vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(-15vh) rotate(24deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .ambient-heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatSlow linear infinite;
+      filter: drop-shadow(0 4px 10px rgba(244, 63, 94, 0.14));
+    }
+
+    /* Smooth page card entrance and exit animations */
+    @keyframes pageEnter {
+      0% {
+        opacity: 0;
+        transform: translateX(36px) scale(0.97);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes pageEnterReverse {
+      0% {
+        opacity: 0;
+        transform: translateX(-36px) scale(0.97);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .page-enter-next {
+      animation: pageEnter 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page-enter-prev {
+      animation: pageEnterReverse 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Gentle bobbing for illustrations / badges */
+    @keyframes gentleBounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    .animate-gentle {
+      animation: gentleBounce 2.8s ease-in-out infinite;
+    }
+
+    /* Pulse glow for primary CTA buttons */
+    @keyframes softPulse {
+      0%, 100% {
+        box-shadow: 0 10px 25px -5px rgba(225, 29, 72, 0.35);
+      }
+      50% {
+        box-shadow: 0 14px 32px -4px rgba(225, 29, 72, 0.52);
+      }
+    }
+
+    .btn-primary-glow {
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Surprise gift pop animation */
+    @keyframes giftPop {
+      0% {
+        transform: scale(0.5) rotate(-8deg);
+        opacity: 0;
+      }
+      65% {
+        transform: scale(1.08) rotate(3deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    .gift-pop {
+      animation: giftPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Glass card style */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 20px 50px -12px rgba(190, 24, 93, 0.14),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+    }
+
+    /* Custom scrollbar safeguard */
+    .no-scroll {
+      overflow: hidden !important;
+    }
+    /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+  </style>
+</head>
+<body class="no-scroll relative flex flex-col items-center justify-between px-4 py-3 sm:px-6 sm:py-5">
+<!-- 🔙 Back -->
+<a href="index.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+  <!-- Full-screen celebratory canvas for Page 5 Surprise -->
+  <canvas id="surpriseCanvas" class="fixed inset-0 pointer-events-none z-30 hidden"></canvas>
+
+  <!-- Subtle background decorative blobs -->
+  <div class="fixed -top-24 -left-24 w-72 h-72 rounded-full bg-rose-200/45 blur-3xl pointer-events-none z-0"></div>
+  <div class="fixed -bottom-28 -right-20 w-80 h-80 rounded-full bg-amber-100/65 blur-3xl pointer-events-none z-0"></div>
+
+  <!-- Ambient floating hearts layer -->
+  <div id="ambientLayer" class="fixed inset-0 pointer-events-none z-1 overflow-hidden"></div>
+
+  <!-- Top Progress & Page Indicator -->
+  <header class="relative z-20 w-full max-w-xl flex flex-col items-center gap-2 shrink-0 mt-14 sm:mt-16">
+    <div class="w-full flex items-center justify-between text-xs sm:text-sm font-medium text-rose-800/80 px-1">
+      <span id="stageLabel" class="flex items-center gap-1.5 bg-white/70 px-3 py-1 rounded-full shadow-xs border border-rose-100">
+        <span>🥺</span>
+        <span>စာမျက်နှာ ၁ / ၅</span>
+      </span>
+      <span id="moodBadge" class="bg-rose-100/90 text-rose-700 px-3 py-1 rounded-full text-xs font-semibold">
+        စိတ်ကောက်နေဆဲလား? 🌷
+      </span>
+    </div>
+
+    <!-- Step Progress Bar -->
+    <div class="w-full grid grid-cols-5 gap-1.5">
+      <div class="h-1.5 rounded-full bg-rose-200 overflow-hidden">
+        <div id="prog-0" class="h-full bg-gradient-to-r from-rose-400 to-pink-500 rounded-full transition-all duration-500 w-full"></div>
+      </div>
+      <div class="h-1.5 rounded-full bg-rose-200 overflow-hidden">
+        <div id="prog-1" class="h-full bg-gradient-to-r from-rose-400 to-pink-500 rounded-full transition-all duration-500 w-0"></div>
+      </div>
+      <div class="h-1.5 rounded-full bg-rose-200 overflow-hidden">
+        <div id="prog-2" class="h-full bg-gradient-to-r from-rose-400 to-pink-500 rounded-full transition-all duration-500 w-0"></div>
+      </div>
+      <div class="h-1.5 rounded-full bg-rose-200 overflow-hidden">
+        <div id="prog-3" class="h-full bg-gradient-to-r from-rose-400 to-pink-500 rounded-full transition-all duration-500 w-0"></div>
+      </div>
+      <div class="h-1.5 rounded-full bg-rose-200 overflow-hidden">
+        <div id="prog-4" class="h-full bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 rounded-full transition-all duration-500 w-0"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Stage Container (Strict single card view per page) -->
+  <main class="relative z-20 w-full max-w-xl flex-1 flex items-center justify-center my-2 min-h-0">
+    <div id="pageContainer" class="w-full h-full max-h-[620px] flex items-center justify-center">
+      <!-- Active page renders here via JavaScript -->
+    </div>
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <footer id="navFooter" class="relative z-20 w-full max-w-xl flex items-center justify-between gap-3 shrink-0 pt-1">
+    <button
+      id="prevBtn"
+      type="button"
+      onclick="navigate(-1)"
+      class="px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl bg-white/80 hover:bg-white text-rose-700 font-semibold text-sm sm:text-base border border-rose-200/80 shadow-xs transition-all duration-200 active:scale-95 disabled:opacity-35 disabled:pointer-events-none flex items-center gap-1.5 cursor-pointer"
+      aria-label="နောက်ပြန်သွားရန်"
+    >
+      <span>←</span>
+      <span>နောက်ပြန်</span>
+    </button>
+
+    <button
+      id="nextBtn"
+      type="button"
+      onclick="navigate(1)"
+      class="flex-1 max-w-xs px-5 py-2.5 sm:px-6 sm:py-3 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-rose-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold text-sm sm:text-base btn-primary-glow transition-all duration-200 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+    >
+      <span id="nextBtnText">ဆက်ကြည့်မယ်</span>
+      <span id="nextBtnIcon">→</span>
+    </button>
+  </footer>
+
+  <!-- Customize Button (နောက်ဆုံးစာမျက်နှာရောက်မှ အောက်ဆုံး box အပြင်ဘက်တွင် ပေါ်မည်) -->
+  <div id="customizeWrapper" class="relative z-20 w-full max-w-xl hidden justify-center pt-2 shrink-0">
+    <a
+      href="ချစ်သူလေးကို_ချော့တဲ့_Page_Deck_v4.html"
+      class="inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-full bg-white/85 hover:bg-white text-rose-700 font-semibold text-xs sm:text-sm border border-rose-200 shadow-xs transition-all duration-200 active:scale-95"
+    >
+      <span>✨</span>
+      <span>Customize</span>
+    </a>
+  </div>
+
+  <!-- Toast / Gentle Feedback Banner (replaces any browser alert) -->
+  <div
+    id="toastBox"
+    class="fixed top-16 left-1/2 -translate-x-1/2 z-40 px-4 py-2.5 rounded-2xl bg-rose-900/90 text-white text-xs sm:text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 -translate-y-2 max-w-[90vw] text-center"
+  >
+    <span id="toastText"></span>
+  </div>
+  <script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Relationship";
+  const MINI_TITLE = "ချော့မယ်";
+  const TEMPLATE_NO = 1; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+  <script>
+    /**
+     * Application State & Page Data
+     * Designed as a 5-step gentle apology-to-surprise journey in Myanmar Unicode.
+     */
+    const state = {
+      currentPage: 0,
+      direction: 1,
+      selectedMood: null,
+      giftOpened: false,
+      couponClaimed: false,
+      extraForgiveClicks: 0
+    };
+
+    const TOTAL_PAGES = 5;
+
+    // Celebratory confetti / heart particles controller
+    const confettiSystem = {
+      canvas: null,
+      ctx: null,
+      particles: [],
+      animId: null,
+      active: false,
+
+      init() {
+        this.canvas = document.getElementById('surpriseCanvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+      },
+
+      resize() {
+        if (!this.canvas) return;
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      },
+
+      spawnBurst(count = 95) {
+        if (!this.canvas || !this.ctx) this.init();
+        this.canvas.classList.remove('hidden');
+        this.active = true;
+
+        const colors = ['#f43f5e', '#fb7185', '#f59e0b', '#ec4899', '#a855f7', '#34d399'];
+        const shapes = ['circle', 'heart', 'star'];
+
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.random() * Math.PI * 2);
+          const speed = 2.5 + Math.random() * 7.5;
+          this.particles.push({
+            x: this.canvas.width * (0.2 + Math.random() * 0.6),
+            y: this.canvas.height * (0.25 + Math.random() * 0.35),
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3.5,
+            size: 6 + Math.random() * 8,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            shape: shapes[Math.floor(Math.random() * shapes.length)],
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.16,
+            alpha: 1,
+            decay: 0.006 + Math.random() * 0.008
+          });
+        }
+
+        if (!this.animId) {
+          this.loop();
+        }
+      },
+
+      drawHeart(ctx, x, y, size, color, alpha, rot) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const s = size * 0.55;
+        ctx.moveTo(0, s * 0.6);
+        ctx.bezierCurveTo(-s * 1.4, -s * 0.4, -s * 0.7, -s * 1.6, 0, -s * 0.5);
+        ctx.bezierCurveTo(s * 0.7, -s * 1.6, s * 1.4, -s * 0.4, 0, s * 0.6);
+        ctx.fill();
+        ctx.restore();
+      },
+
+      loop() {
+        if (!this.ctx || !this.canvas) return;
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.16; // gravity
+          p.vx *= 0.99;
+          p.rotation += p.vRot;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0 || p.y > this.canvas.height + 40) {
+            this.particles.splice(i, 1);
+            continue;
+          }
+
+          this.ctx.save();
+          this.ctx.globalAlpha = Math.max(0, p.alpha);
+          this.ctx.fillStyle = p.color;
+          this.ctx.translate(p.x, p.y);
+          this.ctx.rotate(p.rotation);
+
+          if (p.shape === 'heart') {
+            this.ctx.restore();
+            this.drawHeart(this.ctx, p.x, p.y, p.size, p.color, p.alpha, p.rotation);
+          } else if (p.shape === 'star') {
+            this.ctx.beginPath();
+            for (let s = 0; s < 5; s++) {
+              const r1 = p.size * 0.65;
+              const r2 = p.size * 0.28;
+              const a1 = (s * Math.PI * 2) / 5;
+              const a2 = a1 + Math.PI / 5;
+              if (s === 0) this.ctx.moveTo(Math.cos(a1) * r1, Math.sin(a1) * r1);
+              else this.ctx.lineTo(Math.cos(a1) * r1, Math.sin(a1) * r1);
+              this.ctx.lineTo(Math.cos(a2) * r2, Math.sin(a2) * r2);
+            }
+            this.ctx.closePath();
+            this.ctx.fill();
+            this.ctx.restore();
+          } else {
+            this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.7);
+            this.ctx.restore();
+          }
+        }
+
+        if (this.particles.length > 0) {
+          this.animId = requestAnimationFrame(() => this.loop());
+        } else {
+          this.animId = null;
+          this.canvas.classList.add('hidden');
+        }
+      }
+    };
+
+    /**
+     * Show non-blocking toast message
+     */
+    function showToast(message) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastText');
+      if (!box || !text) return;
+      text.textContent = message;
+      box.classList.remove('opacity-0', '-translate-y-2');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', '-translate-y-2');
+      }, 2400);
+    }
+
+    /**
+     * Populate subtle ambient floating hearts
+     */
+    function initAmbientHearts() {
+      const layer = document.getElementById('ambientLayer');
+      if (!layer) return;
+      const icons = ['💗', '🌸', '✨', '🌷', '💕'];
+      const count = 12;
+
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.className = 'ambient-heart text-base sm:text-xl';
+        span.textContent = icons[i % icons.length];
+        span.style.left = `${Math.random() * 94 + 2}%`;
+        span.style.animationDuration = `${8 + Math.random() * 7}s`;
+        span.style.animationDelay = `${Math.random() * 8}s`;
+        layer.appendChild(span);
+      }
+    }
+
+    /**
+     * Render each page's HTML content
+     */
+    function getPageTemplate(index) {
+      switch (index) {
+        case 0:
+          return `
+            <div class="glass-card w-full h-full rounded-3xl p-5 sm:p-8 flex flex-col justify-between text-center relative overflow-hidden">
+              <div class="flex flex-col items-center justify-center my-auto space-y-3 sm:space-y-4">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-rose-100 to-pink-200/80 flex items-center justify-center text-4xl sm:text-5xl shadow-inner animate-gentle border border-white">
+                  🥺
+                </div>
+
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-100/90 text-rose-700 text-xs sm:text-sm font-semibold">
+                  <span>🤍</span>
+                  <span>အမှားဝန်ခံစာလေး</span>
+                </span>
+
+                <h1 class="text-xl sm:text-3xl font-bold text-rose-950 leading-snug">
+                  ကိုယ်မှားသွားပါတယ် ချစ်သူလေးရယ်...
+                </h1>
+
+                <p class="text-sm sm:text-base text-rose-900/80 leading-relaxed max-w-md">
+                  ချစ်သူလေး စိတ်ဆိုးအောင်၊ စိတ်ညစ်အောင် လုပ်မိသွားတဲ့အတွက် တကယ်ကို စိတ်မကောင်းဖြစ်မိပါတယ်။
+                  စိတ်ကောက်နေလည်း ချစ်နေတုန်းပဲမို့ စာမျက်နှာလေးတွေ တစ်ခုချင်း ဖတ်ကြည့်ပေးပါနော်။
+                </p>
+
+                <div class="w-full max-w-sm bg-rose-50/90 border border-rose-200/70 rounded-2xl px-4 py-3 text-xs sm:text-sm text-rose-800 flex items-center justify-center gap-2">
+                  <span>🌸</span>
+                  <span>စိတ်ဆိုးပြေစေဖို့ စာလေး ၅ မျက်နှာပဲ ရှိပါတယ်</span>
+                </div>
+              </div>
+
+              <p class="text-[11px] sm:text-xs text-rose-700/60">
+                အောက်က "ဆက်ကြည့်မယ်" ခလုတ်လေးကို နှိပ်ပြီး ဆက်ဖတ်ပါနော်
+              </p>
+            </div>
+          `;
+
+        case 1:
+          return `
+            <div class="glass-card w-full h-full rounded-3xl p-5 sm:p-8 flex flex-col justify-between text-center relative overflow-hidden">
+              <div class="flex flex-col items-center justify-center my-auto space-y-3 sm:space-y-4">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-amber-100 to-rose-100 flex items-center justify-center text-4xl sm:text-5xl shadow-inner animate-gentle border border-white">
+                  🙈
+                </div>
+
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100/90 text-amber-800 text-xs sm:text-sm font-semibold">
+                  <span>🤭</span>
+                  <span>အူတူတူ ဝန်ခံချက်</span>
+                </span>
+
+                <h2 class="text-xl sm:text-2xl font-bold text-rose-950 leading-snug">
+                  ချစ်သူလေး မျက်နှာလေး တည်နေရင်
+                  <span class="text-rose-600">ကမ္ဘာကြီးတိတ်ဆိတ်သွားသလိုပဲ</span>
+                </h2>
+
+                <p class="text-sm sm:text-base text-rose-900/80 leading-relaxed max-w-md">
+                  ကိုယ်က တစ်ခါတစ်လေ စဉ်းစားဉာဏ်နည်းပြီး အူကြောင်ကြောင်နိုင်တာ သိတယ်မလား။
+                  ဒါပေမဲ့ ချစ်သူလေး ပြုံးပြလိုက်တဲ့ အပြုံးလေးကိုတော့ အမြဲတမ်း အလွမ်းဆုံးပဲ။
+                </p>
+
+                <div class="grid grid-cols-2 gap-2.5 w-full max-w-md pt-1">
+                  <div class="bg-white/85 border border-rose-100 rounded-2xl p-3 text-left">
+                    <div class="text-lg mb-1">🤐</div>
+                    <div class="text-xs font-bold text-rose-900">နောက်မဖြစ်စေရ</div>
+                    <div class="text-[11px] text-rose-700/80 mt-0.5">ဂရုစိုက်မှု ပိုတိုးပါ့မယ်</div>
+                  </div>
+                  <div class="bg-white/85 border border-rose-100 rounded-2xl p-3 text-left">
+                    <div class="text-lg mb-1">😁</div>
+                    <div class="text-xs font-bold text-rose-900">အပြုံးလေး လိုချင်ပြီ</div>
+                    <div class="text-[11px] text-rose-700/80 mt-0.5">နည်းနည်းလေး ပြုံးပါဦး</div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-[11px] sm:text-xs text-rose-700/60">
+                နည်းနည်းလေး ပြုံးမိသွားပြီလား? နောက်တစ်မျက်နှာ ဆက်သွားရအောင်
+              </p>
+            </div>
+          `;
+
+        case 2:
+          return `
+            <div class="glass-card w-full h-full rounded-3xl p-5 sm:p-8 flex flex-col justify-between text-center relative overflow-hidden">
+              <div class="flex flex-col items-center justify-center my-auto space-y-3 sm:space-y-4">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-pink-100 to-rose-200 flex items-center justify-center text-4xl sm:text-5xl shadow-inner animate-gentle border border-white">
+                  🤗
+                </div>
+
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-100 text-pink-800 text-xs sm:text-sm font-semibold">
+                  <span>💞</span>
+                  <span>နွေးထွေးတဲ့ ဖက်ပွေ့မှုလေး</span>
+                </span>
+
+                <h2 class="text-xl sm:text-2xl font-bold text-rose-950 leading-snug">
+                  ချစ်သူလေး ပျော်ရွှင်နေတာက
+                  <span class="text-pink-600">ကိုယ့်အကြိုက်ဆုံး အရာပါ</span>
+                </h2>
+
+                <p class="text-sm sm:text-base text-rose-900/80 leading-relaxed max-w-md">
+                  စိတ်ဆိုးချင်ရင်လည်း ဝဝဆိုးပါ။ ကိုယ်က စိတ်ရှည်ရှည်နဲ့ အနားမှာ ရှိနေပေးမှာပါ။
+                  အခုတော့ Virtual Hug ကြီးကြီးတစ်ခု ပို့လိုက်တယ်နော် — တင်းတင်းကျပ်ကျပ် ဖက်ထားလိုက်ပြီ။
+                </p>
+
+                <button
+                  type="button"
+                  onclick="sendVirtualHug()"
+                  class="px-4 py-2.5 rounded-2xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-800 font-semibold text-xs sm:text-sm transition-all active:scale-95 flex items-center gap-2 cursor-pointer"
+                >
+                  <span>🧸</span>
+                  <span>Virtual Hug လေး ခံယူမယ်</span>
+                </button>
+              </div>
+
+              <p class="text-[11px] sm:text-xs text-rose-700/60">
+                စိတ်နည်းနည်း အေးသွားပြီဆိုရင် နောက်တစ်မျက်နှာမှာ စိတ်အခြေအနေလေး ပြောပြပါဦး
+              </p>
+            </div>
+          `;
+
+        case 3:
+          return `
+            <div class="glass-card w-full h-full rounded-3xl p-5 sm:p-8 flex flex-col justify-between text-center relative overflow-hidden">
+              <div class="flex flex-col items-center justify-center my-auto space-y-3 sm:space-y-4">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-rose-100 to-amber-100 flex items-center justify-center text-4xl sm:text-5xl shadow-inner animate-gentle border border-white">
+                  💌
+                </div>
+
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs sm:text-sm font-semibold">
+                  <span>🌡️</span>
+                  <span>စိတ်အခြေအနေ စစ်ဆေးချက်</span>
+                </span>
+
+                <h2 class="text-xl sm:text-2xl font-bold text-rose-950 leading-snug">
+                  အခု စိတ်ဘယ်လောက် ပြေသွားပြီလဲဟင်?
+                </h2>
+
+                <p class="text-sm sm:text-base text-rose-900/80 leading-relaxed max-w-md">
+                  အောက်က ခလုတ်လေးတွေထဲက တစ်ခုကို နှိပ်ပြီး ပြောပြပေးပါဦး။ ဘယ်ဟာပဲ နှိပ်နှိပ် ကိုယ်က ဆက်ချော့နေမှာပါ။
+                </p>
+
+                <div class="w-full max-w-md space-y-2 pt-1">
+                  <button
+                    type="button"
+                    onclick="selectMoodOption('soft', 'စိတ်နည်းနည်း ပြေလာပါပြီ 🥰')"
+                    class="w-full px-4 py-2.5 rounded-2xl border text-xs sm:text-sm font-semibold transition-all active:scale-98 flex items-center justify-between cursor-pointer ${
+                      state.selectedMood === 'soft'
+                        ? 'bg-rose-500 text-white border-rose-500 shadow-md'
+                        : 'bg-white/90 hover:bg-rose-50 text-rose-900 border-rose-200'
+                    }"
+                  >
+                    <span>🥰 စိတ်နည်းနည်း ပြေလာပြီ</span>
+                    <span class="text-xs opacity-80">နွေးထွေးလာပြီ</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="selectMoodOption('little', 'နည်းနည်းလေးပဲ လျော့သေးတယ် 😌')"
+                    class="w-full px-4 py-2.5 rounded-2xl border text-xs sm:text-sm font-semibold transition-all active:scale-98 flex items-center justify-between cursor-pointer ${
+                      state.selectedMood === 'little'
+                        ? 'bg-rose-500 text-white border-rose-500 shadow-md'
+                        : 'bg-white/90 hover:bg-rose-50 text-rose-900 border-rose-200'
+                    }"
+                  >
+                    <span>😌 နည်းနည်းလေးပဲ လျော့သေးတယ်</span>
+                    <span class="text-xs opacity-80">ချော့နေတုန်းပဲ</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="selectMoodOption('stillMad', 'မပြေသေးဘူး (ပိုချော့ဦး) 😤')"
+                    class="w-full px-4 py-2.5 rounded-2xl border text-xs sm:text-sm font-semibold transition-all active:scale-98 flex items-center justify-between cursor-pointer ${
+                      state.selectedMood === 'stillMad'
+                        ? 'bg-rose-500 text-white border-rose-500 shadow-md'
+                        : 'bg-white/90 hover:bg-rose-50 text-rose-900 border-rose-200'
+                    }"
+                  >
+                    <span>😤 မပြေသေးဘူး (ပိုချော့ဦး)</span>
+                    <span class="text-xs opacity-80">Surprise ရှိတယ်နော်</span>
+                  </button>
+                </div>
+
+                <div id="moodReplyBox" class="min-h-[28px] text-xs sm:text-sm font-medium text-rose-700">
+                  ${getMoodReplyText()}
+                </div>
+              </div>
+
+              <p class="text-[11px] sm:text-xs text-rose-700/60">
+                နောက်ဆုံး စာမျက်နှာမှာ Surprise အကြီးကြီး စောင့်နေတယ်နော် 🎁
+              </p>
+            </div>
+          `;
+
+        case 4:
+        default:
+          return `
+            <div class="glass-card w-full h-full rounded-3xl p-5 sm:p-7 flex flex-col justify-between text-center relative overflow-hidden bg-gradient-to-b from-white/90 via-rose-50/85 to-amber-50/85">
+              <div class="flex flex-col items-center justify-center my-auto space-y-3 sm:space-y-3.5">
+                <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-200/80 to-rose-200/80 text-rose-900 text-xs sm:text-sm font-bold shadow-xs">
+                  <span>✨</span>
+                  <span>BIG SURPRISE REVEAL</span>
+                  <span>✨</span>
+                </div>
+
+                <h2 class="text-xl sm:text-3xl font-bold text-rose-950 leading-snug">
+                  ပျော်သွားပြီမလား? 💖
+                </h2>
+
+                ${
+                  !state.giftOpened
+                    ? `
+                      <p class="text-sm sm:text-base text-rose-900/80 max-w-md">
+                        ချစ်သူလေး စိတ်ပြေစေဖို့ Surprise လက်ဆောင်လေး ထည့်ထားတယ်။ အခုပဲ ဖွင့်ကြည့်လိုက်ပါဦး!
+                      </p>
+                      <button
+                        type="button"
+                        onclick="openSurpriseGift()"
+                        class="mt-2 px-6 py-4 rounded-3xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 text-white font-bold text-base sm:text-lg shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center gap-3 cursor-pointer gift-pop"
+                      >
+                        <span class="text-2xl sm:text-3xl">🎁</span>
+                        <span>Surprise လက်ဆောင် ဖွင့်မယ်</span>
+                      </button>
+                    `
+                    : `
+                      <div class="w-full max-w-md bg-white/95 border-2 border-rose-200/90 rounded-3xl p-4 sm:p-5 shadow-lg gift-pop space-y-3">
+                        <div class="text-3xl sm:text-4xl">🎉🥳💞</div>
+                        <p class="text-sm sm:text-base font-bold text-rose-900">
+                          ချစ်သူလေး အကြိုက်ဆုံး မုန့် / Date Coupon လက်ဆောင်!
+                        </p>
+                        <div class="bg-gradient-to-r from-rose-50 via-pink-50 to-amber-50 border border-dashed border-rose-300 rounded-2xl p-3 text-xs sm:text-sm text-rose-800 space-y-1">
+                          <div class="font-bold text-rose-600">🎟️ SPECIAL LOVE COUPON</div>
+                          <div>• ကြိုက်တဲ့ မုန့် / Bubble Tea / ညစာ ကျွေးမယ်</div>
+                          <div>• စိတ်ကောက်ရင်လည်း အမြဲတမ်း အရင်ချော့မယ်</div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                          <button
+                            type="button"
+                            onclick="claimCoupon()"
+                            class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-semibold shadow-sm active:scale-95 transition cursor-pointer"
+                          >
+                            ${state.couponClaimed ? '✅ ရယူပြီးပါပြီ (Confetti ထပ်ပစ်မယ်)' : '🎁 Coupon ယူမယ် & ပျော်မယ်'}
+                          </button>
+                        </div>
+                      </div>
+                    `
+                }
+              </div>
+
+              <div class="pt-1 flex items-center justify-center">
+                <button
+                  type="button"
+                  onclick="restartExperience()"
+                  class="px-4 py-2 rounded-2xl bg-white/85 hover:bg-white text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold transition active:scale-95 flex items-center gap-1.5 cursor-pointer"
+                >
+                  <span>🔄</span>
+                  <span>အစကနေ ပြန်ကြည့်မယ်</span>
+                </button>
+              </div>
+            </div>
+          `;
+      }
+    }
+
+    /**
+     * Helper text for mood check on Page 4
+     */
+    function getMoodReplyText() {
+      if (state.selectedMood === 'soft') {
+        return 'ယေး! အဲဒီလို ပြေလာတာလေး မြင်ရတာ ကိုယ် အပျော်ဆုံးပဲ 🥰';
+      }
+      if (state.selectedMood === 'little') {
+        return 'နည်းနည်းလေးပဲ လျော့သေးလည်း ရပါတယ်။ နောက်တစ်မျက်နှာမှာ အပြီးပြေသွားအောင် လုပ်မယ်နော် 😌';
+      }
+      if (state.selectedMood === 'stillMad') {
+        return 'စိတ်မကောက်ပါနဲ့တော့ ချစ်သူရယ်... နောက်ဆုံးစာမျက်နှာမှာ Surprise ကြီး ရှိတယ်နော် 😤➡️💖';
+      }
+      return '';
+    }
+
+    /**
+     * Interactive actions inside pages
+     */
+    function sendVirtualHug() {
+      confettiSystem.spawnBurst(45);
+      showToast('🤗 ချစ်သူလေးကို တင်းတင်းကျပ်ကျပ် ဖက်ထားလိုက်ပြီနော်! 💗');
+    }
+
+    function selectMoodOption(moodKey, toastMsg) {
+      state.selectedMood = moodKey;
+      showToast(toastMsg);
+      renderPage(false);
+    }
+
+    function openSurpriseGift() {
+      state.giftOpened = true;
+      confettiSystem.spawnBurst(120);
+      showToast('🎉 Surprise!! ပျော်သွားပြီမလား ချစ်သူလေး 💖');
+      renderPage(false);
+    }
+
+    function claimCoupon() {
+      state.couponClaimed = true;
+      confettiSystem.spawnBurst(90);
+      showToast('🎟️ Coupon လေး သိမ်းထားလိုက်ပြီ! ကိုယ် တာဝန်ယူပါတယ် 🥳');
+      renderPage(false);
+    }
+
+    function restartExperience() {
+      state.currentPage = 0;
+      state.direction = -1;
+      state.selectedMood = null;
+      state.giftOpened = false;
+      state.couponClaimed = false;
+      confettiSystem.particles = [];
+      document.getElementById('surpriseCanvas')?.classList.add('hidden');
+      showToast('🌸 အစကနေ ပြန်စလိုက်ပါပြီ ချစ်သူလေး');
+      renderPage(true);
+    }
+
+    /**
+     * Update top bar progress, labels, and footer buttons
+     */
+    function updateChrome() {
+      const stageLabel = document.getElementById('stageLabel');
+      const moodBadge = document.getElementById('moodBadge');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const nextBtnText = document.getElementById('nextBtnText');
+      const nextBtnIcon = document.getElementById('nextBtnIcon');
+      const navFooter = document.getElementById('navFooter');
+      const customizeWrapper = document.getElementById('customizeWrapper');
+
+      const mmNumbers = ['၁', '၂', '၃', '၄', '၅'];
+      const pageEmojis = ['🥺', '🙈', '🤗', '💌', '🎁'];
+      const moodBadges = [
+        'စိတ်ကောက်နေဆဲလား? 🌷',
+        'နည်းနည်း ပြုံးမိသွားပြီလား? 🤭',
+        'စိတ်နွေးထွေးလာပြီလား? 💞',
+        'စိတ်ဘယ်လောက် ပြေပြီလဲ? 🌡️',
+        'SURPRISE ပျော်သွားပြီလား? 💖'
+      ];
+
+      if (stageLabel) {
+        stageLabel.innerHTML = `<span>${pageEmojis[state.currentPage]}</span><span>စာမျက်နှာ ${mmNumbers[state.currentPage]} / ၅</span>`;
+      }
+
+      if (moodBadge) {
+        moodBadge.textContent = moodBadges[state.currentPage];
+      }
+
+      for (let i = 0; i < TOTAL_PAGES; i++) {
+        const bar = document.getElementById(`prog-${i}`);
+        if (bar) {
+          bar.style.width = i <= state.currentPage ? '100%' : '0%';
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.disabled = state.currentPage === 0;
+      }
+
+      if (customizeWrapper) {
+        if (state.currentPage === TOTAL_PAGES - 1) {
+          customizeWrapper.classList.remove('hidden');
+          customizeWrapper.classList.add('flex');
+        } else {
+          customizeWrapper.classList.add('hidden');
+          customizeWrapper.classList.remove('flex');
+        }
+      }
+
+      if (nextBtn && nextBtnText && nextBtnIcon) {
+        if (state.currentPage === TOTAL_PAGES - 1) {
+          nextBtnText.textContent = state.giftOpened ? 'ပျော်နေပြီ 💖' : 'Surprise ဖွင့်မယ်';
+          nextBtnIcon.textContent = state.giftOpened ? '✨' : '🎁';
+          nextBtn.onclick = () => {
+            if (!state.giftOpened) {
+              openSurpriseGift();
+            } else {
+              confettiSystem.spawnBurst(80);
+              showToast('💖 အမြဲတမ်း ပျော်ရွှင်နေပါစေ ချစ်သူလေး!');
+            }
+          };
+        } else if (state.currentPage === TOTAL_PAGES - 2) {
+          nextBtnText.textContent = 'Surprise ကြည့်မယ်';
+          nextBtnIcon.textContent = '🎁';
+          nextBtn.onclick = () => navigate(1);
+        } else {
+          nextBtnText.textContent = state.currentPage === 0 ? 'ဆက်ကြည့်မယ်' : 'နောက်တစ်မျက်နှာ';
+          nextBtnIcon.textContent = '→';
+          nextBtn.onclick = () => navigate(1);
+        }
+      }
+
+      if (navFooter) {
+        navFooter.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Render active page card into container
+     */
+    function renderPage(animate = true) {
+      const container = document.getElementById('pageContainer');
+      if (!container) return;
+
+      container.innerHTML = getPageTemplate(state.currentPage);
+
+      const card = container.firstElementChild;
+      if (card && animate) {
+        card.classList.remove('page-enter-next', 'page-enter-prev');
+        void card.offsetWidth; // trigger reflow
+        card.classList.add(state.direction >= 0 ? 'page-enter-next' : 'page-enter-prev');
+      }
+
+      updateChrome();
+    }
+
+    /**
+     * Navigate between pages (+1 next, -1 previous)
+     */
+    function navigate(delta) {
+      const target = state.currentPage + delta;
+      if (target < 0 || target >= TOTAL_PAGES) return;
+
+      state.direction = delta;
+      state.currentPage = target;
+      renderPage(true);
+
+      // Automatically trigger a gentle celebration burst when landing on the final Surprise page
+      if (state.currentPage === TOTAL_PAGES - 1 && !state.giftOpened) {
+        setTimeout(() => {
+          confettiSystem.spawnBurst(55);
+        }, 260);
+      }
+    }
+
+    /**
+     * Keyboard & touch swipe support (without any scrolling)
+     */
+    function bindInputListeners() {
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          navigate(1);
+        } else if (e.key === 'ArrowLeft') {
+          navigate(-1);
+        }
+      });
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      const stage = document.getElementById('pageContainer');
+      if (!stage) return;
+
+      stage.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length === 0) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || e.changedTouches.length === 0) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+
+        // Horizontal swipe threshold
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          if (dx < 0) {
+            navigate(1);
+          } else {
+            navigate(-1);
+          }
+        }
+      }, { passive: true });
+    }
+
+    // Initialize application
+    window.addEventListener('DOMContentLoaded', () => {
+      initAmbientHearts();
+      confettiSystem.init();
+      bindInputListeners();
+      renderPage(true);
+    });
+  </script>
+</body>
+</html>

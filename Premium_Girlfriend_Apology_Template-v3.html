@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>စိတ်မဆိုးနဲ့တော့နော် 💖 — Sweet Apology Template</title>
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Inter + Noto Sans Myanmar + Padauk for crisp Burmese & modern UI typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Padauk:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Myanmar"', '"Padauk"', '"Inter"', 'sans-serif'],
+            display: ['"Noto Sans Myanmar"', '"Padauk"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            roseblush: '#ff4d8d',
+            rosepop: '#ff75a8',
+            peachglow: '#ffb3c6',
+            lavendermist: '#f5ecff',
+            goldchampagne: '#f5b747',
+          },
+          animation: {
+            'float-slow': 'floatSlow 5s ease-in-out infinite',
+            'float-fast': 'floatFast 3.2s ease-in-out infinite',
+            'wiggle-soft': 'wiggleSoft 2.4s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 2.2s ease-in-out infinite',
+            'pop-in': 'popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-10px) rotate(2deg)' },
+            },
+            floatFast: {
+              '0%, 100%': { transform: 'translateY(0px) scale(1)' },
+              '50%': { transform: 'translateY(-7px) scale(1.04)' },
+            },
+            wiggleSoft: {
+              '0%, 100%': { transform: 'rotate(-3deg)' },
+              '50%': { transform: 'rotate(3deg)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(255, 77, 141, 0.45)' },
+              '50%': { boxShadow: '0 0 28px 8px rgba(255, 77, 141, 0.25)' },
+            },
+            popIn: {
+              '0%': { opacity: '0', transform: 'scale(0.92) translateY(12px)' },
+              '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom ambient background & glassmorphism styles */
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 143, 182, 0.42), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(196, 167, 255, 0.38), transparent 38%),
+        radial-gradient(circle at 50% 88%, rgba(255, 204, 153, 0.45), transparent 44%),
+        linear-gradient(155deg, #fff5f8 0%, #fdf2ff 50%, #fffaf2 100%);
+      color: #2d1b2e;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 20px 50px -12px rgba(219, 74, 134, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+
+    /* Floating ambient hearts layer */
+    .floating-heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 1;
+      animation: riseHeart linear forwards;
+      filter: drop-shadow(0 4px 10px rgba(255, 77, 141, 0.22));
+    }
+
+    @keyframes riseHeart {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.75) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.9;
+      }
+      50% {
+        transform: translateY(-50vh) translateX(var(--drift, 18px)) scale(1.05) rotate(12deg);
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-108vh) translateX(calc(var(--drift, 18px) * -0.6)) scale(0.9) rotate(-10deg);
+        opacity: 0;
+      }
+    }
+
+    /* Confetti burst particles */
+    .confetti-piece {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      pointer-events: none;
+      z-index: 60;
+      border-radius: 9999px;
+      animation: burstParticle 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstParticle {
+      0% {
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.1) rotate(var(--rot, 240deg));
+        opacity: 0;
+      }
+    }
+
+    /* Custom range slider styling */
+    input[type="range"].loud-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #ff85b3 0%, #ff4d8d 65%, #f59e0b 100%);
+      outline: none;
+    }
+
+    input[type="range"].loud-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 3px solid #ff4d8d;
+      box-shadow: 0 4px 12px rgba(255, 77, 141, 0.45);
+      cursor: pointer;
+    }
+
+    input[type="range"].loud-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 3px solid #ff4d8d;
+      box-shadow: 0 4px 12px rgba(255, 77, 141, 0.45);
+      cursor: pointer;
+    }
+
+    /* Equalizer bars animation when playing */
+    .eq-bar {
+      width: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(to top, #ff4d8d, #ffb3c6);
+      transition: height 0.2s ease;
+    }
+    .playing .eq-bar:nth-child(1) { animation: eqBounce 0.65s ease-in-out infinite; }
+    .playing .eq-bar:nth-child(2) { animation: eqBounce 0.48s ease-in-out infinite 0.1s; }
+    .playing .eq-bar:nth-child(3) { animation: eqBounce 0.72s ease-in-out infinite 0.2s; }
+    .playing .eq-bar:nth-child(4) { animation: eqBounce 0.55s ease-in-out infinite 0.15s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+
+    /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+    .back-btn {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 22px;
+      background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      box-shadow:
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+      cursor: pointer;
+      z-index: 9999;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+    .back-btn:hover {
+      transform: scale(1.04);
+      box-shadow:
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    }
+    .back-btn:active {
+      transform: scale(0.96);
+    }
+    .btn-heart {
+      position: absolute;
+      top: -8px;
+      right: -7px;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+    }
+    .floating-brand {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(139, 30, 63, 0.85);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    text-decoration: none;
+    pointer-events: auto;
+    transition: 0.3s;
+}
+.floating-brand:hover {
+    background: rgba(139, 30, 63, 1);
+    transform: scale(1.05);
+}
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-pink-200 selection:text-pink-900">
+  <a href="https://surpriseloveweb.netlify.app/" target="_blank" class="floating-brand">
+    @surpriseloveweb
+</a>
+  <!-- 🔙 Back Button (Builder mode only — removed on download) -->
+  <a href="index.html" id="backButton" class="back-btn builder-only">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+  </a>
+
+  <!-- Ambient floating hearts container -->
+  <div id="heartsLayer" aria-hidden="true"></div>
+
+  <!-- Non-blocking custom toast / message banner -->
+  <div
+    id="toastBanner"
+    class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md hidden transition-all duration-300"
+    role="status"
+    aria-live="polite"
+  >
+    <div class="glass-card rounded-2xl px-4 py-3 flex items-center justify-between gap-3 border-pink-200">
+      <div class="flex items-center gap-2.5 text-sm font-medium text-pink-950">
+        <span id="toastIcon" class="text-lg">💖</span>
+        <span id="toastText">စိတ်မဆိုးနဲ့တော့နော် အသည်းလေး</span>
+      </div>
+      <button
+        id="toastCloseBtn"
+        type="button"
+        class="p-1.5 rounded-xl text-pink-600 hover:bg-pink-100/80 transition"
+        aria-label="ပိတ်ရန်"
+      >
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Responsive Container -->
+  <main class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pt-5 pb-14">
+
+    <!-- Top Utility Bar: Template Badge + Quick Customize Drawer Toggle -->
+    <header class="flex flex-wrap items-center justify-between gap-2.5 mb-5">
+      <div class="glass-pill rounded-2xl px-3.5 py-2 flex items-center gap-2 shadow-sm">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-rosepop animate-ping"></span>
+        <span class="text-xs sm:text-sm font-bold text-pink-900">
+          PREMIUM SWEET APOLOGY TEMPLATE
+        </span>
+      </div>
+
+      <button
+        id="toggleEditorBtn"
+        type="button"
+        class="builder-only glass-pill rounded-2xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-pink-800 hover:bg-white active:scale-95 transition flex items-center gap-1.5 shadow-sm"
+      >
+        <span>✨</span>
+        <span>စာသား / ပုံ / သီချင်း ပြင်ရန်</span>
+      </button>
+    </header>
+
+    <!-- Live Template Customizer Panel (OPEN immediately on load — removed on download) -->
+    <section
+      id="customizerPanel"
+      class="builder-only glass-card rounded-3xl p-4 sm:p-6 mb-6 animate-pop-in"
+      aria-label="Template Customizer"
+    >
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-pink-950">
+            🛠️ Template Customizer (အလွယ်တကူပြင်ရန်)
+          </h2>
+          <p class="text-xs text-pink-700 mt-0.5">
+            နာမည်၊ ချော့စာ၊ ဖုန်းထဲက ပုံ နဲ့ သီချင်း ထည့်ပြီး အောက်ဆုံးက Download ခလုတ်နှိပ်ပါ။
+          </p>
+        </div>
+        <button
+          id="closeEditorBtn"
+          type="button"
+          class="p-2 rounded-xl bg-pink-100/80 text-pink-700 hover:bg-pink-200/80 font-bold text-xs"
+        >
+          ပိတ်မည်
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-pink-900 mb-1" for="inputGirlfriend">
+            ကောင်မလေးနာမည် (Girlfriend Name)
+          </label>
+          <input
+            id="inputGirlfriend"
+            type="text"
+            class="w-full rounded-2xl border border-pink-200 bg-white/90 px-3.5 py-2.5 text-pink-950 focus:outline-none focus:ring-2 focus:ring-pink-400"
+            placeholder="ဥပမာ - မိုးစက်လေး"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-pink-900 mb-1" for="inputSender">
+            ကိုယ့်နာမည် (Sender Name)
+          </label>
+          <input
+            id="inputSender"
+            type="text"
+            class="w-full rounded-2xl border border-pink-200 bg-white/90 px-3.5 py-2.5 text-pink-950 focus:outline-none focus:ring-2 focus:ring-pink-400"
+            placeholder="ဥပမာ - ကိုကို"
+          />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-pink-900 mb-1" for="inputHeadline">
+            ခေါင်းစဉ် ချော့စာ (Main Apology Headline)
+          </label>
+          <input
+            id="inputHeadline"
+            type="text"
+            class="w-full rounded-2xl border border-pink-200 bg-white/90 px-3.5 py-2.5 text-pink-950 focus:outline-none focus:ring-2 focus:ring-pink-400"
+          />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-pink-900 mb-1" for="inputLocalPhoto">
+            စုံတွဲပုံ / ချစ်စရာပုံ ဖုန်းထဲကနေ ရွေးရန် (Upload Photo)
+          </label>
+          <input
+            id="inputLocalPhoto"
+            type="file"
+            accept="image/*"
+            class="block w-full text-xs text-pink-800 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-pink-100 file:text-pink-800 hover:file:bg-pink-200"
+          />
+          <p id="photoStatusText" class="text-[11px] text-pink-600 mt-1">
+            (မရွေးထားပါက ချစ်စရာ SVG ဝက်ဝံလေး ပုံ ပြသပါမယ်)
+          </p>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-pink-900 mb-1" for="inputLocalAudio">
+            ဖုန်း/ကွန်ပျူတာထဲက Audio File ရွေးရန် (Upload MP3/WAV Music)
+          </label>
+          <input
+            id="inputLocalAudio"
+            type="file"
+            accept="audio/*"
+            class="block w-full text-xs text-pink-800 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-pink-100 file:text-pink-800 hover:file:bg-pink-200"
+          />
+          <p id="audioStatusText" class="text-[11px] text-pink-600 mt-1">
+            (မရွေးထားပါက Romantic Melody သံစဉ်လေး အလိုအလျောက် တီးပါမယ်)
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-end gap-2.5">
+        <button
+          id="resetConfigBtn"
+          type="button"
+          class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-pink-800 bg-pink-100/80 hover:bg-pink-200/80 transition"
+        >
+          မူလအတိုင်း ပြန်ထားမည်
+        </button>
+        <button
+          id="applyConfigBtn"
+          type="button"
+          class="px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-roseblush to-pink-500 shadow-md hover:shadow-lg active:scale-95 transition"
+        >
+          အပြောင်းအလဲ သိမ်းမည် ✓
+        </button>
+      </div>
+    </section>
+
+    <!-- LOUD ROMANTIC MUSIC & SOUND BOOST DECK -->
+    <section
+      aria-label="Romantic Music & Loud Boost Controls"
+      class="glass-card rounded-3xl p-4 sm:p-5 mb-6"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+        <!-- Play/Pause + Track Info + Equalizer -->
+        <div class="flex items-center gap-3">
+          <button
+            id="musicToggleBtn"
+            type="button"
+            class="w-13 h-13 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-gradient-to-br from-roseblush via-pink-500 to-amber-400 text-white font-bold shadow-lg shadow-pink-500/30 hover:scale-105 active:scale-95 transition flex items-center justify-center text-xl animate-pulse-glow"
+            aria-label="Music Play or Pause"
+          >
+            <span id="musicPlayIcon">▶</span>
+          </button>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-pink-100 text-pink-700">
+                LOUD ROMANTIC OST
+              </span>
+              <div id="eqContainer" class="flex items-end gap-1 h-6" aria-hidden="true">
+                <span class="eq-bar h-2"></span>
+                <span class="eq-bar h-4"></span>
+                <span class="eq-bar h-3"></span>
+                <span class="eq-bar h-2"></span>
+              </div>
+            </div>
+            <p id="trackTitle" class="text-sm sm:text-base font-extrabold text-pink-950 truncate mt-0.5">
+              Sweet Heartbeat Bell & Pad (ရှယ်လန်း Romantic Melody)
+            </p>
+            <p id="trackSubtitle" class="text-xs text-pink-700 truncate">
+              နှိပ်ပြီး အသံကျယ်ကျယ်နဲ့ ဖွင့်ထားလိုက်ပါနော် 🎶
+            </p>
+          </div>
+        </div>
+
+        <!-- Loud Boost Badge Toggle -->
+        <button
+          id="loudBoostBtn"
+          type="button"
+          class="self-start sm:self-center px-3.5 py-2 rounded-2xl text-xs font-extrabold border-2 border-amber-400 bg-gradient-to-r from-amber-100 to-pink-100 text-amber-900 hover:brightness-105 active:scale-95 transition flex items-center gap-1.5 shadow-sm"
+        >
+          <span>🔊</span>
+          <span id="loudBoostLabel">LOUD BOOST: ON (ကျယ်လန်း)</span>
+        </button>
+      </div>
+
+      <!-- Volume Slider + Sound FX Test Buttons -->
+      <div class="mt-4 pt-3.5 border-t border-pink-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1">
+          <span class="text-xs font-bold text-pink-900 whitespace-nowrap">
+            အသံပမာဏ: <span id="volumePercentText" class="text-roseblush font-extrabold">140%</span>
+          </span>
+          <input
+            id="volumeSlider"
+            type="range"
+            min="0"
+            max="200"
+            value="140"
+            class="loud-slider w-full"
+            aria-label="Volume Slider up to 200 percent loud boost"
+          />
+        </div>
+
+        <div class="flex items-center gap-2 self-end sm:self-auto">
+          <button
+            id="testChimeBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/90 text-pink-800 border border-pink-200 hover:bg-pink-50 active:scale-95 transition"
+          >
+            🔔 Sweet Chime
+          </button>
+          <button
+            id="testHeartPopBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/90 text-pink-800 border border-pink-200 hover:bg-pink-50 active:scale-95 transition"
+          >
+            💘 Heart Burst
+          </button>
+        </div>
+      </div>
+
+      <!-- Hidden HTML5 audio element for optional MP3/file playback -->
+      <audio id="customAudioPlayer" loop crossorigin="anonymous"></audio>
+    </section>
+
+    <!-- HERO APOLOGY CARD WITH CUTE SVG CHARACTER, STICKERS & OPTIONAL PHOTO -->
+    <section class="glass-card rounded-[2rem] p-5 sm:p-8 mb-6 relative overflow-hidden animate-pop-in">
+      <!-- Decorative corner stickers -->
+      <div class="absolute -top-2 -right-2 sm:top-3 sm:right-4 animate-float-fast select-none pointer-events-none" aria-hidden="true">
+        <div class="px-3 py-1.5 rounded-2xl bg-gradient-to-r from-amber-200 to-yellow-100 border border-amber-300 shadow-sm text-xs font-extrabold text-amber-900 rotate-6">
+          ✨ 100% ချစ်တယ်နော်
+        </div>
+      </div>
+
+      <div class="text-center">
+        <!-- Greeting Pill -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100/90 text-pink-800 text-xs sm:text-sm font-bold mb-4">
+          <span>🥺</span>
+          <span>အသည်းလေး <strong id="displayGirlfriend" class="text-roseblush underline decoration-wavy decoration-pink-300">မိုးစက်လေး</strong> အတွက်</span>
+          <span>🌷</span>
+        </div>
+
+        <!-- Cute Pleading SVG Character + Sticker Cluster -->
+        <div class="relative max-w-xs mx-auto my-2 flex items-center justify-center">
+          <!-- Left Sticker: Cute Flower -->
+          <div class="absolute -left-2 top-2 animate-wiggle-soft select-none" aria-hidden="true">
+            <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="16" r="10" fill="#FF85B3" />
+              <circle cx="47" cy="27" r="10" fill="#FFA6C9" />
+              <circle cx="41" cy="45" r="10" fill="#FF85B3" />
+              <circle cx="23" cy="45" r="10" fill="#FFA6C9" />
+              <circle cx="17" cy="27" r="10" fill="#FF85B3" />
+              <circle cx="32" cy="32" r="9" fill="#FFD166" />
+              <circle cx="29" cy="30" r="1.5" fill="#5A2A27" />
+              <circle cx="35" cy="30" r="1.5" fill="#5A2A27" />
+              <path d="M29.5 34 Q32 36.5 34.5 34" stroke="#5A2A27" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- Center Cute Pleading Bear/Cat Character SVG -->
+          <div class="animate-float-slow select-none">
+            <svg width="184" height="176" viewBox="0 0 200 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ချော့နေတဲ့ ချစ်စရာ ဝက်ဝံလေး">
+              <!-- Soft aura -->
+              <circle cx="100" cy="98" r="76" fill="#FFE4EE" />
+              <circle cx="100" cy="98" r="60" fill="#FFF5F9" />
+
+              <!-- Ears -->
+              <circle cx="56" cy="54" r="21" fill="#D98A6C" />
+              <circle cx="56" cy="54" r="12" fill="#FFB3C6" />
+              <circle cx="144" cy="54" r="21" fill="#D98A6C" />
+              <circle cx="144" cy="54" r="12" fill="#FFB3C6" />
+
+              <!-- Body -->
+              <ellipse cx="100" cy="146" rx="42" ry="34" fill="#D98A6C" />
+              <ellipse cx="100" cy="148" rx="26" ry="22" fill="#FFE8D6" />
+
+              <!-- Head -->
+              <ellipse cx="100" cy="92" rx="54" ry="46" fill="#E3987B" />
+
+              <!-- Puppy/Bear Pleading Eyebrows -->
+              <path d="M65 72 Q77 65 86 73" stroke="#5C2E2E" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M135 72 Q123 65 114 73" stroke="#5C2A27" stroke-width="3.5" stroke-linecap="round" />
+
+              <!-- Big Glossy Pleading Eyes -->
+              <circle cx="77" cy="86" r="11" fill="#2D161E" />
+              <circle cx="73" cy="82" r="4" fill="#FFFFFF" />
+              <circle cx="81" cy="89" r="2" fill="#FFFFFF" />
+
+              <circle cx="123" cy="86" r="11" fill="#2D161E" />
+              <circle cx="119" cy="82" r="4" fill="#FFFFFF" />
+              <circle cx="127" cy="89" r="2" fill="#FFFFFF" />
+
+              <!-- Rosy Cheeks -->
+              <ellipse cx="62" cy="100" rx="9" ry="5.5" fill="#FF75A8" opacity="0.65" />
+              <ellipse cx="138" cy="100" rx="9" ry="5.5" fill="#FF75A8" opacity="0.65" />
+
+              <!-- Snout & Cute Pout -->
+              <ellipse cx="100" cy="101" rx="15" ry="11" fill="#FFE8D6" />
+              <ellipse cx="100" cy="97" rx="6" ry="4.2" fill="#4A2323" />
+              <path d="M92 106 Q96 111 100 107 Q104 111 108 106" stroke="#4A2323" stroke-width="2.8" stroke-linecap="round" fill="none" />
+
+              <!-- Pleading Little Paws Holding a Glowing Heart -->
+              <ellipse cx="68" cy="134" rx="14" ry="11" fill="#E3987B" transform="rotate(-18 68 134)" />
+              <ellipse cx="132" cy="134" rx="14" ry="11" fill="#E3987B" transform="rotate(18 132 134)" />
+
+              <!-- Floating Heart Held Between Paws -->
+              <path
+                d="M100 153 C100 153 76 138 76 123 C76 115 82 110 89 110 C94 110 98 113 100 117 C102 113 106 110 111 110 C118 110 124 115 124 123 C124 138 100 153 100 153 Z"
+                fill="#FF3B82"
+              />
+              <circle cx="90" cy="120" r="3" fill="#FFC2D9" />
+            </svg>
+          </div>
+
+          <!-- Right Sticker: Sparkling Star -->
+          <div class="absolute -right-2 bottom-2 animate-float-fast select-none" aria-hidden="true">
+            <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
+              <path
+                d="M32 7L39.2 22.8L56.5 24.9L43.8 36.7L47.1 53.8L32 45.3L16.9 53.8L20.2 36.7L7.5 24.9L24.8 22.8L32 7Z"
+                fill="#FFD166"
+                stroke="#F59E0B"
+                stroke-width="2.5"
+                stroke-linejoin="round"
+              />
+              <circle cx="27" cy="28" r="2.2" fill="#78350F" />
+              <circle cx="37" cy="28" r="2.2" fill="#78350F" />
+              <path d="M29.5 34 Q32 36.5 34.5 34" stroke="#78350F" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Optional Couple/Cute Photo Frame (shown when photo is uploaded) -->
+        <div id="customPhotoWrapper" class="hidden max-w-xs mx-auto my-4">
+          <div class="p-2 rounded-3xl bg-white shadow-md border border-pink-100">
+            <img
+              id="customPhotoImg"
+              src=""
+              alt="ချစ်စရာပုံ"
+              class="w-full h-48 object-cover rounded-2xl"
+              onerror="handlePhotoError()"
+            />
+          </div>
+        </div>
+
+        <!-- Main Headline -->
+        <h1
+          id="displayHeadline"
+          class="text-2xl sm:text-4xl font-extrabold text-pink-950 leading-snug mt-3"
+        >
+          ကိုယ့်ကြောင့် စိတ်ညစ်သွားရင် ခွင့်လွှတ်ပါနော် အသည်းလေး 💕
+        </h1>
+
+        <p
+          id="displaySubheadline"
+          class="text-sm sm:text-base text-pink-800/90 leading-relaxed max-w-xl mx-auto mt-3"
+        >
+          စိတ်ဆိုးနေတဲ့ မျက်နှာလေးကို မြင်ရတာ ကိုယ့်ရင်ထဲ လုံးဝမကောင်းဘူး။
+          နောက်ဆို အသည်းလေး စိတ်မပျော်အောင် ဘယ်တော့မှ မလုပ်တော့ပါဘူးကွာ။
+        </p>
+
+        <!-- Interactive Apology & Forgiveness Action Area -->
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5 relative min-h-[110px] sm:min-h-[64px]">
+          <button
+            id="forgiveBtn"
+            type="button"
+            class="w-full sm:w-auto px-7 py-4 rounded-2xl text-base sm:text-lg font-extrabold text-white bg-gradient-to-r from-roseblush via-pink-500 to-rose-500 shadow-xl shadow-pink-500/35 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
+          >
+            💖 စိတ်မဆိုးနဲ့တော့နော် — ခွင့်လွှတ်ပေးမယ်
+          </button>
+
+          <button
+            id="stillMadBtn"
+            type="button"
+            class="px-5 py-3 rounded-2xl text-sm font-bold text-pink-800 bg-white/90 border border-pink-200 hover:bg-pink-50 transition-all duration-200 cursor-pointer"
+          >
+            😒 စိတ်ဆိုးသေးတယ်!
+          </button>
+        </div>
+
+        <p id="teaseCounterText" class="text-xs font-semibold text-pink-600 mt-2 min-h-[18px]"></p>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SWEET APOLOGY NOTES & PROMISES DECK -->
+    <section class="glass-card rounded-[2rem] p-5 sm:p-7 mb-6">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-roseblush">
+            💌 SWEET PROMISES
+          </span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-pink-950">
+            ကိုယ့်ရဲ့ ရင်တွင်းစကား & ကတိလေးတွေ
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button
+            id="prevNoteBtn"
+            type="button"
+            class="w-10 h-10 rounded-2xl bg-pink-100/90 text-pink-800 font-bold hover:bg-pink-200 active:scale-95 transition flex items-center justify-center"
+            aria-label="ရှေ့စာမျက်နှာ"
+          >
+            ←
+          </button>
+          <span id="noteIndicator" class="text-xs font-extrabold text-pink-700 px-2">
+            1 / 4
+          </span>
+          <button
+            id="nextNoteBtn"
+            type="button"
+            class="w-10 h-10 rounded-2xl bg-pink-100/90 text-pink-800 font-bold hover:bg-pink-200 active:scale-95 transition flex items-center justify-center"
+            aria-label="နောက်စာမျက်နှာ"
+          >
+            →
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Note Card -->
+      <div
+        id="noteCard"
+        class="rounded-3xl bg-gradient-to-br from-white via-pink-50/70 to-amber-50/70 border border-pink-200/80 p-5 sm:p-6 shadow-sm transition-all duration-300"
+      >
+        <div class="flex items-start gap-3.5">
+          <div
+            id="noteSticker"
+            class="w-12 h-12 shrink-0 rounded-2xl bg-white shadow-sm border border-pink-100 flex items-center justify-center text-2xl animate-float-fast"
+          >
+            🧸
+          </div>
+          <div>
+            <h3 id="noteTitle" class="text-base sm:text-lg font-extrabold text-pink-950">
+              အသည်းလေး ပြုံးနေတာကိုပဲ မြင်ချင်တာ
+            </h3>
+            <p id="noteBody" class="text-sm sm:text-base text-pink-900/85 leading-relaxed mt-1.5">
+              ဘယ်လောက်ပဲ အလုပ်ရှုပ်နေပါစေ၊ ဘယ်လိုအခြေအနေမျိုးပဲ ဖြစ်ဖြစ် ကိုယ့်ဘဝမှာ အရေးအကြီးဆုံးက အသည်းလေးပဲ။ စိတ်မကောက်နဲ့တော့နော်။
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Sticker Reactions Row -->
+      <div class="mt-4 pt-4 border-t border-pink-200/60">
+        <p class="text-xs font-bold text-pink-800 mb-2.5">
+          ချော့စရာ Sticker လေးတွေ နှိပ်ပြီး ချစ်ခြင်းမေတ္တာ ပို့လိုက်ပါ 👇
+        </p>
+        <div class="grid grid-cols-4 gap-2 sm:gap-3">
+          <button
+            type="button"
+            data-sticker="🤗"
+            data-msg="အတင်းဖက်ထားလိုက်ပြီနော် — Hugs!"
+            class="sticker-btn py-2.5 rounded-2xl bg-white/85 hover:bg-pink-100/90 border border-pink-200/80 active:scale-95 transition flex flex-col items-center gap-1"
+          >
+            <span class="text-2xl">🤗</span>
+            <span class="text-[11px] font-bold text-pink-900">ဖက်မယ်</span>
+          </button>
+
+          <button
+            type="button"
+            data-sticker="🍫"
+            data-msg="ချောကလက်နဲ့ မုန့်တွေ အဝကျွေးမယ်နော်!"
+            class="sticker-btn py-2.5 rounded-2xl bg-white/85 hover:bg-pink-100/90 border border-pink-200/80 active:scale-95 transition flex flex-col items-center gap-1"
+          >
+            <span class="text-2xl">🍫</span>
+            <span class="text-[11px] font-bold text-pink-900">မုန့်ကျွေးမယ်</span>
+          </button>
+
+          <button
+            type="button"
+            data-sticker="💐"
+            data-msg="ပန်းစည်းလှလှလေးနဲ့ ချော့နေပါပြီ 🌸"
+            class="sticker-btn py-2.5 rounded-2xl bg-white/85 hover:bg-pink-100/90 border border-pink-200/80 active:scale-95 transition flex flex-col items-center gap-1"
+          >
+            <span class="text-2xl">💐</span>
+            <span class="text-[11px] font-bold text-pink-900">ပန်းပေးမယ်</span>
+          </button>
+
+          <button
+            type="button"
+            data-sticker="👑"
+            data-msg="ကိုယ့်ရဲ့ Princess လေး အမြဲပျော်ရွှင်ပါစေ 👑"
+            class="sticker-btn py-2.5 rounded-2xl bg-white/85 hover:bg-pink-100/90 border border-pink-200/80 active:scale-95 transition flex flex-col items-center gap-1"
+          >
+            <span class="text-2xl">👑</span>
+            <span class="text-[11px] font-bold text-pink-900">Princess</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CELEBRATION / FORGIVENESS REVEAL CARD (Appears when forgiven) -->
+    <section
+      id="celebrationCard"
+      class="glass-card rounded-[2rem] p-6 sm:p-8 mb-6 hidden border-2 border-amber-300 bg-gradient-to-br from-white via-pink-50 to-amber-50 animate-pop-in text-center"
+    >
+      <div class="text-4xl sm:text-5xl mb-3 animate-bounce">🎉💖🥳</div>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-pink-950">
+        ဟေး! အသည်းလေး ခွင့်လွှတ်ပေးလိုက်ပြီပေါ့နော်!
+      </h2>
+      <p id="celebrationMessage" class="text-sm sm:text-base text-pink-800 mt-2 leading-relaxed max-w-lg mx-auto">
+        အခုလို ခွင့်လွှတ်ပေးတဲ့အတွက် အရမ်းကျေးဇူးတင်ပြီး အရမ်းချစ်တယ်နော်။
+        ဒီနေ့တော့ အသည်းလေးကြိုက်တာ မှန်သမျှ ကိုယ်လိုက်လျောပေးမယ်!
+      </p>
+
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <button
+          id="copyLoveNoteBtn"
+          type="button"
+          class="px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-pink-950 text-white hover:bg-pink-900 active:scale-95 transition"
+        >
+          📋 ချော့စာ Copy ကူးမည်
+        </button>
+        <button
+          id="replayBurstBtn"
+          type="button"
+          class="px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-400 to-roseblush text-white shadow-md hover:brightness-105 active:scale-95 transition"
+        >
+          🎆 Heart & Music Burst ထပ်လုပ်မည်
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer Signature -->
+    <footer class="text-center text-xs sm:text-sm text-pink-800/80 font-medium pt-2">
+      <span>အမြဲတမ်း အချစ်ဆုံး — </span>
+      <strong id="displaySender" class="text-pink-950 font-extrabold">ကိုကို</strong>
+      <span> 💕</span>
+    </footer>
+
+    <!-- Download Section (Builder mode only — removed on download) -->
+    <section id="downloadSection" class="builder-only mt-8 text-center">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 border-2 border-pink-200/90">
+        <p class="text-xs sm:text-sm font-semibold text-pink-800 mb-3">
+          ကိုယ်ထည့်ထားတဲ့ စာသား၊ ပုံ၊ သီချင်းတွေ အားလုံးပါဝင်တဲ့ HTML ဖိုင်အဖြစ် ဒေါင်းလုဒ်လုပ်ပါ
+        </p>
+        <button
+          id="downloadHtmlBtn"
+          type="button"
+          class="w-full sm:w-auto px-8 py-4 rounded-2xl text-base sm:text-lg font-extrabold text-white bg-gradient-to-r from-roseblush via-pink-500 to-amber-500 shadow-xl shadow-pink-500/35 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 mx-auto"
+        >
+          <span>📥</span>
+          <span>ကိုယ်ပိုင်ဖိုင် Download လုပ်မည်</span>
+        </button>
+      </div>
+    </section>
+  </main>
+   <script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Relationship";
+  const MINI_TITLE = "ချော့မယ်";
+  const TEMPLATE_NO = 2; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+  <script>
+    /**
+     * =========================================================================
+     * TEMPLATE CONFIGURATION OBJECT
+     * =========================================================================
+     */
+    const APOLOGY_TEMPLATE_CONFIG = {
+      girlfriendName: "မိုးစက်လေး",
+      senderName: "ကိုကို",
+      headline: "ကိုယ့်ကြောင့် စိတ်ညစ်သွားရင် ခွင့်လွှတ်ပါနော် အသည်းလေး 💕",
+      subheadline:
+        "စိတ်ဆိုးနေတဲ့ မျက်နှာလေးကို မြင်ရတာ ကိုယ့်ရင်ထဲ လုံးဝမကောင်းဘူး။ နောက်ဆို အသည်းလေး စိတ်မပျော်အောင် ဘယ်တော့မှ မလုပ်တော့ပါဘူးကွာ။",
+      photoDataUrl: "",
+      audioDataUrl: "",
+      audioName: "",
+      defaultVolumePercent: 140,
+      loudBoostEnabled: true,
+      notes: [
+        {
+          sticker: "🧸",
+          title: "အသည်းလေး ပြုံးနေတာကိုပဲ မြင်ချင်တာ",
+          body: "ဘယ်လောက်ပဲ အလုပ်ရှုပ်နေပါစေ၊ ဘယ်လိုအခြေအနေမျိုးပဲ ဖြစ်ဖြစ် ကိုယ့်ဘဝမှာ အရေးအကြီးဆုံးက အသည်းလေးပဲ။ စိတ်မကောက်နဲ့တော့နော်။",
+        },
+        {
+          sticker: "🍫",
+          title: "စိတ်ဆိုးပြေရင် ကြိုက်တာ ကျွေးမယ်နော်",
+          body: "မုန့်ပဲသွားရည်စာပဲ ဖြစ်ဖြစ်၊ ဘာပဲစားချင်ချင် ကိုယ့်ကို ပြောလိုက်ရုံပဲ။ အခုချက်ချင်း စိတ်ဆိုးပြေပေးပါတော့ အချစ်ရယ်။",
+        },
+        {
+          sticker: "🌙",
+          title: "ညဘက်တွေလည်း အေးဆေးအိပ်ပါနော်",
+          body: "ကိုယ့်ကြောင့် မျက်ရည်ကျတာမျိုး၊ စိတ်မကောင်းဖြစ်ပြီး အိပ်မပျော်တာမျိုး မဖြစ်စေချင်ဘူး။ ဒီနေ့တော့ စိတ်ကြည်ကြည်လင်လင်လေး ပြုံးလိုက်ပါနော်။",
+        },
+        {
+          sticker: "💍",
+          title: "ဘယ်တော့မှ ထားမသွားဘူး — 100% ကတိ",
+          body: "စကားပြော မှားသွားတာပဲ ဖြစ်ဖြစ်၊ နားလည်မှု လွဲသွားတာပဲ ဖြစ်ဖြစ် ကိုယ်က အမြဲတမ်း အသည်းလေးဘက်မှာ ရပ်တည်ပြီး ချစ်နေမှာပါ။",
+        },
+      ],
+    };
+
+    /**
+     * =========================================================================
+     * HIGH-IMPACT LOUD WEB AUDIO API ROMANTIC MUSIC & SOUND EFFECTS ENGINE
+     * =========================================================================
+     */
+    class RomanticAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.boostCompressor = null;
+        this.isPlaying = false;
+        this.volumePercent = APOLOGY_TEMPLATE_CONFIG.defaultVolumePercent;
+        this.loudBoost = APOLOGY_TEMPLATE_CONFIG.loudBoostEnabled;
+        this.loopTimer = null;
+        this.stepIndex = 0;
+        this.customAudioEl = document.getElementById("customAudioPlayer");
+        this.usingCustomAudio = false;
+
+        this.chords = [
+          [261.63, 329.63, 392.00, 493.88],
+          [220.00, 261.63, 329.63, 392.00],
+          [174.61, 220.00, 261.63, 349.23],
+          [196.00, 246.94, 293.66, 392.00],
+        ];
+
+        this.melodyNotes = [
+          523.25, 659.25, 783.99, 659.25,
+          587.33, 659.25, 523.25, 440.00,
+          440.00, 523.25, 659.25, 587.33,
+          493.88, 587.33, 783.99, 659.25,
+        ];
+      }
+
+      initContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+
+          this.boostCompressor = this.ctx.createDynamicsCompressor();
+          this.boostCompressor.threshold.value = -10;
+          this.boostCompressor.knee.value = 18;
+          this.boostCompressor.ratio.value = 6;
+          this.boostCompressor.attack.value = 0.005;
+          this.boostCompressor.release.value = 0.15;
+
+          this.masterGain = this.ctx.createGain();
+          this.applyGain();
+
+          this.masterGain.connect(this.boostCompressor);
+          this.boostCompressor.connect(this.ctx.destination);
+        }
+
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+      }
+
+      applyGain() {
+        if (!this.masterGain || !this.ctx) return;
+        const boostFactor = this.loudBoost ? 1.45 : 0.75;
+        const normalized = Math.max(0, Math.min(2, this.volumePercent / 100));
+        const targetGain = normalized * boostFactor;
+        this.masterGain.gain.setTargetAtTime(targetGain, this.ctx.currentTime, 0.03);
+
+        if (this.customAudioEl) {
+          this.customAudioEl.volume = Math.min(1, Math.max(0, normalized * (this.loudBoost ? 1 : 0.65)));
+        }
+      }
+
+      setVolume(percent) {
+        this.volumePercent = Number(percent);
+        this.applyGain();
+      }
+
+      setLoudBoost(enabled) {
+        this.loudBoost = Boolean(enabled);
+        this.applyGain();
+      }
+
+      setCustomAudioSource(dataUrlOrUrl) {
+        if (dataUrlOrUrl && dataUrlOrUrl.trim() !== "") {
+          this.usingCustomAudio = true;
+          this.customAudioEl.src = dataUrlOrUrl.trim();
+          this.applyGain();
+          if (this.isPlaying) {
+            this.stopSynthLoop();
+            this.customAudioEl.play().catch(() => {});
+          }
+        } else {
+          this.usingCustomAudio = false;
+          this.customAudioEl.pause();
+          this.customAudioEl.removeAttribute("src");
+          if (this.isPlaying) {
+            this.startSynthLoop();
+          }
+        }
+      }
+
+      playTone(freq, duration = 0.5, type = "sine", peakGain = 0.22, delay = 0) {
+        if (!this.ctx || !this.masterGain) return;
+        const now = this.ctx.currentTime + delay;
+
+        const osc = this.ctx.createOscillator();
+        const noteGain = this.ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.linearRampToValueAtTime(peakGain, now + 0.025);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(noteGain);
+        noteGain.connect(this.masterGain);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.04);
+      }
+
+      triggerStep() {
+        if (!this.ctx || !this.isPlaying) return;
+
+        const chordIdx = Math.floor(this.stepIndex / 4) % this.chords.length;
+        const currentChord = this.chords[chordIdx];
+        const melodyFreq = this.melodyNotes[this.stepIndex % this.melodyNotes.length];
+
+        if (this.stepIndex % 4 === 0) {
+          this.playTone(currentChord[0] * 0.5, 1.45, "triangle", 0.34, 0);
+          currentChord.forEach((f) => {
+            this.playTone(f, 1.4, "sine", 0.11, 0);
+          });
+        }
+
+        this.playTone(melodyFreq, 0.55, "triangle", 0.24, 0);
+        this.playTone(melodyFreq * 2, 0.28, "sine", 0.07, 0.03);
+
+        this.stepIndex++;
+      }
+
+      startSynthLoop() {
+        this.stopSynthLoop();
+        this.triggerStep();
+        this.loopTimer = setInterval(() => {
+          this.triggerStep();
+        }, 360);
+      }
+
+      stopSynthLoop() {
+        if (this.loopTimer) {
+          clearInterval(this.loopTimer);
+          this.loopTimer = null;
+        }
+      }
+
+      async togglePlay() {
+        this.initContext();
+        if (this.isPlaying) {
+          this.pause();
+        } else {
+          await this.play();
+        }
+        return this.isPlaying;
+      }
+
+      async play() {
+        this.initContext();
+        this.isPlaying = true;
+        this.applyGain();
+
+        if (this.usingCustomAudio && this.customAudioEl.src) {
+          try {
+            await this.customAudioEl.play();
+          } catch (err) {
+            this.startSynthLoop();
+          }
+        } else {
+          this.startSynthLoop();
+        }
+      }
+
+      pause() {
+        this.isPlaying = false;
+        this.stopSynthLoop();
+        if (this.customAudioEl) {
+          this.customAudioEl.pause();
+        }
+      }
+
+      playSweetChime() {
+        this.initContext();
+        const notes = [659.25, 880, 1174.66, 1318.51];
+        notes.forEach((freq, idx) => {
+          this.playTone(freq, 0.45, "sine", 0.26, idx * 0.075);
+        });
+      }
+
+      playCelebrationFanfare() {
+        this.initContext();
+        const fanfare = [523.25, 659.25, 783.99, 1046.5];
+        fanfare.forEach((freq, idx) => {
+          this.playTone(freq, 0.55, "triangle", 0.3, idx * 0.08);
+          this.playTone(freq * 1.5, 0.35, "sine", 0.12, idx * 0.08 + 0.04);
+        });
+      }
+    }
+
+    /**
+     * =========================================================================
+     * APPLICATION STATE & UI CONTROLLER
+     * =========================================================================
+     */
+    const audioEngine = new RomanticAudioEngine();
+    let activeConfig = JSON.parse(JSON.stringify(APOLOGY_TEMPLATE_CONFIG));
+    let currentNoteIndex = 0;
+    let stillMadClicks = 0;
+    let toastTimeout = null;
+
+    // DOM Element References
+    const toastBanner = document.getElementById("toastBanner");
+    const toastText = document.getElementById("toastText");
+    const toastIcon = document.getElementById("toastIcon");
+    const toastCloseBtn = document.getElementById("toastCloseBtn");
+
+    const toggleEditorBtn = document.getElementById("toggleEditorBtn");
+    const closeEditorBtn = document.getElementById("closeEditorBtn");
+    const customizerPanel = document.getElementById("customizerPanel");
+
+    const inputGirlfriend = document.getElementById("inputGirlfriend");
+    const inputSender = document.getElementById("inputSender");
+    const inputHeadline = document.getElementById("inputHeadline");
+    const inputLocalPhoto = document.getElementById("inputLocalPhoto");
+    const inputLocalAudio = document.getElementById("inputLocalAudio");
+    const photoStatusText = document.getElementById("photoStatusText");
+    const audioStatusText = document.getElementById("audioStatusText");
+    const applyConfigBtn = document.getElementById("applyConfigBtn");
+    const resetConfigBtn = document.getElementById("resetConfigBtn");
+    const downloadHtmlBtn = document.getElementById("downloadHtmlBtn");
+
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    const musicPlayIcon = document.getElementById("musicPlayIcon");
+    const eqContainer = document.getElementById("eqContainer");
+    const trackTitle = document.getElementById("trackTitle");
+    const trackSubtitle = document.getElementById("trackSubtitle");
+    const loudBoostBtn = document.getElementById("loudBoostBtn");
+    const loudBoostLabel = document.getElementById("loudBoostLabel");
+    const volumeSlider = document.getElementById("volumeSlider");
+    const volumePercentText = document.getElementById("volumePercentText");
+    const testChimeBtn = document.getElementById("testChimeBtn");
+    const testHeartPopBtn = document.getElementById("testHeartPopBtn");
+
+    const displayGirlfriend = document.getElementById("displayGirlfriend");
+    const displayHeadline = document.getElementById("displayHeadline");
+    const displaySubheadline = document.getElementById("displaySubheadline");
+    const displaySender = document.getElementById("displaySender");
+    const customPhotoWrapper = document.getElementById("customPhotoWrapper");
+    const customPhotoImg = document.getElementById("customPhotoImg");
+
+    const forgiveBtn = document.getElementById("forgiveBtn");
+    const stillMadBtn = document.getElementById("stillMadBtn");
+    const teaseCounterText = document.getElementById("teaseCounterText");
+
+    const prevNoteBtn = document.getElementById("prevNoteBtn");
+    const nextNoteBtn = document.getElementById("nextNoteBtn");
+    const noteIndicator = document.getElementById("noteIndicator");
+    const noteSticker = document.getElementById("noteSticker");
+    const noteTitle = document.getElementById("noteTitle");
+    const noteBody = document.getElementById("noteBody");
+    const noteCard = document.getElementById("noteCard");
+
+    const celebrationCard = document.getElementById("celebrationCard");
+    const celebrationMessage = document.getElementById("celebrationMessage");
+    const copyLoveNoteBtn = document.getElementById("copyLoveNoteBtn");
+    const replayBurstBtn = document.getElementById("replayBurstBtn");
+    const heartsLayer = document.getElementById("heartsLayer");
+
+    function showToast(message, icon = "💖") {
+      if (!toastBanner) return;
+      toastText.textContent = message;
+      toastIcon.textContent = icon;
+      toastBanner.classList.remove("hidden");
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBanner.classList.add("hidden");
+      }, 3200);
+    }
+
+    if (toastCloseBtn) {
+      toastCloseBtn.addEventListener("click", () => {
+        toastBanner.classList.add("hidden");
+      });
+    }
+
+    function spawnFloatingHeart(customEmoji = null) {
+      const emojis = ["💖", "💕", "💗", "🌸", "✨", "💝"];
+      const el = document.createElement("div");
+      el.className = "floating-heart";
+      el.textContent = customEmoji || emojis[Math.floor(Math.random() * emojis.length)];
+
+      const leftPercent = Math.random() * 94 + 3;
+      const duration = Math.random() * 3.5 + 4.5;
+      const sizePx = Math.random() * 14 + 18;
+      const drift = (Math.random() - 0.5) * 70;
+
+      el.style.left = `${leftPercent}%`;
+      el.style.fontSize = `${sizePx}px`;
+      el.style.animationDuration = `${duration}s`;
+      el.style.setProperty("--drift", `${drift}px`);
+
+      heartsLayer.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000 + 200);
+    }
+
+    setInterval(() => spawnFloatingHeart(), 950);
+
+    function launchHeartConfetti(count = 28) {
+      const colors = ["#ff4d8d", "#ff85b3", "#ffd166", "#c084fc", "#fb7185", "#fef08a"];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const distance = Math.random() * 190 + 80;
+        const tx = `${Math.cos(angle) * distance}px`;
+        const ty = `${Math.sin(angle) * distance - 40}px`;
+        const rot = `${Math.floor(Math.random() * 420 - 210)}deg`;
+        const size = Math.floor(Math.random() * 10 + 8);
+
+        piece.style.width = `${size}px`;
+        piece.style.height = `${size}px`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.setProperty("--tx", tx);
+        piece.style.setProperty("--ty", ty);
+        piece.style.setProperty("--rot", rot);
+
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 1300);
+      }
+    }
+
+    function syncUIWithConfig() {
+      displayGirlfriend.textContent = activeConfig.girlfriendName || "အသည်းလေး";
+      displayHeadline.textContent = activeConfig.headline;
+      displaySubheadline.textContent = activeConfig.subheadline;
+      displaySender.textContent = activeConfig.senderName || "ကိုကို";
+
+      celebrationMessage.textContent = `${activeConfig.girlfriendName} ရေ၊ အခုလို ခွင့်လွှတ်ပေးတဲ့အတွက် ${activeConfig.senderName} အရမ်းပျော်ပြီး အရမ်းချစ်တယ်နော်။ ဒီနေ့တော့ အသည်းလေးကြိုက်တာ မှန်သမျှ လိုက်လျောပေးမယ်!`;
+
+      if (activeConfig.photoDataUrl && activeConfig.photoDataUrl.trim() !== "") {
+        customPhotoImg.src = activeConfig.photoDataUrl;
+        customPhotoWrapper.classList.remove("hidden");
+      } else {
+        customPhotoWrapper.classList.add("hidden");
+      }
+
+      if (inputGirlfriend) inputGirlfriend.value = activeConfig.girlfriendName;
+      if (inputSender) inputSender.value = activeConfig.senderName;
+      if (inputHeadline) inputHeadline.value = activeConfig.headline;
+
+      volumeSlider.value = activeConfig.defaultVolumePercent;
+      volumePercentText.textContent = `${activeConfig.defaultVolumePercent}%`;
+      audioEngine.setVolume(activeConfig.defaultVolumePercent);
+
+      audioEngine.setLoudBoost(activeConfig.loudBoostEnabled);
+      updateLoudBoostButtonUI();
+
+      if (activeConfig.audioDataUrl && activeConfig.audioDataUrl.trim() !== "") {
+        trackTitle.textContent = activeConfig.audioName ? `🎵 ${activeConfig.audioName}` : "Custom Romantic Track (ကိုယ်ပိုင် သီချင်း)";
+        trackSubtitle.textContent = "ဖုန်းထဲမှ ထည့်သွင်းထားသော သီချင်း 🎵";
+        audioEngine.setCustomAudioSource(activeConfig.audioDataUrl);
+      } else {
+        trackTitle.textContent = "Sweet Heartbeat Bell & Pad (ရှယ်လန်း Romantic Melody)";
+        trackSubtitle.textContent = "နှိပ်ပြီး အသံကျယ်ကျယ်နဲ့ ဖွင့်ထားလိုက်ပါနော် 🎶";
+        audioEngine.setCustomAudioSource("");
+      }
+
+      renderNote(currentNoteIndex);
+    }
+
+    function handlePhotoError() {
+      customPhotoWrapper.classList.add("hidden");
+      showToast("ပုံဖွင့်မရသဖြင့် ချစ်စရာ SVG ပုံလေး ပြထားပါတယ်", "🖼️");
+    }
+
+    function updateLoudBoostButtonUI() {
+      if (audioEngine.loudBoost) {
+        loudBoostLabel.textContent = "LOUD BOOST: ON (ကျယ်လန်း)";
+        loudBoostBtn.classList.add("ring-2", "ring-amber-300");
+      } else {
+        loudBoostLabel.textContent = "LOUD BOOST: OFF (ပုံမှန်)";
+        loudBoostBtn.classList.remove("ring-2", "ring-amber-300");
+      }
+    }
+
+    function renderNote(index) {
+      const notes = activeConfig.notes;
+      if (!notes || notes.length === 0) return;
+      currentNoteIndex = ((index % notes.length) + notes.length) % notes.length;
+      const item = notes[currentNoteIndex];
+
+      noteCard.style.opacity = "0.35";
+      noteCard.style.transform = "translateY(4px)";
+
+      setTimeout(() => {
+        noteSticker.textContent = item.sticker;
+        noteTitle.textContent = item.title;
+        noteBody.textContent = item.body;
+        noteIndicator.textContent = `${currentNoteIndex + 1} / ${notes.length}`;
+        noteCard.style.opacity = "1";
+        noteCard.style.transform = "translateY(0)";
+      }, 120);
+    }
+
+    musicToggleBtn.addEventListener("click", async () => {
+      const playing = await audioEngine.togglePlay();
+      if (playing) {
+        musicPlayIcon.textContent = "❚❚";
+        eqContainer.classList.add("playing");
+        showToast("Romantic Music ဖွင့်လိုက်ပါပြီ — အသံကျယ်ကျယ်နားထောင်ပါနော်!", "🎶");
+      } else {
+        musicPlayIcon.textContent = "▶";
+        eqContainer.classList.remove("playing");
+        showToast("သီချင်း ခဏရပ်ထားပါတယ်", "⏸️");
+      }
+    });
+
+    loudBoostBtn.addEventListener("click", () => {
+      audioEngine.initContext();
+      audioEngine.setLoudBoost(!audioEngine.loudBoost);
+      updateLoudBoostButtonUI();
+      audioEngine.playSweetChime();
+      showToast(
+        audioEngine.loudBoost
+          ? "Loud Boost ဖွင့်လိုက်ပြီ — အသံ ပိုကျယ်လာပါပြီ! 🔊"
+          : "Loud Boost ပိတ်လိုက်ပါပြီ",
+        "🔊"
+      );
+    });
+
+    volumeSlider.addEventListener("input", (e) => {
+      const val = e.target.value;
+      volumePercentText.textContent = `${val}%`;
+      audioEngine.setVolume(val);
+    });
+
+    testChimeBtn.addEventListener("click", () => {
+      audioEngine.playSweetChime();
+      spawnFloatingHeart("🔔");
+      showToast("Sweet Chime Sound ဖွင့်လိုက်ပါပြီ!", "🔔");
+    });
+
+    testHeartPopBtn.addEventListener("click", () => {
+      audioEngine.playCelebrationFanfare();
+      launchHeartConfetti(20);
+      spawnFloatingHeart("💘");
+      showToast("💘 Heart Burst!", "💘");
+    });
+
+    stillMadBtn.addEventListener("click", () => {
+      stillMadClicks++;
+      audioEngine.playSweetChime();
+
+      const playfulLines = [
+        "ဟာ... စိတ်မဆိုးပါနဲ့တော့ကွာ 🥺",
+        "ဘယ်ဘက်က ပန်းရောင်ခလုတ်ကြီးကို နှိပ်ကြည့်ပါလား 💖",
+        "မျက်နှာလေး ညှိုးနေပြီနော်... ခွင့်လွှတ်ပေးပါတော့ 🌷",
+        "နောက်ဆုံးအကြိမ် ချော့နေပြီနော်... စိတ်မဆိုးနဲ့တော့! 😭💕",
+      ];
+      teaseCounterText.textContent = playfulLines[(stillMadClicks - 1) % playfulLines.length];
+
+      const growScale = Math.min(1.2, 1 + stillMadClicks * 0.04);
+      forgiveBtn.style.transform = `scale(${growScale})`;
+
+      const dx = (Math.random() - 0.5) * 90;
+      const dy = (Math.random() - 0.5) * 28;
+      stillMadBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+    });
+
+    forgiveBtn.addEventListener("click", async () => {
+      audioEngine.initContext();
+      if (!audioEngine.isPlaying) {
+        await audioEngine.play();
+        musicPlayIcon.textContent = "❚❚";
+        eqContainer.classList.add("playing");
+      }
+      audioEngine.playCelebrationFanfare();
+      launchHeartConfetti(36);
+      for (let i = 0; i < 7; i++) {
+        setTimeout(() => spawnFloatingHeart("💖"), i * 110);
+      }
+
+      stillMadBtn.style.transform = "translate(0px, 0px)";
+      teaseCounterText.textContent = "✨ အသည်းလေးက အကောင်းဆုံးနဲ့ အချစ်ဆုံးပဲ! ✨";
+      celebrationCard.classList.remove("hidden");
+      celebrationCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast("ပျော်လိုက်တာကွာ — အရမ်းချစ်တယ်နော် 💖", "🥳");
+    });
+
+    replayBurstBtn.addEventListener("click", () => {
+      audioEngine.playCelebrationFanfare();
+      launchHeartConfetti(34);
+      showToast("💖 Heart Burst ထပ်လုပ်လိုက်ပါပြီ!", "🎆");
+    });
+
+    copyLoveNoteBtn.addEventListener("click", () => {
+      const textToCopy = `${activeConfig.girlfriendName} အတွက် — ${activeConfig.headline}\n${activeConfig.subheadline}\n— ${activeConfig.senderName}`;
+      const tempTextarea = document.createElement("textarea");
+      tempTextarea.value = textToCopy;
+      tempTextarea.setAttribute("readonly", "");
+      tempTextarea.style.position = "fixed";
+      tempTextarea.style.opacity = "0";
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (e) {
+        copied = false;
+      }
+      document.body.removeChild(tempTextarea);
+
+      if (copied) {
+        showToast("ချော့စာကို Clipboard ထဲ Copy ကူးပြီးပါပြီ!", "📋");
+      } else {
+        showToast("Copy ကူးရန် အဆင်သင့်ဖြစ်ပါပြီ", "📋");
+      }
+    });
+
+    prevNoteBtn.addEventListener("click", () => {
+      audioEngine.playSweetChime();
+      renderNote(currentNoteIndex - 1);
+    });
+
+    nextNoteBtn.addEventListener("click", () => {
+      audioEngine.playSweetChime();
+      renderNote(currentNoteIndex + 1);
+    });
+
+    document.querySelectorAll(".sticker-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sticker = btn.getAttribute("data-sticker");
+        const msg = btn.getAttribute("data-msg");
+        audioEngine.playSweetChime();
+        spawnFloatingHeart(sticker);
+        launchHeartConfetti(12);
+        showToast(msg, sticker);
+      });
+    });
+
+    // Builder-only listeners (guarded with null checks for exported user file)
+    if (toggleEditorBtn && customizerPanel) {
+      toggleEditorBtn.addEventListener("click", () => {
+        customizerPanel.classList.toggle("hidden");
+      });
+    }
+
+    if (closeEditorBtn && customizerPanel) {
+      closeEditorBtn.addEventListener("click", () => {
+        customizerPanel.classList.add("hidden");
+      });
+    }
+
+    // Local Photo upload -> convert to Base64 Data URL so it embeds directly into the downloaded file
+    if (inputLocalPhoto) {
+      inputLocalPhoto.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          activeConfig.photoDataUrl = evt.target.result;
+          customPhotoImg.src = activeConfig.photoDataUrl;
+          customPhotoWrapper.classList.remove("hidden");
+          if (photoStatusText) {
+            photoStatusText.textContent = `✅ ရွေးထားသောပုံ: ${file.name}`;
+          }
+          showToast(`"${file.name}" ပုံကို ထည့်သွင်းပြီးပါပြီ!`, "🖼️");
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Local Audio upload -> convert to Base64 Data URL so it embeds directly into the downloaded file
+    if (inputLocalAudio) {
+      inputLocalAudio.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          activeConfig.audioDataUrl = evt.target.result;
+          activeConfig.audioName = file.name;
+          trackTitle.textContent = `🎵 ${file.name}`;
+          trackSubtitle.textContent = "ဖုန်း/ကွန်ပျူတာထဲမှ သီချင်း ရွေးချယ်ထားပါသည် 🎵";
+          audioEngine.setCustomAudioSource(activeConfig.audioDataUrl);
+          if (audioStatusText) {
+            audioStatusText.textContent = `✅ ရွေးထားသောသီချင်း: ${file.name}`;
+          }
+          showToast(`"${file.name}" သီချင်း ထည့်သွင်းပြီးပါပြီ!`, "🎵");
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Real-time auto-update for Girlfriend Name, Sender Name, and Headline
+    function updateNamesAndHeadlineLive() {
+      const gf = inputGirlfriend ? inputGirlfriend.value.trim() : "";
+      const sd = inputSender ? inputSender.value.trim() : "";
+      const hl = inputHeadline ? inputHeadline.value.trim() : "";
+
+      activeConfig.girlfriendName = gf || APOLOGY_TEMPLATE_CONFIG.girlfriendName;
+      activeConfig.senderName = sd || APOLOGY_TEMPLATE_CONFIG.senderName;
+      if (hl) {
+        activeConfig.headline = hl;
+      }
+
+      if (displayGirlfriend) displayGirlfriend.textContent = activeConfig.girlfriendName;
+      if (displaySender) displaySender.textContent = activeConfig.senderName;
+      if (displayHeadline) displayHeadline.textContent = activeConfig.headline;
+      if (celebrationMessage) {
+        celebrationMessage.textContent = `${activeConfig.girlfriendName} ရေ၊ အခုလို ခွင့်လွှတ်ပေးတဲ့အတွက် ${activeConfig.senderName} အရမ်းပျော်ပြီး အရမ်းချစ်တယ်နော်။ ဒီနေ့တော့ အသည်းလေးကြိုက်တာ မှန်သမျှ လိုက်လျောပေးမယ်!`;
+      }
+    }
+
+    if (inputGirlfriend) {
+      inputGirlfriend.addEventListener("input", updateNamesAndHeadlineLive);
+    }
+    if (inputSender) {
+      inputSender.addEventListener("input", updateNamesAndHeadlineLive);
+    }
+    if (inputHeadline) {
+      inputHeadline.addEventListener("input", updateNamesAndHeadlineLive);
+    }
+
+    if (applyConfigBtn) {
+      applyConfigBtn.addEventListener("click", () => {
+        activeConfig.girlfriendName = inputGirlfriend.value.trim() || APOLOGY_TEMPLATE_CONFIG.girlfriendName;
+        activeConfig.senderName = inputSender.value.trim() || APOLOGY_TEMPLATE_CONFIG.senderName;
+        activeConfig.headline = inputHeadline.value.trim() || APOLOGY_TEMPLATE_CONFIG.headline;
+
+        syncUIWithConfig();
+        audioEngine.playSweetChime();
+        showToast("အပြောင်းအလဲများ သိမ်းဆည်းပြီးပါပြီ!", "✅");
+      });
+    }
+
+    if (resetConfigBtn) {
+      resetConfigBtn.addEventListener("click", () => {
+        activeConfig = JSON.parse(JSON.stringify(APOLOGY_TEMPLATE_CONFIG));
+        if (inputLocalPhoto) inputLocalPhoto.value = "";
+        if (inputLocalAudio) inputLocalAudio.value = "";
+        if (photoStatusText) photoStatusText.textContent = "(မရွေးထားပါက ချစ်စရာ SVG ဝက်ဝံလေး ပုံ ပြသပါမယ်)";
+        if (audioStatusText) audioStatusText.textContent = "(မရွေးထားပါက Romantic Melody သံစဉ်လေး အလိုအလျောက် တီးပါမယ်)";
+        syncUIWithConfig();
+        showToast("မူလ Template အတိုင်း ပြန်ထားလိုက်ပါပြီ", "🔄");
+      });
+    }
+
+    // Download generated standalone HTML file (NO back button, NO input section, NO download button)
+    if (downloadHtmlBtn) {
+      downloadHtmlBtn.addEventListener("click", () => {
+        // Capture latest text inputs right before exporting
+        if (inputGirlfriend && inputGirlfriend.value.trim()) {
+          activeConfig.girlfriendName = inputGirlfriend.value.trim();
+        }
+        if (inputSender && inputSender.value.trim()) {
+          activeConfig.senderName = inputSender.value.trim();
+        }
+        if (inputHeadline && inputHeadline.value.trim()) {
+          activeConfig.headline = inputHeadline.value.trim();
+        }
+        syncUIWithConfig();
+
+        // Clone the document to build a clean standalone HTML file
+        const docClone = document.documentElement.cloneNode(true);
+
+        // Remove all builder-only elements (Back button, Edit toggle, Customizer panel, Download section)
+        docClone.querySelectorAll(".builder-only").forEach((el) => el.remove());
+
+        // Remove transient runtime particles/toasts
+        const toastEl = docClone.querySelector("#toastBanner");
+        if (toastEl) toastEl.classList.add("hidden");
+        const heartsEl = docClone.querySelector("#heartsLayer");
+        if (heartsEl) heartsEl.innerHTML = "";
+
+        // Serialize the activeConfig (with embedded Base64 photo & Base64 audio!) directly into the script
+        const configJson = JSON.stringify(activeConfig);
+        let htmlOutput = "<!DOCTYPE html>\n" + docClone.outerHTML;
+        htmlOutput = htmlOutput.replace(
+          /const APOLOGY_TEMPLATE_CONFIG = \{[\s\S]*?\n    \};/,
+          `const APOLOGY_TEMPLATE_CONFIG = ${configJson};`
+        );
+
+        const blob = new Blob([htmlOutput], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const safeName = (activeConfig.girlfriendName || "sweet-apology").replace(/[^\w\u1000-\u109F-]+/g, "_");
+        a.href = url;
+        a.download = `Surprise_Love_Web.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        audioEngine.playCelebrationFanfare();
+        showToast("ကိုယ်ပိုင် HTML ဖိုင် ဒေါင်းလုဒ်ဆွဲပြီးပါပြီ! 📥", "✅");
+      });
+    }
+
+    // Initial render on load
+    window.addEventListener("DOMContentLoaded", () => {
+      syncUIWithConfig();
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => spawnFloatingHeart(), i * 260);
+      }
+    });
+  </script>
+</body>
+</html>

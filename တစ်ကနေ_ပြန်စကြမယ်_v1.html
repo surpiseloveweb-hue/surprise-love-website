@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>မင်းဆီကို ရောက်စေချင်တဲ့ စကားလေးတွေ...</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Myanmar Script (Padauk & Noto Sans Myanmar) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@300;400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Typography & Burmese Diacritic Safe Line-Height */
+        body {
+            font-family: 'Noto Sans Myanmar', 'Padauk', sans-serif;
+            background: radial-gradient(ellipse at bottom, #1b1128 0%, #090612 100%);
+            color: #f8fafc;
+            overflow-x: hidden;
+            line-height: 1.95;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .burmese-text {
+            line-height: 2.05;
+            letter-spacing: 0.01em;
+        }
+
+        /* Custom Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 182, 193, 0.16);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .glass-card-active {
+            background: linear-gradient(145deg, rgba(244, 63, 94, 0.14), rgba(168, 85, 247, 0.1));
+            border: 1px solid rgba(251, 113, 133, 0.45);
+            box-shadow: 0 10px 35px -5px rgba(244, 63, 94, 0.25);
+        }
+
+        /* Floating & Pulse Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(244, 63, 94, 0.4), 0 0 40px rgba(244, 63, 94, 0.2);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 32px rgba(244, 63, 94, 0.7), 0 0 60px rgba(244, 63, 94, 0.35);
+                transform: scale(1.03);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.18); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.15); }
+            70% { transform: scale(1); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        .animate-pulse-glow {
+            animation: pulseGlow 3s infinite;
+        }
+
+        .animate-heartbeat {
+            animation: heartbeat 2.2s infinite;
+        }
+
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Polaroid Photo Card Styles */
+        .polaroid-card {
+            background: rgba(255, 255, 255, 0.94);
+            color: #1e1b2e;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55), 0 0 20px rgba(244, 63, 94, 0.2);
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .polaroid-card:hover {
+            transform: translateY(-8px) rotate(0deg) scale(1.03) !important;
+            box-shadow: 0 20px 45px rgba(244, 63, 94, 0.35);
+            z-index: 20;
+        }
+
+        /* Background Canvas */
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090612;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(244, 63, 94, 0.4);
+            border-radius: 10px;
+        }
+        /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-rose-500/30 selection:text-rose-200">
+<!-- 🔙 Back -->
+<a href="index.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+    <!-- Starry & Floating Petals Canvas -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Background Music Audio -->
+    <audio id="bgMusic" autoplay loop>
+        <source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1797665466/7716955320462888200.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Ambient Music Toggle Button -->
+    <button id="musicToggle" onclick="toggleMusic()" aria-label="Toggle Music"
+        class="fixed top-4 right-4 z-50 glass-card px-3.5 py-2 rounded-full flex items-center gap-2 text-xs sm:text-sm text-rose-200 hover:border-rose-400/50 transition-all duration-300 shadow-lg cursor-pointer">
+        <span id="musicIcon" class="text-base">🎵</span>
+        <span id="musicLabel" class="font-medium">သံစဉ်ဖွင့်မယ်</span>
+    </button>
+
+    <!-- ==================== 1. OPENING HERO SCREEN ==================== -->
+    <section id="heroSection" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-5 text-center transition-all duration-1000">
+        <!-- Glowing Envelope / Moon Emblem -->
+        <div class="animate-float mb-7 relative">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-rose-500/20 via-pink-400/15 to-purple-500/20 border border-rose-300/30 flex items-center justify-center shadow-[0_0_50px_rgba(244,63,94,0.3)]">
+                <!-- Inline Romantic SVG Envelope with Heart -->
+                <svg class="w-12 h-12 sm:w-14 sm:h-14 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                    <path fill="#fb7185" stroke="none" d="M12 11.2c-.7-.8-1.9-.8-2.6 0-.7.8-.7 2 0 2.8L12 16.5l2.6-2.5c.7-.8.7-2 0-2.8-.7-.8-1.9-.8-2.6 0z"/>
+                </svg>
+            </div>
+            <span class="absolute -top-1 -right-1 flex h-4 w-4">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-4 w-4 bg-rose-500"></span>
+            </span>
+        </div>
+
+        <p class="text-rose-300/80 text-xs sm:text-sm tracking-widest uppercase mb-3 font-medium">
+            To The One My Heart Still Beats For
+        </p>
+
+        <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-rose-200 via-pink-100 to-purple-200 max-w-2xl mb-5 burmese-text">
+            မင်းဆီကို ရောက်စေချင်တဲ့<br>ရင်ထဲက စကားလေးတွေ...
+        </h1>
+
+        <p class="text-slate-300/90 text-sm sm:text-base max-w-md mb-10 burmese-text font-light">
+            အချိန်ခဏလေးပဲဖြစ်ဖြစ် ပေးပြီး ကိုယ့်ရဲ့ ရင်ဖွင့်စာလေးကို အဆုံးထိ ဖတ်ပေးပါနော်...
+        </p>
+
+        <button onclick="openLetter()"
+            class="animate-pulse-glow bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-400 hover:to-pink-500 text-white font-semibold px-8 py-4 rounded-full text-base sm:text-lg shadow-xl transition-all duration-300 flex items-center gap-3 cursor-pointer active:scale-95">
+            <span>စာလေးကို ဖွင့်ဖတ်ပေးပါနော်</span>
+            <span class="text-xl">💌</span>
+        </button>
+    </section>
+
+    <!-- ==================== MAIN STORY CONTAINER ==================== -->
+    <main id="storyContent" class="hidden relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pb-28 pt-12 space-y-24">
+
+        <!-- Intro Gentle Note -->
+        <div class="reveal-section glass-card rounded-3xl p-6 sm:p-10 text-center">
+            <div class="inline-block px-4 py-1 rounded-full bg-rose-500/15 border border-rose-400/25 text-rose-300 text-xs sm:text-sm mb-5">
+                စာမျက်နှာ (၁) • ရင်ထဲက စကားသံ
+            </div>
+            <p class="text-base sm:text-lg text-slate-100 burmese-text">
+                "ဒီစာလေးကို မင်းဖတ်နေပြီဆိုရင် ကိုယ် အရမ်းဝမ်းသာမိမှာပါ။ မင်းစိတ်ဆိုးနေမယ်၊ စိတ်နာနေမယ်ဆိုတာ ကိုယ်သိပါတယ်။ ဘာဆင်ခြေမှ မပေးဘဲ ကိုယ့်ရဲ့ အမှားတွေအတွက် ရင်ထဲကနေ တကယ်တောင်းပန်ချင်လို့ ဒီစာလေးကို ရေးလိုက်တာပါ..."
+            </p>
+        </div>
+
+        <!-- ==================== 2. SINCERE APOLOGY SECTION ==================== -->
+        <section class="reveal-section space-y-6">
+            <div class="text-center space-y-2">
+                <span class="text-rose-400 text-xs sm:text-sm font-semibold tracking-wider">SINCERE APOLOGY</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-rose-100 burmese-text">
+                    ကိုယ် တကယ် တောင်းပန်ပါတယ် အချစ်ရယ် 🥺
+                </h2>
+                <p class="text-slate-400 text-xs sm:text-sm burmese-text">
+                    (အောက်က စာအိတ်လေးတွေကို တစ်ခုချင်းစီ နှိပ်ပြီး ဖွင့်ဖတ်ပေးပါနော်)
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:gap-5" id="apologyCards">
+                <!-- Card 1 -->
+                <div onclick="revealCard(this)" class="apology-card glass-card rounded-2xl p-5 sm:p-6 cursor-pointer transition-all duration-500 hover:border-rose-400/40">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-300 text-lg">🌧️</span>
+                            <h3 class="font-semibold text-rose-200 text-base sm:text-lg burmese-text">မင်းကို ဝမ်းနည်းအောင် လုပ်မိခဲ့လို့...</h3>
+                        </div>
+                        <span class="card-status text-xs bg-rose-500/20 text-rose-300 px-3 py-1 rounded-full">နှိပ်ဖွင့်ရန်</span>
+                    </div>
+                    <div class="card-body hidden mt-4 pt-4 border-t border-white/10 text-slate-200 text-sm sm:text-base burmese-text">
+                        ကိုယ့်ရဲ့ မဆင်မခြင် ပြောမိတဲ့ စကားတွေ၊ ဂရုစိုက်မှု အားနည်းခဲ့တာတွေကြောင့် မင်းမျက်ရည်ကျခဲ့ရတာတွေအတွက် ကိုယ် အရမ်းနောင်တရမိပါတယ်။ မင်းကို အပြုံးလေးတွေပဲ ပေးချင်ခဲ့တာပါ... ဝမ်းနည်းစရာတွေ ပေးမိခဲ့လို့ တောင်းပန်ပါတယ်နော်။
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div onclick="revealCard(this)" class="apology-card glass-card rounded-2xl p-5 sm:p-6 cursor-pointer transition-all duration-500 hover:border-rose-400/40">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-300 text-lg">🥀</span>
+                            <h3 class="font-semibold text-rose-200 text-base sm:text-lg burmese-text">မာနတွေ ရှေ့တန်းတင်မိခဲ့လို့...</h3>
+                        </div>
+                        <span class="card-status text-xs bg-rose-500/20 text-rose-300 px-3 py-1 rounded-full">နှိပ်ဖွင့်ရန်</span>
+                    </div>
+                    <div class="card-body hidden mt-4 pt-4 border-t border-white/10 text-slate-200 text-sm sm:text-base burmese-text">
+                        ပြဿနာဖြစ်တိုင်း မင်းရဲ့ ခံစားချက်ကို အရင်နားလည်ပေးရမယ့်အစား ကိုယ့်အတ္တနဲ့ မာနကို ရှေ့တန်းတင်မိခဲ့တယ်။ မင်းလိုချင်ခဲ့တဲ့ နွေးထွေးမှုနဲ့ ချော့မြှူမှုလေးတွေကို အချိန်မီ မပေးနိုင်ခဲ့လို့ ကိုယ် တကယ်မှားသွားပါတယ်။
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div onclick="revealCard(this)" class="apology-card glass-card rounded-2xl p-5 sm:p-6 cursor-pointer transition-all duration-500 hover:border-rose-400/40">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-10 h-10 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-300 text-lg">🤍</span>
+                            <h3 class="font-semibold text-rose-200 text-base sm:text-lg burmese-text">ကိုယ့်အမှားတွေကို ပြင်ဆင်ပါ့မယ်</h3>
+                        </div>
+                        <span class="card-status text-xs bg-rose-500/20 text-rose-300 px-3 py-1 rounded-full">နှိပ်ဖွင့်ရန်</span>
+                    </div>
+                    <div class="card-body hidden mt-4 pt-4 border-t border-white/10 text-slate-200 text-sm sm:text-base burmese-text">
+                        အခု ကိုယ် အများကြီး နားလည်သဘောပေါက်သွားပါပြီ။ မင်းမရှိတဲ့ နေ့ရက်တွေက ကိုယ့်အတွက် ဘာအဓိပ္ပာယ်မှ မရှိဘူးဆိုတာ သိလိုက်ရပါပြီ။ အရင်က လိုအပ်ချက်တွေအားလုံးကို ပြင်ဆင်ပြီး မင်းစိတ်ချမ်းသာအောင် ထားပါ့မယ်။
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. MISSING YOU & STILL LOVING YOU ==================== -->
+        <section class="reveal-section space-y-6">
+            <div class="text-center space-y-2">
+                <span class="text-pink-400 text-xs sm:text-sm font-semibold tracking-wider">MISSING & LOVING YOU</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-rose-100 burmese-text">
+                    အရမ်းသတိရတယ်... အရမ်းလည်း ချစ်နေတုန်းပဲ 🌙
+                </h2>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-9 space-y-6 relative overflow-hidden">
+                <!-- Decorative Corner Glow -->
+                <div class="absolute -top-16 -right-16 w-40 h-40 bg-rose-500/15 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="space-y-5 text-slate-200 text-sm sm:text-base burmese-text">
+                    <div class="flex items-start gap-3.5">
+                        <span class="text-rose-400 text-xl mt-1">✨</span>
+                        <p>
+                            <strong class="text-rose-200">မနက်နိုးလာတိုင်း:</strong> ဖုန်းဖွင့်ကြည့်မိပေမယ့် မင်းဆီက Message လေး မရှိတော့တဲ့ ခံစားချက်က ရင်ထဲမှာ အရမ်းဟာတာတာကြီး ဖြစ်နေတယ်။
+                        </p>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="text-rose-400 text-xl mt-1">✨</span>
+                        <p>
+                            <strong class="text-rose-200">ညဘက်အိပ်ရာဝင်တိုင်း:</strong> အတူတူ ရယ်မောခဲ့ကြတဲ့ အမှတ်တရလေးတွေ၊ မင်းရဲ့ အသံလေးတွေကို ပြန်တွေးမိတိုင်း ကိုယ့်ရင်ထဲမှာ မင်းတစ်ယောက်တည်းပဲ ရှိနေတုန်းပါပဲ။
+                        </p>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="text-rose-400 text-xl mt-1">✨</span>
+                        <p>
+                            <strong class="text-rose-200">ဘယ်အချိန်ပဲဖြစ်ဖြစ်:</strong> ဝေးသွားကြပေမယ့် ကိုယ့်နှလုံးသားထဲက မင်းရဲ့ နေရာကို ဘယ်သူနဲ့မှ အစားထိုးလို့ မရပါဘူး။ ကိုယ် မင်းကို အရင်ကထက် ပိုချစ်မိနေပါပြီ။
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive Heart Tap Counter (Purely Touch/Click, No Text Input) -->
+                <div class="pt-5 border-t border-white/10 text-center space-y-3">
+                    <p class="text-xs sm:text-sm text-rose-300/90 burmese-text">
+                        ကိုယ် မင်းကို ဘယ်လောက်လွမ်းနေလဲ သိချင်ရင် အသည်းလေးကို နှိပ်ကြည့်ပါနော် 💕
+                    </p>
+                    <button onclick="sendLovePulse(event)"
+                        class="inline-flex items-center gap-2.5 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 px-6 py-3 rounded-full text-rose-200 font-medium transition-all active:scale-90 cursor-pointer">
+                        <span class="text-2xl animate-heartbeat">❤️</span>
+                        <span id="loveMeterText" class="text-sm sm:text-base burmese-text">လွမ်းတဲ့အတိုင်းအတာ: ၁၀၀%</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3.5. KEEPING YOUR PHOTOS (ပုံလေးသုံးပုံနဲ့ လွမ်းနေကြောင်း) ==================== -->
+        <section class="reveal-section space-y-8">
+            <div class="text-center space-y-2">
+                <span class="text-rose-400 text-xs sm:text-sm font-semibold tracking-wider">TREASURED MEMORIES</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-rose-100 burmese-text">
+                    မင်းပုံလေးတွေကို အခုထိ မဖျက်ရက်ဘဲ သိမ်းထားတုန်းပဲ 📸
+                </h2>
+                <p class="text-slate-300/90 text-xs sm:text-sm max-w-lg mx-auto burmese-text">
+                    ဖုန်းထဲက Gallery ကို ဖွင့်ကြည့်မိတိုင်း မင်းပုံလေးတွေကို ငေးကြည့်ရင်း လွမ်းနေမိတယ်... (ပုံလေးတွေကို နှိပ်ကြည့်ပါနော်)
+                </p>
+            </div>
+
+            <!-- 3 Polaroid Memory Frames -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-5 pt-2 px-2 sm:px-0">
+                
+                <!-- Photo Frame 1 -->
+                <div onclick="togglePhotoMemory(this)" style="transform: rotate(-2.5deg);"
+                    class="polaroid-card rounded-2xl p-3.5 pb-5 cursor-pointer flex flex-col justify-between select-none">
+                    <div>
+                        <div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gradient-to-br from-rose-200 via-pink-100 to-purple-200 flex items-center justify-center">
+                            <!-- Replace src with her actual photo path if desired, fallback SVG renders automatically -->
+                            <img src="https://placehold.co/400x500/fbcfe8/9f1239?text=%E2%99%A5" alt="မင်းရဲ့ အပြုံးလေး"
+                                onerror="this.style.display='none'"
+                                class="w-full h-full object-cover opacity-25 mix-blend-multiply">
+                            <!-- Artistic Romantic Illustration Overlay -->
+                            <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                                <div class="w-16 h-16 rounded-full bg-white/80 shadow-md flex items-center justify-center text-3xl mb-2 animate-float">
+                                    🌸
+                                </div>
+                                <span class="text-rose-900 font-bold text-sm burmese-text">မင်းရဲ့ အပြုံးလေး</span>
+                                <span class="text-rose-700/80 text-xs mt-1 burmese-text">Gallery ထဲက အလှဆုံးပုံလေး</span>
+                            </div>
+                            <span class="absolute top-2.5 right-2.5 bg-white/85 backdrop-blur-sm text-rose-500 text-xs px-2.5 py-0.5 rounded-full font-semibold shadow-sm">
+                                #01
+                            </span>
+                        </div>
+                        <p class="mt-3.5 text-center font-bold text-rose-950 text-sm sm:text-base burmese-text">
+                            "အပြုံးလေးတွေ မြင်တိုင်း လွမ်းတယ်"
+                        </p>
+                    </div>
+                    <div class="photo-note hidden mt-2.5 pt-2.5 border-t border-rose-200 text-xs text-slate-700 text-center burmese-text">
+                        ဒီပုံလေးထဲက မင်းရဲ့ မျက်ဝန်းနဲ့ အပြုံးလေးကို ကြည့်ပြီး ကိုယ် ညတိုင်း လွမ်းနေမိတယ် အချစ်ရယ်... 🥺
+                    </div>
+                    <span class="photo-tap-hint mt-2 text-[11px] text-rose-500 text-center font-medium">
+                        (စာဖတ်ရန် ပုံလေးကို နှိပ်ပါ 💕)
+                    </span>
+                </div>
+
+                <!-- Photo Frame 2 -->
+                <div onclick="togglePhotoMemory(this)" style="transform: rotate(1.8deg);"
+                    class="polaroid-card rounded-2xl p-3.5 pb-5 cursor-pointer flex flex-col justify-between select-none">
+                    <div>
+                        <div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gradient-to-br from-purple-200 via-pink-200 to-rose-200 flex items-center justify-center">
+                            <img src="https://placehold.co/400x500/e9d5ff/6b21a8?text=%E2%9C%A8" alt="အတူရှိခဲ့တဲ့ အချိန်လေး"
+                                onerror="this.style.display='none'"
+                                class="w-full h-full object-cover opacity-25 mix-blend-multiply">
+                            <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                                <div class="w-16 h-16 rounded-full bg-white/80 shadow-md flex items-center justify-center text-3xl mb-2 animate-float" style="animation-delay: 0.8s;">
+                                    🌙
+                                </div>
+                                <span class="text-purple-950 font-bold text-sm burmese-text">အမှတ်တရ ပုံရိပ်လေး</span>
+                                <span class="text-purple-800/80 text-xs mt-1 burmese-text">Favorite ထဲမှာ အမြဲရှိနေဆဲ</span>
+                            </div>
+                            <span class="absolute top-2.5 right-2.5 bg-white/85 backdrop-blur-sm text-purple-600 text-xs px-2.5 py-0.5 rounded-full font-semibold shadow-sm">
+                                #02
+                            </span>
+                        </div>
+                        <p class="mt-3.5 text-center font-bold text-rose-950 text-sm sm:text-base burmese-text">
+                            "တစ်ပုံမှ မဖျက်ရက်ခဲ့ဘူး"
+                        </p>
+                    </div>
+                    <div class="photo-note hidden mt-2.5 pt-2.5 border-t border-rose-200 text-xs text-slate-700 text-center burmese-text">
+                        ဝေးသွားကြပေမယ့် မင်းပုံလေးတွေကို ဖျက်ပစ်ဖို့ ကိုယ် ဘယ်လိုမှ စိတ်မကူးရက်ခဲ့ပါဘူး... အမြဲတမ်း သိမ်းထားတုန်းပါပဲ 🤍
+                    </div>
+                    <span class="photo-tap-hint mt-2 text-[11px] text-rose-500 text-center font-medium">
+                        (စာဖတ်ရန် ပုံလေးကို နှိပ်ပါ 💕)
+                    </span>
+                </div>
+
+                <!-- Photo Frame 3 -->
+                <div onclick="togglePhotoMemory(this)" style="transform: rotate(-1.5deg);"
+                    class="polaroid-card rounded-2xl p-3.5 pb-5 cursor-pointer flex flex-col justify-between select-none">
+                    <div>
+                        <div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gradient-to-br from-amber-100 via-rose-200 to-pink-200 flex items-center justify-center">
+                            <img src="https://placehold.co/400x500/fecdd3/be123c?text=%E2%9D%A4" alt="ပြန်ဆုံချင်တဲ့ နေ့ရက်"
+                                onerror="this.style.display='none'"
+                                class="w-full h-full object-cover opacity-25 mix-blend-multiply">
+                            <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                                <div class="w-16 h-16 rounded-full bg-white/80 shadow-md flex items-center justify-center text-3xl mb-2 animate-float" style="animation-delay: 1.5s;">
+                                    🧸
+                                </div>
+                                <span class="text-rose-900 font-bold text-sm burmese-text">ကိုယ့်ရဲ့ တစ်ဦးတည်းသောသူ</span>
+                                <span class="text-rose-700/80 text-xs mt-1 burmese-text">Wallpaper လေးအဖြစ် ရှိနေဆဲ</span>
+                            </div>
+                            <span class="absolute top-2.5 right-2.5 bg-white/85 backdrop-blur-sm text-rose-500 text-xs px-2.5 py-0.5 rounded-full font-semibold shadow-sm">
+                                #03
+                            </span>
+                        </div>
+                        <p class="mt-3.5 text-center font-bold text-rose-950 text-sm sm:text-base burmese-text">
+                            "ပုံလေးတွေအစား လူကိုယ်တိုင်..."
+                        </p>
+                    </div>
+                    <div class="photo-note hidden mt-2.5 pt-2.5 border-t border-rose-200 text-xs text-slate-700 text-center burmese-text">
+                        ဖုန်းထဲက ပုံလေးတွေကိုပဲ ငေးကြည့်နေရတာထက် မင်းကိုယ်တိုင်ကို ပြန်ပြီး ဂရုစိုက်ခွင့်၊ ချစ်ခွင့် ပြန်ရချင်ပါပြီကွာ... ❤️
+                    </div>
+                    <span class="photo-tap-hint mt-2 text-[11px] text-rose-500 text-center font-medium">
+                        (စာဖတ်ရန် ပုံလေးကို နှိပ်ပါ 💕)
+                    </span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 4. NEW BEGINNING (တစ်ကနေ ပြန်စကြမယ်) ==================== -->
+        <section class="reveal-section space-y-6">
+            <div class="glass-card-active rounded-3xl p-7 sm:p-10 text-center space-y-6 relative overflow-hidden">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-rose-200 text-xs sm:text-sm font-medium">
+                    <span>📖</span>
+                    <span>Chapter 1 • Day 1</span>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-bold text-white burmese-text">
+                    အတိတ်က အမှားတွေကို ထားခဲ့ပြီး<br>
+                    <span class="text-rose-300">"တစ်" ကနေ ပြန်စကြမယ်နော်...</span>
+                </h2>
+
+                <p class="text-slate-200 text-sm sm:text-base max-w-xl mx-auto burmese-text">
+                    အရင်က နာကျင်ခဲ့ရတာတွေ၊ စိတ်ခုခဲ့ရတာတွေ အားလုံးကို ဒီနေရာမှာတင် ရပ်တန့်လိုက်ပြီး မင်းကို အစကနေ ပြန်ပိုးပန်းချင်ပါတယ်။ မင်းရဲ့ လက်ကလေးကို ပြန်တွဲခွင့်ရမယ်ဆိုရင် ဒီတစ်ခါ ဘယ်တော့မှ လက်မလွှတ်တော့ပါဘူးလို့ ကိုယ် ကတိပေးပါတယ်။
+                </p>
+
+                <!-- Interactive Symbolic Reset Toggle -->
+                <div id="resetBox" class="pt-2">
+                    <button id="resetBtn" onclick="triggerChapterOne()"
+                        class="bg-white/10 hover:bg-white/20 border border-rose-300/40 text-rose-100 px-6 py-3 rounded-2xl text-sm sm:text-base font-medium transition-all duration-300 cursor-pointer inline-flex items-center gap-2">
+                        <span>✨</span>
+                        <span>အတိတ်က စိတ်ဆိုးမှုလေးတွေကို ဖျက်လိုက်မယ်</span>
+                    </button>
+                    <p id="resetSuccessMsg" class="hidden mt-4 text-rose-300 font-medium text-sm sm:text-base burmese-text animate-fade-in">
+                        🌸 စိတ်ဆိုးမှုတွေ အားလုံး ပျောက်ကွယ်သွားပါပြီ... အခု ကိုယ်တို့ ဇာတ်လမ်းသစ်လေး စတင်ဖို့ အဆင်သင့်ဖြစ်ပါပြီ 🌸
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. INTERACTIVE FINALE QUESTION ==================== -->
+        <section id="finaleSection" class="reveal-section pt-4">
+            <div class="glass-card rounded-3xl p-7 sm:p-12 text-center border-2 border-rose-400/30 shadow-[0_0_50px_rgba(244,63,94,0.18)]">
+                
+                <!-- Question State -->
+                <div id="questionState" class="space-y-7">
+                    <div class="text-4xl sm:text-5xl animate-bounce">🥺👉👈</div>
+                    
+                    <h2 class="text-2xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-rose-200 via-white to-pink-200 burmese-text">
+                        ကိုယ်တို့ တစ်ကနေ ပြန်စကြမလားဟင်?
+                    </h2>
+
+                    <p id="pleadingSubtext" class="text-rose-200/90 text-sm sm:text-base min-h-[2.5rem] burmese-text transition-all duration-300">
+                        ကိုယ့်ကို နောက်တစ်ကြိမ် အခွင့်အရေးလေး ပေးပါနော် အချစ်ရယ်...
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2 relative">
+                        <!-- YES Button -->
+                        <button id="yesBtn" onclick="acceptReconciliation()"
+                            class="w-full sm:w-auto bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 hover:from-rose-400 hover:to-pink-500 text-white font-bold px-9 py-4 rounded-full text-base sm:text-lg shadow-[0_0_25px_rgba(244,63,94,0.5)] transition-all duration-300 cursor-pointer active:scale-95 z-10">
+                            ပြန်စကြမယ် ❤️
+                        </button>
+
+                        <!-- Persuasive / Playful Think About It Button -->
+                        <button id="thinkBtn" onclick="persuadeHer()"
+                            class="w-full sm:w-auto bg-white/5 hover:bg-white/10 border border-slate-500/40 text-slate-300 px-7 py-3.5 rounded-full text-sm sm:text-base transition-all duration-300 cursor-pointer">
+                            စဉ်းစားဦးမယ် 🙈
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Celebration State (Shown after clicking Yes) -->
+                <div id="celebrationState" class="hidden space-y-6 py-4">
+                    <div class="text-5xl sm:text-6xl animate-heartbeat">💖✨🥰</div>
+                    
+                    <h2 class="text-2xl sm:text-4xl font-bold text-rose-200 burmese-text">
+                        ကျေးဇူးပါ အချစ်ရယ်...
+                    </h2>
+
+                    <p class="text-base sm:text-lg text-slate-100 max-w-lg mx-auto burmese-text">
+                        ဒီနေ့ကစပြီး တစ်ကနေ ပြန်စကြမယ်နော်။ အရင်ကထက် အဆပေါင်းများစွာ ပိုချစ်ပြီး မင်းမျက်နှာလေး အမြဲပြုံးနေအောင် ကိုယ် အကောင်းဆုံး ကြိုးစားပါ့မယ်။ ချစ်တယ် အရမ်းချစ်တယ် ❤️
+                    </p>
+
+                    <div class="inline-block glass-card-active px-6 py-3 rounded-2xl text-rose-200 text-sm sm:text-base burmese-text">
+                        💌 ဒီ Screen လေးကို Screenshot ရိုက်ပြီး ကိုယ့်ဆီ ပြန်ပို့ပေးပါနော် 😘
+                    </div>
+                </div>
+
+            </div>
+        </section>
+         <!-- Bottom Claim Website CTA (At the very bottom of the original preview page) -->
+        <div id="claimWebsiteContainer" class="reveal-section pt-6 text-center">
+            <button id="claimWebsiteBtn" type="button" onclick="window.location.href='တစ်ကနေ-ပြန်စကြမယ်-v2.html'"
+                class="animate-pulse-glow bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 hover:from-rose-400 hover:to-pink-500 text-white font-bold px-9 py-4 rounded-full text-base sm:text-lg shadow-xl transition-all duration-300 inline-flex items-center justify-center gap-2.5 cursor-pointer active:scale-95">
+                <span>Customize</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center pb-8 text-xs text-slate-500 burmese-text">
+        Made with all my heart, only for you ❤️
+    </footer>
+    <script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Relationship";
+  const MINI_TITLE = "For EX";
+  const TEMPLATE_NO = 2; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+    <script>
+        /* ==========================================================================
+           1. STARFIELD & FLOATING PETALS CANVAS ANIMATION
+           ========================================================================== */
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        let celebrationHearts = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class StarParticle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = -(Math.random() * 0.25 + 0.05);
+                this.alpha = Math.random() * 0.7 + 0.2;
+                this.twinkleSpeed = Math.random() * 0.02 + 0.005;
+                this.isRose = Math.random() > 0.75;
+            }
+            update() {
+                this.y += this.speedY;
+                this.alpha += Math.sin(Date.now() * this.twinkleSpeed) * 0.01;
+                if (this.y < -10) {
+                    this.y = height + 10;
+                    this.x = Math.random() * width;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0.1, Math.min(0.9, this.alpha));
+                ctx.fillStyle = this.isRose ? '#fb7185' : '#fce7f3';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class FloatingHeart {
+            constructor(x, y) {
+                this.x = x || Math.random() * width;
+                this.y = y || height + 20;
+                this.size = Math.random() * 14 + 10;
+                this.speedY = -(Math.random() * 2.5 + 1.5);
+                this.speedX = (Math.random() - 0.5) * 2;
+                this.alpha = 1;
+                this.emoji = ['❤️', '💖', '🌸', '💕', '✨'][Math.floor(Math.random() * 5)];
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.alpha -= 0.007;
+            }
+            draw() {
+                if (this.alpha <= 0) return;
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.font = `${this.size}px serif`;
+                ctx.fillText(this.emoji, this.x, this.y);
+                ctx.restore();
+            }
+        }
+
+        // Initialize background stars
+        for (let i = 0; i < 90; i++) {
+            particles.push(new StarParticle());
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            for (let i = celebrationHearts.length - 1; i >= 0; i--) {
+                const h = celebrationHearts[i];
+                h.update();
+                h.draw();
+                if (h.alpha <= 0) {
+                    celebrationHearts.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animateCanvas);
+        }
+
+        window.onload = function() {
+            animateCanvas();
+            syncMusicUI();
+        };
+
+        /* ==========================================================================
+           2. AUDIO ELEMENT CONTROLS
+           ========================================================================== */
+        const bgMusic = document.getElementById('bgMusic');
+
+        function syncMusicUI() {
+            const isPlaying = bgMusic && !bgMusic.paused;
+            document.getElementById('musicIcon').textContent = isPlaying ? '🎶' : '🎵';
+            document.getElementById('musicLabel').textContent = isPlaying ? 'သံစဉ်ဖွင့်ထားသည်' : 'သံစဉ်ဖွင့်မယ်';
+        }
+
+        function startMusic() {
+            if (!bgMusic) return;
+            const playPromise = bgMusic.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.then(syncMusicUI).catch(syncMusicUI);
+            } else {
+                syncMusicUI();
+            }
+        }
+
+        function stopMusic() {
+            if (!bgMusic) return;
+            bgMusic.pause();
+            syncMusicUI();
+        }
+
+        function toggleMusic() {
+            if (!bgMusic) return;
+            if (bgMusic.paused) {
+                startMusic();
+            } else {
+                stopMusic();
+            }
+        }
+
+        if (bgMusic) {
+            bgMusic.addEventListener('play', syncMusicUI);
+            bgMusic.addEventListener('pause', syncMusicUI);
+        }
+
+        /* ==========================================================================
+           3. INTERACTIVE STORY FLOW & BUTTON HANDLERS
+           ========================================================================== */
+        function openLetter() {
+            // Spawn a burst of floating hearts
+            for (let i = 0; i < 18; i++) {
+                celebrationHearts.push(new FloatingHeart(width / 2 + (Math.random() - 0.5) * 160, height / 2));
+            }
+
+            const hero = document.getElementById('heroSection');
+            const story = document.getElementById('storyContent');
+
+            hero.style.opacity = '0';
+            hero.style.transform = 'translateY(-20px)';
+
+            setTimeout(() => {
+                hero.classList.add('hidden');
+                story.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                checkRevealSections();
+            }, 650);
+        }
+
+        // Scroll Reveal Observer
+        function checkRevealSections() {
+            const sections = document.querySelectorAll('.reveal-section');
+            const triggerBottom = window.innerHeight * 0.88;
+
+            sections.forEach(sec => {
+                const top = sec.getBoundingClientRect().top;
+                if (top < triggerBottom) {
+                    sec.classList.add('visible');
+                }
+            });
+        }
+        window.addEventListener('scroll', checkRevealSections);
+
+        // Reveal Apology Envelopes
+        function revealCard(cardEl) {
+            const body = cardEl.querySelector('.card-body');
+            const status = cardEl.querySelector('.card-status');
+            const isHidden = body.classList.contains('hidden');
+
+            if (isHidden) {
+                body.classList.remove('hidden');
+                cardEl.classList.add('glass-card-active');
+                status.textContent = 'ဖတ်ပြီးပါပြီ ❤️';
+                status.classList.remove('bg-rose-500/20', 'text-rose-300');
+                status.classList.add('bg-rose-500', 'text-white');
+
+                // Small heart burst
+                const rect = cardEl.getBoundingClientRect();
+                for (let i = 0; i < 6; i++) {
+                    celebrationHearts.push(new FloatingHeart(rect.left + rect.width / 2, rect.top + 30));
+                }
+            } else {
+                body.classList.add('hidden');
+                cardEl.classList.remove('glass-card-active');
+                status.textContent = 'နှိပ်ဖွင့်ရန်';
+                status.classList.add('bg-rose-500/20', 'text-rose-300');
+                status.classList.remove('bg-rose-500', 'text-white');
+            }
+        }
+
+        // Missing You Interactive Heart Meter
+        let lovePercent = 100;
+        function sendLovePulse(e) {
+            lovePercent += Math.floor(Math.random() * 50) + 50;
+            document.getElementById('loveMeterText').textContent = `လွမ်းတဲ့အတိုင်းအတာ: ${lovePercent.toLocaleString()}% (အဆုံးမရှိ)`;
+
+            const x = e.clientX || width / 2;
+            const y = e.clientY || height / 2;
+            for (let i = 0; i < 8; i++) {
+                celebrationHearts.push(new FloatingHeart(x + (Math.random() - 0.5) * 60, y));
+            }
+        }
+
+        // Polaroid Photo Memory Card Toggle
+        function togglePhotoMemory(cardEl) {
+            const note = cardEl.querySelector('.photo-note');
+            const hint = cardEl.querySelector('.photo-tap-hint');
+            const isHidden = note.classList.contains('hidden');
+
+            if (isHidden) {
+                note.classList.remove('hidden');
+                hint.textContent = '❤️ အမြဲတမ်း သိမ်းထားဆဲပါ';
+                const rect = cardEl.getBoundingClientRect();
+                for (let i = 0; i < 8; i++) {
+                    celebrationHearts.push(new FloatingHeart(rect.left + rect.width / 2 + (Math.random() - 0.5) * 50, rect.top + 40));
+                }
+            } else {
+                note.classList.add('hidden');
+                hint.textContent = '(စာဖတ်ရန် ပုံလေးကို နှိပ်ပါ 💕)';
+            }
+        }
+
+        // Chapter 1 Symbolic Reset
+        function triggerChapterOne() {
+            const btn = document.getElementById('resetBtn');
+            const msg = document.getElementById('resetSuccessMsg');
+
+            btn.classList.add('hidden');
+            msg.classList.remove('hidden');
+
+            for (let i = 0; i < 20; i++) {
+                celebrationHearts.push(new FloatingHeart(Math.random() * width, height * 0.7));
+            }
+        }
+
+        // Persuasive "Think About It" Button Logic
+        const pleadingPhrases = [
+            "တကယ်ကြီး စဉ်းစားဦးမလို့လားဟင်... 🥺",
+            "အခွင့်အရေးလေး တစ်ခါလောက်ပဲ ထပ်ပေးပါနော် 🙏💕",
+            "မင်းမရှိရင် ကိုယ် တကယ် မနေတတ်လို့ပါ အချစ်ရယ်...",
+            "ဒီတစ်ခါ စိတ်မဆိုးစေရပါဘူးလို့ ကတိပေးပါတယ်နော် 💖",
+            "အစိမ်းရောင်/ပန်းရောင် ခလုတ်လေးကိုပဲ နှိပ်လိုက်ပါတော့နော် 😘"
+        ];
+        let pleadCount = 0;
+
+        function persuadeHer() {
+            const subtext = document.getElementById('pleadingSubtext');
+            const yesBtn = document.getElementById('yesBtn');
+            const thinkBtn = document.getElementById('thinkBtn');
+
+            subtext.textContent = pleadingPhrases[pleadCount % pleadingPhrases.length];
+            subtext.classList.add('text-rose-300', 'font-medium');
+            pleadCount++;
+
+            // Make the "Yes" button slightly bigger & more inviting each time
+            const scale = Math.min(1.28, 1 + pleadCount * 0.06);
+            yesBtn.style.transform = `scale(${scale})`;
+
+            // Shrink the "Think about it" button gently
+            const shrink = Math.max(0.75, 1 - pleadCount * 0.05);
+            thinkBtn.style.transform = `scale(${shrink})`;
+            if (pleadCount >= 4) {
+                thinkBtn.textContent = "မစဉ်းစားတော့ဘူး ❤️";
+                thinkBtn.onclick = acceptReconciliation;
+            }
+        }
+
+        // Final Celebration when she clicks "ပြန်စကြမယ် ❤️"
+        function acceptReconciliation() {
+            document.getElementById('questionState').classList.add('hidden');
+            document.getElementById('celebrationState').classList.remove('hidden');
+
+            // Continuous celebratory heart shower for 5 seconds
+            let bursts = 0;
+            const celebrationInterval = setInterval(() => {
+                for (let i = 0; i < 12; i++) {
+                    celebrationHearts.push(new FloatingHeart(Math.random() * width, height + 10));
+                }
+                bursts++;
+                if (bursts > 15) clearInterval(celebrationInterval);
+            }, 300);
+        }
+    </script>
+</body>
+</html>

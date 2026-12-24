@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>မင်းဆီကို ရောက်စေချင်တဲ့ စကားလေးတွေ...</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Myanmar Script (Padauk & Noto Sans Myanmar) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@300;400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Typography & Burmese Diacritic Safe Line-Height */
+        body {
+            font-family: 'Noto Sans Myanmar', 'Padauk', sans-serif;
+            background: radial-gradient(ellipse at bottom, #1b1128 0%, #090612 100%);
+            color: #f8fafc;
+            overflow-x: hidden;
+            line-height: 1.95;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .burmese-text {
+            line-height: 2.05;
+            letter-spacing: 0.01em;
+        }
+
+        /* Custom Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 182, 193, 0.16);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .glass-card-active {
+            background: linear-gradient(145deg, rgba(244, 63, 94, 0.14), rgba(168, 85, 85, 0.08));
+            border: 1px solid rgba(251, 113, 133, 0.45);
+            box-shadow: 0 10px 35px -5px rgba(244, 63, 94, 0.25);
+        }
+
+        .glass-input {
+            background: rgba(15, 10, 28, 0.65);
+            border: 1px solid rgba(251, 113, 133, 0.28);
+            color: #fff1f2;
+            transition: all 0.25s ease;
+        }
+
+        .glass-input:focus {
+            outline: none;
+            border-color: rgba(251, 113, 133, 0.85);
+            box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2);
+            background: rgba(22, 14, 40, 0.85);
+        }
+
+        /* Floating & Pulse Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(244, 63, 94, 0.4), 0 0 40px rgba(244, 63, 94, 0.2);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 32px rgba(244, 63, 94, 0.7), 0 0 60px rgba(244, 63, 94, 0.35);
+                transform: scale(1.03);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.18); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.15); }
+            70% { transform: scale(1); }
+        }
+
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        .animate-pulse-glow {
+            animation: pulseGlow 3s infinite;
+        }
+
+        .animate-heartbeat {
+            animation: heartbeat 2.2s infinite;
+        }
+
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Polaroid Photo Card Styles */
+        .polaroid-card {
+            background: rgba(255, 255, 255, 0.94);
+            color: #1e1b2e;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55), 0 0 20px rgba(244, 63, 94, 0.2);
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .polaroid-card:hover {
+            transform: translateY(-8px) rotate(0deg) scale(1.03) !important;
+            box-shadow: 0 20px 45px rgba(244, 63, 94, 0.35);
+            z-index: 20;
+        }
+
+        /* Background Canvas */
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090612;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(244, 63, 94, 0.4);
+            border-radius: 10px;
+        }
+        /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-rose-500/30 selection:text-rose-200">
+<!-- 🔙 Back -->
+<a href="တစ်ကနေ_ပြန်စကြမယ်_v1.html" id="backBtn" class="back-btn" onclick="return handleBackClick(event)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+    <!-- Starry & Floating Petals Canvas -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Background Music Audio -->
+    <audio id="bgMusic" autoplay loop>
+        <source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1797665466/7716955320462888200.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Ambient Music Toggle Button -->
+    <button id="musicToggle" onclick="toggleMusic()" aria-label="Toggle Music"
+        class="fixed top-4 right-4 z-50 glass-card px-3.5 py-2 rounded-full flex items-center gap-2 text-xs sm:text-sm text-rose-200 hover:border-rose-400/50 transition-all duration-300 shadow-lg cursor-pointer">
+        <span id="musicIcon" class="text-base">🎵</span>
+        <span id="musicLabel" class="font-medium">သံစဉ်ဖွင့်မယ်</span>
+    </button>
+
+    <!-- ==================== 0. CUSTOMIZER INPUT SECTION (FRONT) ==================== -->
+    <section id="customizerSection" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 py-16">
+        <div class="w-full max-w-2xl glass-card rounded-3xl p-6 sm:p-9 space-y-6 border border-rose-400/25">
+            <div class="text-center space-y-2">
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-200 text-xs sm:text-sm">
+                    <span>✨</span>
+                    <span>ကိုယ်ပိုင်စာလေး ဖန်တီးရန်</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-rose-200 via-pink-100 to-purple-200 burmese-text">
+                    စာလေးထဲက စကားလုံးနဲ့ ပုံလေးတွေ ထည့်ပါ
+                </h1>
+                <p class="text-slate-300/85 text-xs sm:text-sm burmese-text">
+                    Sender / Receptor အမည်ပြောင်းလိုက်ရင် စာသားတွေထဲမှာ အလိုလို ပြောင်းလဲပါမယ် • <strong>Start</strong> ကို နှိပ်ပြီး ကြည့်နိုင်ပါတယ်
+                </p>
+            </div>
+
+            <!-- Sender & Receptor Names -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                    <label for="senderInput" class="block text-xs sm:text-sm font-medium text-rose-200 burmese-text">
+                        ပေးပို့သူအမည် (Sender Name)
+                    </label>
+                    <input id="senderInput" type="text" oninput="handleNameChange()" placeholder="ဥပမာ - ကိုယ်"
+                        class="w-full glass-input rounded-xl px-4 py-2.5 text-sm sm:text-base burmese-text">
+                </div>
+                <div class="space-y-1.5">
+                    <label for="receptorInput" class="block text-xs sm:text-sm font-medium text-rose-200 burmese-text">
+                        လက်ခံသူအမည် (Receptor Name)
+                    </label>
+                    <input id="receptorInput" type="text" oninput="handleNameChange()" placeholder="ဥပမာ - မင်း"
+                        class="w-full glass-input rounded-xl px-4 py-2.5 text-sm sm:text-base burmese-text">
+                </div>
+            </div>
+
+            <!-- Auto-filled Customizable Messages -->
+            <div class="space-y-4 pt-1">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs sm:text-sm font-semibold text-rose-300 burmese-text">💌 စာသားလေးများ (Auto-filled)</span>
+                    <button type="button" onclick="resetDefaultTexts()"
+                        class="text-xs text-rose-300/80 hover:text-rose-200 underline cursor-pointer burmese-text">
+                        မူရင်းစာသား ပြန်ထည့်မယ်
+                    </button>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="heroTitleInput" class="block text-xs text-slate-300 burmese-text">အဖွင့် ခေါင်းစဉ်</label>
+                    <input id="heroTitleInput" type="text"
+                        class="w-full glass-input rounded-xl px-4 py-2 text-sm burmese-text">
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="heroSubtitleInput" class="block text-xs text-slate-300 burmese-text">အဖွင့် ဖိတ်ခေါ်စာ</label>
+                    <textarea id="heroSubtitleInput" rows="2"
+                        class="w-full glass-input rounded-xl px-4 py-2 text-sm burmese-text"></textarea>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="introNoteInput" class="block text-xs text-slate-300 burmese-text">စာမျက်နှာ (၁) ရင်ဖွင့်စာ</label>
+                    <textarea id="introNoteInput" rows="3"
+                        class="w-full glass-input rounded-xl px-4 py-2 text-sm burmese-text"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="space-y-1.5">
+                        <label for="apology1Input" class="block text-xs text-slate-300 burmese-text">တောင်းပန်စာ (၁)</label>
+                        <textarea id="apology1Input" rows="3"
+                            class="w-full glass-input rounded-xl px-3 py-2 text-xs sm:text-sm burmese-text"></textarea>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label for="apology2Input" class="block text-xs text-slate-300 burmese-text">တောင်းပန်စာ (၂)</label>
+                        <textarea id="apology2Input" rows="3"
+                            class="w-full glass-input rounded-xl px-3 py-2 text-xs sm:text-sm burmese-text"></textarea>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label for="apology3Input" class="block text-xs text-slate-300 burmese-text">တောင်းပန်စာ (၃)</label>
+                        <textarea id="apology3Input" rows="3"
+                            class="w-full glass-input rounded-xl px-3 py-2 text-xs sm:text-sm burmese-text"></textarea>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="missingNoteInput" class="block text-xs text-slate-300 burmese-text">လွမ်းဆွတ်ကြောင်း စာသား</label>
+                    <textarea id="missingNoteInput" rows="2"
+                        class="w-full glass-input rounded-xl px-4 py-2 text-sm burmese-text"></textarea>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="newBeginInput" class="block text-xs text-slate-300 burmese-text">တစ်ကနေ ပြန်စကြမယ် စာသား</label>
+                    <textarea id="newBeginInput" rows="2"
+                        class="w-full glass-input rounded-xl px-4 py-2 text-sm burmese-text"></textarea>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="finaleQuestionInput" class="block text-xs text-slate-300 burmese-text">နောက်ဆုံး မေးခွန်း</label>
+                    <input id="finaleQuestionInput" type="text"
+                        class="w-full glass-input rounded-xl px-4 py-2 text-sm burmese-text">
+                </div>
+            </div>
+
+            <!-- 3 Input Photos with Compression, Cloudinary Upload & Live Preview -->
+            <div class="space-y-3 pt-2 border-t border-white/10">
+                <span class="block text-xs sm:text-sm font-semibold text-rose-300 burmese-text">
+                    📸 အမှတ်တရ ပုံလေး (၃) ပုံ ထည့်ရန် (Compress လုပ်ပြီး Cloudinary ပေါ် တင်ပေးပါမယ်)
+                </span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- Photo 1 -->
+                    <div class="glass-card rounded-2xl p-3 flex flex-col items-center space-y-2.5">
+                        <div class="w-full aspect-[4/5] rounded-xl overflow-hidden bg-white/5 border border-rose-300/20 flex items-center justify-center relative">
+                            <img id="previewImg0" src="https://placehold.co/400x500/fbcfe8/9f1239?text=%E2%99%A5" alt="ပုံ ၁"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <label class="w-full text-center cursor-pointer bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/35 text-rose-200 text-xs py-2 px-3 rounded-xl transition burmese-text">
+                            <span>ပုံ (၁) ရွေးမယ်</span>
+                            <input type="file" accept="image/*" onchange="handlePhotoUpload(0, this)" class="hidden">
+                        </label>
+                        <p id="photoStatus0" class="text-[10px] text-rose-200/80 text-center burmese-text">အဆင်သင့်ဖြစ်ပါပြီ</p>
+                        <input id="photoCaption0" type="text" placeholder="ပုံစာ (၁)"
+                            class="w-full glass-input rounded-lg px-2.5 py-1.5 text-xs text-center burmese-text">
+                    </div>
+
+                    <!-- Photo 2 -->
+                    <div class="glass-card rounded-2xl p-3 flex flex-col items-center space-y-2.5">
+                        <div class="w-full aspect-[4/5] rounded-xl overflow-hidden bg-white/5 border border-rose-300/20 flex items-center justify-center relative">
+                            <img id="previewImg1" src="https://placehold.co/400x500/e9d5ff/6b21a8?text=%E2%9C%A8" alt="ပုံ ၂"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <label class="w-full text-center cursor-pointer bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/35 text-rose-200 text-xs py-2 px-3 rounded-xl transition burmese-text">
+                            <span>ပုံ (၂) ရွေးမယ်</span>
+                            <input type="file" accept="image/*" onchange="handlePhotoUpload(1, this)" class="hidden">
+                        </label>
+                        <p id="photoStatus1" class="text-[10px] text-rose-200/80 text-center burmese-text">အဆင်သင့်ဖြစ်ပါပြီ</p>
+                        <input id="photoCaption1" type="text" placeholder="ပုံစာ (၂)"
+                            class="w-full glass-input rounded-lg px-2.5 py-1.5 text-xs text-center burmese-text">
+                    </div>
+
+                    <!-- Photo 3 -->
+                    <div class="glass-card rounded-2xl p-3 flex flex-col items-center space-y-2.5">
+                        <div class="w-full aspect-[4/5] rounded-xl overflow-hidden bg-white/5 border border-rose-300/20 flex items-center justify-center relative">
+                            <img id="previewImg2" src="https://placehold.co/400x500/fecdd3/be123c?text=%E2%9D%A4" alt="ပုံ ၃"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <label class="w-full text-center cursor-pointer bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/35 text-rose-200 text-xs py-2 px-3 rounded-xl transition burmese-text">
+                            <span>ပုံ (၃) ရွေးမယ်</span>
+                            <input type="file" accept="image/*" onchange="handlePhotoUpload(2, this)" class="hidden">
+                        </label>
+                        <p id="photoStatus2" class="text-[10px] text-rose-200/80 text-center burmese-text">အဆင်သင့်ဖြစ်ပါပြီ</p>
+                        <input id="photoCaption2" type="text" placeholder="ပုံစာ (၃)"
+                            class="w-full glass-input rounded-lg px-2.5 py-1.5 text-xs text-center burmese-text">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Start Button -->
+            <div class="pt-3 text-center">
+                <button id="startBtn" type="button" onclick="startExperience()"
+                    class="animate-pulse-glow w-full sm:w-auto bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 hover:from-rose-400 hover:to-pink-500 text-white font-bold px-10 py-4 rounded-full text-base sm:text-lg shadow-xl transition-all duration-300 inline-flex items-center justify-center gap-3 cursor-pointer active:scale-95">
+                    <span>Start</span>
+                    <span>🚀❤️</span>
+                </button>
+            </div>
+
+            <!-- Editor Export Info & Generated Link Display (Download & Create Link buttons removed; functions kept) -->
+            <div id="editorExportBar" class="pt-5 border-t border-white/10 text-center space-y-3">
+                <div id="shortLinkBox" class="hidden pt-1 space-y-2 text-left bg-black/35 border border-rose-400/25 rounded-2xl p-4">
+                    <div class="flex items-center justify-between text-xs text-rose-300">
+                        <span class="burmese-text">Short Link</span>
+                        <span id="shortLinkCodeBadge" class="font-mono bg-rose-500/20 px-2.5 py-0.5 rounded-full text-rose-200"></span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <input id="shortLinkInput" type="text" readonly
+                            class="flex-1 glass-input rounded-xl px-3.5 py-2 text-xs font-mono select-all">
+                        <button id="copyLinkBtn" type="button" onclick="copyShortLink()"
+                            class="bg-rose-500/30 hover:bg-rose-500/45 border border-rose-400/40 text-rose-100 px-4 py-2 rounded-xl text-xs font-medium transition cursor-pointer shrink-0">
+                            Copy Link
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 1. OPENING HERO SCREEN ==================== -->
+    <section id="heroSection" class="hidden relative z-10 min-h-screen flex flex-col items-center justify-center px-5 text-center transition-all duration-1000">
+        <!-- Glowing Envelope / Moon Emblem -->
+        <div class="animate-float mb-7 relative">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-rose-500/20 via-pink-400/15 to-purple-500/20 border border-rose-300/30 flex items-center justify-center shadow-[0_0_50px_rgba(244,63,94,0.3)]">
+                <!-- Inline Romantic SVG Envelope with Heart -->
+                <svg class="w-12 h-12 sm:w-14 sm:h-14 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                    <path fill="#fb7185" stroke="none" d="M12 11.2c-.7-.8-1.9-.8-2.6 0-.7.8-.7 2 0 2.8L12 16.5l2.6-2.5c.7-.8.7-2 0-2.8-.7-.8-1.9-.8-2.6 0z"/>
+                </svg>
+            </div>
+            <span class="absolute -top-1 -right-1 flex h-4 w-4">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-4 w-4 bg-rose-500"></span>
+            </span>
+        </div>
+
+        <p id="heroRecipientTag" class="text-rose-300/85 text-xs sm:text-sm tracking-wider mb-3 font-medium burmese-text">
+            For You • To The One My Heart Still Beats For
+        </p>
+
+        <h1 id="heroTitleDisplay" class="text-2xl sm:text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-rose-200 via-pink-100 to-purple-200 max-w-2xl mb-5 burmese-text">
+            မင်းဆီကို ရောက်စေချင်တဲ့ ရင်ထဲက စကားလေးတွေ...
+        </h1>
+
+        <p id="heroSubtitleDisplay" class="text-slate-300/90 text-sm sm:text-base max-w-md mb-10 burmese-text font-light">
+            အချိန်ခဏလေးပဲဖြစ်ဖြစ် ပေးပြီး ကိုယ့်ရဲ့ ရင်ဖွင့်စာလေးကို အဆုံးထိ ဖတ်ပေးပါနော်...
+        </p>
+
+        <button onclick="openLetter()"
+            class="animate-pulse-glow bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-400 hover:to-pink-500 text-white font-semibold px-8 py-4 rounded-full text-base sm:text-lg shadow-xl transition-all duration-300 flex items-center gap-3 cursor-pointer active:scale-95">
+            <span>စာလေးကို ဖွင့်ဖတ်ပေးပါနော်</span>
+            <span class="text-xl">💌</span>
+        </button>
+    </section>
+
+    <!-- ==================== MAIN STORY CONTAINER ==================== -->
+    <main id="storyContent" class="hidden relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pb-28 pt-12 space-y-24">
+
+        <!-- Intro Gentle Note -->
+        <div class="reveal-section glass-card rounded-3xl p-6 sm:p-10 text-center">
+            <div class="inline-block px-4 py-1 rounded-full bg-rose-500/15 border border-rose-400/25 text-rose-300 text-xs sm:text-sm mb-5">
+                စာမျက်နှာ (၁) • ရင်ထဲက စကားသံ
+            </div>
+            <p id="introNoteDisplay" class="text-base sm:text-lg text-slate-100 burmese-text">
+                "ဒီစာလေးကို မင်းဖတ်နေပြီဆိုရင် ကိုယ် အရမ်းဝမ်းသာမိမှာပါ။ မင်းစိတ်ဆိုးနေမယ်၊ စိတ်နာနေမယ်ဆိုတာ ကိုယ်သိပါတယ်။ ဘာဆင်ခြေမှ မပေးဘဲ ကိုယ့်ရဲ့ အမှားတွေအတွက် ရင်ထဲကနေ တကယ်တောင်းပန်ချင်လို့ ဒီစာလေးကို ရေးလိုက်တာပါ..."
+            </p>
+        </div>
+
+        <!-- ==================== 2. SINCERE APOLOGY SECTION ==================== -->
+        <section class="reveal-section space-y-6">
+            <div class="text-center space-y-2">
+                <span class="text-rose-400 text-xs sm:text-sm font-semibold tracking-wider">SINCERE APOLOGY</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-rose-100 burmese-text">
+                    ကိုယ် တကယ် တောင်းပန်ပါတယ် အချစ်ရယ် 🥺
+                </h2>
+                <p class="text-slate-400 text-xs sm:text-sm burmese-text">
+                    (အောက်က စာအိတ်လေးတွေကို တစ်ခုချင်းစီ နှိပ်ပြီး ဖွင့်ဖတ်ပေးပါနော်)
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:gap-5" id="apologyCards">
+                <!-- Card 1 -->
+                <div onclick="revealCard(this)" class="apology-card glass-card rounded-2xl p-5 sm:p-6 cursor-pointer transition-all duration-500 hover:border-rose-400/40">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-300 text-lg">🌧️</span>
+                            <h3 class="font-semibold text-rose-200 text-base sm:text-lg burmese-text">မင်းကို ဝမ်းနည်းအောင် လုပ်မိခဲ့လို့...</h3>
+                        </div>
+                        <span class="card-status text-xs bg-rose-500/20 text-rose-300 px-3 py-1 rounded-full">နှိပ်ဖွင့်ရန်</span>
+                    </div>
+                    <div id="apology1Display" class="card-body hidden mt-4 pt-4 border-t border-white/10 text-slate-200 text-sm sm:text-base burmese-text">
+                        ကိုယ့်ရဲ့ မဆင်မခြင် ပြောမိတဲ့ စကားတွေ၊ ဂရုစိုက်မှု အားနည်းခဲ့တာတွေကြောင့် မင်းမျက်ရည်ကျခဲ့ရတာတွေအတွက် ကိုယ် အရမ်းနောင်တရမိပါတယ်။ မင်းကို အပြုံးလေးတွေပဲ ပေးချင်ခဲ့တာပါ... ဝမ်းနည်းစရာတွေ ပေးမိခဲ့လို့ တောင်းပန်ပါတယ်နော်။
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div onclick="revealCard(this)" class="apology-card glass-card rounded-2xl p-5 sm:p-6 cursor-pointer transition-all duration-500 hover:border-rose-400/40">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-300 text-lg">🥀</span>
+                            <h3 class="font-semibold text-rose-200 text-base sm:text-lg burmese-text">မာနတွေ ရှေ့တန်းတင်မိခဲ့လို့...</h3>
+                        </div>
+                        <span class="card-status text-xs bg-rose-500/20 text-rose-300 px-3 py-1 rounded-full">နှိပ်ဖွင့်ရန်</span>
+                    </div>
+                    <div id="apology2Display" class="card-body hidden mt-4 pt-4 border-t border-white/10 text-slate-200 text-sm sm:text-base burmese-text">
+                        ပြဿနာဖြစ်တိုင်း မင်းရဲ့ ခံစားချက်ကို အရင်နားလည်ပေးရမယ့်အစား ကိုယ့်အတ္တနဲ့ မာနကို ရှေ့တန်းတင်မိခဲ့တယ်။ မင်းလိုချင်ခဲ့တဲ့ နွေးထွေးမှုနဲ့ ချော့မြှူမှုလေးတွေကို အချိန်မီ မပေးနိုင်ခဲ့လို့ ကိုယ် တကယ်မှားသွားပါတယ်။
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div onclick="revealCard(this)" class="apology-card glass-card rounded-2xl p-5 sm:p-6 cursor-pointer transition-all duration-500 hover:border-rose-400/40">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-10 h-10 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-300 text-lg">🤍</span>
+                            <h3 class="font-semibold text-rose-200 text-base sm:text-lg burmese-text">ကိုယ့်အမှားတွေကို ပြင်ဆင်ပါ့မယ်</h3>
+                        </div>
+                        <span class="card-status text-xs bg-rose-500/20 text-rose-300 px-3 py-1 rounded-full">နှိပ်ဖွင့်ရန်</span>
+                    </div>
+                    <div id="apology3Display" class="card-body hidden mt-4 pt-4 border-t border-white/10 text-slate-200 text-sm sm:text-base burmese-text">
+                        အခု ကိုယ် အများကြီး နားလည်သဘောပေါက်သွားပါပြီ။ မင်းမရှိတဲ့ နေ့ရက်တွေက ကိုယ့်အတွက် ဘာအဓိပ္ပာယ်မှ မရှိဘူးဆိုတာ သိလိုက်ရပါပြီ။ အရင်က လိုအပ်ချက်တွေအားလုံးကို ပြင်ဆင်ပြီး မင်းစိတ်ချမ်းသာအောင် ထားပါ့မယ်။
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. MISSING YOU & STILL LOVING YOU ==================== -->
+        <section class="reveal-section space-y-6">
+            <div class="text-center space-y-2">
+                <span class="text-pink-400 text-xs sm:text-sm font-semibold tracking-wider">MISSING & LOVING YOU</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-rose-100 burmese-text">
+                    အရမ်းသတိရတယ်... အရမ်းလည်း ချစ်နေတုန်းပဲ 🌙
+                </h2>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-9 space-y-6 relative overflow-hidden">
+                <!-- Decorative Corner Glow -->
+                <div class="absolute -top-16 -right-16 w-40 h-40 bg-rose-500/15 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="space-y-5 text-slate-200 text-sm sm:text-base burmese-text">
+                    <div class="flex items-start gap-3.5">
+                        <span class="text-rose-400 text-xl mt-1">✨</span>
+                        <p id="morningNoteDisplay">
+                            <strong class="text-rose-200">မနက်နိုးလာတိုင်း:</strong> ဖုန်းဖွင့်ကြည့်မိပေမယ့် မင်းဆီက Message လေး မရှိတော့တဲ့ ခံစားချက်က ရင်ထဲမှာ အရမ်းဟာတာတာကြီး ဖြစ်နေတယ်။
+                        </p>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="text-rose-400 text-xl mt-1">✨</span>
+                        <p id="nightNoteDisplay">
+                            <strong class="text-rose-200">ညဘက်အိပ်ရာဝင်တိုင်း:</strong> အတူတူ ရယ်မောခဲ့ကြတဲ့ အမှတ်တရလေးတွေ၊ မင်းရဲ့ အသံလေးတွေကို ပြန်တွေးမိတိုင်း ကိုယ့်ရင်ထဲမှာ မင်းတစ်ယောက်တည်းပဲ ရှိနေတုန်းပါပဲ။
+                        </p>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="text-rose-400 text-xl mt-1">✨</span>
+                        <p id="missingNoteDisplay">
+                            <strong class="text-rose-200">ဘယ်အချိန်ပဲဖြစ်ဖြစ်:</strong> ဝေးသွားကြပေမယ့် ကိုယ့်နှလုံးသားထဲက မင်းရဲ့ နေရာကို ဘယ်သူနဲ့မှ အစားထိုးလို့ မရပါဘူး။ ကိုယ် မင်းကို အရင်ကထက် ပိုချစ်မိနေပါပြီ။
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive Heart Tap Counter -->
+                <div class="pt-5 border-t border-white/10 text-center space-y-3">
+                    <p class="text-xs sm:text-sm text-rose-300/90 burmese-text">
+                        ကိုယ် မင်းကို ဘယ်လောက်လွမ်းနေလဲ သိချင်ရင် အသည်းလေးကို နှိပ်ကြည့်ပါနော် 💕
+                    </p>
+                    <button onclick="sendLovePulse(event)"
+                        class="inline-flex items-center gap-2.5 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 px-6 py-3 rounded-full text-rose-200 font-medium transition-all active:scale-90 cursor-pointer">
+                        <span class="text-2xl animate-heartbeat">❤️</span>
+                        <span id="loveMeterText" class="text-sm sm:text-base burmese-text">လွမ်းတဲ့အတိုင်းအတာ: ၁၀၀%</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3.5. KEEPING YOUR PHOTOS (ပုံလေးသုံးပုံနဲ့ လွမ်းနေကြောင်း) ==================== -->
+        <section class="reveal-section space-y-8">
+            <div class="text-center space-y-2">
+                <span class="text-rose-400 text-xs sm:text-sm font-semibold tracking-wider">TREASURED MEMORIES</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-rose-100 burmese-text">
+                    မင်းပုံလေးတွေကို အခုထိ မဖျက်ရက်ဘဲ သိမ်းထားတုန်းပဲ 📸
+                </h2>
+                <p class="text-slate-300/90 text-xs sm:text-sm max-w-lg mx-auto burmese-text">
+                    ဖုန်းထဲက Gallery ကို ဖွင့်ကြည့်မိတိုင်း မင်းပုံလေးတွေကို ငေးကြည့်ရင်း လွမ်းနေမိတယ်... (ပုံလေးတွေကို နှိပ်ကြည့်ပါနော်)
+                </p>
+            </div>
+
+            <!-- 3 Polaroid Memory Frames -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-5 pt-2 px-2 sm:px-0">
+                
+                <!-- Photo Frame 1 -->
+                <div onclick="togglePhotoMemory(this)" style="transform: rotate(-2.5deg);"
+                    class="polaroid-card rounded-2xl p-3.5 pb-5 cursor-pointer flex flex-col justify-between select-none">
+                    <div>
+                        <div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gradient-to-br from-rose-200 via-pink-100 to-purple-200 flex items-center justify-center">
+                            <img id="storyPhoto0" src="https://placehold.co/400x500/fbcfe8/9f1239?text=%E2%99%A5" alt="ပုံ ၁"
+                                onerror="this.style.display='none'"
+                                class="w-full h-full object-cover">
+                            <span class="absolute top-2.5 right-2.5 bg-white/85 backdrop-blur-sm text-rose-500 text-xs px-2.5 py-0.5 rounded-full font-semibold shadow-sm">
+                                #01
+                            </span>
+                        </div>
+                        <p id="storyCaption0" class="mt-3.5 text-center font-bold text-rose-950 text-sm sm:text-base burmese-text">
+                            "အပြုံးလေးတွေ မြင်တိုင်း လွမ်းတယ်"
+                        </p>
+                    </div>
+                    <div id="photoNote0" class="photo-note hidden mt-2.5 pt-2.5 border-t border-rose-200 text-xs text-slate-700 text-center burmese-text">
+                        ဒီပုံလေးထဲက မင်းရဲ့ မျက်ဝန်းနဲ့ အပြုံးလေးကို ကြည့်ပြီး ကိုယ် ညတိုင်း လွမ်းနေမိတယ် အချစ်ရယ်... 🥺
+                    </div>
+                    <span class="photo-tap-hint mt-2 text-[11px] text-rose-500 text-center font-medium">
+                        (စာဖတ်ရန် ပုံလေးကို နှိပ်ပါ 💕)
+                    </span>
+                </div>
+
+                <!-- Photo Frame 2 -->
+                <div onclick="togglePhotoMemory(this)" style="transform: rotate(1.8deg);"
+                    class="polaroid-card rounded-2xl p-3.5 pb-5 cursor-pointer flex flex-col justify-between select-none">
+                    <div>
+                        <div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gradient-to-br from-purple-200 via-pink-200 to-rose-200 flex items-center justify-center">
+                            <img id="storyPhoto1" src="https://placehold.co/400x500/e9d5ff/6b21a8?text=%E2%9C%A8" alt="ပုံ ၂"
+                                onerror="this.style.display='none'"
+                                class="w-full h-full object-cover">
+                            <span class="absolute top-2.5 right-2.5 bg-white/85 backdrop-blur-sm text-purple-600 text-xs px-2.5 py-0.5 rounded-full font-semibold shadow-sm">
+                                #02
+                            </span>
+                        </div>
+                        <p id="storyCaption1" class="mt-3.5 text-center font-bold text-rose-950 text-sm sm:text-base burmese-text">
+                            "တစ်ပုံမှ မဖျက်ရက်ခဲ့ဘူး"
+                        </p>
+                    </div>
+                    <div id="photoNote1" class="photo-note hidden mt-2.5 pt-2.5 border-t border-rose-200 text-xs text-slate-700 text-center burmese-text">
+                        ဝေးသွားကြပေမယ့် မင်းပုံလေးတွေကို ဖျက်ပစ်ဖို့ ကိုယ် ဘယ်လိုမှ စိတ်မကူးရက်ခဲ့ပါဘူး... အမြဲတမ်း သိမ်းထားတုန်းပါပဲ 🤍
+                    </div>
+                    <span class="photo-tap-hint mt-2 text-[11px] text-rose-500 text-center font-medium">
+                        (စာဖတ်ရန် ပုံလေးကို နှိပ်ပါ 💕)
+                    </span>
+                </div>
+
+                <!-- Photo Frame 3 -->
+                <div onclick="togglePhotoMemory(this)" style="transform: rotate(-1.5deg);"
+                    class="polaroid-card rounded-2xl p-3.5 pb-5 cursor-pointer flex flex-col justify-between select-none">
+                    <div>
+                        <div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gradient-to-br from-amber-100 via-rose-200 to-pink-200 flex items-center justify-center">
+                            <img id="storyPhoto2" src="https://placehold.co/400x500/fecdd3/be123c?text=%E2%9D%A4" alt="ပုံ ၃"
+                                onerror="this.style.display='none'"
+                                class="w-full h-full object-cover">
+                            <span class="absolute top-2.5 right-2.5 bg-white/85 backdrop-blur-sm text-rose-500 text-xs px-2.5 py-0.5 rounded-full font-semibold shadow-sm">
+                                #03
+                            </span>
+                        </div>
+                        <p id="storyCaption2" class="mt-3.5 text-center font-bold text-rose-950 text-sm sm:text-base burmese-text">
+                            "ပုံလေးတွေအစား လူကိုယ်တိုင်..."
+                        </p>
+                    </div>
+                    <div id="photoNote2" class="photo-note hidden mt-2.5 pt-2.5 border-t border-rose-200 text-xs text-slate-700 text-center burmese-text">
+                        ဖုန်းထဲက ပုံလေးတွေကိုပဲ ငေးကြည့်နေရတာထက် မင်းကိုယ်တိုင်ကို ပြန်ပြီး ဂရုစိုက်ခွင့်၊ ချစ်ခွင့် ပြန်ရချင်ပါပြီကွာ... ❤️
+                    </div>
+                    <span class="photo-tap-hint mt-2 text-[11px] text-rose-500 text-center font-medium">
+                        (စာဖတ်ရန် ပုံလေးကို နှိပ်ပါ 💕)
+                    </span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 4. NEW BEGINNING (တစ်ကနေ ပြန်စကြမယ်) ==================== -->
+        <section class="reveal-section space-y-6">
+            <div class="glass-card-active rounded-3xl p-7 sm:p-10 text-center space-y-6 relative overflow-hidden">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-rose-200 text-xs sm:text-sm font-medium">
+                    <span>📖</span>
+                    <span>Chapter 1 • Day 1</span>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-bold text-white burmese-text">
+                    အတိတ်က အမှားတွေကို ထားခဲ့ပြီး<br>
+                    <span class="text-rose-300">"တစ်" ကနေ ပြန်စကြမယ်နော်...</span>
+                </h2>
+
+                <p id="newBeginDisplay" class="text-slate-200 text-sm sm:text-base max-w-xl mx-auto burmese-text">
+                    အရင်က နာကျင်ခဲ့ရတာတွေ၊ စိတ်ခုခဲ့ရတာတွေ အားလုံးကို ဒီနေရာမှာတင် ရပ်တန့်လိုက်ပြီး မင်းကို အစကနေ ပြန်ပိုးပန်းချင်ပါတယ်။ မင်းရဲ့ လက်ကလေးကို ပြန်တွဲခွင့်ရမယ်ဆိုရင် ဒီတစ်ခါ ဘယ်တော့မှ လက်မလွှတ်တော့ပါဘူးလို့ ကိုယ် ကတိပေးပါတယ်။
+                </p>
+
+                <!-- Interactive Symbolic Reset Toggle -->
+                <div id="resetBox" class="pt-2">
+                    <button id="resetBtn" onclick="triggerChapterOne()"
+                        class="bg-white/10 hover:bg-white/20 border border-rose-300/40 text-rose-100 px-6 py-3 rounded-2xl text-sm sm:text-base font-medium transition-all duration-300 cursor-pointer inline-flex items-center gap-2">
+                        <span>✨</span>
+                        <span>အတိတ်က စိတ်ဆိုးမှုလေးတွေကို ဖျက်လိုက်မယ်</span>
+                    </button>
+                    <p id="resetSuccessMsg" class="hidden mt-4 text-rose-300 font-medium text-sm sm:text-base burmese-text animate-fade-in">
+                        🌸 စိတ်ဆိုးမှုတွေ အားလုံး ပျောက်ကွယ်သွားပါပြီ... အခု ကိုယ်တို့ ဇာတ်လမ်းသစ်လေး စတင်ဖို့ အဆင်သင့်ဖြစ်ပါပြီ 🌸
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. INTERACTIVE FINALE QUESTION ==================== -->
+        <section id="finaleSection" class="reveal-section pt-4">
+            <div class="glass-card rounded-3xl p-7 sm:p-12 text-center border-2 border-rose-400/30 shadow-[0_0_50px_rgba(244,63,94,0.18)]">
+                
+                <!-- Question State -->
+                <div id="questionState" class="space-y-7">
+                    <div class="text-4xl sm:text-5xl animate-bounce">🥺👉👈</div>
+                    
+                    <h2 id="finaleQuestionDisplay" class="text-2xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-rose-200 via-white to-pink-200 burmese-text">
+                        ကိုယ်တို့ တစ်ကနေ ပြန်စကြမလားဟင်?
+                    </h2>
+
+                    <p id="pleadingSubtext" class="text-rose-200/90 text-sm sm:text-base min-h-[2.5rem] burmese-text transition-all duration-300">
+                        ကိုယ့်ကို နောက်တစ်ကြိမ် အခွင့်အရေးလေး ပေးပါနော် အချစ်ရယ်...
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2 relative">
+                        <!-- YES Button -->
+                        <button id="yesBtn" onclick="acceptReconciliation()"
+                            class="w-full sm:w-auto bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 hover:from-rose-400 hover:to-pink-500 text-white font-bold px-9 py-4 rounded-full text-base sm:text-lg shadow-[0_0_25px_rgba(244,63,94,0.5)] transition-all duration-300 cursor-pointer active:scale-95 z-10">
+                            ပြန်စကြမယ် ❤️
+                        </button>
+
+                        <!-- Persuasive / Playful Think About It Button -->
+                        <button id="thinkBtn" onclick="persuadeHer()"
+                            class="w-full sm:w-auto bg-white/5 hover:bg-white/10 border border-slate-500/40 text-slate-300 px-7 py-3.5 rounded-full text-sm sm:text-base transition-all duration-300 cursor-pointer">
+                            စဉ်းစားဦးမယ် 🙈
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Celebration State (Shown after clicking Yes) -->
+                <div id="celebrationState" class="hidden space-y-6 py-4">
+                    <div class="text-5xl sm:text-6xl animate-heartbeat">💖✨🥰</div>
+                    
+                    <h2 id="celebrationHeading" class="text-2xl sm:text-4xl font-bold text-rose-200 burmese-text">
+                        ကျေးဇူးပါ အချစ်ရယ်...
+                    </h2>
+
+                    <p id="celebrationBody" class="text-base sm:text-lg text-slate-100 max-w-lg mx-auto burmese-text">
+                        ဒီနေ့ကစပြီး တစ်ကနေ ပြန်စကြမယ်နော်။ အရင်ကထက် အဆပေါင်းများစွာ ပိုချစ်ပြီး မင်းမျက်နှာလေး အမြဲပြုံးနေအောင် ကိုယ် အကောင်းဆုံး ကြိုးစားပါ့မယ်။ ချစ်တယ် အရမ်းချစ်တယ် ❤️
+                    </p>
+
+                    <div class="inline-block glass-card-active px-6 py-3 rounded-2xl text-rose-200 text-sm sm:text-base burmese-text">
+                        💌 ဒီ Screen လေးကို Screenshot ရိုက်ပြီး ကိုယ့်ဆီ ပြန်ပို့ပေးပါနော် 😘
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Bottom Claim Website CTA (At the very bottom of the original preview page) -->
+        <div id="claimWebsiteContainer" class="reveal-section pt-6 text-center">
+            <button id="claimWebsiteBtn" type="button" onclick="claimWebsiteAndGoSuccess()"
+                class="animate-pulse-glow bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 hover:from-rose-400 hover:to-pink-500 text-white font-bold px-9 py-4 rounded-full text-base sm:text-lg shadow-xl transition-all duration-300 inline-flex items-center justify-center gap-2.5 cursor-pointer active:scale-95">
+                <span>claim website</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="mainFooter" class="relative z-10 text-center pb-8 text-xs text-slate-500 burmese-text">
+        <span id="footerSignOff">Made with all my heart, only for you ❤️</span>
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           0. FIXED CLOUDINARY CONFIG, AUTO NAME REPLACEMENT & COMPRESSION
+           ========================================================================== */
+        const CLOUDINARY_CLOUD_NAME = "ho26csck";
+        const CLOUDINARY_UPLOAD_PRESET = "Love website upload";
+
+        const DEFAULT_DATA = {
+            sender: 'ကိုယ်',
+            receptor: 'မင်း',
+            heroTitle: 'မင်းဆီကို ရောက်စေချင်တဲ့ ရင်ထဲက စကားလေးတွေ...',
+            heroSubtitle: 'အချိန်ခဏလေးပဲဖြစ်ဖြစ် ပေးပြီး ကိုယ့်ရဲ့ ရင်ဖွင့်စာလေးကို အဆုံးထိ ဖတ်ပေးပါနော်...',
+            introNote: '"ဒီစာလေးကို မင်းဖတ်နေပြီဆိုရင် ကိုယ် အရမ်းဝမ်းသာမိမှာပါ။ မင်းစိတ်ဆိုးနေမယ်၊ စိတ်နာနေမယ်ဆိုတာ ကိုယ်သိပါတယ်။ ဘာဆင်ခြေမှ မပေးဘဲ ကိုယ့်ရဲ့ အမှားတွေအတွက် ရင်ထဲကနေ တကယ်တောင်းပန်ချင်လို့ ဒီစာလေးကို ရေးလိုက်တာပါ..."',
+            apology1: 'ကိုယ့်ရဲ့ မဆင်မခြင် ပြောမိတဲ့ စကားတွေ၊ ဂရုစိုက်မှု အားနည်းခဲ့တာတွေကြောင့် မင်းမျက်ရည်ကျခဲ့ရတာတွေအတွက် ကိုယ် အရမ်းနောင်တရမိပါတယ်။ မင်းကို အပြုံးလေးတွေပဲ ပေးချင်ခဲ့တာပါ... ဝမ်းနည်းစရာတွေ ပေးမိခဲ့လို့ တောင်းပန်ပါတယ်နော်။',
+            apology2: 'ပြဿနာဖြစ်တိုင်း မင်းရဲ့ ခံစားချက်ကို အရင်နားလည်ပေးရမယ့်အစား ကိုယ့်အတ္တနဲ့ မာနကို ရှေ့တန်းတင်မိခဲ့တယ်။ မင်းလိုချင်ခဲ့တဲ့ နွေးထွေးမှုနဲ့ ချော့မြှူမှုလေးတွေကို အချိန်မီ မပေးနိုင်ခဲ့လို့ ကိုယ် တကယ်မှားသွားပါတယ်။',
+            apology3: 'အခု ကိုယ် အများကြီး နားလည်သဘောပေါက်သွားပါပြီ။ မင်းမရှိတဲ့ နေ့ရက်တွေက ကိုယ့်အတွက် ဘာအဓိပ္ပာယ်မှ မရှိဘူးဆိုတာ သိလိုက်ရပါပြီ။ အရင်က လိုအပ်ချက်တွေအားလုံးကို ပြင်ဆင်ပြီး မင်းစိတ်ချမ်းသာအောင် ထားပါ့မယ်။',
+            missingNote: 'ဝေးသွားကြပေမယ့် ကိုယ့်နှလုံးသားထဲက မင်းရဲ့ နေရာကို ဘယ်သူနဲ့မှ အစားထိုးလို့ မရပါဘူး။ ကိုယ် မင်းကို အရင်ကထက် ပိုချစ်မိနေပါပြီ။',
+            newBegin: 'အရင်က နာကျင်ခဲ့ရတာတွေ၊ စိတ်ခုခဲ့ရတာတွေ အားလုံးကို ဒီနေရာမှာတင် ရပ်တန့်လိုက်ပြီး မင်းကို အစကနေ ပြန်ပိုးပန်းချင်ပါတယ်။ မင်းရဲ့ လက်ကလေးကို ပြန်တွဲခွင့်ရမယ်ဆိုရင် ဒီတစ်ခါ ဘယ်တော့မှ လက်မလွှတ်တော့ပါဘူးလို့ ကိုယ် ကတိပေးပါတယ်။',
+            finaleQuestion: 'ကိုယ်တို့ တစ်ကနေ ပြန်စကြမလားဟင်?',
+            photoCaptions: [
+                '"အပြုံးလေးတွေ မြင်တိုင်း လွမ်းတယ်"',
+                '"တစ်ပုံမှ မဖျက်ရက်ခဲ့ဘူး"',
+                '"ပုံလေးတွေအစား လူကိုယ်တိုင်..."'
+            ],
+            photos: [
+                'https://placehold.co/400x500/fbcfe8/9f1239?text=%E2%99%A5',
+                'https://placehold.co/400x500/e9d5ff/6b21a8?text=%E2%9C%A8',
+                'https://placehold.co/400x500/fecdd3/be123c?text=%E2%9D%A4'
+            ]
+        };
+
+        let activeSender = DEFAULT_DATA.sender;
+        let activeReceptor = DEFAULT_DATA.receptor;
+        let uploadedPhotos = [...DEFAULT_DATA.photos];
+
+        function escapeRegExp(str) {
+            return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function replaceNamesInText(text, oldSender, newSender, oldReceptor, newReceptor) {
+            let result = String(text || '');
+            if (oldReceptor && newReceptor && oldReceptor !== newReceptor) {
+                const reRec = new RegExp(escapeRegExp(oldReceptor), 'g');
+                result = result.replace(reRec, newReceptor);
+            }
+            if (oldSender && newSender && oldSender !== newSender) {
+                const reSen = new RegExp(escapeRegExp(oldSender), 'g');
+                result = result.replace(reSen, newSender);
+            }
+            return result;
+        }
+
+        function handleNameChange() {
+            const nextSender = document.getElementById('senderInput').value.trim() || DEFAULT_DATA.sender;
+            const nextReceptor = document.getElementById('receptorInput').value.trim() || DEFAULT_DATA.receptor;
+
+            const textInputIds = [
+                'heroTitleInput',
+                'heroSubtitleInput',
+                'introNoteInput',
+                'apology1Input',
+                'apology2Input',
+                'apology3Input',
+                'missingNoteInput',
+                'newBeginInput',
+                'finaleQuestionInput',
+                'photoCaption0',
+                'photoCaption1',
+                'photoCaption2'
+            ];
+
+            textInputIds.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.value = replaceNamesInText(el.value, activeSender, nextSender, activeReceptor, nextReceptor);
+                }
+            });
+
+            activeSender = nextSender;
+            activeReceptor = nextReceptor;
+        }
+
+        function populateInputs(dataObj) {
+            activeSender = dataObj.sender || DEFAULT_DATA.sender;
+            activeReceptor = dataObj.receptor || DEFAULT_DATA.receptor;
+
+            document.getElementById('senderInput').value = dataObj.sender || '';
+            document.getElementById('receptorInput').value = dataObj.receptor || '';
+            document.getElementById('heroTitleInput').value = dataObj.heroTitle || '';
+            document.getElementById('heroSubtitleInput').value = dataObj.heroSubtitle || '';
+            document.getElementById('introNoteInput').value = dataObj.introNote || '';
+            document.getElementById('apology1Input').value = dataObj.apology1 || '';
+            document.getElementById('apology2Input').value = dataObj.apology2 || '';
+            document.getElementById('apology3Input').value = dataObj.apology3 || '';
+            document.getElementById('missingNoteInput').value = dataObj.missingNote || '';
+            document.getElementById('newBeginInput').value = dataObj.newBegin || '';
+            document.getElementById('finaleQuestionInput').value = dataObj.finaleQuestion || '';
+
+            const captions = dataObj.photoCaptions || DEFAULT_DATA.photoCaptions;
+            document.getElementById('photoCaption0').value = captions[0] || '';
+            document.getElementById('photoCaption1').value = captions[1] || '';
+            document.getElementById('photoCaption2').value = captions[2] || '';
+
+            const photos = dataObj.photos || DEFAULT_DATA.photos;
+            uploadedPhotos = [
+                photos[0] || DEFAULT_DATA.photos[0],
+                photos[1] || DEFAULT_DATA.photos[1],
+                photos[2] || DEFAULT_DATA.photos[2]
+            ];
+            for (let i = 0; i < 3; i++) {
+                document.getElementById(`previewImg${i}`).src = uploadedPhotos[i];
+                document.getElementById(`storyPhoto${i}`).src = uploadedPhotos[i];
+            }
+        }
+
+        function resetDefaultTexts() {
+            populateInputs(DEFAULT_DATA);
+        }
+
+        function compressImageFile(file, maxWidth = 1080, maxHeight = 1350, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Failed to read image file'));
+                reader.onload = function (event) {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Invalid image data'));
+                    img.onload = function () {
+                        let targetW = img.width;
+                        let targetH = img.height;
+                        const ratio = Math.min(maxWidth / targetW, maxHeight / targetH, 1);
+                        targetW = Math.max(1, Math.round(targetW * ratio));
+                        targetH = Math.max(1, Math.round(targetH * ratio));
+
+                        const compCanvas = document.createElement('canvas');
+                        compCanvas.width = targetW;
+                        compCanvas.height = targetH;
+                        const cctx = compCanvas.getContext('2d');
+                        cctx.drawImage(img, 0, 0, targetW, targetH);
+
+                        const compressedDataUrl = compCanvas.toDataURL('image/jpeg', quality);
+                        compCanvas.toBlob(
+                            (blob) => {
+                                resolve({
+                                    dataUrl: compressedDataUrl,
+                                    blob: blob
+                                });
+                            },
+                            'image/jpeg',
+                            quality
+                        );
+                    };
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function uploadToFixedCloudinary(blob) {
+            const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUDINARY_CLOUD_NAME)}/image/upload`;
+            const formData = new FormData();
+            formData.append('file', blob, 'memory-photo.jpg');
+            formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                body: formData
+            });
+            if (!response.ok) {
+                throw new Error(`Cloudinary upload failed (${response.status})`);
+            }
+            const json = await response.json();
+            if (!json.secure_url) {
+                throw new Error('Missing secure_url');
+            }
+            return json.secure_url;
+        }
+
+        async function handlePhotoUpload(index, inputEl) {
+            const file = inputEl.files && inputEl.files[0];
+            if (!file) return;
+
+            const statusEl = document.getElementById(`photoStatus${index}`);
+            statusEl.textContent = 'Compress လုပ်နေပါတယ်...';
+
+            try {
+                const compressed = await compressImageFile(file);
+                statusEl.textContent = 'Cloudinary ပေါ် တင်နေပါတယ်...';
+                const cloudUrl = compressed.blob
+                    ? await uploadToFixedCloudinary(compressed.blob)
+                    : compressed.dataUrl;
+
+                uploadedPhotos[index] = cloudUrl;
+                document.getElementById(`previewImg${index}`).src = cloudUrl;
+                document.getElementById(`storyPhoto${index}`).src = cloudUrl;
+                statusEl.textContent = 'Cloudinary URL ရပါပြီ ✓';
+            } catch (err) {
+                try {
+                    const fallback = await compressImageFile(file);
+                    uploadedPhotos[index] = fallback.dataUrl;
+                    document.getElementById(`previewImg${index}`).src = fallback.dataUrl;
+                    document.getElementById(`storyPhoto${index}`).src = fallback.dataUrl;
+                    statusEl.textContent = 'Compress ပြီးပါပြီ (Offline Preview)';
+                } catch (e2) {
+                    statusEl.textContent = 'ပုံတင်ရာတွင် အဆင်မပြေပါ';
+                }
+            }
+        }
+
+        function collectCurrentFormData() {
+            return {
+                sender: document.getElementById('senderInput').value.trim() || DEFAULT_DATA.sender,
+                receptor: document.getElementById('receptorInput').value.trim() || DEFAULT_DATA.receptor,
+                heroTitle: document.getElementById('heroTitleInput').value.trim() || DEFAULT_DATA.heroTitle,
+                heroSubtitle: document.getElementById('heroSubtitleInput').value.trim() || DEFAULT_DATA.heroSubtitle,
+                introNote: document.getElementById('introNoteInput').value.trim() || DEFAULT_DATA.introNote,
+                apology1: document.getElementById('apology1Input').value.trim() || DEFAULT_DATA.apology1,
+                apology2: document.getElementById('apology2Input').value.trim() || DEFAULT_DATA.apology2,
+                apology3: document.getElementById('apology3Input').value.trim() || DEFAULT_DATA.apology3,
+                missingNote: document.getElementById('missingNoteInput').value.trim() || DEFAULT_DATA.missingNote,
+                newBegin: document.getElementById('newBeginInput').value.trim() || DEFAULT_DATA.newBegin,
+                finaleQuestion: document.getElementById('finaleQuestionInput').value.trim() || DEFAULT_DATA.finaleQuestion,
+                photoCaptions: [
+                    document.getElementById('photoCaption0').value.trim() || DEFAULT_DATA.photoCaptions[0],
+                    document.getElementById('photoCaption1').value.trim() || DEFAULT_DATA.photoCaptions[1],
+                    document.getElementById('photoCaption2').value.trim() || DEFAULT_DATA.photoCaptions[2]
+                ],
+                photos: [...uploadedPhotos]
+            };
+        }
+
+        function applyDataToStory(data) {
+            document.getElementById('heroRecipientTag').textContent =
+                `For ${data.receptor} • From ${data.sender}`;
+            document.getElementById('heroTitleDisplay').textContent = data.heroTitle;
+            document.getElementById('heroSubtitleDisplay').textContent = data.heroSubtitle;
+            document.getElementById('introNoteDisplay').textContent = data.introNote;
+            document.getElementById('apology1Display').textContent = data.apology1;
+            document.getElementById('apology2Display').textContent = data.apology2;
+            document.getElementById('apology3Display').textContent = data.apology3;
+
+            document.getElementById('missingNoteDisplay').innerHTML =
+                `<strong class="text-rose-200">ဘယ်အချိန်ပဲဖြစ်ဖြစ်:</strong> ${escapeHtml(data.missingNote)}`;
+
+            document.getElementById('newBeginDisplay').textContent = data.newBegin;
+            document.getElementById('finaleQuestionDisplay').textContent = data.finaleQuestion;
+
+            for (let i = 0; i < 3; i++) {
+                document.getElementById(`storyPhoto${i}`).src = data.photos[i] || DEFAULT_DATA.photos[i];
+                document.getElementById(`storyCaption${i}`).textContent = data.photoCaptions[i] || DEFAULT_DATA.photoCaptions[i];
+            }
+
+            document.getElementById('footerSignOff').textContent =
+                `Made with all my heart by ${data.sender}, only for ${data.receptor} ❤️`;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function handleBackClick(event) {
+            const customizer = document.getElementById('customizerSection');
+            const hero = document.getElementById('heroSection');
+            const story = document.getElementById('storyContent');
+
+            // If currently in preview (customizer is hidden), return to input section
+            if (customizer && customizer.classList.contains('hidden')) {
+                event.preventDefault();
+                hero.classList.add('hidden');
+                story.classList.add('hidden');
+                hero.style.opacity = '1';
+                hero.style.transform = 'none';
+
+                customizer.classList.remove('hidden');
+                customizer.style.opacity = '1';
+                customizer.style.transform = 'none';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return false;
+            }
+
+            // Otherwise (in input section), allow default navigation to the other file
+            return true;
+        }
+
+        function startExperience() {
+            const currentData = collectCurrentFormData();
+            applyDataToStory(currentData);
+
+            startMusic();
+
+            for (let i = 0; i < 18; i++) {
+                celebrationHearts.push(new FloatingHeart(width / 2 + (Math.random() - 0.5) * 160, height / 2));
+            }
+
+            const customizer = document.getElementById('customizerSection');
+            const hero = document.getElementById('heroSection');
+            const story = document.getElementById('storyContent');
+
+            customizer.style.opacity = '0';
+            customizer.style.transform = 'translateY(-20px)';
+
+            setTimeout(() => {
+                customizer.classList.add('hidden');
+                hero.classList.remove('hidden');
+                story.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                checkRevealSections();
+            }, 450);
+        }
+
+        /* ==========================================================================
+           0B. CLEAN RECIPIENT HTML, SHORTEST LINK & SESSION STORAGE ("file", "link")
+           ========================================================================== */
+        function buildCleanRecipientHtml(data) {
+            const clone = document.documentElement.cloneNode(true);
+            const bodyClone = clone.querySelector('body');
+
+            const backBtnEl = bodyClone.querySelector('#backBtn, .back-btn');
+            if (backBtnEl) backBtnEl.remove();
+
+            const customizerEl = bodyClone.querySelector('#customizerSection');
+            if (customizerEl) customizerEl.remove();
+
+            const claimEl = bodyClone.querySelector('#claimWebsiteContainer');
+            if (claimEl) claimEl.remove();
+
+            const heroEl = bodyClone.querySelector('#heroSection');
+            if (heroEl) {
+                heroEl.classList.remove('hidden');
+                heroEl.style.opacity = '1';
+                heroEl.style.transform = 'none';
+            }
+
+            const storyEl = bodyClone.querySelector('#storyContent');
+            if (storyEl) {
+                storyEl.classList.add('hidden');
+            }
+
+            const setText = (id, val) => {
+                const el = bodyClone.querySelector(`#${id}`);
+                if (el) el.textContent = val;
+            };
+            setText('heroRecipientTag', `For ${data.receptor} • From ${data.sender}`);
+            setText('heroTitleDisplay', data.heroTitle);
+            setText('heroSubtitleDisplay', data.heroSubtitle);
+            setText('introNoteDisplay', data.introNote);
+            setText('apology1Display', data.apology1);
+            setText('apology2Display', data.apology2);
+            setText('apology3Display', data.apology3);
+            setText('newBeginDisplay', data.newBegin);
+            setText('finaleQuestionDisplay', data.finaleQuestion);
+            setText('footerSignOff', `Made with all my heart by ${data.sender}, only for ${data.receptor} ❤️`);
+
+            const missEl = bodyClone.querySelector('#missingNoteDisplay');
+            if (missEl) {
+                missEl.innerHTML = `<strong class="text-rose-200">ဘယ်အချိန်ပဲဖြစ်ဖြစ်:</strong> ${escapeHtml(data.missingNote)}`;
+            }
+
+            for (let i = 0; i < 3; i++) {
+                const imgEl = bodyClone.querySelector(`#storyPhoto${i}`);
+                if (imgEl) imgEl.src = data.photos[i] || DEFAULT_DATA.photos[i];
+                const capEl = bodyClone.querySelector(`#storyCaption${i}`);
+                if (capEl) capEl.textContent = data.photoCaptions[i] || DEFAULT_DATA.photoCaptions[i];
+            }
+
+            const scripts = bodyClone.querySelectorAll('script');
+            scripts.forEach((sc) => {
+                if (sc.textContent && sc.textContent.includes('buildCleanRecipientHtml')) {
+                    sc.textContent = sc.textContent.replace(
+                        /\/\* ==========================================================================\s*0B\. CLEAN RECIPIENT HTML[\s\S]*?(?=\/\* ==========================================================================\s*1\. STARFIELD)/,
+                        ''
+                    );
+                }
+            });
+
+            return '<!DOCTYPE html>\n' + clone.outerHTML;
+        }
+
+        // Only include fields that differ from DEFAULT_DATA with single-char keys for shortest possible URL
+        function buildCompactDeltaPayload(data) {
+            const delta = {};
+            if (data.sender !== DEFAULT_DATA.sender) delta.s = data.sender;
+            if (data.receptor !== DEFAULT_DATA.receptor) delta.r = data.receptor;
+            if (data.heroTitle !== DEFAULT_DATA.heroTitle) delta.t = data.heroTitle;
+            if (data.heroSubtitle !== DEFAULT_DATA.heroSubtitle) delta.u = data.heroSubtitle;
+            if (data.introNote !== DEFAULT_DATA.introNote) delta.n = data.introNote;
+            if (data.apology1 !== DEFAULT_DATA.apology1) delta.a = data.apology1;
+            if (data.apology2 !== DEFAULT_DATA.apology2) delta.b = data.apology2;
+            if (data.apology3 !== DEFAULT_DATA.apology3) delta.c = data.apology3;
+            if (data.missingNote !== DEFAULT_DATA.missingNote) delta.m = data.missingNote;
+            if (data.newBegin !== DEFAULT_DATA.newBegin) delta.g = data.newBegin;
+            if (data.finaleQuestion !== DEFAULT_DATA.finaleQuestion) delta.q = data.finaleQuestion;
+
+            const caps = data.photoCaptions || DEFAULT_DATA.photoCaptions;
+            const capDelta = {};
+            for (let i = 0; i < 3; i++) {
+                if (caps[i] !== DEFAULT_DATA.photoCaptions[i]) capDelta[i] = caps[i];
+            }
+            if (Object.keys(capDelta).length > 0) delta.k = capDelta;
+
+            const photos = data.photos || DEFAULT_DATA.photos;
+            const photoDelta = {};
+            for (let i = 0; i < 3; i++) {
+                const p = photos[i] || DEFAULT_DATA.photos[i];
+                const isUrlOrCompact = p && (!p.startsWith('data:') || p.length <= 4000);
+                if (p !== DEFAULT_DATA.photos[i] && isUrlOrCompact) {
+                    photoDelta[i] = p;
+                }
+            }
+            if (Object.keys(photoDelta).length > 0) delta.p = photoDelta;
+
+            return delta;
+        }
+
+        function expandCompactDeltaPayload(delta) {
+            if (!delta || typeof delta !== 'object') return { ...DEFAULT_DATA };
+            const capDelta = delta.k || {};
+            const photoDelta = delta.p || {};
+            return {
+                sender: delta.s || DEFAULT_DATA.sender,
+                receptor: delta.r || DEFAULT_DATA.receptor,
+                heroTitle: delta.t || DEFAULT_DATA.heroTitle,
+                heroSubtitle: delta.u || DEFAULT_DATA.heroSubtitle,
+                introNote: delta.n || DEFAULT_DATA.introNote,
+                apology1: delta.a || DEFAULT_DATA.apology1,
+                apology2: delta.b || DEFAULT_DATA.apology2,
+                apology3: delta.c || DEFAULT_DATA.apology3,
+                missingNote: delta.m || DEFAULT_DATA.missingNote,
+                newBegin: delta.g || DEFAULT_DATA.newBegin,
+                finaleQuestion: delta.q || DEFAULT_DATA.finaleQuestion,
+                photoCaptions: [
+                    capDelta[0] !== undefined ? capDelta[0] : DEFAULT_DATA.photoCaptions[0],
+                    capDelta[1] !== undefined ? capDelta[1] : DEFAULT_DATA.photoCaptions[1],
+                    capDelta[2] !== undefined ? capDelta[2] : DEFAULT_DATA.photoCaptions[2]
+                ],
+                photos: [
+                    photoDelta[0] || DEFAULT_DATA.photos[0],
+                    photoDelta[1] || DEFAULT_DATA.photos[1],
+                    photoDelta[2] || DEFAULT_DATA.photos[2]
+                ]
+            };
+        }
+
+        function encodePayloadToSlug(payloadObj) {
+            const jsonStr = JSON.stringify(payloadObj);
+            const bytes = new TextEncoder().encode(jsonStr);
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function decodeSlugToPayload(slug) {
+            const base64 = slug.replace(/-/g, '+').replace(/_/g, '/');
+            const pad = base64.length % 4 ? '='.repeat(4 - (base64.length % 4)) : '';
+            const binary = atob(base64 + pad);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            const jsonStr = new TextDecoder().decode(bytes);
+            return JSON.parse(jsonStr);
+        }
+
+        function generateShortCode(len = 5) {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+            let code = '';
+            for (let i = 0; i < len; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
+        }
+
+        function buildShortestShareUrl(data) {
+            const delta = buildCompactDeltaPayload(data);
+            const baseUrl = window.location.href.split('#')[0].split('?')[0];
+            if (Object.keys(delta).length === 0) {
+                return `${baseUrl}#v`;
+            }
+            const encoded = encodePayloadToSlug(delta);
+            return `${baseUrl}#v=${encoded}`;
+        }
+
+        function saveGeneratedFileAndLinkToSession(data) {
+            const cleanHtml = buildCleanRecipientHtml(data);
+            const shortUrl = buildShortestShareUrl(data);
+            try {
+                sessionStorage.setItem('file', cleanHtml);
+                sessionStorage.setItem('link', shortUrl);
+            } catch (e) {}
+            return { cleanHtml, shortUrl };
+        }
+
+        function downloadCleanHtmlFile() {
+            const data = collectCurrentFormData();
+            applyDataToStory(data);
+            const { cleanHtml } = saveGeneratedFileAndLinkToSession(data);
+            const blob = new Blob([cleanHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const safeName = (data.receptor || 'for-you').replace(/[^\w\u1000-\u109F-]+/g, '-');
+            a.href = url;
+            a.download = `for-${safeName}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function createCleanShortLink() {
+            const data = collectCurrentFormData();
+            applyDataToStory(data);
+            const { shortUrl } = saveGeneratedFileAndLinkToSession(data);
+            const code = generateShortCode(5);
+
+            document.getElementById('shortLinkCodeBadge').textContent = code;
+            document.getElementById('shortLinkInput').value = shortUrl;
+            document.getElementById('shortLinkBox').classList.remove('hidden');
+            return shortUrl;
+        }
+
+        function claimWebsiteAndGoSuccess() {
+            const data = collectCurrentFormData();
+            applyDataToStory(data);
+            const { shortUrl } = saveGeneratedFileAndLinkToSession(data);
+            const code = generateShortCode(5);
+
+            const badgeEl = document.getElementById('shortLinkCodeBadge');
+            const linkInputEl = document.getElementById('shortLinkInput');
+            const linkBoxEl = document.getElementById('shortLinkBox');
+            if (badgeEl) badgeEl.textContent = code;
+            if (linkInputEl) linkInputEl.value = shortUrl;
+            if (linkBoxEl) linkBoxEl.classList.remove('hidden');
+
+            window.location.href = 'payment.html';
+        }
+
+        function copyShortLink() {
+            const input = document.getElementById('shortLinkInput');
+            input.select();
+            input.setSelectionRange(0, 99999);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(input.value).catch(() => {});
+            } else {
+                document.execCommand('copy');
+            }
+            const btn = document.getElementById('copyLinkBtn');
+            const orig = btn.textContent;
+            btn.textContent = 'Copied ✓';
+            setTimeout(() => { btn.textContent = orig; }, 1800);
+        }
+
+        function checkIncomingRecipientLink() {
+            const hash = window.location.hash || '';
+            if (!hash.startsWith('#v')) return false;
+
+            const eqIdx = hash.indexOf('=');
+            const encoded = eqIdx !== -1 ? hash.slice(eqIdx + 1) : '';
+
+            try {
+                const decoded = encoded ? decodeSlugToPayload(encoded) : {};
+                const expanded = expandCompactDeltaPayload(decoded);
+                applyDataToStory(expanded);
+
+                const backBtnEl = document.querySelector('#backBtn, .back-btn');
+                if (backBtnEl) backBtnEl.remove();
+
+                const customizer = document.getElementById('customizerSection');
+                if (customizer) customizer.remove();
+                const claimEl = document.getElementById('claimWebsiteContainer');
+                if (claimEl) claimEl.remove();
+                document.getElementById('heroSection').classList.remove('hidden');
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        /* ==========================================================================
+           1. STARFIELD & FLOATING PETALS CANVAS ANIMATION
+           ========================================================================== */
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        let celebrationHearts = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class StarParticle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = -(Math.random() * 0.25 + 0.05);
+                this.alpha = Math.random() * 0.7 + 0.2;
+                this.twinkleSpeed = Math.random() * 0.02 + 0.005;
+                this.isRose = Math.random() > 0.75;
+            }
+            update() {
+                this.y += this.speedY;
+                this.alpha += Math.sin(Date.now() * this.twinkleSpeed) * 0.01;
+                if (this.y < -10) {
+                    this.y = height + 10;
+                    this.x = Math.random() * width;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0.1, Math.min(0.9, this.alpha));
+                ctx.fillStyle = this.isRose ? '#fb7185' : '#fce7f3';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class FloatingHeart {
+            constructor(x, y) {
+                this.x = x || Math.random() * width;
+                this.y = y || height + 20;
+                this.size = Math.random() * 14 + 10;
+                this.speedY = -(Math.random() * 2.5 + 1.5);
+                this.speedX = (Math.random() - 0.5) * 2;
+                this.alpha = 1;
+                this.emoji = ['❤️', '💖', '🌸', '💕', '✨'][Math.floor(Math.random() * 5)];
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.alpha -= 0.007;
+            }
+            draw() {
+                if (this.alpha <= 0) return;
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.font = `${this.size}px serif`;
+                ctx.fillText(this.emoji, this.x, this.y);
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 90; i++) {
+            particles.push(new StarParticle());
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            for (let i = celebrationHearts.length - 1; i >= 0; i--) {
+                const h = celebrationHearts[i];
+                h.update();
+                h.draw();
+                if (h.alpha <= 0) {
+                    celebrationHearts.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animateCanvas);
+        }
+
+        window.onload = function() {
+            populateInputs(DEFAULT_DATA);
+            checkIncomingRecipientLink();
+            animateCanvas();
+            syncMusicUI();
+        };
+
+        /* ==========================================================================
+           2. AUDIO ELEMENT CONTROLS
+           ========================================================================== */
+        const bgMusic = document.getElementById('bgMusic');
+        let isPlayingMusic = false;
+
+        function syncMusicUI() {
+            const playing = bgMusic && !bgMusic.paused;
+            isPlayingMusic = playing;
+            document.getElementById('musicIcon').textContent = playing ? '🎶' : '🎵';
+            document.getElementById('musicLabel').textContent = playing ? 'သံစဉ်ဖွင့်ထားသည်' : 'သံစဉ်ဖွင့်မယ်';
+        }
+
+        function startMusic() {
+            if (!bgMusic) return;
+            const playPromise = bgMusic.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.then(syncMusicUI).catch(syncMusicUI);
+            } else {
+                syncMusicUI();
+            }
+        }
+
+        function stopMusic() {
+            if (!bgMusic) return;
+            bgMusic.pause();
+            syncMusicUI();
+        }
+
+        function toggleMusic() {
+            if (!bgMusic) return;
+            if (bgMusic.paused) {
+                startMusic();
+            } else {
+                stopMusic();
+            }
+        }
+
+        if (bgMusic) {
+            bgMusic.addEventListener('play', syncMusicUI);
+            bgMusic.addEventListener('pause', syncMusicUI);
+        }
+
+        /* ==========================================================================
+           3. INTERACTIVE STORY FLOW & BUTTON HANDLERS
+           ========================================================================== */
+        function openLetter() {
+            startMusic();
+
+            for (let i = 0; i < 18; i++) {
+                celebrationHearts.push(new FloatingHeart(width / 2 + (Math.random() - 0.5) * 160, height / 2));
+            }
+
+            const hero = document.getElementById('heroSection');
+            const story = document.getElementById('storyContent');
+
+            hero.style.opacity = '0';
+            hero.style.transform = 'translateY(-20px)';
+
+            setTimeout(() => {
+                hero.classList.add('hidden');
+                story.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                checkRevealSections();
+            }, 650);
+        }
+
+        function checkRevealSections() {
+            const sections = document.querySelectorAll('.reveal-section');
+            const triggerBottom = window.innerHeight * 0.88;
+
+            sections.forEach(sec => {
+                const top = sec.getBoundingClientRect().top;
+                if (top < triggerBottom) {
+                    sec.classList.add('visible');
+                }
+            });
+        }
+        window.addEventListener('scroll', checkRevealSections);
+
+        function revealCard(cardEl) {
+            const body = cardEl.querySelector('.card-body');
+            const status = cardEl.querySelector('.card-status');
+            const isHidden = body.classList.contains('hidden');
+
+            if (isHidden) {
+                body.classList.remove('hidden');
+                cardEl.classList.add('glass-card-active');
+                status.textContent = 'ဖတ်ပြီးပါပြီ ❤️';
+                status.classList.remove('bg-rose-500/20', 'text-rose-300');
+                status.classList.add('bg-rose-500', 'text-white');
+
+                const rect = cardEl.getBoundingClientRect();
+                for (let i = 0; i < 6; i++) {
+                    celebrationHearts.push(new FloatingHeart(rect.left + rect.width / 2, rect.top + 30));
+                }
+            } else {
+                body.classList.add('hidden');
+                cardEl.classList.remove('glass-card-active');
+                status.textContent = 'နှိပ်ဖွင့်ရန်';
+                status.classList.add('bg-rose-500/20', 'text-rose-300');
+                status.classList.remove('bg-rose-500', 'text-white');
+            }
+        }
+
+        let lovePercent = 100;
+        function sendLovePulse(e) {
+            lovePercent += Math.floor(Math.random() * 50) + 50;
+            document.getElementById('loveMeterText').textContent = `လွမ်းတဲ့အတိုင်းအတာ: ${lovePercent.toLocaleString()}% (အဆုံးမရှိ)`;
+
+            const x = e.clientX || width / 2;
+            const y = e.clientY || height / 2;
+            for (let i = 0; i < 8; i++) {
+                celebrationHearts.push(new FloatingHeart(x + (Math.random() - 0.5) * 60, y));
+            }
+        }
+
+        function togglePhotoMemory(cardEl) {
+            const note = cardEl.querySelector('.photo-note');
+            const hint = cardEl.querySelector('.photo-tap-hint');
+            const isHidden = note.classList.contains('hidden');
+
+            if (isHidden) {
+                note.classList.remove('hidden');
+                hint.textContent = '❤️ အမြဲတမ်း သိမ်းထားဆဲပါ';
+                const rect = cardEl.getBoundingClientRect();
+                for (let i = 0; i < 8; i++) {
+                    celebrationHearts.push(new FloatingHeart(rect.left + rect.width / 2 + (Math.random() - 0.5) * 50, rect.top + 40));
+                }
+            } else {
+                note.classList.add('hidden');
+                hint.textContent = '(စာဖတ်ရန် ပုံလေးကို နှိပ်ပါ 💕)';
+            }
+        }
+
+        function triggerChapterOne() {
+            const btn = document.getElementById('resetBtn');
+            const msg = document.getElementById('resetSuccessMsg');
+
+            btn.classList.add('hidden');
+            msg.classList.remove('hidden');
+
+            for (let i = 0; i < 20; i++) {
+                celebrationHearts.push(new FloatingHeart(Math.random() * width, height * 0.7));
+            }
+        }
+
+        const pleadingPhrases = [
+            "တကယ်ကြီး စဉ်းစားဦးမလို့လားဟင်... 🥺",
+            "အခွင့်အရေးလေး တစ်ခါလောက်ပဲ ထပ်ပေးပါနော် 🙏💕",
+            "မင်းမရှိရင် ကိုယ် တကယ် မနေတတ်လို့ပါ အချစ်ရယ်...",
+            "ဒီတစ်ခါ စိတ်မဆိုးစေရပါဘူးလို့ ကတိပေးပါတယ်နော် 💖",
+            "အစိမ်းရောင်/ပန်းရောင် ခလုတ်လေးကိုပဲ နှိပ်လိုက်ပါတော့နော် 😘"
+        ];
+        let pleadCount = 0;
+
+        function persuadeHer() {
+            const subtext = document.getElementById('pleadingSubtext');
+            const yesBtn = document.getElementById('yesBtn');
+            const thinkBtn = document.getElementById('thinkBtn');
+
+            subtext.textContent = pleadingPhrases[pleadCount % pleadingPhrases.length];
+            subtext.classList.add('text-rose-300', 'font-medium');
+            pleadCount++;
+
+            const scale = Math.min(1.28, 1 + pleadCount * 0.06);
+            yesBtn.style.transform = `scale(${scale})`;
+
+            const shrink = Math.max(0.75, 1 - pleadCount * 0.05);
+            thinkBtn.style.transform = `scale(${shrink})`;
+            if (pleadCount >= 4) {
+                thinkBtn.textContent = "မစဉ်းစားတော့ဘူး ❤️";
+                thinkBtn.onclick = acceptReconciliation;
+            }
+        }
+
+        function acceptReconciliation() {
+            document.getElementById('questionState').classList.add('hidden');
+            document.getElementById('celebrationState').classList.remove('hidden');
+
+            if (!isPlayingMusic) {
+                startMusic();
+            }
+
+            let bursts = 0;
+            const celebrationInterval = setInterval(() => {
+                for (let i = 0; i < 12; i++) {
+                    celebrationHearts.push(new FloatingHeart(Math.random() * width, height + 10));
+                }
+                bursts++;
+                if (bursts > 15) clearInterval(celebrationInterval);
+            }, 300);
+        }
+    </script>
+</body>
+</html>

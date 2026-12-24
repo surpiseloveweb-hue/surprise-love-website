@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="my" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>တောင်းပန်ပါတယ် ချစ်သူ</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Sans Myanmar, Playfair Display, Cormorant Garamond, Plus Jakarta Sans, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&family=Noto+Sans+Myanmar:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#090607',
+            crimson: '#e11d48',
+            roseDeep: '#9f1239',
+          },
+          fontFamily: {
+            display: ['"Noto Sans Myanmar"', '"Playfair Display"', '"Cormorant Garamond"', 'sans-serif'],
+            serifAlt: ['"Noto Sans Myanmar"', '"Cormorant Garamond"', '"Playfair Display"', 'sans-serif'],
+            sans: ['"Noto Sans Myanmar"', '"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            roseGlow: '0 0 35px rgba(225, 29, 72, 0.28)',
+            roseCard: '0 12px 40px rgba(0, 0, 0, 0.65), 0 0 25px rgba(159, 18, 57, 0.16)',
+            goldGlow: '0 0 40px rgba(251, 191, 36, 0.25)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-void: #090607;
+      --accent-crimson: #e11d48;
+      --accent-rose: #9f1239;
+    }
+
+    body {
+      background-color: #090607;
+      color: #f8fafc;
+      font-family: 'Noto Sans Myanmar', 'Plus Jakarta Sans', 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Ambient background radial glow */
+    .ambient-backdrop {
+      background:
+        radial-gradient(circle at 50% 12%, rgba(225, 29, 72, 0.16), transparent 48%),
+        radial-gradient(circle at 18% 58%, rgba(159, 18, 57, 0.12), transparent 45%),
+        radial-gradient(circle at 82% 82%, rgba(225, 29, 72, 0.11), transparent 50%),
+        #090607;
+    }
+
+    /* Glassmorphism surface */
+    .glass-card {
+      background: linear-gradient(160deg, rgba(24, 12, 16, 0.78) 0%, rgba(12, 7, 9, 0.88) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(225, 29, 72, 0.24);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    /* Reason cards subtle crimson border & hover glow */
+    .reason-card {
+      background: linear-gradient(145deg, rgba(22, 10, 14, 0.82), rgba(10, 6, 8, 0.92));
+      border: 1px solid rgba(225, 29, 72, 0.22);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.32s ease,
+                  box-shadow 0.32s ease;
+    }
+
+    .reason-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(244, 63, 94, 0.58);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(225, 29, 72, 0.24);
+    }
+
+    /* Primary crimson CTA button */
+    .btn-crimson {
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 55%, #9f1239 100%);
+      box-shadow: 0 6px 24px rgba(225, 29, 72, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s ease,
+                  filter 0.25s ease;
+    }
+
+    .btn-crimson:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 10px 32px rgba(225, 29, 72, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      filter: brightness(1.06);
+    }
+
+    .btn-crimson:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    /* Floating heart animation */
+    @keyframes floatUpHeart {
+      0% {
+        transform: translateY(108vh) translateX(0) scale(0.75) rotate(0deg);
+        opacity: 0;
+      }
+      14% {
+        opacity: var(--max-opacity, 0.34);
+      }
+      50% {
+        transform: translateY(50vh) translateX(var(--drift-x, 18px)) scale(1) rotate(8deg);
+      }
+      88% {
+        opacity: var(--max-opacity, 0.3);
+      }
+      100% {
+        transform: translateY(-12vh) translateX(calc(var(--drift-x, 18px) * -0.6)) scale(0.9) rotate(-8deg);
+        opacity: 0;
+      }
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUpHeart var(--duration, 14s) linear infinite;
+      animation-delay: var(--delay, 0s);
+      will-change: transform, opacity;
+    }
+
+    /* Gentle pulse for hero heart */
+    @keyframes softPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 14px rgba(225, 29, 72, 0.5));
+      }
+      50% {
+        transform: scale(1.08);
+        filter: drop-shadow(0 0 24px rgba(244, 63, 94, 0.75));
+      }
+    }
+
+    .hero-heart-pulse {
+      animation: softPulse 2.8s ease-in-out infinite;
+    }
+
+    /* Section reveal transition */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Golden gradient text for celebration */
+    .celebration-gold {
+      background: linear-gradient(135deg, #fde68a 0%, #fbbf24 38%, #f43f5e 78%, #fb7185 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Evasive No button smooth transition */
+    #no-btn {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.2s ease,
+                  border-color 0.2s ease;
+    }
+
+    #fireworks-canvas {
+      will-change: transform;
+    }
+    /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+.floating-brand {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(139, 30, 63, 0.85);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    text-decoration: none;
+    pointer-events: auto;
+    transition: 0.3s;
+}
+.floating-brand:hover {
+    background: rgba(139, 30, 63, 1);
+    transform: scale(1.05);
+}
+#musicToggle {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 99999;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+  </style>
+</head>
+<body class="ambient-backdrop min-h-screen text-slate-100 antialiased selection:bg-rose-600/40 selection:text-rose-100">
+  <a href="https://surpriseloveweb.netlify.app/" target="_blank" class="floating-brand">
+    @surpriseloveweb
+</a>
+<!-- 🔙 Back -->
+<a href="index.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+<audio id="bgMusic" autoplay loop>
+    <source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1797748987/apology.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" onclick="toggleMusic()">
+    🔊
+</button>
+  <!-- Background Floating Heart Particles Container -->
+  <div id="floating-hearts-layer" aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-[1]"></div>
+
+  <!-- Main Flow Wrapper -->
+  <main id="main-flow" class="relative z-10 w-full">
+
+    <!-- =====================================================================
+         1. HERO / APOLOGY SCREEN
+    ====================================================================== -->
+    <section
+      id="hero-section"
+      class="reveal-section is-visible min-h-screen flex flex-col items-center justify-center px-5 py-16 text-center"
+    >
+      <div class="max-w-2xl mx-auto flex flex-col items-center">
+        <!-- Crimson Heart Icon at Top -->
+        <div class="hero-heart-pulse mb-7 inline-flex items-center justify-center w-20 h-20 rounded-full bg-rose-950/50 border border-rose-500/30">
+          <i data-lucide="heart" class="w-10 h-10 text-rose-500 fill-rose-600"></i>
+        </div>
+
+        <!-- Subtle Eyebrow -->
+        <p class="text-xs sm:text-sm tracking-[0.12em] text-rose-300/75 mb-3 font-medium">
+          နှလုံးသားထဲကနေ အမှန်တကယ်
+        </p>
+
+        <!-- Large Elegant Heading -->
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-white leading-[1.3] mb-6 drop-shadow-[0_4px_24px_rgba(225,29,72,0.25)]">
+          တောင်းပန်ပါတယ် <span class="font-normal text-rose-400">ချစ်သူ</span>
+        </h1>
+
+        <!-- Heartfelt Apology Message -->
+        <p class="font-sans text-base sm:text-lg md:text-xl text-rose-100/85 leading-relaxed max-w-xl mb-10 font-light">
+          ကိုယ်အမှားလုပ်မိပြီးနောက်ပိုင်း မင်းရဲ့အလင်းရောင်မရှိတဲ့ ကိုယ့်ကမ္ဘာဟာ ဗလာဖြစ်နေပါပြီ။ ရှင်းပြခွင့်လေး တစ်ခါလောက် ပေးပါနော်။
+        </p>
+
+        <!-- Open My Heart CTA -->
+        <button
+          type="button"
+          onclick="scrollToSection('letter-section')"
+          class="btn-crimson inline-flex items-center gap-2.5 px-8 py-4 rounded-full text-white font-medium text-sm sm:text-base tracking-wide cursor-pointer"
+        >
+          <i data-lucide="heart-handshake" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span>ကိုယ့်ရင်ဖွင့်စာကို ဖတ်ကြည့်ပေးပါ</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. LETTER SECTION
+    ====================================================================== -->
+    <section
+      id="letter-section"
+      class="reveal-section min-h-[85vh] flex items-center justify-center px-5 py-20"
+    >
+      <div class="glass-card w-full max-w-2xl mx-auto rounded-3xl p-7 sm:p-10 md:p-12">
+        <div class="flex items-center gap-2.5 text-rose-400 mb-4">
+          <i data-lucide="mail-heart" class="w-5 h-5"></i>
+          <span class="text-xs tracking-[0.12em] text-rose-300/80 font-medium">
+            ရင်ထဲက စာလေးတစ်စောင်
+          </span>
+        </div>
+
+        <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-semibold text-white mb-6 leading-snug">
+          မင်းဆီသို့ ပေးစာ...
+        </h2>
+
+        <div class="space-y-5 text-slate-200/90 text-sm sm:text-base md:text-[1.05rem] leading-[1.9] font-light">
+          <p>
+            မင်းဘယ်လောက်ထိ စိတ်ထိခိုက်ခဲ့ရလဲ၊ ကိုယ့်လုပ်ရပ်တွေကြောင့် မင်းရဲ့နှလုံးသားမှာ ဘယ်လောက်နာကျင်ခဲ့ရလဲဆိုတာကို တိတ်ဆိတ်တဲ့အချိန်တွေမှာ ကိုယ်အကြိမ်ကြိမ် ပြန်တွေးပြီး နောင်တရနေမိပါတယ်။ ပျော်ရွှင်မှုတွေက ကိုယ့်အတွက် အရာရာဖြစ်တဲ့ မင်းကို နာကျင်စေမိတာလောက် ပိုပြီးနာကျင်ရတာ မရှိပါဘူး။
+          </p>
+          <p>
+            မင်းဟာ ကိုယ့်ဘဝရဲ့ အဖိုးတန်ဆုံးသူပါ။ ကိုယ့်ရဲ့ ငြိမ်းချမ်းမှု၊ ကိုယ့်ရဲ့ ပျော်ရွှင်မှု၊ ကိုယ့်အတွက် အစစ်မှန်ဆုံး ဆုလာဘ်လေးပါ။ မင်းနဲ့ထိုက်တန်တဲ့ ချစ်တတ်ပြီး တည်ငြိမ်တဲ့လက်တွဲဖော် ဖြစ်လာဖို့ ကိုယ့်ရဲ့ သည်းခံမှု၊ ဂရုစိုက်မှုနဲ့ အပြုအမူတွေကနေ သက်သေပြချင်ပါတယ်။
+          </p>
+          <p>
+            နောက်တစ်လှမ်းမလှမ်းခင် ကိုယ်တို့ အတူဖြတ်သန်းခဲ့တဲ့ အမှတ်တရလေးတွေကို ပြန်ကြည့်ပြီး အတူတည်ဆောက်ခဲ့တဲ့ နွေးထွေးမှု၊ ရယ်မောသံတွေနဲ့ အချစ်တွေကို ပြန်သတိရပေးပါနော်။
+          </p>
+        </div>
+
+        <div class="mt-9 pt-6 border-t border-rose-500/15 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <span class="font-serifAlt text-rose-300/80 text-base sm:text-lg">
+            အမြဲတမ်း မင်းအတွက်ပဲဖြစ်တဲ့ ကိုယ်
+          </span>
+
+          <button
+            type="button"
+            onclick="scrollToSection('memories-section')"
+            class="btn-crimson inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-white font-medium text-sm sm:text-base cursor-pointer self-start sm:self-auto"
+          >
+            <span>အမှတ်တရတွေကို ကြည့်ကြရအောင်</span>
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. MEMORIES GALLERY ("Moments That Define Us")
+    ====================================================================== -->
+    <section
+      id="memories-section"
+      class="reveal-section min-h-screen flex flex-col items-center justify-center px-5 py-20"
+    >
+      <div class="w-full max-w-4xl mx-auto">
+        <!-- Section Header -->
+        <div class="text-center mb-12">
+          <p class="text-xs tracking-[0.14em] text-rose-400/85 mb-2 font-medium">
+            မြတ်နိုးရတဲ့ ပုံရိပ်လေးများ
+          </p>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-white leading-snug">
+            ကိုယ်တို့နှစ်ယောက်ရဲ့ အမှတ်တရများ
+          </h2>
+        </div>
+
+        <!-- 2x2 Grid of 4 Photo Memory Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-7">
+
+          <!-- Memory 1 -->
+          <article class="glass-card rounded-2xl overflow-hidden group">
+            <div class="relative h-60 sm:h-64 w-full overflow-hidden bg-zinc-900">
+              <img
+                src="5.jpg"
+                
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090607]/60 via-transparent to-transparent"></div>
+            </div>
+            <div class="p-4 sm:p-5 text-center border-t border-rose-500/15">
+              
+            </div>
+          </article>
+
+          <!-- Memory 2 -->
+          <article class="glass-card rounded-2xl overflow-hidden group">
+            <div class="relative h-60 sm:h-64 w-full overflow-hidden bg-zinc-900">
+              <img
+                src="2.jpg"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090607]/60 via-transparent to-transparent"></div>
+            </div>
+           
+          </article>
+
+          <!-- Memory 3 -->
+          <article class="glass-card rounded-2xl overflow-hidden group">
+            <div class="relative h-60 sm:h-64 w-full overflow-hidden bg-zinc-900">
+              <img
+                src="3.jpg"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090607]/60 via-transparent to-transparent"></div>
+            </div>
+          </article>
+
+          <!-- Memory 4 -->
+          <article class="glass-card rounded-2xl overflow-hidden group">
+            <div class="relative h-60 sm:h-64 w-full overflow-hidden bg-zinc-900">
+              <img
+                src="7.jpg"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090607]/60 via-transparent to-transparent"></div>
+            </div>
+
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Next Section Button -->
+        <div class="mt-12 text-center">
+          <button
+            type="button"
+            onclick="scrollToSection('reasons-section')"
+            class="btn-crimson inline-flex items-center gap-2 px-8 py-4 rounded-full text-white font-medium text-sm sm:text-base cursor-pointer"
+          >
+            <span>မင်းဘာလို့ အထူးခြားဆုံးလဲ</span>
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. REASONS GRID ("10 Reasons You're My Everything")
+    ====================================================================== -->
+    <section
+      id="reasons-section"
+      class="reveal-section min-h-screen flex flex-col items-center justify-center px-5 py-20"
+    >
+      <div class="w-full max-w-4xl mx-auto">
+        <!-- Section Header -->
+        <div class="text-center mb-12">
+          <p class="text-xs tracking-[0.14em] text-rose-400/85 mb-2 font-medium">
+            မင်းရဲ့ အသေးအဖွဲလေးတွေကအစ
+          </p>
+          <h2 class="font-display text-2xl sm:text-4xl md:text-5xl font-semibold text-white leading-snug">
+            မင်းဟာ ကိုယ့်ရဲ့အရာရာဖြစ်ရတဲ့ အကြောင်းပြချက် ၁၀ ချက်
+          </h2>
+        </div>
+
+        <!-- 2-Column Grid of 10 Numbered Cards -->
+        <div id="reasons-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+
+        <!-- Next Section Button -->
+        <div class="mt-12 text-center">
+          <button
+            type="button"
+            onclick="scrollToSection('promise-section')"
+            class="btn-crimson inline-flex items-center gap-2 px-8 py-4 rounded-full text-white font-medium text-sm sm:text-base cursor-pointer"
+          >
+            <span>ကိုယ့်ရဲ့ ကတိ</span>
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. PROMISE SECTION ("My Promise")
+    ====================================================================== -->
+    <section
+      id="promise-section"
+      class="reveal-section min-h-[82vh] flex items-center justify-center px-5 py-20"
+    >
+      <div class="glass-card w-full max-w-2xl mx-auto rounded-3xl p-8 sm:p-11 md:p-12 text-center">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-400/30 text-rose-400 mb-5 shadow-roseGlow">
+          <i data-lucide="gem" class="w-7 h-7"></i>
+        </div>
+
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-white mb-6">
+          ကိုယ့်ရဲ့ ကတိ
+        </h2>
+
+        <blockquote class="font-serifAlt text-lg sm:text-2xl text-rose-100/95 leading-[1.85] mb-9">
+          “မင်းရဲ့ ခံစားချက်တွေကို ပိုပြီးဂရုစိုက်ပါ့မယ်၊ ရင်ထဲကနေ သေချာနားထောင်ပေးပါ့မယ်၊ ပြီးတော့ မင်းကို ချစ်ခံရတယ်လို့ မခံစားရတဲ့နေ့မျိုး ဘယ်တော့မှ မရှိစေရဘူးလို့ ကတိပေးပါတယ်။”
+        </blockquote>
+
+        <button
+          type="button"
+          onclick="scrollToSection('question-section')"
+          class="btn-crimson inline-flex items-center gap-2 px-8 py-4 rounded-full text-white font-medium text-sm sm:text-base cursor-pointer"
+        >
+          <i data-lucide="heart" class="w-4 h-4 fill-white"></i>
+          <span>အရေးကြီးဆုံး မေးခွန်း</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. THE BIG QUESTION ("Will you forgive me?")
+    ====================================================================== -->
+    <section
+      id="question-section"
+      class="reveal-section min-h-[88vh] flex items-center justify-center px-5 py-20"
+    >
+      <div
+        id="question-arena"
+        class="glass-card relative w-full max-w-2xl mx-auto rounded-3xl p-8 sm:p-12 text-center min-h-[380px] sm:min-h-[420px] flex flex-col items-center justify-center overflow-hidden"
+      >
+        <p class="text-xs tracking-[0.14em] text-rose-400/85 mb-3 font-medium">
+          နှလုံးသားတစ်ခုလုံးနဲ့ မေးချင်တာက
+        </p>
+
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-white mb-10 leading-snug">
+          ကိုယ့်ကို ခွင့်လွှတ်ပေးနိုင်မလား?
+        </h2>
+
+        <!-- Buttons Row / Evasive Playground -->
+        <div class="relative w-full flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-6 min-h-[120px]">
+          <!-- Prominent Crimson YES Button -->
+          <button
+            id="yes-btn"
+            type="button"
+            onclick="acceptForgiveness()"
+            class="btn-crimson z-20 px-10 py-4 rounded-full text-white font-semibold text-base sm:text-lg tracking-wider cursor-pointer"
+          >
+            ခွင့်လွှတ်တယ်
+          </button>
+
+          <!-- Playful Evasive No Button -->
+          <button
+            id="no-btn"
+            type="button"
+            onmouseenter="evadeNoButton(event)"
+            ontouchstart="evadeNoButton(event)"
+            onclick="evadeNoButton(event)"
+            class="z-20 px-8 py-3.5 rounded-full bg-zinc-900/90 hover:bg-zinc-800 text-rose-200/80 border border-rose-500/25 font-medium text-sm sm:text-base cursor-pointer select-none"
+          >
+            မလွှတ်ဘူး
+          </button>
+        </div>
+
+        <p id="evade-hint" class="mt-6 text-xs sm:text-sm text-rose-300/60 min-h-[20px]">
+          “ခွင့်လွှတ်တယ်” ဆိုတဲ့ ခလုတ်လေးက မင်းကို စောင့်နေပါတယ် ♥
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. THANK YOU / CELEBRATION SCREEN
+    ====================================================================== -->
+    <section
+      id="celebration-section"
+      class="hidden relative min-h-[90vh] w-full flex flex-col items-center justify-center px-5 pt-16 pb-6 overflow-hidden"
+    >
+      <!-- Animated Fireworks & Sparkle Canvas -->
+      <canvas
+        id="fireworks-canvas"
+        aria-hidden="true"
+        class="fixed inset-0 w-full h-full pointer-events-none z-10"
+      ></canvas>
+
+      <!-- Celebration Card -->
+      <div class="glass-card relative z-20 w-full max-w-2xl mx-auto rounded-3xl p-8 sm:p-12 text-center border-amber-300/25 shadow-goldGlow">
+        <!-- Flame & Spark Icons -->
+        <div class="flex items-center justify-center gap-4 mb-6">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-amber-300">
+            <i data-lucide="flame" class="w-6 h-6 fill-amber-400/30"></i>
+          </span>
+          <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-rose-500/20 border border-rose-400/35 text-rose-300">
+            <i data-lucide="sparkles" class="w-7 h-7"></i>
+          </span>
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-amber-300">
+            <i data-lucide="flame" class="w-6 h-6 fill-amber-400/30"></i>
+          </span>
+        </div>
+
+        <!-- Golden / Crimson Celebratory Heading -->
+        <h2 class="celebration-gold font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-5 leading-snug">
+          ကျေးဇူးတင်ပါတယ်!
+        </h2>
+
+        <!-- Subtext -->
+        <p class="font-sans text-base sm:text-xl text-rose-50/95 leading-relaxed max-w-lg mx-auto mb-8 font-light">
+          မင်းဟာ ကိုယ့်ဘဝရဲ့ အလင်းရောင်လေးပါ။ ကိုယ်တို့နှစ်ယောက်အတွက် နောက်ထပ်အခွင့်အရေး ပေးတဲ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ်။
+        </p>
+
+        <!-- Bottom Spark / Heart Badge Row -->
+        <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-rose-950/60 border border-amber-300/25 text-amber-200/95 text-sm font-medium">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+          <span>မင်းကို အမြဲတမ်း ကျေးဇူးတင်နေပါတယ်</span>
+          <i data-lucide="heart" class="w-4 h-4 text-rose-400 fill-rose-500"></i>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Customize Button (Positioned higher up) -->
+  <footer class="relative z-20 w-full pt-2 pb-16 sm:pb-20 text-center -mt-4">
+    <a
+      href="ချော့မယ်_cloudinary.html"
+      class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-zinc-900/80 hover:bg-rose-950/70 text-rose-200/80 hover:text-rose-100 border border-rose-500/25 text-sm font-medium transition-all duration-300 shadow-lg"
+    >
+      <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+      <span>Customize</span>
+    </a>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 10 REASONS DATA & RENDERING
+    // =========================================================================
+    const reasonsData = [
+      {
+        num: '၁',
+        title: 'မင်းရဲ့ ကြင်နာတတ်မှု',
+        desc: 'ကိုယ့်အနားက လူတိုင်းကို ဂရုစိုက်ပေးတတ်တဲ့ မင်းရဲ့စိတ်ထားလေး။',
+      },
+      {
+        num: '၂',
+        title: 'မင်းရဲ့ အပြုံး',
+        desc: 'ကိုယ့်ကို အိမ်ပြန်လမ်းပြပေးတဲ့ အလင်းရောင်လေး။',
+      },
+      {
+        num: '၃',
+        title: 'မင်းရဲ့ ထက်မြက်မှု',
+        desc: 'မင်းဆီကနေ နေ့တိုင်း အသစ်အဆန်းတွေ သင်ယူနေရတယ်။',
+      },
+      {
+        num: '၄',
+        title: 'မင်းရဲ့ အသံ',
+        desc: 'ဒီကမ္ဘာပေါ်မှာ ကိုယ်အကြိုက်ဆုံး တေးသွားလေး။',
+      },
+      {
+        num: '၅',
+        title: 'မင်းရဲ့ သည်းခံနိုင်စွမ်း',
+        desc: 'အထူးသဖြင့် ကိုယ်ဂျီကျပြီး ဆိုးနေတဲ့အချိန်တွေမှာပေါ့။',
+      },
+      {
+        num: '၆',
+        title: 'မင်းရဲ့ ကြံ့ခိုင်မှု',
+        desc: 'အခက်အခဲတွေကို တည်ငြိမ်စွာနဲ့ လှလှပပ ရင်ဆိုင်နိုင်ပုံလေး။',
+      },
+      {
+        num: '၇',
+        title: 'မင်းရဲ့ ဟာသဉာဏ်',
+        desc: 'မင်းလောက် ကိုယ့်ကို ရယ်မောအောင် ဘယ်သူမှ မလုပ်နိုင်ဘူး။',
+      },
+      {
+        num: '၈',
+        title: 'မင်းရဲ့ မျက်ဝန်းတွေ',
+        desc: 'အဲ့ဒီမျက်ဝန်းတွေထဲမှာ ကိုယ့်ရဲ့ အနာဂတ်တစ်ခုလုံးကို မြင်နေရတယ်။',
+      },
+      {
+        num: '၉',
+        title: 'မင်းရဲ့ စိတ်အားထက်သန်မှု',
+        desc: 'မင်းရဲ့ အိပ်မက်တွေအကြောင်း ပြောနေရင် တောက်ပနေတတ်ပုံလေး။',
+      },
+      {
+        num: '၁၀',
+        title: 'မင်းရဲ့ စိတ်နှလုံးသား',
+        desc: 'ဖြူစင်လှပပြီး ကိုယ့်အတွက်ပဲ ဖန်ဆင်းထားသလိုမျိုးလေး။',
+      },
+    ];
+
+    function renderReasonsGrid() {
+      const container = document.getElementById('reasons-grid');
+      if (!container) return;
+
+      container.innerHTML = reasonsData
+        .map(
+          (item) => `
+          <div class="reason-card rounded-2xl p-5 sm:p-6 flex items-start gap-4">
+            <div class="shrink-0 w-10 h-10 rounded-xl bg-rose-950/90 border border-rose-500/35 flex items-center justify-center font-display font-semibold text-rose-300 text-base">
+              ${item.num}
+            </div>
+            <div>
+              <h3 class="font-display text-base sm:text-lg font-semibold text-white mb-1">
+                ${item.title}
+              </h3>
+              <p class="text-slate-300/85 text-sm sm:text-[0.95rem] leading-relaxed font-light">
+                ${item.desc}
+              </p>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // 2. FLOATING HEART PARTICLES IN BACKGROUND (Optimized for mobile)
+    // =========================================================================
+    function createFloatingHearts() {
+      const layer = document.getElementById('floating-hearts-layer');
+      if (!layer) return;
+
+      const heartCount = window.innerWidth < 640 ? 10 : 18;
+      layer.innerHTML = '';
+
+      for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+
+        const leftPercent = (i / heartCount) * 100 + (Math.random() * 6 - 3);
+        const size = 14 + Math.random() * 14;
+        const duration = 12 + Math.random() * 12;
+        const delay = -(Math.random() * 18);
+        const driftX = (Math.random() * 50 - 25).toFixed(1) + 'px';
+        const maxOpacity = (0.16 + Math.random() * 0.22).toFixed(2);
+        const isBrightRose = i % 3 === 0;
+        const fillColor = isBrightRose ? '#f43f5e' : '#be123c';
+
+        heart.style.left = `${Math.max(2, Math.min(96, leftPercent))}%`;
+        heart.style.setProperty('--duration', `${duration}s`);
+        heart.style.setProperty('--delay', `${delay}s`);
+        heart.style.setProperty('--drift-x', driftX);
+        heart.style.setProperty('--max-opacity', maxOpacity);
+
+        heart.innerHTML = `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fillColor}" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        `;
+
+        layer.appendChild(heart);
+      }
+    }
+
+    // =========================================================================
+    // 3. SMOOTH SECTION TRANSITIONS & INTERSECTION OBSERVER
+    // =========================================================================
+    function scrollToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+      target.classList.add('is-visible');
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setupSectionObserver() {
+      const sections = document.querySelectorAll('.reveal-section');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    // =========================================================================
+    // 4. PLAYFUL EVASIVE "NO" BUTTON
+    // =========================================================================
+    let evadeCount = 0;
+    const evadeMessages = [
+      'အိုး၊ အဲ့ဒီခလုတ်လေးက ရှက်နေတယ်! ခွင့်လွှတ်တယ်ကို နှိပ်ကြည့်ပါ ♥',
+      'ဒီနေ့တော့ မလွှတ်ဘူးဆိုတာ ရွေးလို့မရပါဘူးနော် 😉',
+      'လုပ်ပါနော်၊ ကိုယ်တို့အတွက် ခွင့်လွှတ်တယ်ကို နှိပ်ပေးပါ!',
+      'ရှောင်နေတုန်းပဲ! ခွင့်လွှတ်တယ် တစ်ခုပဲ အလုပ်လုပ်မှာပါ ♥',
+      'မင်း ခွင့်လွှတ်တယ်ကို နှိပ်ချင်နေတယ်ဆိုတာ ကိုယ်သိပါတယ် ✨',
+    ];
+
+    function evadeNoButton(event) {
+      if (event && event.cancelable) {
+        event.preventDefault();
+      }
+
+      const arena = document.getElementById('question-arena');
+      const noBtn = document.getElementById('no-btn');
+      const hint = document.getElementById('evade-hint');
+      if (!arena || !noBtn) return;
+
+      const arenaRect = arena.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = Math.max(40, (arenaRect.width - btnRect.width) * 0.42);
+      const maxY = Math.max(30, (arenaRect.height - btnRect.height) * 0.28);
+
+      const signX = evadeCount % 2 === 0 ? 1 : -1;
+      const signY = Math.floor(evadeCount / 2) % 2 === 0 ? -1 : 1;
+
+      const offsetX = signX * (45 + Math.random() * Math.max(20, maxX - 45));
+      const offsetY = signY * (24 + Math.random() * Math.max(12, maxY - 24));
+
+      noBtn.style.transform = `translate(${offsetX.toFixed(0)}px, ${offsetY.toFixed(0)}px)`;
+
+      if (hint) {
+        hint.textContent = evadeMessages[evadeCount % evadeMessages.length];
+      }
+
+      evadeCount++;
+    }
+
+    // =========================================================================
+    // 5. CELEBRATION SCREEN & OPTIMIZED FIREWORKS CANVAS (No lag on mobile)
+    // =========================================================================
+    let fireworksAnimId = null;
+    let fireworksCanvas = null;
+    let fireworksCtx = null;
+    let particles = [];
+
+    function acceptForgiveness() {
+      const celebration = document.getElementById('celebration-section');
+      if (!celebration) return;
+
+      celebration.classList.remove('hidden');
+      celebration.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Delay fireworks slightly until scroll starts settling so it doesn't stutter
+      setTimeout(() => {
+        initFireworksCanvas();
+        startFireworksLoop();
+      }, 300);
+    }
+
+    function initFireworksCanvas() {
+      fireworksCanvas = document.getElementById('fireworks-canvas');
+      if (!fireworksCanvas) return;
+      fireworksCtx = fireworksCanvas.getContext('2d');
+      resizeFireworksCanvas();
+    }
+
+    function resizeFireworksCanvas() {
+      if (!fireworksCanvas) return;
+      fireworksCanvas.width = window.innerWidth;
+      fireworksCanvas.height = window.innerHeight;
+    }
+
+    class SparkParticle {
+      constructor(x, y, color, speed, angle, decay = 0.02, gravity = 0.05) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.alpha = 1;
+        this.decay = decay;
+        this.gravity = gravity;
+        this.size = 2 + Math.random() * 2;
+      }
+
+      update() {
+        this.vx *= 0.98;
+        this.vy = this.vy * 0.98 + this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+
+      draw(ctx) {
+        if (this.alpha <= 0) return;
+        ctx.globalAlpha = Math.max(0, this.alpha);
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function spawnBurst(x, y) {
+      const palette = ['#fbbf24', '#fde68a', '#f43f5e', '#fb7185', '#ffffff'];
+      const isMobile = window.innerWidth < 640;
+      const count = isMobile ? 22 : 36;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.2 - 0.1);
+        const speed = 1.8 + Math.random() * 4.2;
+        const color = palette[i % palette.length];
+        particles.push(new SparkParticle(x, y, color, speed, angle));
+      }
+    }
+
+    function startFireworksLoop() {
+      if (!fireworksCanvas || !fireworksCtx) return;
+      if (fireworksAnimId) cancelAnimationFrame(fireworksAnimId);
+
+      const isMobile = window.innerWidth < 640;
+      const maxParticles = isMobile ? 120 : 240;
+
+      spawnBurst(fireworksCanvas.width * 0.3, fireworksCanvas.height * 0.32);
+      setTimeout(() => {
+        if (fireworksCanvas) {
+          spawnBurst(fireworksCanvas.width * 0.7, fireworksCanvas.height * 0.28);
+        }
+      }, 400);
+
+      let frameCount = 0;
+
+      function animate() {
+        if (!fireworksCtx || !fireworksCanvas) return;
+
+        fireworksCtx.globalCompositeOperation = 'destination-out';
+        fireworksCtx.globalAlpha = 1;
+        fireworksCtx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+        fireworksCtx.fillRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+
+        fireworksCtx.globalCompositeOperation = 'lighter';
+
+        frameCount++;
+        const burstInterval = isMobile ? 65 : 50;
+        if (frameCount % burstInterval === 0 && particles.length < maxParticles) {
+          const burstX = fireworksCanvas.width * (0.18 + Math.random() * 0.64);
+          const burstY = fireworksCanvas.height * (0.16 + Math.random() * 0.36);
+          spawnBurst(burstX, burstY);
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.update();
+          p.draw(fireworksCtx);
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+          }
+        }
+
+        fireworksCtx.globalAlpha = 1;
+        fireworksAnimId = requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderReasonsGrid();
+      createFloatingHearts();
+      setupSectionObserver();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      createFloatingHearts();
+      resizeFireworksCanvas();
+    });
+    const bgMusic = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+function toggleMusic() {
+
+    if (bgMusic.paused) {
+        bgMusic.play();
+        musicToggle.innerHTML = "🔊";
+    } else {
+        bgMusic.pause();
+        musicToggle.innerHTML = "🔇";
+    }
+
+}
+  </script>
+</body>
+</html>

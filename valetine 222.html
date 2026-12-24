@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Card Creator 💖</title>
+    <style>
+        /* Back Button ဒီဇိုင်း */
+        .back-btn {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 22px;
+            background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 
+                0 6px 15px rgba(255, 71, 142, 0.45),
+                inset 0 3px 5px rgba(255, 255, 255, 0.8),
+                inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+            cursor: pointer;
+            z-index: 9999;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            user-select: none;
+        }
+        .back-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 
+                0 8px 18px rgba(255, 71, 142, 0.55),
+                inset 0 3px 5px rgba(255, 255, 255, 0.9),
+                inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+        }
+        .back-btn:active {
+            transform: scale(0.96);
+        }
+        .btn-heart {
+            position: absolute;
+            top: -8px;
+            right: -7px;
+            width: 24px;
+            height: 24px;
+            pointer-events: none;
+            filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+        }
+
+        /* UI FOR EDITOR */
+        #editor-ui {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom, #f7a1a1, #f8bcbc);
+            text-align: center;
+            color: white;
+            padding: 65px 20px 30px 20px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        h1 { font-family: cursive; }
+        .input-box {
+            width: 90%;
+            max-width: 400px;
+            padding: 12px;
+            margin: 8px auto;
+            border-radius: 15px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            display: block;
+        }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            justify-items: center;
+            margin-top: 15px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .upload-box {
+            width: 80px;
+            height: 80px;
+            border: 2px dashed white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            background: rgba(255,255,255,0.15);
+        }
+        .upload-box::before {
+            content: "+";
+            font-size: 28px;
+            color: white;
+        }
+        .upload-box.uploading::before {
+            content: "⏳";
+            font-size: 20px;
+            z-index: 3;
+        }
+        .upload-box input { position: absolute; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 2; }
+        .upload-box img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: none; z-index: 1; }
+        .start-btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            margin-top: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #ff3b6b;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        .start-btn:hover { transform: scale(1.05); }
+
+        /* UI FOR VALENTINE */
+        #valentine-ui { display: none; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; font-family: 'Comic Sans MS', cursive, sans-serif; background: #ffe6f0; }
+        .page1 { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; box-sizing: border-box; }
+        .main-img { width: 100%; max-width: 180px; margin-bottom: 20px; }
+        .btn-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 20px; }
+        #yesBtn { background: #ff4d6d; color: white; border: none; padding: 12px 25px; border-radius: 12px; cursor: pointer; font-weight: bold; }
+        #noBtn { background: #888; color: white; border: none; padding: 12px 25px; border-radius: 12px; cursor: pointer; }
+        .page2 { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 70px 10px 40px 10px; box-sizing: border-box; }
+        .bigSticker { width: 140px; margin-bottom: 20px; }
+        .sticker-frame-container { position: relative; display: inline-block; padding: 12px; width: 95%; max-width: 350px; }
+        .loveBox { background: white; padding: 30px 20px; border-radius: 20px; text-align: center; border: 2px solid #ffccd5; word-wrap: break-word; }
+        .loveBox h2 { color: #ff4d6d; margin-top: 0; }
+        .loveBox p { line-height: 1.8; color: #555; margin-bottom: 0; }
+        .border-sticker { position: absolute; font-size: 20px; z-index: 3; pointer-events: none; }
+        .customBtn { margin-top: 30px; background: #ff4d6d; color: white; border: none; padding: 12px 35px; border-radius: 50px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(255, 77, 109, 0.3); }
+        .gallery-container { position: relative; width: 100vw; height: 100vh; background: radial-gradient(circle, #ffe4e1, #ffc0cb, #ff69b4); overflow: hidden; display: none; }
+        
+        .photo-frame { 
+            position: absolute; 
+            padding: 8px; 
+            background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c); 
+            border-radius: 4px; 
+            opacity: 0; 
+            transform: scale(0.5); 
+            transition: all 1.2s; 
+            z-index: 10; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+        .photo-frame img { width: 100px; height: 120px; border: 1.5px solid #5a3e1b; object-fit: cover; display: block; }
+        
+        .sticker-vp { position: absolute; opacity: 0; z-index: 5; }
+        .show-photo { opacity: 1 !important; transform: scale(1) rotate(var(--r)) !important; }
+        
+        /* Final Action Buttons - Creator အတွက်သာ */
+        #finalActions { 
+            position: absolute; 
+            bottom: 30px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            display: none; 
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            width: 92%;
+            max-width: 480px;
+            z-index: 100; 
+        }
+        .action-btn {
+            background: white; 
+            color: #ff4d6d; 
+            border: 2px solid #ff4d6d; 
+            padding: 10px 18px; 
+            border-radius: 25px; 
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 14px;
+            font-weight: bold; 
+            cursor: pointer; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .action-btn:hover {
+            background: #ff4d6d;
+            color: white;
+            transform: translateY(-2px);
+        }
+        .action-btn.primary {
+            background: #ff4d6d;
+            color: white;
+        }
+        .action-btn.primary:hover {
+            background: #e03556;
+        }
+
+        /* Share & Copy Link Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .modal-box {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: popIn 0.25s ease;
+        }
+        @keyframes popIn {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-box h3 { color: #ff4d6d; margin-top: 0; }
+        .link-group {
+            display: flex;
+            gap: 8px;
+            margin: 15px 0;
+        }
+        .link-group input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1.5px solid #ffccd5;
+            border-radius: 12px;
+            font-size: 13px;
+            color: #444;
+            outline: none;
+            background: #fff8fa;
+        }
+        .copy-btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .close-modal {
+            background: #eee;
+            color: #555;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .native-share-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        #musicToggle {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 99999;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+    </style>
+</head>
+<body>
+<audio id="bgMusic" autoplay loop>
+    <source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1798033402/Valentine.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" onclick="toggleMusic()">
+    🔊
+</button>
+<!-- Input Page (Editor UI - Creator ဖန်တီးသူအတွက်သာ) -->
+<div id="editor-ui">
+    <a href="valetine 22.html" class="back-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Back</span>
+        <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+    </a>
+
+    <h1>Edit your card 💖</h1>
+    <div id="textInputs"></div>
+    <div class="photos">
+        <h3>Upload 5 Photos</h3>
+        <div class="photo-grid" id="photoGrid"></div>
+    </div>
+    <button class="start-btn" onclick="startApp()">Start ✨</button>
+</div>
+
+<!-- Valentine Page (Preview & Recipient UI) -->
+<div id="valentine-ui">
+    <div class="back-btn" id="valBackBtn" onclick="goForm()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Back</span>
+        <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+    </div>
+
+    <div id="content">
+        <div class="page1">
+            <img id="sticker1Img" src="" class="main-img" alt="Sticker 1">
+            <h1 style="color: #ff4d6d;">Will you be my Valentine? 💖</h1>
+            <div class="btn-container">
+                <button id="yesBtn" onclick="goToLove()">Yes 💕</button>
+                <button id="noBtn" onclick="noClick()">No 😢</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gallery" class="gallery-container">
+        <div id="finalActions">
+            <button class="action-btn primary" onclick="createNewCard()">✨ Claim Website</button>
+        </div>
+    </div>
+</div>
+
+<!-- Share & Copy Link Modal -->
+<div class="modal-overlay" id="shareModal">
+    <div class="modal-box">
+        <h3>Share Your Valentine Card 💖</h3>
+        <p style="font-size: 13px; color: #666; margin-bottom: 10px;">
+            အောက်ပါ Dynamic Website Link ကို Copy ယူပြီး ချစ်ရသူဆီ ပေးပို့နိုင်ပါပြီ-
+        </p>
+        <div class="link-group">
+            <input type="text" id="shareUrlInput" readonly>
+            <button class="copy-btn" id="copyBtn" onclick="copyShareLink()">Copy</button>
+        </div>
+        <div class="modal-actions">
+            <button class="native-share-btn" onclick="nativeShare()">📤 Share Now</button>
+            <button class="close-modal" onclick="closeShareModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// --- CLOUDINARY CONFIG ---
+const CLOUDINARY_CLOUD_NAME = "ho26csck";
+const CLOUDINARY_UPLOAD_PRESET = "Love website upload";
+
+// --- DYNAMIC STICKER LOCATION SETUP ---
+function getBaseUrl() {
+    const loc = window.location;
+    if (loc.protocol === 'file:') {
+        const path = loc.pathname.substring(0, loc.pathname.lastIndexOf('/') + 1);
+        return 'file://' + path;
+    }
+    const basePath = loc.pathname.substring(0, loc.pathname.lastIndexOf('/') + 1);
+    return loc.origin + basePath;
+}
+
+const BASE_ASSET_URL = getBaseUrl();
+const STICKER_1_URL = BASE_ASSET_URL + "sticker1.gif";
+const STICKER_3_URL = BASE_ASSET_URL + "sticker3.gif";
+
+document.getElementById("sticker1Img").src = STICKER_1_URL;
+
+// --- CONFIG & INITIALIZATION ---
+const defaultTexts = [
+    "Thank you for saying yes 💕", "You make my world brighter 🌸", "Every moment with you is special ✨",
+    "I promise to make you smile 😊", "I will always care for you 💞", "You are my happiness 🌹",
+    "I love you more than words can say ❤️", "Being with you feels like a dream 🌙",
+    "I cherish every moment with you 💫", "Forever and always ❤️"
+];
+const icons = ["💖","🌸","✨","🌹","💝","🎀","🎈","🍭","🍓","🌈","🦋","🌷"];
+let userImages = [];
+let pendingUploads = [];
+let isRecipientMode = false;
+
+// Create Text Inputs
+const textContainer = document.getElementById("textInputs");
+defaultTexts.forEach((txt, i) => {
+    let input = document.createElement("input");
+    input.className = "input-box";
+    input.value = txt;
+    input.placeholder = "Message " + (i+1);
+    textContainer.appendChild(input);
+});
+
+// Image Compression Function (returns Blob via callback)
+function compressImage(file, callback, maxDim = 800, quality = 0.75) {
+    const reader = new FileReader();
+    reader.onload = function(event) {
+        const img = new Image();
+        img.onload = function() {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+
+            if (width > height) {
+                if (width > maxDim) {
+                    height = Math.round((height * maxDim) / width);
+                    width = maxDim;
+                }
+            } else {
+                if (height > maxDim) {
+                    width = Math.round((width * maxDim) / height);
+                    height = maxDim;
+                }
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            canvas.toBlob(function(blob) {
+                callback(blob);
+            }, 'image/jpeg', quality);
+        };
+        img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+// Upload compressed Blob to Cloudinary and return secure_url
+async function uploadToCloudinary(blob, fileName = "photo.jpg") {
+    const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUDINARY_CLOUD_NAME)}/image/upload`;
+    const formData = new FormData();
+    formData.append("file", blob, fileName);
+    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+    const response = await fetch(endpoint, {
+        method: "POST",
+        body: formData
+    });
+
+    if (!response.ok) {
+        const errText = await response.text();
+        throw new Error(`Cloudinary upload failed: ${response.status} ${errText}`);
+    }
+
+    const data = await response.json();
+    if (!data.secure_url) {
+        throw new Error("No secure_url returned from Cloudinary");
+    }
+    return data.secure_url;
+}
+
+// Create Image Uploads with Compression + Cloudinary Upload
+const photoGrid = document.getElementById("photoGrid");
+for (let i = 0; i < 5; i++) {
+    let box = document.createElement("div");
+    box.className = "upload-box";
+    let input = document.createElement("input");
+    input.type = "file"; 
+    input.accept = "image/*";
+    let img = document.createElement("img");
+
+    input.onchange = function () {
+        let file = input.files[0];
+        if (!file) return;
+
+        box.classList.add("uploading");
+
+        const uploadTask = new Promise((resolve, reject) => {
+            compressImage(file, async function(compressedBlob) {
+                try {
+                    const previewUrl = URL.createObjectURL(compressedBlob);
+                    img.src = previewUrl;
+                    img.style.display = "block";
+
+                    const secureUrl = await uploadToCloudinary(compressedBlob, `photo_${i + 1}.jpg`);
+                    userImages[i] = secureUrl;
+                    img.src = secureUrl;
+                    URL.revokeObjectURL(previewUrl);
+                    resolve(secureUrl);
+                } catch (err) {
+                    console.error("Upload error:", err);
+                    alert("Cloudinary ပေါ်သို့ ပုံတင်ရာတွင် အမှားဖြစ်သွားပါသည်။ Preset နှင့် Cloud Name ကို စစ်ဆေးပါ။");
+                    reject(err);
+                } finally {
+                    box.classList.remove("uploading");
+                }
+            });
+        });
+
+        pendingUploads.push(uploadTask);
+        uploadTask.finally(() => {
+            pendingUploads = pendingUploads.filter(p => p !== uploadTask);
+        });
+    };
+    box.appendChild(input); 
+    box.appendChild(img);
+    photoGrid.appendChild(box);
+}
+
+// --- LOGIC FUNCTIONS ---
+async function startApp() {
+    if (pendingUploads.length > 0) {
+        await Promise.allSettled(pendingUploads);
+    }
+    document.getElementById('editor-ui').style.display = 'none';
+    document.getElementById('valentine-ui').style.display = 'block';
+    document.getElementById('sticker1Img').src = STICKER_1_URL;
+    window.scrollTo(0, 0);
+}
+
+let noCount = 0;
+const noTexts = ["Are you sure? 😢", "Really sure? 😭", "Think again 😣", "Please? 🥺", "Don't break my heart 💔", "Last chance 😭"];
+
+function noClick() {
+    let noBtn = document.getElementById("noBtn");
+    let yesBtn = document.getElementById("yesBtn");
+    noCount++;
+    noBtn.innerText = noTexts[noCount % noTexts.length];
+    yesBtn.style.fontSize = (18 + noCount * 5) + "px";
+}
+
+function goToLove() {
+    let inputs = document.querySelectorAll(".input-box");
+    let loveHTML = "";
+    inputs.forEach(input => {
+        if(input.value.trim() !== "") {
+            loveHTML += `${escapeHtml(input.value)}<br><br>`;
+        }
+    });
+
+    document.getElementById("content").innerHTML = `
+        <div class="page2">
+            <img src="${STICKER_3_URL}" class="bigSticker" alt="Sticker 3">
+            <div class="sticker-frame-container" id="frame">
+                <div id="sticker-layer"></div>
+                <div class="loveBox">
+                    <h2>Thank You 💖</h2>
+                    <p id="loveText">${loveHTML}</p>
+                </div>
+            </div>
+            <button class="customBtn" onclick="goToPhotoGallery()">Next ✨</button>
+        </div>
+    `;
+
+    setTimeout(() => {
+        const frame = document.querySelector('.sticker-frame-container');
+        const layer = document.getElementById('sticker-layer');
+        if(!frame) return;
+        const width = frame.offsetWidth, height = frame.offsetHeight, spacing = 28;
+        let sHTML = "";
+        for(let x=0; x < width; x+=spacing) sHTML += `<span class="border-sticker" style="top:0; left:${x}px">${icons[Math.floor(Math.random()*icons.length)]}</span>`;
+        for(let x=0; x < width; x+=spacing) sHTML += `<span class="border-sticker" style="bottom:0; left:${x}px">${icons[Math.floor(Math.random()*icons.length)]}</span>`;
+        for(let y=spacing; y < height-spacing; y+=spacing) sHTML += `<span class="border-sticker" style="left:0; top:${y}px">${icons[Math.floor(Math.random()*icons.length)]}</span>`;
+        for(let y=spacing; y < height-spacing; y+=spacing) sHTML += `<span class="border-sticker" style="right:0; top:${y}px">${icons[Math.floor(Math.random()*icons.length)]}</span>`;
+        layer.innerHTML = sHTML;
+    }, 100);
+    window.scrollTo(0,0);
+}
+
+function goToPhotoGallery() {
+    document.getElementById('content').style.display = 'none';
+    const gallery = document.getElementById('gallery');
+    gallery.style.display = 'block';
+    
+    showPhotosWithCollision();
+    createGalleryStickers();
+}
+
+function showPhotosWithCollision() {
+    const gallery = document.getElementById('gallery');
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const placedRects = [];
+
+    const finalPhotos = userImages.filter(img => img) || [];
+    if(finalPhotos.length === 0) {
+        finalPhotos.push('https://via.placeholder.com/100x120/ffccd5/ff4d6d?text=Love+💖');
+    }
+
+    finalPhotos.forEach((url, index) => {
+        setTimeout(() => {
+            const frame = document.createElement('div');
+            frame.className = 'photo-frame';
+            
+            let left, top;
+            let padding = 15;
+            let maxAttempts = 120;
+            let attempts = 0;
+
+            while (attempts < maxAttempts) {
+                left = Math.random() * (w - 140); 
+                top = Math.random() * (h - 200);  
+                
+                const currentRect = { 
+                    left: left - padding, 
+                    top: top - padding, 
+                    right: left + 120 + padding, 
+                    bottom: top + 150 + padding 
+                };
+
+                const overlaps = placedRects.some(r => {
+                    return !(currentRect.right < r.left || 
+                             currentRect.left > r.right || 
+                             currentRect.bottom < r.top || 
+                             currentRect.top > r.bottom);
+                });
+
+                if (!overlaps || attempts === maxAttempts - 1) {
+                    placedRects.push(currentRect);
+                    break;
+                }
+                attempts++;
+            }
+
+            const rotate = (Math.random() * 24) - 12;
+            frame.style.left = `${left}px`;
+            frame.style.top = `${top}px`;
+            frame.style.setProperty('--r', `${rotate}deg`);
+            frame.innerHTML = `<img src="${url}">`;
+            
+            gallery.appendChild(frame);
+            setTimeout(() => frame.classList.add('show-photo'), 100);
+
+            if(index === finalPhotos.length - 1 && !isRecipientMode) {
+                setTimeout(() => { 
+                    const actions = document.getElementById('finalActions');
+                    if (actions) actions.style.display = 'flex'; 
+                }, 1200);
+            }
+        }, index * 1000); 
+    });
+}
+
+function createGalleryStickers() {
+    const gallery = document.getElementById('gallery');
+    setInterval(() => {
+        if(gallery.style.display === 'none') return;
+        const sticker = document.createElement('span');
+        sticker.className = 'sticker-vp';
+        sticker.style.opacity = "1";
+        sticker.style.transition = "opacity 2s";
+        const emojis = ['✨', '💖', '🌸', '🦋', '🌹'];
+        sticker.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        sticker.style.fontSize = "25px";
+        sticker.style.left = Math.random() * (window.innerWidth - 50) + "px";
+        sticker.style.top = Math.random() * (window.innerHeight - 50) + "px";
+        gallery.appendChild(sticker);
+        setTimeout(() => sticker.remove(), 4000);
+    }, 600);
+}
+
+function goForm(){
+    if (isRecipientMode) return;
+    document.getElementById("valentine-ui").style.display = "none";
+    document.getElementById("editor-ui").style.display = "block";
+    resetValentinePreview();
+    window.scrollTo(0, 0);
+}
+
+// ဖန်တီးထားသော file နှင့် link ကို sessionStorage ထဲ သိမ်းပြီး success.html သို့ သွားခြင်း
+async function createNewCard() {
+    if (pendingUploads.length > 0) {
+        await Promise.allSettled(pendingUploads);
+    }
+    const generatedFileHtml = buildRecipientCardHTML();
+    const generatedLink = await generateDynamicWebsiteUrlAsync();
+
+    sessionStorage.setItem('file', generatedFileHtml);
+    sessionStorage.setItem('link', generatedLink);
+
+    window.location.href = 'payment.html';
+}
+
+function resetValentinePreview() {
+    noCount = 0;
+    const gallery = document.getElementById('gallery');
+    gallery.style.display = 'none';
+    gallery.querySelectorAll('.photo-frame').forEach(el => el.remove());
+    const actions = document.getElementById('finalActions');
+    if (actions) actions.style.display = 'none';
+
+    const content = document.getElementById('content');
+    content.style.display = 'block';
+    content.innerHTML = `
+        <div class="page1">
+            <img id="sticker1Img" src="${STICKER_1_URL}" class="main-img" alt="Sticker 1">
+            <h1 style="color: #ff4d6d;">Will you be my Valentine? 💖</h1>
+            <div class="btn-container">
+                <button id="yesBtn" onclick="goToLove()">Yes 💕</button>
+                <button id="noBtn" onclick="noClick()">No 😢</button>
+            </div>
+        </div>
+    `;
+}
+
+// --- DYNAMIC SHAREABLE URL & CLEAN DOWNLOAD FUNCTIONS ---
+
+function getCardPayload() {
+    const inputs = document.querySelectorAll(".input-box");
+    const texts = [];
+    inputs.forEach(input => {
+        if (input.value.trim() !== "") texts.push(input.value.trim());
+    });
+    const photos = userImages.filter(img => img);
+    return { t: texts, p: photos };
+}
+
+function minifyJsonString(obj) {
+    return JSON.stringify(obj);
+}
+
+function bytesToBase64Url(bytes) {
+    let binary = "";
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+    }
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function base64UrlToBytes(base64url) {
+    let base64 = base64url.replace(/-/g, "+").replace(/_/g, "/");
+    while (base64.length % 4) {
+        base64 += "=";
+    }
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+    }
+    return bytes;
+}
+
+async function gzipCompressBytes(utf8Bytes) {
+    if (typeof CompressionStream !== "undefined") {
+        const cs = new CompressionStream("gzip");
+        const writer = cs.writable.getWriter();
+        writer.write(utf8Bytes);
+        writer.close();
+        const compressedBuffer = await new Response(cs.readable).arrayBuffer();
+        return new Uint8Array(compressedBuffer);
+    }
+    return utf8Bytes;
+}
+
+async function gzipDecompressBytes(compressedBytes) {
+    if (
+        compressedBytes.length >= 2 &&
+        compressedBytes[0] === 0x1f &&
+        compressedBytes[1] === 0x8b &&
+        typeof DecompressionStream !== "undefined"
+    ) {
+        const ds = new DecompressionStream("gzip");
+        const writer = ds.writable.getWriter();
+        writer.write(compressedBytes);
+        writer.close();
+        const decompressedBuffer = await new Response(ds.readable).arrayBuffer();
+        return new Uint8Array(decompressedBuffer);
+    }
+    return compressedBytes;
+}
+
+async function encodePayloadAsync(obj) {
+    const minifiedJson = minifyJsonString(obj);
+    const encoder = new TextEncoder();
+    const utf8Bytes = encoder.encode(minifiedJson);
+    const gzippedBytes = await gzipCompressBytes(utf8Bytes);
+    return bytesToBase64Url(gzippedBytes);
+}
+
+async function decodePayloadAsync(str) {
+    const bytes = base64UrlToBytes(str);
+    const decompressedBytes = await gzipDecompressBytes(bytes);
+    const decoder = new TextDecoder();
+    const jsonStr = decoder.decode(decompressedBytes);
+    return JSON.parse(jsonStr);
+}
+
+function encodePayload(obj) {
+    const minifiedJson = minifyJsonString(obj);
+    const encoder = new TextEncoder();
+    return bytesToBase64Url(encoder.encode(minifiedJson));
+}
+
+function decodePayload(str) {
+    const bytes = base64UrlToBytes(str);
+    const decoder = new TextDecoder();
+    return JSON.parse(decoder.decode(bytes));
+}
+
+async function generateDynamicWebsiteUrlAsync() {
+    const payload = getCardPayload();
+    const encoded = await encodePayloadAsync(payload);
+    const cleanUrl = window.location.href.split('#')[0];
+    return `${cleanUrl}#card=${encoded}`;
+}
+
+function generateDynamicWebsiteUrl() {
+    const payload = getCardPayload();
+    const encoded = encodePayload(payload);
+    const cleanUrl = window.location.href.split('#')[0];
+    return `${cleanUrl}#card=${encoded}`;
+}
+
+async function openShareModal() {
+    if (pendingUploads.length > 0) {
+        await Promise.allSettled(pendingUploads);
+    }
+    const encoded = await encodePayloadAsync(getCardPayload());
+    const cleanUrl = window.location.href.split('#')[0];
+    const dynamicUrl = `${cleanUrl}#card=${encoded}`;
+    try {
+        window.history.replaceState(null, '', `#card=${encoded}`);
+    } catch(e) {}
+
+    const input = document.getElementById('shareUrlInput');
+    input.value = dynamicUrl;
+    document.getElementById('copyBtn').innerText = "Copy";
+    document.getElementById('shareModal').style.display = 'flex';
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').style.display = 'none';
+}
+
+function copyShareLink() {
+    const input = document.getElementById('shareUrlInput');
+    input.select();
+    input.setSelectionRange(0, 99999);
+    
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(input.value);
+    } else {
+        document.execCommand("copy");
+    }
+    
+    const btn = document.getElementById('copyBtn');
+    btn.innerText = "Copied! ✅";
+    setTimeout(() => { btn.innerText = "Copy"; }, 2500);
+}
+
+function nativeShare() {
+    const url = document.getElementById('shareUrlInput').value;
+    if (navigator.share) {
+        navigator.share({
+            title: 'A Special Valentine Card For You 💖',
+            text: 'Someone sent you a special Valentine surprise! Open this link:',
+            url: url
+        }).catch(() => {});
+    } else {
+        copyShareLink();
+        alert("Link ကို Copy ကူးပြီးပါပြီ! Messenger သို့မဟုတ် Viber တွင် Paste ချပြီး ပေးပို့နိုင်ပါပြီ 💖");
+    }
+}
+
+function buildRecipientCardHTML() {
+    const payload = getCardPayload();
+    const loveHTML = payload.t.map(txt => `${escapeHtml(txt)}<br><br>`).join('');
+    const photosJson = JSON.stringify(payload.p);
+    const s1Url = STICKER_1_URL;
+    const s3Url = STICKER_3_URL;
+
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💖</title>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { margin: 0; font-family: 'Comic Sans MS', cursive, sans-serif; background: #ffe6f0; }
+        .page1 { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; box-sizing: border-box; }
+        .main-img { width: 100%; max-width: 180px; margin-bottom: 20px; }
+        .btn-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 20px; }
+        #yesBtn { background: #ff4d6d; color: white; border: none; padding: 12px 25px; border-radius: 12px; cursor: pointer; font-weight: bold; }
+        #noBtn { background: #888; color: white; border: none; padding: 12px 25px; border-radius: 12px; cursor: pointer; }
+        .page2 { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 70px 10px 40px 10px; box-sizing: border-box; }
+        .bigSticker { width: 140px; margin-bottom: 20px; }
+        .sticker-frame-container { position: relative; display: inline-block; padding: 12px; width: 95%; max-width: 350px; }
+        .loveBox { background: white; padding: 30px 20px; border-radius: 20px; text-align: center; border: 2px solid #ffccd5; word-wrap: break-word; }
+        .loveBox h2 { color: #ff4d6d; margin-top: 0; }
+        .loveBox p { line-height: 1.8; color: #555; margin-bottom: 0; }
+        .border-sticker { position: absolute; font-size: 20px; z-index: 3; pointer-events: none; }
+        .customBtn { margin-top: 30px; background: #ff4d6d; color: white; border: none; padding: 12px 35px; border-radius: 50px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(255, 77, 109, 0.3); }
+        .gallery-container { position: relative; width: 100vw; height: 100vh; background: radial-gradient(circle, #ffe4e1, #ffc0cb, #ff69b4); overflow: hidden; display: none; }
+        .photo-frame { 
+            position: absolute; 
+            padding: 8px; 
+            background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c); 
+            border-radius: 4px; 
+            opacity: 0; 
+            transform: scale(0.5); 
+            transition: all 1.2s; 
+            z-index: 10; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+        .photo-frame img { width: 100px; height: 120px; border: 1.5px solid #5a3e1b; object-fit: cover; display: block; }
+        .sticker-vp { position: absolute; opacity: 0; z-index: 5; }
+        .show-photo { opacity: 1 !important; transform: scale(1) rotate(var(--r)) !important; }
+    </style>
+</head>
+<body>
+    <div id="content">
+        <div class="page1">
+            <img id="s1" src="sticker1.gif" class="main-img" alt="Sticker 1">
+            <h1 style="color: #ff4d6d;">Will you be my Valentine? 💖</h1>
+            <div class="btn-container">
+                <button id="yesBtn" onclick="goToLove()">Yes 💕</button>
+                <button id="noBtn" onclick="noClick()">No 😢</button>
+            </div>
+        </div>
+    </div>
+    <div id="gallery" class="gallery-container"></div>
+
+    <script>
+        const fallbackS1 = ${JSON.stringify(s1Url)};
+        const fallbackS3 = ${JSON.stringify(s3Url)};
+        const loveHTML = ${JSON.stringify(loveHTML)};
+        const userImages = ${photosJson};
+        const icons = ["💖","🌸","✨","🌹","💝","🎀","🎈","🍭","🍓","🌈","🦋","🌷"];
+
+        const s1El = document.getElementById("s1");
+        s1El.onerror = function() { this.onerror = null; this.src = fallbackS1; };
+
+        let noCount = 0;
+        const noTexts = ["Are you sure? 😢", "Really sure? 😭", "Think again 😣", "Please? 🥺", "Don't break my heart 💔", "Last chance 😭"];
+
+        function noClick() {
+            let noBtn = document.getElementById("noBtn");
+            let yesBtn = document.getElementById("yesBtn");
+            noCount++;
+            noBtn.innerText = noTexts[noCount % noTexts.length];
+            yesBtn.style.fontSize = (18 + noCount * 5) + "px";
+        }
+
+        function goToLove() {
+            document.getElementById("content").innerHTML = \`
+                <div class="page2">
+                    <img id="s3" src="sticker3.gif" class="bigSticker" alt="Sticker 3">
+                    <div class="sticker-frame-container" id="frame">
+                        <div id="sticker-layer"></div>
+                        <div class="loveBox">
+                            <h2>Thank You 💖</h2>
+                            <p id="loveText">\${loveHTML}</p>
+                        </div>
+                    </div>
+                    <button class="customBtn" onclick="goToPhotoGallery()">Next ✨</button>
+                </div>
+            \`;
+            const s3El = document.getElementById("s3");
+            if (s3El) s3El.onerror = function() { this.onerror = null; this.src = fallbackS3; };
+
+            setTimeout(() => {
+                const frame = document.querySelector('.sticker-frame-container');
+                const layer = document.getElementById('sticker-layer');
+                if(!frame) return;
+                const width = frame.offsetWidth, height = frame.offsetHeight, spacing = 28;
+                let sHTML = "";
+                for(let x=0; x < width; x+=spacing) sHTML += \`<span class="border-sticker" style="top:0; left:\${x}px">\${icons[Math.floor(Math.random()*icons.length)]}</span>\`;
+                for(let x=0; x < width; x+=spacing) sHTML += \`<span class="border-sticker" style="bottom:0; left:\${x}px">\${icons[Math.floor(Math.random()*icons.length)]}</span>\`;
+                for(let y=spacing; y < height-spacing; y+=spacing) sHTML += \`<span class="border-sticker" style="left:0; top:\${y}px">\${icons[Math.floor(Math.random()*icons.length)]}</span>\`;
+                for(let y=spacing; y < height-spacing; y+=spacing) sHTML += \`<span class="border-sticker" style="right:0; top:\${y}px">\${icons[Math.floor(Math.random()*icons.length)]}</span>\`;
+                layer.innerHTML = sHTML;
+            }, 100);
+            window.scrollTo(0,0);
+        }
+
+        function goToPhotoGallery() {
+            document.getElementById('content').style.display = 'none';
+            const gallery = document.getElementById('gallery');
+            gallery.style.display = 'block';
+            showPhotosWithCollision();
+            createGalleryStickers();
+        }
+
+        function showPhotosWithCollision() {
+            const gallery = document.getElementById('gallery');
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const placedRects = [];
+            const finalPhotos = userImages.length > 0 ? userImages : ['https://via.placeholder.com/100x120/ffccd5/ff4d6d?text=Love+💖'];
+
+            finalPhotos.forEach((url, index) => {
+                setTimeout(() => {
+                    const frame = document.createElement('div');
+                    frame.className = 'photo-frame';
+                    let left, top, padding = 15, maxAttempts = 120, attempts = 0;
+
+                    while (attempts < maxAttempts) {
+                        left = Math.random() * (w - 140); 
+                        top = Math.random() * (h - 180);  
+                        const currentRect = { left: left - padding, top: top - padding, right: left + 120 + padding, bottom: top + 150 + padding };
+                        const overlaps = placedRects.some(r => !(currentRect.right < r.left || currentRect.left > r.right || currentRect.bottom < r.top || currentRect.top > r.bottom));
+                        if (!overlaps || attempts === maxAttempts - 1) {
+                            placedRects.push(currentRect);
+                            break;
+                        }
+                        attempts++;
+                    }
+
+                    const rotate = (Math.random() * 24) - 12;
+                    frame.style.left = \`\${left}px\`;
+                    frame.style.top = \`\${top}px\`;
+                    frame.style.setProperty('--r', \`\${rotate}deg\`);
+                    frame.innerHTML = \`<img src="\${url}">\`;
+                    gallery.appendChild(frame);
+                    setTimeout(() => frame.classList.add('show-photo'), 100);
+                }, index * 1000); 
+            });
+        }
+
+        function createGalleryStickers() {
+            const gallery = document.getElementById('gallery');
+            setInterval(() => {
+                if(gallery.style.display === 'none') return;
+                const sticker = document.createElement('span');
+                sticker.className = 'sticker-vp';
+                sticker.style.opacity = "1";
+                sticker.style.transition = "opacity 2s";
+                const emojis = ['✨', '💖', '🌸', '🦋', '🌹'];
+                sticker.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                sticker.style.fontSize = "25px";
+                sticker.style.left = Math.random() * (window.innerWidth - 50) + "px";
+                sticker.style.top = Math.random() * (window.innerHeight - 50) + "px";
+                gallery.appendChild(sticker);
+                setTimeout(() => sticker.remove(), 4000);
+            }, 600);
+        }
+    <\/script>
+</body>
+</html>`;
+}
+
+function downloadCard() {
+    const cleanRecipientHTML = buildRecipientCardHTML();
+    const blob = new Blob([cleanRecipientHTML], { type: 'text/html;charset=utf-8' });
+    const downloadUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = downloadUrl;
+    a.download = 'Valentine-Card.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(downloadUrl);
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+window.addEventListener('DOMContentLoaded', async () => {
+    if (window.location.hash && window.location.hash.startsWith('#card=')) {
+        const encoded = window.location.hash.substring(6);
+        try {
+            const data = await decodePayloadAsync(encoded);
+            isRecipientMode = true;
+
+            const editorEl = document.getElementById('editor-ui');
+            if (editorEl) editorEl.remove();
+
+            const backBtn = document.getElementById('valBackBtn');
+            if (backBtn) backBtn.remove();
+
+            const finalActions = document.getElementById('finalActions');
+            if (finalActions) finalActions.remove();
+
+            const shareModal = document.getElementById('shareModal');
+            if (shareModal) shareModal.remove();
+
+            const hiddenHolder = document.createElement('div');
+            hiddenHolder.style.display = 'none';
+            if (data.t && Array.isArray(data.t)) {
+                data.t.forEach(txt => {
+                    const inp = document.createElement('input');
+                    inp.className = 'input-box';
+                    inp.value = txt;
+                    hiddenHolder.appendChild(inp);
+                });
+            }
+            document.body.appendChild(hiddenHolder);
+
+            if (data.p && Array.isArray(data.p)) {
+                userImages = data.p;
+            }
+
+            document.getElementById('valentine-ui').style.display = 'block';
+            document.getElementById('sticker1Img').src = STICKER_1_URL;
+        } catch (err) {
+            console.error("Invalid card link data", err);
+        }
+    }
+});
+const bgMusic = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+function toggleMusic() {
+
+    if (bgMusic.paused) {
+        bgMusic.play();
+        musicToggle.innerHTML = "🔊";
+    } else {
+        bgMusic.pause();
+        musicToggle.innerHTML = "🔇";
+    }
+
+}
+</script>
+</body>
+</html>

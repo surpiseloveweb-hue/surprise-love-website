@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Memory Creator</title>
+    <style>
+        /* ပုံထဲကအတိုင်း Back Button ဒီဇိုင်းအသစ် */
+        .back-btn {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 22px;
+            background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 
+                0 6px 15px rgba(255, 71, 142, 0.45),
+                inset 0 3px 5px rgba(255, 255, 255, 0.8),
+                inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+            cursor: pointer;
+            z-index: 9999;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            user-select: none;
+        }
+        .back-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 
+                0 8px 18px rgba(255, 71, 142, 0.55),
+                inset 0 3px 5px rgba(255, 255, 255, 0.9),
+                inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+        }
+        .back-btn:active {
+            transform: scale(0.96);
+        }
+        /* ညာဘက်အပေါ်ထောင့်မှ အဖြူရောင် အသည်းပုံလေး */
+        .btn-heart {
+            position: absolute;
+            top: -8px;
+            right: -7px;
+            width: 24px;
+            height: 24px;
+            pointer-events: none;
+            filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+        }
+
+        /* Shared Styles */
+        body { margin: 0; padding: 0; font-family: 'Arial', sans-serif; overflow-x: hidden; }
+        
+        /* --- Editor Page (Create.html logic) --- */
+        #editor-page {
+            background: linear-gradient(to bottom, #f28b82, #f6b1a9);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 50px; /* Back button နဲ့ မထပ်အောင် အပေါ်ခွာထားသည် */
+            box-sizing: border-box;
+        }
+        .container { width: 90%; max-width: 400px; padding: 20px; text-align: center; }
+        h1 { color: white; font-family: cursive; }
+        .text-input {
+            width: 100%; padding: 15px; margin: 10px 0; border: none;
+            border-radius: 15px; font-size: 16px; box-sizing: border-box;
+        }
+        .photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 20px; }
+        .upload-box {
+            border: 2px dashed white; border-radius: 15px; height: 110px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; position: relative; overflow: hidden; font-size: 14px;
+        }
+        .upload-box input { position: absolute; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+        .upload-box img { width: 100%; height: 100%; object-fit: cover; position: absolute; top:0; left:0; pointer-events: none; }
+        .start-btn {
+            margin-top: 25px; padding: 15px 30px; border: none; border-radius: 20px;
+            background: #ff2e63; color: white; font-size: 18px; cursor: pointer;
+        }
+
+        /* --- Animation Page --- */
+        #animation-page { background-color: black; height: 100vh; display: none; position: relative; overflow: hidden; }
+        canvas { display: block; position: absolute; top: 0; left: 0; }
+        #overlay {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            text-align: center; width: 100%; z-index: 20;
+        }
+        .message {
+            font-size: clamp(2.5rem, 9vw, 5.5rem); font-weight: bold; color: #ff4d6d;
+            text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff0033; display: none; text-transform: uppercase;
+        }
+        .falling-element { position: absolute; top: -150px; pointer-events: none; z-index: 10; animation: fall linear forwards; }
+        .falling-photo { width: 80px; height: 80px; object-fit: cover; border: 4px solid white; border-radius: 10px; }
+        @keyframes fall { to { transform: translateY(115vh) rotate(360deg); } }
+        .love-quote { position: absolute; color: #fff; font-size: 1.2rem; white-space: nowrap; text-shadow: 2px 2px 4px #ff0033; font-weight: bold; }
+        
+        .create-link {
+            position: absolute; bottom: 20px; padding: 12px 25px; background: #ff2d55;
+            color: white; border-radius: 25px; font-size: 16px; text-decoration: none;
+            z-index: 200; left: 50%; transform: translateX(-50%); font-weight: bold; cursor: pointer;
+            border: none;
+        }
+
+        /* Recipient mode တွင် အယ်ဒီတာဆိုင်ရာ ခလုတ်နှင့် အရာများကို ဖျောက်ရန် */
+        body.recipient-mode .back-btn,
+        body.recipient-mode #editor-page,
+        body.recipient-mode .create-link {
+            display: none !important;
+        }
+        body.recipient-mode #animation-page {
+            display: block !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Editor Page (Input Form) -->
+    <div id="editor-page">
+        <a href="valetine 1.html" class="back-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Back</span>
+            <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+        </a>
+
+        <div class="container">
+            <h1>Edit your card ❤️</h1>
+            <input type="text" class="text-input" value="မင်းက ကိုယ့်ဘဝရဲ့ အလှဆုံးကဗျာ" id="t1">
+            <input type="text" class="text-input" value="Every breath I take is for you" id="t2">
+            <input type="text" class="text-input" value="ကမ္ဘာတည်သရွေ့ ချစ်နေမယ်" id="t3">
+            <input type="text" class="text-input" value="You're my destiny, my love" id="t4">
+
+            <h3 style="color:white;">Photos</h3>
+            <div class="photos">
+                <div class="upload-box">Upload<input type="file" accept="image/*" onchange="preview(this, 0)"><img></div>
+                <div class="upload-box">Upload<input type="file" accept="image/*" onchange="preview(this, 1)"><img></div>
+                <div class="upload-box">Upload<input type="file" accept="image/*" onchange="preview(this, 2)"><img></div>
+                <div class="upload-box">Upload<input type="file" accept="image/*" onchange="preview(this, 3)"><img></div>
+            </div>
+            <button class="start-btn" onclick="startAnimation()">Start ❤️</button>
+        </div>
+    </div>
+
+    <!-- Animation Page -->
+    <div id="animation-page">
+        <canvas id="matrix"></canvas>
+        
+        <div class="back-btn" onclick="goForm()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Back</span>
+            <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+        </div>
+
+        <div id="overlay">
+            <div id="m1" class="message">3</div>
+            <div id="m2" class="message">2</div>
+            <div id="m3" class="message">1</div>
+            <div id="m4" class="message">HAPPY</div>
+            <div id="m5" class="message">VALENTINE'S</div>
+            <div id="m6" class="message">DAY</div>
+            <div id="m7" class="message">MY LOVE</div>
+            <div id="m8" class="message">LOVE YOU ❤️</div>
+        </div>
+        <!-- Link ဖန်တီးပြီး sessionStorage တွင်သိမ်းကာ success.html သို့သွားမည့် ခလုတ် -->
+        <button class="create-link" onclick="downloadStandAloneHTML()">Claim Website</button>
+    </div>
+
+
+    <!-- Background music: served from the same website (or next to the HTML locally) -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="" type="audio/mp4">
+    </audio>
+
+    <script>
+        let uploadedImages = [];
+        let originalImages = [];
+        let pendingUploads = 0;
+        let animationInterval = null;
+        let matrixInterval = null;
+
+        // Local file testing: use 1.m4a beside this HTML file.
+        // Netlify hosting: use 1.m4a from the current website's root.
+        function getMusicURL() {
+            if (window.location.protocol === "file:") {
+                return new URL("1.m4a", window.location.href).href;
+            }
+            return new URL("/1.m4a", window.location.origin).href;
+        }
+
+        const musicURL = getMusicURL();
+        const musicSource = document.querySelector("#bgMusic source");
+        if (musicSource) musicSource.src = musicURL;
+
+        function playBackgroundMusic() {
+            const music = document.getElementById("bgMusic");
+            if (!music) return;
+
+            music.play().catch(error => {
+                // Some browsers block autoplay in customer links/files.
+                // The first customer tap/click will retry playback.
+                console.log("Music playback requires a user interaction:", error);
+            });
+        }
+
+        function stopBackgroundMusic() {
+            const music = document.getElementById("bgMusic");
+            if (!music) return;
+
+            music.pause();
+            music.currentTime = 0;
+        }
+
+        // Retry music after the first user interaction if browser autoplay was blocked.
+        document.addEventListener("pointerdown", event => {
+            if (event.target.closest && event.target.closest(".back-btn")) return;
+
+            const animationPage = document.getElementById("animation-page");
+            if (animationPage && animationPage.style.display !== "none") {
+                const music = document.getElementById("bgMusic");
+                if (music && music.paused) playBackgroundMusic();
+            }
+        });
+
+        const CLOUDINARY_CLOUD_NAME = "ho26csck";
+        const CLOUDINARY_UPLOAD_PRESET = "Love website upload";
+
+        function readFileAsDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(reader.error || new Error("File reading failed."));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function compressImageForUpload(file) {
+            // Cloudinary သို့တင်ရန်သာ ချုံ့သည်။ မူရင်းဖိုင်ကို မပြောင်းလဲပါ။
+            try {
+                const bitmap = await createImageBitmap(file);
+                const maxDimension = 1920;
+                const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+                canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+
+                const context = canvas.getContext("2d");
+                context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+                bitmap.close?.();
+
+                const compressedBlob = await new Promise(resolve => {
+                    canvas.toBlob(resolve, "image/webp", 0.82);
+                });
+
+                return compressedBlob || file;
+            } catch (error) {
+                console.warn("Image compression unavailable; uploading original image.", error);
+                return file;
+            }
+        }
+
+        async function preview(input, index) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const previewImage = input.nextElementSibling;
+            const startButton = document.querySelector(".start-btn");
+
+            pendingUploads++;
+            startButton.disabled = true;
+            startButton.textContent = "Uploading image...";
+
+            try {
+                // မူရင်းဖိုင်ကို Data URL အဖြစ် သီးခြားသိမ်းထားသည်။
+                originalImages[index] = await readFileAsDataURL(file);
+                previewImage.src = originalImages[index];
+
+                // Cloudinary သို့ပို့မည့် copy ကိုသာ ချုံ့သည်။
+                const uploadFile = await compressImageForUpload(file);
+                const formData = new FormData();
+                formData.append("file", uploadFile, `compressed-${file.name.replace(/\.[^.]+$/, "")}.webp`);
+                formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+                const response = await fetch(
+                    `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+                    { method: "POST", body: formData }
+                );
+
+                const result = await response.json();
+                if (!response.ok || !result.secure_url) {
+                    throw new Error(result.error?.message || "Cloudinary upload failed.");
+                }
+
+                // Creator animation အတွက် Cloudinary URL ကို ဆက်သုံးသည်။
+                uploadedImages[index] = result.secure_url;
+            } catch (error) {
+                uploadedImages[index] = null;
+                alert("ပုံ Upload မအောင်မြင်ပါ။ အင်တာနက်နှင့် Cloudinary Upload Preset ကို စစ်ဆေးပြီး ပြန်ကြိုးစားပါ။");
+                console.error("Cloudinary upload error:", error);
+            } finally {
+                pendingUploads--;
+                if (pendingUploads === 0) {
+                    startButton.disabled = false;
+                    startButton.textContent = "Start ❤️";
+                }
+            }
+        }
+
+        function startAnimation() {
+            playBackgroundMusic();
+
+            if (pendingUploads > 0) {
+                alert("ပုံများ Upload လုပ်နေဆဲပါ။ ခဏစောင့်ပြီး ပြန်နှိပ်ပါ။");
+                return;
+            }
+            window.customQuotes = [
+                document.getElementById('t1').value,
+                document.getElementById('t2').value,
+                document.getElementById('t3').value,
+                document.getElementById('t4').value
+            ].filter(t => t.trim() !== "");
+
+            document.getElementById('editor-page').style.display = 'none';
+            document.getElementById('animation-page').style.display = 'block';
+
+            runValentineLogic();
+        }
+
+        function runValentineLogic() {
+            const canvas = document.getElementById('matrix');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const letters = "LOVE❤️FOREVER143KISSME❤️";
+            const fontSize = 18;
+            const columns = canvas.width / fontSize;
+            const drops = Array(Math.floor(columns)).fill(1);
+
+            function drawMatrix() {
+                ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = "#ff4d6d"; 
+                ctx.font = fontSize + "px monospace";
+                for (let i = 0; i < drops.length; i++) {
+                    const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                    drops[i]++;
+                }
+            }
+
+            const emojis = ['❤️', '💖', '🥰', '🌹', '✨'];
+
+            function createFallingElement() {
+                const container = document.createElement('div');
+                container.className = 'falling-element';
+                const randomType = Math.random();
+
+                const activeQuotes = window.customQuotes || [
+                    document.getElementById('t1').value,
+                    document.getElementById('t2').value,
+                    document.getElementById('t3').value,
+                    document.getElementById('t4').value
+                ];
+
+                if (randomType < 0.4 && uploadedImages.length > 0) { 
+                    const img = document.createElement('img');
+                    const validImages = uploadedImages.filter(img => img);
+                    if(validImages.length > 0) {
+                        img.src = validImages[Math.floor(Math.random() * validImages.length)];
+                        img.className = 'falling-photo';
+                        container.appendChild(img);
+                    }
+                } else if (randomType < 0.8 && activeQuotes.length > 0) {
+                    container.innerText = activeQuotes[Math.floor(Math.random() * activeQuotes.length)];
+                    container.classList.add('love-quote');
+                } else {
+                    container.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    container.style.fontSize = '40px';
+                }
+
+                container.style.left = Math.random() * 85 + 'vw';
+                const duration = Math.random() * 3 + 5; 
+                container.style.animationDuration = duration + 's';
+                document.body.appendChild(container);
+                setTimeout(() => container.remove(), duration * 1000);
+            }
+
+            const msgIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'];
+            let currentIdx = 0;
+
+            function showNextMessage() {
+                if (document.getElementById('animation-page').style.display === 'none') return;
+
+                if (currentIdx > 0) {
+                    let prevEl = document.getElementById(msgIds[currentIdx - 1]);
+                    if(prevEl) prevEl.style.display = 'none';
+                }
+
+                if (currentIdx < msgIds.length) {
+                    const el = document.getElementById(msgIds[currentIdx]);
+                    if(el) el.style.display = 'block';
+                    currentIdx++;
+                    
+                    let delay = 1000;
+                    if (currentIdx === msgIds.length) {
+                        delay = 3000;
+                        animationInterval = setInterval(createFallingElement, 450); 
+                    }
+                    setTimeout(showNextMessage, delay);
+                } else {
+                    let m8 = document.getElementById('m8');
+                    if(m8) m8.style.display = 'block';
+                }
+            }
+
+            matrixInterval = setInterval(drawMatrix, 40);
+            showNextMessage();
+        }
+
+        function goForm() {
+            stopBackgroundMusic();
+
+            if (matrixInterval) clearInterval(matrixInterval);
+            if (animationInterval) clearInterval(animationInterval);
+
+            document.querySelectorAll('.falling-element').forEach(el => el.remove());
+            const msgIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'];
+            msgIds.forEach(id => {
+                let el = document.getElementById(id);
+                if(el) el.style.display = 'none';
+            });
+
+            document.getElementById("animation-page").style.display = "none";
+            document.getElementById("editor-page").style.display = "flex";
+            window.scrollTo(0, 0);
+        }
+
+        // --- STANDALONE HTML & SESSION STORAGE LOGIC ---
+        function buildStandaloneHTML() {
+            const clone = document.documentElement.cloneNode(true);
+            clone.querySelector('body').classList.add('recipient-mode');
+
+            // Recipient မြင်တွေ့မည့် ဖိုင်ထဲတွင် ကျနေသော dynamic အရာများနှင့် ယာယီစာသားများကို ရှင်းထုတ်ခြင်း
+            clone.querySelectorAll('.falling-element').forEach(el => el.remove());
+
+            // Standalone ဖိုင်ထဲတွင်လည်း Music ကို Netlify URL (သို့) Local sibling file မှ ယူစေသည်။
+            const standaloneMusicSource = clone.querySelector("#bgMusic source");
+            if (standaloneMusicSource) standaloneMusicSource.src = musicURL;
+
+            // input တန်ဖိုးများနှင့် uploadedImages များကို Standalone ထဲသို့ ပုံသေထည့်သွင်းခြင်း
+            const t1 = document.getElementById('t1').value;
+            const t2 = document.getElementById('t2').value;
+            const t3 = document.getElementById('t3').value;
+            const t4 = document.getElementById('t4').value;
+
+            const script = document.createElement('script');
+            script.textContent = `
+                window.__VAL_TEXTS__ = [${JSON.stringify(t1)}, ${JSON.stringify(t2)}, ${JSON.stringify(t3)}, ${JSON.stringify(t4)}];
+                window.__VAL_IMAGES__ = ${JSON.stringify(originalImages)};
+                
+                document.addEventListener("DOMContentLoaded", () => {
+                    if (window.__VAL_TEXTS__) {
+                        document.getElementById('t1').value = window.__VAL_TEXTS__[0];
+                        document.getElementById('t2').value = window.__VAL_TEXTS__[1];
+                        document.getElementById('t3').value = window.__VAL_TEXTS__[2];
+                        document.getElementById('t4').value = window.__VAL_TEXTS__[3];
+                        uploadedImages = window.__VAL_IMAGES__ || [];
+                        
+                        // အလိုအလျောက် Animation page သို့ ဝင်ရောက်စေရန်
+                        startAnimation();
+                    }
+                });
+            `;
+            clone.querySelector('head').appendChild(script);
+
+            return "<!DOCTYPE html>\n" + clone.outerHTML;
+        }
+
+        // --- SHARE URL: လက်ရှိ Website URL + စာသား Data + Cloudinary Photo URLs ---
+        function createWebsiteShareURL() {
+            const baseURL = new URL(window.location.href);
+            baseURL.search = "";
+            baseURL.hash = "";
+
+            const textData = {
+                t1: document.getElementById("t1").value,
+                t2: document.getElementById("t2").value,
+                t3: document.getElementById("t3").value,
+                t4: document.getElementById("t4").value
+            };
+            const photoURLs = uploadedImages.map(url => url || "");
+
+            baseURL.searchParams.set("data", JSON.stringify(textData));
+            baseURL.searchParams.set("photo", JSON.stringify(photoURLs));
+            return baseURL.toString();
+        }
+
+        // Share Link ကိုဖွင့်လာသူအတွက် URL ထဲက Data နဲ့ Photo URL များကို ပြန်ဖတ်ခြင်း
+        function loadWebsiteShareURL() {
+            const params = new URLSearchParams(window.location.search);
+            const dataParam = params.get("data");
+            const photoParam = params.get("photo");
+            if (!dataParam && !photoParam) return;
+
+            try {
+                const textData = dataParam ? JSON.parse(dataParam) : {};
+                const photoURLs = photoParam ? JSON.parse(photoParam) : [];
+                if (!Array.isArray(photoURLs)) throw new Error("Invalid photo data");
+
+                document.getElementById("t1").value = textData.t1 || "";
+                document.getElementById("t2").value = textData.t2 || "";
+                document.getElementById("t3").value = textData.t3 || "";
+                document.getElementById("t4").value = textData.t4 || "";
+                uploadedImages = photoURLs.map(url => typeof url === "string" && url ? url : null);
+
+                document.body.classList.add("recipient-mode");
+                startAnimation();
+            } catch (error) {
+                console.error("Share link data could not be loaded:", error);
+                alert("ဒီ Link ထဲက Data ကို ဖတ်လို့မရပါ။ Link မှန်ကန်မှုကို စစ်ဆေးပေးပါ။");
+            }
+        }
+
+        function downloadStandAloneHTML() {
+            if (pendingUploads > 0) {
+                alert("ပုံများ Upload လုပ်နေဆဲပါ။ Upload ပြီးမှ Link ထုတ်ပေးပါ။");
+                return;
+            }
+
+            const htmlContent = buildStandaloneHTML();
+
+            // Download လုပ်မည့် HTML ဖိုင်တွင် မူရင်းပုံ Data များကို အရင်အတိုင်း Embed လုပ်ထားသည်။
+            sessionStorage.setItem("file", htmlContent);
+
+            // Share Link တွင် လက်ရှိ Website URL နောက်၌ data နှင့် photo URL များ ထည့်ထားသည်။
+            const shareableLink = createWebsiteShareURL();
+            sessionStorage.setItem("link", shareableLink);
+
+            // မူလအတိုင်း success.html သို့ သွားစေသည်။
+            window.location.href = "payment.html";
+        }
+
+        // Query parameter ပါသော Share Link ဖြင့် ဝင်လာလျှင် Animation ကို အလိုအလျောက်ဖွင့်မည်။
+        loadWebsiteShareURL();
+
+    </script>
+</body>
+</html>

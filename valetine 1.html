@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Valentine Memory</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: black;
+            font-family: 'Arial', sans-serif;
+        }
+
+        canvas {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        #overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 100%;
+            z-index: 20;
+        }
+
+        .message {
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: bold;
+            color: #ff4d6d;
+            text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff0033;
+            display: none;
+            text-transform: uppercase;
+        }
+
+        /* Falling Elements */
+        .falling-element {
+            position: absolute;
+            top: -150px;
+            pointer-events: none;
+            z-index: 10;
+            animation: fall linear forwards;
+        }
+
+        /* Photo Styles */
+        .falling-photo {
+            width: 80px; /* ပုံအရွယ်အစား */
+            height: 80px;
+            object-fit: cover;
+            border: 4px solid white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(255, 77, 109, 0.5);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(115vh) rotate(360deg);
+            }
+        }
+
+        .love-quote {
+            position: absolute;
+            color: #fff;
+            font-size: 1.2rem;
+            white-space: nowrap;
+            text-shadow: 2px 2px 4px #ff0033;
+            font-weight: bold;
+        }
+        /* 🔙 Back Arrow */
+
+
+/* 🔽 Customize Button */
+.customize-btn {
+    position: absolute;
+    bottom: 20px;
+    padding: 10px 20px;
+    background: #ff2d55;
+    color: white;
+    border-radius: 20px;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    z-index: 200;
+    left: 50%;
+    transform: translateX(-50%);
+}
+/* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+    </style>
+</head>
+<body>
+<audio id="bgMusic" loop autoplay>
+    <source src="1.m4a" type="audio/aac">
+</audio>
+<!-- 🔙 Back -->
+<!-- 🔙 Back -->
+<a href="index.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>    <canvas id="matrix"></canvas>
+
+    <div id="overlay">
+        <div id="msg3" class="message">3</div>
+        <div id="msg2" class="message">2</div>
+        <div id="msg1" class="message">1</div>
+        <div id="happy" class="message">HAPPY</div>
+        <div id="vday" class="message">VALENTINE'S</div>
+        <div id="day" class="message">DAY</div>
+        <div id="mylove" class="message">MY LOVE</div>
+        <div id="loveyou" class="message">LOVE YOU ❤️</div>
+    </div>
+
+<!-- 🔙 Back -->
+<a href="valetine 11.html" class="customize-btn">Customize</a>
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Relationship";
+  const MINI_TITLE = "Valetine's Day";
+  const TEMPLATE_NO = 2; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+    <script>
+        // --- ပုံလေးတွေ ဒီနားမှာ ထည့်ပေးပါ ---
+        // မင်းရဲ့ပုံနာမည်တွေကို ဥပမာ - "pic1.jpg", "pic2.png" ဆိုပြီး ပြောင်းထည့်ပါ
+        const imageSources = [
+            "1.jpg", 
+            "2.jpg", 
+            "3.jpg",
+            "4.jpg"
+        ];
+
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const letters = "LOVE❤️FOREVER143KISSME❤️";
+        const fontSize = 18;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#ff4d6d"; 
+            ctx.font = fontSize + "px monospace";
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+
+        const emojis = ['❤️', '💖', '🥰', '🌹', '✨'];
+        const quotes = ["အမြဲချစ်နေမယ်", "You are my world", "ကိုယ့်ရဲ့အချစ်ကလေး", "Forever Yours"];
+
+        function createFallingElement() {
+            const container = document.createElement('div');
+            container.className = 'falling-element';
+            
+            const randomType = Math.random();
+
+            if (randomType < 0.3 && imageSources.length > 0) { 
+                // ပုံလေးတွေကျလာဖို့
+                const img = document.createElement('img');
+                img.src = imageSources[Math.floor(Math.random() * imageSources.length)];
+                img.className = 'falling-photo';
+                // ပုံမရှိရင် Error မတက်အောင် စစ်တာ
+                img.onerror = () => container.remove(); 
+                container.appendChild(img);
+            } else if (randomType < 0.6) {
+                // စာသားလေးတွေကျလာဖို့
+                container.innerText = quotes[Math.floor(Math.random() * quotes.length)];
+                container.classList.add('love-quote');
+            } else {
+                // Emoji လေးတွေကျလာဖို့
+                container.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                container.style.fontSize = '40px';
+            }
+
+            container.style.left = Math.random() * 90 + 'vw';
+            const duration = Math.random() * 4 + 5; 
+            container.style.animationDuration = duration + 's';
+            document.body.appendChild(container);
+
+            setTimeout(() => container.remove(), duration * 1000);
+        }
+
+        const messages = ['msg3', 'msg2', 'msg1', 'happy', 'vday', 'day', 'mylove', 'loveyou'];
+        let currentIdx = 0;
+
+        function showNextMessage() {
+            if (currentIdx > 0) document.getElementById(messages[currentIdx - 1]).style.display = 'none';
+
+            if (currentIdx < messages.length) {
+                const el = document.getElementById(messages[currentIdx]);
+                el.style.display = 'block';
+                currentIdx++;
+                
+                let delay = 1000;
+                if (messages[currentIdx-1] === 'loveyou') {
+                    delay = 2000;
+                    setInterval(createFallingElement, 400); // ဓာတ်ပုံနဲ့ emoji တွေကျလာမယ်
+                }
+                setTimeout(showNextMessage, delay);
+            } else {
+                document.getElementById('loveyou').style.display = 'block';
+            }
+        }
+
+        setInterval(drawMatrix, 40);
+        showNextMessage();
+        // 🎵 play music on click
+document.body.addEventListener('click', function() {
+    document.getElementById('bgMusic').play();
+}, { once: true });
+    </script>
+</body>
+</html>
