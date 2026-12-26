@@ -999,12 +999,12 @@
       const ctx = canvas.getContext("2d", { alpha: false });
 
       const IMAGE_URLS = [
-        "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=240&q=70",
-        "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=240&q=70",
-        "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=240&q=70",
-        "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=240&q=70",
-        "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=240&q=70",
-        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=240&q=70"
+        "1.jpg",
+        "2.jpg",
+        "3.jpg",
+        "4.jpg",
+        "5.jpg",
+        "6.jpg"
       ];
 
       const MESSAGES = [
@@ -1074,21 +1074,23 @@
         return off;
       }
 
-      function loadPhotos() {
-        if (photosLoaded) return;
-        photosLoaded = true;
-        IMAGE_URLS.forEach((url, index) => {
-          const img = new Image();
-          img.crossOrigin = "anonymous";
-          img.decoding = "async";
-          img.onload = function () {
-            const sprite = buildPhotoSprite(img);
-            photoSprites.push(sprite);
-            if (floatingPhotos[index]) floatingPhotos[index].sprite = sprite;
-          };
-          img.src = url;
-        });
-      }
+ function loadPhotos() {
+  if (photosLoaded) return;
+  photosLoaded = true;
+  IMAGE_URLS.forEach((url, index) => {
+    const img = new Image();
+    if (/^https?:\/\//i.test(url)) {
+      img.crossOrigin = "anonymous";
+    }
+    img.decoding = "async";
+    img.onload = function () {
+      const sprite = buildPhotoSprite(img);
+      photoSprites[index] = sprite;
+      if (floatingPhotos[index]) floatingPhotos[index].sprite = sprite;
+    };
+    img.src = url;
+  });
+}
 
       function initPools() {
         burstPool = Array.from({ length: MAX_BURST_PARTICLES }, () => ({
