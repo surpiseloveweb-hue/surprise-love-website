@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>နှစ်သစ်ကူး ၂၀၂၇ — အထူးလက်ဆောင်</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  
+  <style>
+    :root{
+      --bg-1:#090d22;--bg-2:#171333;--card:rgba(18,20,48,.94);
+      --text:#fff8e9;--muted:#c2b9d7;--accent:#f4c96b;--accent-2:#d98bb8;
+      --border:rgba(244,201,107,.25);--shadow:0 28px 90px rgba(0,0,0,.48);
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{
+      margin:0;min-height:100dvh;display:grid;place-items:center;padding:22px;
+      color:var(--text);font-family:'Noto Sans Myanmar',sans-serif;overflow-x:hidden;
+      background:
+        radial-gradient(ellipse at 14% 12%,rgba(114,92,177,.28),transparent 34%),
+        radial-gradient(ellipse at 88% 78%,rgba(197,112,155,.19),transparent 35%),
+        radial-gradient(circle at 50% 0%,#25204c 0%,transparent 48%),
+        linear-gradient(145deg,var(--bg-1),var(--bg-2));
+      position:relative;
+    }
+    body:before,body:after{content:"✦";position:fixed;color:#f8d98b;opacity:.5;pointer-events:none;font-size:22px;animation:twinkle 3s ease-in-out infinite}
+    body:before{top:9%;left:8%}body:after{right:9%;bottom:12%;animation-delay:1.4s}
+    @keyframes twinkle{50%{opacity:1;transform:scale(1.5) rotate(25deg)}}
+    .phone-frame{
+      width:100%;max-width:490px;min-height:min(790px,92dvh);max-height:94dvh;
+      background:linear-gradient(155deg,rgba(34,32,72,.97),rgba(12,16,39,.97));
+      backdrop-filter:blur(22px);border:1px solid rgba(244,201,107,.42);
+      border-radius:34px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.12);
+      display:flex;flex-direction:column;position:relative;overflow:hidden;
+    }
+    .phone-frame:before{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.07);border-radius:27px;pointer-events:none;z-index:0}
+    .progress-bar{display:flex;gap:5px;padding:22px 25px 10px;position:relative;z-index:1}
+    .progress-seg{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+    .progress-seg.done{background:linear-gradient(90deg,#d98bb8,#f4c96b);box-shadow:0 0 12px rgba(244,201,107,.4)}
+    .screen{
+      flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;padding:28px 30px 38px;gap:19px;animation:fadeIn .55s cubic-bezier(.2,.8,.2,1);
+      overflow-y:auto;position:relative;z-index:1;
+    }
+    .screen.active{display:flex}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(15px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .eyebrow{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:700;text-transform:uppercase}
+    h1,h2{margin:0;font-weight:700;line-height:1.55;text-wrap:balance}
+    h1{font-size:clamp(26px,6vw,34px);color:var(--accent);text-shadow:0 4px 24px rgba(244,201,107,.2)}
+    h2{font-size:clamp(19px,4.7vw,24px);color:#fff8ed}
+    .sub{margin:0;color:var(--muted);font-size:13px;line-height:1.9;max-width:340px}
+    .btn{
+      margin-top:8px;border:1px solid rgba(255,239,194,.48);border-radius:999px;padding:14px 31px;
+      font-family:inherit;font-size:14px;font-weight:700;color:#25182d;
+      background:linear-gradient(110deg,#f7d98f,#e9b85d 55%,#d98bb8);
+      box-shadow:0 10px 30px rgba(217,169,92,.22),inset 0 1px 0 rgba(255,255,255,.7);
+      cursor:pointer;transition:transform .2s,filter .2s,box-shadow .2s;min-width:155px
+    }
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 14px 34px rgba(217,169,92,.3)}
+    .btn:active{transform:scale(.97)}.btn:disabled{opacity:.38;cursor:not-allowed;filter:grayscale(.5);box-shadow:none}
+    .btn-ghost{background:rgba(255,255,255,.055);color:var(--accent);border:1px solid var(--border);box-shadow:none;padding:10px 20px;font-size:12px}
+    .ring{width:clamp(160px,45vw,205px);height:clamp(160px,45vw,205px);border-radius:50%;padding:7px;
+      background:conic-gradient(#f8dfa0,#d98bb8,#8e83d9,#f8dfa0);display:grid;place-items:center;
+      box-shadow:0 0 0 9px rgba(244,201,107,.055),0 0 55px rgba(217,139,184,.2)}
+    .ring-inner{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 25%,#30294f,#11152f 72%);
+      border:1px solid rgba(255,255,255,.13);display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:58px;color:var(--accent);text-shadow:0 0 25px rgba(244,201,107,.35)}
+    .balloon-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;width:100%;max-width:330px}
+    .balloon,.wish-card,.reason-item,.gift-box{
+      color:var(--text);background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));
+      border:1px solid var(--border);box-shadow:0 10px 25px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.07);
+      backdrop-filter:blur(12px);transition:transform .22s,border-color .22s,background .22s
+    }
+    .balloon{border-radius:22px;padding:20px 12px;cursor:pointer;font-size:13px}
+    .balloon:hover,.wish-card:hover,.gift-box:hover{transform:translateY(-4px);border-color:rgba(244,201,107,.65)}
+    .balloon .emoji{font-size:34px;display:block;margin-bottom:8px}
+    .balloon.popped{background:rgba(217,139,184,.15);border-style:dashed}
+    .photo-arch{width:min(235px,68vw);height:285px;border-radius:120px 120px 25px 25px;overflow:hidden;
+      border:2px solid rgba(244,201,107,.8);padding:5px;background:linear-gradient(135deg,#f4c96b,#d98bb8);
+      box-shadow:0 18px 42px rgba(0,0,0,.34),0 0 32px rgba(244,201,107,.12);position:relative;cursor:pointer}
+    .photo-arch img{width:100%;height:100%;object-fit:cover;border-radius:115px 115px 20px 20px;filter:blur(22px) brightness(.8);transform:scale(1.08);transition:filter .8s,transform .8s}
+    .photo-arch.revealed img{filter:blur(0);transform:scale(1)}
+    .photo-overlay{position:absolute;inset:5px;display:grid;place-items:center;border-radius:115px 115px 20px 20px;background:rgba(13,16,40,.4);font-size:13px;font-weight:700;color:#fff;transition:opacity .5s}
+    .photo-arch.revealed .photo-overlay{opacity:0;pointer-events:none}
+    .cards-4{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%}
+    .wish-card{border-radius:20px;padding:18px 12px;min-height:122px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;cursor:pointer}
+    .wish-card.flipped{border-color:var(--accent);background:rgba(244,201,107,.12)}
+    .wish-card .title{font-weight:700;font-size:14px;color:var(--accent)}
+    .wish-card .desc{font-size:12px;color:var(--muted);line-height:1.7}
+    .hold-wrap{position:relative;width:170px;height:170px;border-radius:50%;padding:6px;background:conic-gradient(#f4c96b var(--p,0%),rgba(255,255,255,.13) 0);display:grid;place-items:center;transition:transform .25s,box-shadow .25s}
+    .hold-wrap.holding{transform:scale(1.07);box-shadow:0 0 42px rgba(244,201,107,.28)}
+    .hold-orb{width:100%;height:100%;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:radial-gradient(circle at 35% 25%,#f8dca0,#c77eae 58%,#6256a8);
+      display:grid;place-items:center;color:#fff;font-family:inherit;font-weight:700;font-size:13px;text-shadow:0 2px 8px rgba(0,0,0,.25);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:pointer}
+    .list-stack{display:flex;flex-direction:column;gap:11px;width:100%}
+    .reason-item{border-radius:17px;padding:15px 16px;text-align:left;cursor:pointer;font-size:13px;line-height:1.8}
+    .reason-item:hover{border-color:rgba(244,201,107,.6);transform:translateX(3px)}
+    .gifts-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+    .gift-box{border-radius:18px;padding:18px 7px;cursor:pointer;font-family:inherit;font-size:12px}
+    .gift-box .icon{font-size:31px;display:block;margin-bottom:8px}
+    .letter-box{width:100%;background:linear-gradient(145deg,rgba(255,248,231,.98),rgba(246,224,213,.97));color:#38283e;
+      border:1px solid #f4d99d;border-radius:22px;padding:23px 21px;text-align:left;font-size:13px;line-height:2;
+      box-shadow:0 18px 42px rgba(0,0,0,.22);position:relative}
+    .letter-box:before{content:"✦";position:absolute;right:15px;top:8px;color:#c18a49;font-size:17px}
+    .glasses{font-size:76px;cursor:pointer;filter:drop-shadow(0 12px 18px rgba(244,201,107,.2));transition:transform .35s}
+    .glasses.cheers{transform:scale(1.2) rotate(-8deg)}
+    #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+    body.recipient-view .back-btn,
+    body.recipient-view #photoUploadControl,
+    body.recipient-view .final-actions{display:none!important}
+    .final-actions{width:100%;display:grid;gap:10px;margin-top:4px}
+    .final-actions .btn{width:100%;margin-top:0}
+    #shareStatus{overflow-wrap:anywhere;min-height:1em}
+    @media(max-width:520px){
+      body{padding:0}.phone-frame{max-width:none;width:100%;min-height:100dvh;max-height:none;border-radius:0;border:0}
+      .phone-frame:before{inset:7px;border-radius:23px}.progress-bar{padding:20px 22px 8px}
+      .screen{padding:26px 25px 34px;gap:17px}
+    }
+    @media(max-height:700px){.phone-frame{min-height:100dvh;max-height:none}.screen{padding-top:18px;padding-bottom:22px;gap:13px}.photo-arch{height:220px}.ring{width:155px;height:155px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+    /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+    #musicToggle {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 99999;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop preload="none">
+    <source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1798034942/Anniversary.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" onclick="toggleMusic()">
+    🔊
+</button>
+  <!-- 🔙 Back -->
+<a href="ATitleSpecialDay.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+  <canvas id="confetti"></canvas>
+
+  <div class="phone-frame">
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- 0: Countdown -->
+    <section class="screen active" data-step="0">
+      <div class="eyebrow">နောက်ဆုံး စက္ကန့်များ</div>
+      <div class="ring"><div class="ring-inner" id="countNum">5</div></div>
+      <h2 id="countTitle">အဆင်သင့်ပဲလား?</h2>
+      <p class="sub" id="countSub">နှစ်သစ်ကူး အံ့အားသင့်စရာကို စတင်ဖို့ အောက်ပါခလုတ်ကို နှိပ်ပါ။</p>
+      <button class="btn" id="startBtn">စတင်မယ် ✨</button>
+    </section>
+
+    <!-- 1: Balloons -->
+    <section class="screen" data-step="1">
+      <div class="eyebrow">ကစားကြမယ်</div>
+      <h2>မိုးပျံပူဖောင်းလေးတွေ ဖောက်ကြည့်ပါ</h2>
+      <div class="balloon-grid" id="balloonGrid"></div>
+      <button class="btn" id="balloonNext" disabled>ဆက်သွားမယ်</button>
+    </section>
+
+    <!-- 2: Photo Unveil -->
+    <section class="screen" data-step="2">
+      <div class="eyebrow"><span data-year="current"></span> ၏ အမှတ်တရ</div>
+      <h2>အနှစ်သက်ဆုံး မြင်ကွင်း</h2>
+      <div class="photo-arch" id="photoArch">
+        <img id="memoryImg" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80" alt="Memory" />
+        <div class="photo-overlay">ဓာတ်ပုံကို နှိပ်ပြီး ဖွင့်ကြည့်ပါ</div>
+      </div>
+      <label class="btn btn-ghost" id="photoUploadControl">
+        ကိုယ်ပိုင်ပုံ ထည့်မယ်
+        <input type="file" accept="image/*" id="photoInput" hidden />
+      </label>
+      <button class="btn" id="photoNext" disabled>ဆက်သွားမယ်</button>
+    </section>
+
+    <!-- 3: Pick a Card -->
+    <section class="screen" data-step="3">
+      <div class="eyebrow">ရှေ့ဆက်မယ့် နှစ်သစ်</div>
+      <h2>ကတ်လေးခုထဲက ရွေးကြည့်ပါ</h2>
+      <div class="cards-4" id="cardsGrid"></div>
+      <button class="btn" id="cardsNext" disabled>ဆက်သွားမယ်</button>
+    </section>
+
+    <!-- 4: Hold to Wish -->
+    <section class="screen" data-step="4">
+      <div class="eyebrow">ဆုတောင်းကြမယ်</div>
+      <h2>မျက်လုံးမှိတ်ထားပါ</h2>
+      <p class="sub" id="wishStatus">အလင်းစက်ကို ၂.၂ စက္ကန့် ဖိထားပြီး ဆုတောင်းပါ။</p>
+      <div class="hold-wrap" id="holdWrap">
+        <button type="button" class="hold-orb" id="holdOrb">ဖိထားပါ</button>
+      </div>
+      <button class="btn" id="wishNext" disabled>ဆက်သွားမယ်</button>
+    </section>
+
+    <!-- 5: Reasons -->
+    <section class="screen" data-step="5">
+      <div class="eyebrow">သေးငယ်တဲ့ အကြောင်းပြချက်များ</div>
+      <h2>ဘာကြောင့် ပြုံးပျော်စေတာလဲ</h2>
+      <div class="list-stack" id="reasonsList"></div>
+      <button class="btn" id="reasonsNext" disabled>ဆက်သွားမယ်</button>
+    </section>
+
+    <!-- 6: Gifts -->
+    <section class="screen" data-step="6">
+      <div class="eyebrow">အံ့အားသင့်စရာလေးများ</div>
+      <h2>လက်ဆောင်ဘူးတွေ ဖွင့်ကြည့်ပါ</h2>
+      <div class="gifts-row" id="giftsRow"></div>
+      <p class="sub" id="giftMsg">ဘူးတစ်ခုစီကို နှိပ်ပြီး ဖွင့်ကြည့်ပါ။</p>
+      <button class="btn" id="giftsNext" disabled>ဆက်သွားမယ်</button>
+    </section>
+
+    <!-- 7: Letter -->
+    <section class="screen" data-step="7">
+      <div class="eyebrow">စာလွှာလေး</div>
+      <h2>ချစ်ဆုံးအတွက် နှစ်သစ်ကူးစာ</h2>
+      <div class="letter-box" id="letterBox">
+        <p style="margin-top:0">ချစ်ဆုံးရေ၊</p>
+        <p>နောက်ထပ်နှစ်သစ်တစ်ခု၊ နောက်ထပ်စာမျက်နှာသစ်တစ်ခုပါပဲ။ ညဉ့်နက်သန်းခေါင် စကားပြောဖြစ်ခဲ့တာတွေ၊ ရယ်မောခဲ့ရတဲ့ အခိုက်အတန့်တွေအတွက် အရမ်းကျေးဇူးတင်ပါတယ်။</p>
+        <p style="margin-bottom:0"><span data-year="next"></span> ခုနှစ်မှာ ချစ်ဆုံးမျှော်လင့်ထားသမျှ အရာအားလုံး ပြည့်စုံပါစေ။</p>
+      </div>
+      <button class="btn" onclick="goStep(8)">ဆက်သွားမယ်</button>
+    </section>
+
+    <!-- 8: Cheers -->
+    <section class="screen" data-step="8">
+      <div class="eyebrow">ခွက်မြှောက်ကြမယ်</div>
+      <h2>Cheers ပြောဖို့ နှိပ်ပါ</h2>
+      <div class="glasses" id="glassesBtn">🥂</div>
+      <p class="sub" id="cheersMsg">ဖန်ခွက်ကို နှိပ်ပြီး နှစ်သစ်ကို ကြိုဆိုလိုက်ပါ။</p>
+      <button class="btn" id="cheersNext" disabled>နောက်ဆုံးကတ်ဆီသို့</button>
+    </section>
+
+    <!-- 9: Finale -->
+    <section class="screen" data-step="9">
+      <div class="eyebrow">CHEERS</div>
+      <div style="font-size:52px">🥂</div>
+      <h1 style="color:var(--accent)">Happy New Year <span data-year="next"></span></h1>
+      <p class="sub">ဒီနှစ်သစ်က ချစ်ဆုံးအတွက် ထူးခြားပြီး ပျော်ရွှင်မှုတွေ ပြည့်နှက်နေတဲ့ နှစ်တစ်နှစ် ဖြစ်ပါစေ။</p>
+      <button class="btn" onclick="replayAll()">ပြန်ကြည့်မယ် ↻</button>
+      <div class="final-actions">
+        <button class="btn" id="createLinkBtn">🔗 Create Link</button>
+        <button class="btn btn-ghost" id="downloadBtn">⬇ Download</button>
+        <p class="sub" id="shareStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Special Day";
+  const MINI_TITLE = "New Year's Day";
+  const TEMPLATE_NO = 1; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+  </script>
+  <script>
+    const totalSteps = 10;
+    const progressBar = document.getElementById('progressBar');
+    for (let i = 0; i < totalSteps; i++) {
+      const seg = document.createElement('div');
+      seg.className = 'progress-seg';
+      progressBar.appendChild(seg);
+    }
+
+    function goStep(step) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelector(`.screen[data-step="${step}"]`).classList.add('active');
+      document.querySelectorAll('.progress-seg').forEach((seg, idx) => {
+        seg.classList.toggle('done', idx <= step);
+      });
+      if (step === 9) launchConfetti();
+    }
+
+    // Step 0: Countdown
+    let counting = false;
+    document.getElementById('startBtn').addEventListener('click', () => {
+      if (counting) return;
+      counting = true;
+      const nums = ['5', '4', '3', '2', '1', String(nextYear)];
+      let i = 0;
+      const el = document.getElementById('countNum');
+      const title = document.getElementById('countTitle');
+      const sub = document.getElementById('countSub');
+      const btn = document.getElementById('startBtn');
+      btn.disabled = true;
+      title.textContent = 'ရေတွက်နေပါတယ်...';
+      sub.textContent = 'ခဏလေးစောင့်ပါနော်';
+
+      const timer = setInterval(() => {
+        el.textContent = nums[i];
+        i++;
+        if (i >= nums.length) {
+          clearInterval(timer);
+          title.textContent = `နှစ်သစ်မင်္ဂလာပါ ${nextYear}`;
+          setTimeout(() => goStep(1), 850);
+        }
+      }, 650);
+    });
+
+    // Step 1: Balloons
+    const balloonData = [
+      { emoji: '🎈', label: 'ပူဖောင်း ၁', wish: 'ကျန်းမာရေး' },
+      { emoji: '💜', label: 'ပူဖောင်း ၂', wish: 'မေတ္တာ' },
+      { emoji: '🩵', label: 'ပူဖောင်း ၃', wish: 'ပျော်ရွှင်မှု' },
+      { emoji: '🩷', label: 'ပူဖောင်း ၄', wish: 'အောင်မြင်မှု' },
+    ];
+    let poppedCount = 0;
+    const balloonGrid = document.getElementById('balloonGrid');
+    balloonData.forEach(b => {
+      const div = document.createElement('div');
+      div.className = 'balloon';
+      div.innerHTML = `<span class="emoji">${b.emoji}</span><div>${b.label}</div>`;
+      div.addEventListener('click', () => {
+        if (div.classList.contains('popped')) return;
+        div.classList.add('popped');
+        div.innerHTML = `<span class="emoji">✨</span><strong>${b.wish}</strong>`;
+        poppedCount++;
+        if (poppedCount === balloonData.length) {
+          document.getElementById('balloonNext').disabled = false;
+        }
+      });
+      balloonGrid.appendChild(div);
+    });
+    document.getElementById('balloonNext').addEventListener('click', () => goStep(2));
+
+    // Step 2: Photo
+    const photoArch = document.getElementById('photoArch');
+    photoArch.addEventListener('click', () => {
+      photoArch.classList.add('revealed');
+      document.getElementById('photoNext').disabled = false;
+    });
+    document.getElementById('photoInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      document.getElementById('memoryImg').src = URL.createObjectURL(file);
+      photoArch.classList.add('revealed');
+      document.getElementById('photoNext').disabled = false;
+    });
+    document.getElementById('photoNext').addEventListener('click', () => goStep(3));
+
+    // Step 3: Cards
+    const cardData = [
+      { title: 'စွန့်စားမှု', desc: 'အမှတ်တရသစ်တွေ ဖန်တီးမယ့် ခရီးစဉ်။' },
+      { title: 'တည်ငြိမ်မှု', desc: 'အေးချမ်းတဲ့ မနက်ခင်းနဲ့ စိတ်အေးချမ်းမှု။' },
+      { title: 'တိုးတက်မှု', desc: 'ကိုယ့်ကိုယ်ကိုယ် ဂုဏ်ယူရမယ့် အပြောင်းအလဲ။' },
+      { title: 'အံ့အားသင့်ဖွယ်', desc: 'မထင်မှတ်ထားတဲ့ လှပတဲ့ ဖြစ်ရပ်လေးတွေ။' },
+    ];
+    let flipped = 0;
+    const cardsGrid = document.getElementById('cardsGrid');
+    cardData.forEach(c => {
+      const div = document.createElement('div');
+      div.className = 'wish-card';
+      div.innerHTML = `<div class="title">✦ နှိပ်ပါ</div><div class="desc">${c.title}</div>`;
+      div.addEventListener('click', () => {
+        if (div.classList.contains('flipped')) return;
+        div.classList.add('flipped');
+        div.innerHTML = `<div class="title">${c.title}</div><div class="desc">${c.desc}</div>`;
+        flipped++;
+        if (flipped === cardData.length) {
+          document.getElementById('cardsNext').disabled = false;
+        }
+      });
+      cardsGrid.appendChild(div);
+    });
+    document.getElementById('cardsNext').addEventListener('click', () => goStep(4));
+
+    // Step 4: Hold Wish (requestAnimationFrame progress + clean release/complete logic)
+    const orb = document.getElementById('holdOrb');
+    const holdWrap = document.getElementById('holdWrap');
+    const wishStatus = document.getElementById('wishStatus');
+    const wishNext = document.getElementById('wishNext');
+    const HOLD_DURATION = 2200;
+
+    let rafId = null;
+    let holdStart = 0;
+    let isHolding = false;
+    let wishCompleted = false;
+
+    function setProgress(pct) {
+      holdWrap.style.setProperty('--p', `${Math.max(0, Math.min(100, pct))}%`);
+    }
+
+    function tickHold(now) {
+      if (!isHolding || wishCompleted) return;
+      const elapsed = now - holdStart;
+      const pct = (elapsed / HOLD_DURATION) * 100;
+      setProgress(pct);
+
+      if (elapsed >= HOLD_DURATION) {
+        wishCompleted = true;
+        isHolding = false;
+        setProgress(100);
+        holdWrap.classList.remove('holding');
+        orb.textContent = '✦ ပြီးပြီ';
+        wishStatus.textContent = 'ဆုတောင်းလေး လမ်းကြောင်းပေါ် ရောက်သွားပါပြီ။';
+        wishNext.disabled = false;
+        return;
+      }
+      rafId = requestAnimationFrame(tickHold);
+    }
+
+    function startHold(e) {
+      if (wishCompleted) return;
+      if (e && e.cancelable) e.preventDefault();
+      if (isHolding) return;
+
+      isHolding = true;
+      holdStart = performance.now();
+      holdWrap.classList.add('holding');
+      orb.textContent = 'ဆက်ဖိထားပါ...';
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(tickHold);
+    }
+
+    function endHold() {
+      if (wishCompleted || !isHolding) return;
+      isHolding = false;
+      cancelAnimationFrame(rafId);
+      holdWrap.classList.remove('holding');
+      setProgress(0);
+      orb.textContent = 'ဖိထားပါ';
+      wishStatus.textContent = 'အလင်းစက်ကို ၂.၂ စက္ကန့် ဆက်ဖိထားပေးပါနော်။';
+    }
+
+    orb.addEventListener('pointerdown', startHold);
+    window.addEventListener('pointerup', endHold);
+    window.addEventListener('pointercancel', endHold);
+    orb.addEventListener('touchstart', startHold, { passive: false });
+    window.addEventListener('touchend', endHold);
+    window.addEventListener('touchcancel', endHold);
+    orb.addEventListener('contextmenu', (e) => e.preventDefault());
+    wishNext.addEventListener('click', () => goStep(5));
+
+    // Step 5: Reasons
+    const reasons = [
+      'ရယ်သံက နေ့ရက်တိုင်းကို ပိုလှပစေတယ်။',
+      'လိုအပ်တဲ့အချိန်တိုင်း အမြဲအနားမှာ ရှိပေးတယ်။',
+      'သာမန်အချိန်လေးတွေကိုတောင် အမှတ်တရဖြစ်စေတယ်။'
+    ];
+    let readCount = 0;
+    const reasonsList = document.getElementById('reasonsList');
+    reasons.forEach((r, idx) => {
+      const div = document.createElement('div');
+      div.className = 'reason-item';
+      div.textContent = `💗 အချက် (${idx + 1}) — ဖတ်ရန် နှိပ်ပါ`;
+      div.addEventListener('click', () => {
+        if (div.dataset.open) return;
+        div.dataset.open = '1';
+        div.innerHTML = `<strong>💗 ${r}</strong>`;
+        readCount++;
+        if (readCount === reasons.length) {
+          document.getElementById('reasonsNext').disabled = false;
+        }
+      });
+      reasonsList.appendChild(div);
+    });
+    document.getElementById('reasonsNext').addEventListener('click', () => goStep(6));
+
+    // Step 6: Gifts
+    const gifts = [
+      'ရေတွက်လို့ မရတဲ့ ရယ်မောခြင်းတွေ',
+      'နောက်ဆုံးမှာ လက်တွေ့ဖြစ်လာမယ့် အိပ်မက်တွေ',
+      'စိတ်အေးချမ်းမှုနဲ့ ကျန်းမာပျော်ရွှင်ခြင်း'
+    ];
+    let openedGifts = 0;
+    const giftsRow = document.getElementById('giftsRow');
+    gifts.forEach((g, idx) => {
+      const div = document.createElement('div');
+      div.className = 'gift-box';
+      div.innerHTML = `<span class="icon">🎁</span>ဘူး ${idx + 1}`;
+      div.addEventListener('click', () => {
+        if (div.dataset.opened) return;
+        div.dataset.opened = '1';
+        div.innerHTML = `<span class="icon">✨</span>ဖွင့်ပြီးပြီ`;
+        document.getElementById('giftMsg').textContent = g;
+        openedGifts++;
+        if (openedGifts === gifts.length) {
+          document.getElementById('giftsNext').disabled = false;
+        }
+      });
+      giftsRow.appendChild(div);
+    });
+    document.getElementById('giftsNext').addEventListener('click', () => goStep(7));
+
+    // Step 8: Cheers
+    document.getElementById('glassesBtn').addEventListener('click', () => {
+      const g = document.getElementById('glassesBtn');
+      g.classList.add('cheers');
+      document.getElementById('cheersMsg').textContent = `Cheers! ${nextYear} နှစ်သစ်မင်္ဂလာပါ။`;
+      document.getElementById('cheersNext').disabled = false;
+    });
+    document.getElementById('cheersNext').addEventListener('click', () => goStep(9));
+
+    // Confetti
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+      const colors = ['#d96b9b', '#8b6fe8', '#ffd166', '#72efdd'];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        r: 4 + Math.random() * 6,
+        vy: 2 + Math.random() * 4,
+        vx: -1.5 + Math.random() * 3,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 0.6);
+        });
+        frames++;
+        if (frames < 180) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    function replayAll() {
+      location.reload();
+    }
+    // Year labels: this year for memories, next year for New Year messages.
+    const currentYear = new Date().getFullYear();
+    const nextYear = currentYear + 1;
+    document.querySelectorAll('[data-year="current"]').forEach(el => el.textContent = currentYear);
+    document.querySelectorAll('[data-year="next"]').forEach(el => el.textContent = nextYear);
+    document.title = `နှစ်သစ်ကူး ${nextYear} — အထူးလက်ဆောင်`;
+
+    // Restore a shared photo URL when this page is opened from a generated link.
+    const incomingParams = new URLSearchParams(location.search);
+    const incomingPhoto = incomingParams.get('photo');
+    if (incomingParams.get('view') === '1') document.body.classList.add('recipient-view');
+    if (incomingPhoto && /^https:\/\/res\.cloudinary\.com\//i.test(incomingPhoto)) {
+      document.getElementById('memoryImg').src = incomingPhoto;
+      photoArch.classList.add('revealed');
+      document.getElementById('photoNext').disabled = false;
+    }
+
+    // Cloudinary unsigned upload settings.
+    const CLOUDINARY_CLOUD_NAME = "ho26csck";
+    const CLOUDINARY_UPLOAD_PRESET = "Love website upload";
+    let uploadedPhotoUrl = incomingPhoto || '';
+
+    // Compress locally before uploading. Keep the original if the browser cannot decode it.
+    async function compressImage(file, maxSide = 1600, quality = 0.78) {
+      const imageBitmap = await createImageBitmap(file);
+      const scale = Math.min(1, maxSide / Math.max(imageBitmap.width, imageBitmap.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(imageBitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(imageBitmap.height * scale));
+      const ctx = canvas.getContext('2d', { alpha: false });
+      ctx.drawImage(imageBitmap, 0, 0, canvas.width, canvas.height);
+      imageBitmap.close?.();
+      const blob = await new Promise((resolve, reject) => {
+        canvas.toBlob(b => b ? resolve(b) : reject(new Error('Image compression မအောင်မြင်ပါ။')), 'image/jpeg', quality);
+      });
+      return new File([blob], `memory-${Date.now()}.jpg`, { type: 'image/jpeg' });
+    }
+
+    async function uploadPhotoToCloudinary(file) {
+      const compressed = await compressImage(file);
+      const formData = new FormData();
+      formData.append('file', compressed);
+      formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+      const endpoint = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+      const response = await fetch(endpoint, { method: 'POST', body: formData });
+      const result = await response.json();
+      if (!response.ok || !result.secure_url) {
+        throw new Error(result.error?.message || 'Cloudinary upload မအောင်မြင်ပါ။ Upload Preset ကို စစ်ဆေးပါ။');
+      }
+      return result.secure_url;
+    }
+
+    const photoInput = document.getElementById('photoInput');
+    photoInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        alert('Image ဖိုင်ကိုသာ ရွေးချယ်ပေးပါ။');
+        return;
+      }
+      const nextButton = document.getElementById('photoNext');
+      const label = photoInput.closest('label');
+      const originalLabel = label.childNodes[0].textContent;
+      label.childNodes[0].textContent = 'ပုံကို Compress လုပ်ပြီး Upload လုပ်နေသည်... ';
+      nextButton.disabled = true;
+      try {
+        const secureUrl = await uploadPhotoToCloudinary(file);
+        uploadedPhotoUrl = secureUrl;
+        document.getElementById('memoryImg').src = secureUrl;
+        photoArch.classList.add('revealed');
+        nextButton.disabled = false;
+        label.childNodes[0].textContent = '✓ ပုံတင်ပြီးပါပြီ — ထပ်ရွေးရန် ';
+      } catch (error) {
+        console.error(error);
+        alert(`ဓာတ်ပုံတင်မရပါ။ ${error.message}`);
+        label.childNodes[0].textContent = originalLabel;
+      }
+    });
+
+    // Start background music only after the user's explicit Start button gesture.
+    const startButton = document.getElementById('startBtn');
+    startButton.addEventListener('click', () => {
+      if (bgMusic.getAttribute('src') || bgMusic.querySelector('source')?.src) {
+        bgMusic.play().then(() => {
+          musicToggle.textContent = '🔊';
+        }).catch(() => {
+          musicToggle.textContent = '🔇';
+        });
+      }
+    }, { once: true });
+
+    // Build a shareable personalized page URL. TinyURL shortens it when its public
+    // endpoint is reachable; otherwise the full working URL is shown as a fallback.
+    const createLinkBtn = document.getElementById('createLinkBtn');
+    const shareStatus = document.getElementById('shareStatus');
+    createLinkBtn.addEventListener('click', async () => {
+      if (!uploadedPhotoUrl) {
+        shareStatus.textContent = 'အရင်ဆုံး ကိုယ်ပိုင်ဓာတ်ပုံ ထည့်ပြီး Cloudinary ပေါ် Upload လုပ်ပေးပါ။';
+        return;
+      }
+      const shareUrl = new URL(location.href);
+      shareUrl.search = '';
+      shareUrl.hash = '';
+      shareUrl.searchParams.set('photo', uploadedPhotoUrl);
+      shareUrl.searchParams.set('view', '1');
+      createLinkBtn.disabled = true;
+      shareStatus.textContent = 'Short Link ဖန်တီးနေပါတယ်...';
+      try {
+        const api = `https://tinyurl.com/api-create.php?url=${encodeURIComponent(shareUrl.href)}`;
+        const response = await fetch(api);
+        const shortUrl = (await response.text()).trim();
+        if (!response.ok || !/^https:\/\/tinyurl\.com\//i.test(shortUrl)) throw new Error('Shortener unavailable');
+        await navigator.clipboard.writeText(shortUrl);
+        shareStatus.textContent = `Short Link ကို Copy လုပ်ပြီးပါပြီ — ${shortUrl}`;
+      } catch (err) {
+        try {
+          await navigator.clipboard.writeText(shareUrl.href);
+          shareStatus.textContent = 'Short-link service မရနိုင်သေးပါ။ အလုပ်လုပ်မည့် Share Link အရှည်ကို Copy လုပ်ပြီးပါပြီ။';
+        } catch {
+          shareStatus.textContent = shareUrl.href;
+        }
+      } finally {
+        createLinkBtn.disabled = false;
+      }
+    });
+
+    // Download a personalized standalone HTML copy with the uploaded image URL embedded.
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const clone = document.documentElement.cloneNode(true);
+      const cloneImg = clone.querySelector('#memoryImg');
+      if (cloneImg && uploadedPhotoUrl) cloneImg.setAttribute('src', uploadedPhotoUrl);
+      clone.querySelector('.back-btn')?.remove();
+      clone.querySelector('#photoUploadControl')?.remove();
+      clone.querySelector('.final-actions')?.remove();
+      const cloneAudio = clone.querySelector('#bgMusic');
+      if (cloneAudio) cloneAudio.removeAttribute('autoplay');
+      const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `new-year-${nextYear}-personalized.html`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+
+    const bgMusic = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+function toggleMusic() {
+
+    if (bgMusic.paused) {
+        bgMusic.play();
+        musicToggle.innerHTML = "🔊";
+    } else {
+        bgMusic.pause();
+        musicToggle.innerHTML = "🔇";
+    }
+
+}
+  </script>
+</body>
+</html>

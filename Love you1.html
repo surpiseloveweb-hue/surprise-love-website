@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together Forever</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #050112;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        /* Editor Styles */
+        #editor-container {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(to bottom, #f28b82, #f6b1a9);
+            display: flex;
+            justify-content: center;
+            overflow-y: auto;
+            z-index: 1000;
+            padding-top: 64px;
+            box-sizing: border-box;
+        }
+
+        .form-box {
+            width: 90%;
+            max-width: 400px;
+            padding: 20px 20px 40px;
+            text-align: center;
+        }
+
+        h1 { color: white; font-family: 'Brush Script MT', cursive; font-size: 2.5rem; margin: 10px 0; }
+        h3 { color: white; margin-top: 20px; }
+
+        input[type="text"], input[type="date"] {
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 15px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .upload-box {
+            border: 2px dashed white;
+            border-radius: 15px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .upload-box input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 3;
+        }
+
+        .upload-box img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+            z-index: 1;
+        }
+
+        .upload-status {
+            position: relative;
+            z-index: 2;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.55);
+            pointer-events: none;
+        }
+
+        #startBtn {
+            margin: 28px 0 10px;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            background: #ff2e63;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #startBtn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        /* Animation Sequence Styles */
+        #display-container {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            background-color: #050112;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .scene {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            inset: 0;
+        }
+
+        .active { display: flex; justify-content: center; align-items: center; }
+
+        iframe { width: 100%; height: 100%; border: none; }
+
+        /* Start Overlay inside Preview */
+        #startOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            display: none;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 110px;
+            background: radial-gradient(circle at center, rgba(5, 1, 18, 0.12) 0%, rgba(5, 1, 18, 0.72) 100%);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        #startOverlay.show {
+            display: flex;
+        }
+
+        .start-pill {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 14px 26px;
+            border-radius: 999px;
+            background: rgba(20, 8, 36, 0.88);
+            border: 1.5px solid rgba(255, 92, 157, 0.85);
+            color: #fff;
+            box-shadow: 0 0 24px rgba(255, 0, 64, 0.45);
+            animation: pulseHint 1.6s ease-in-out infinite;
+        }
+
+        .start-main { font-size: 15px; font-weight: 700; }
+        .start-sub { font-size: 12px; color: #ffc2dc; }
+
+        @keyframes pulseHint {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Action Bar (Claim Website) */
+        #actionBar {
+            display: none;
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            gap: 12px;
+            z-index: 10000;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 92%;
+            max-width: 420px;
+        }
+
+        .action-btn {
+            padding: 13px 26px;
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(255, 0, 64, 0.55);
+        }
+
+        #claimWebsiteBtn {
+            background: linear-gradient(135deg, #ff2e63, #ff0040);
+            width: 100%;
+            max-width: 300px;
+        }
+
+        #linkToast {
+            display: none;
+            position: fixed;
+            bottom: 82px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(18, 10, 32, 0.94);
+            color: #fff;
+            border: 1px solid rgba(255, 92, 157, 0.7);
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-size: 12px;
+            z-index: 10001;
+            max-width: 90vw;
+            word-break: break-all;
+            text-align: center;
+        }
+
+        /* 🔙 Back Button */
+        .back-btn {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 22px;
+            background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            box-shadow:
+                0 6px 15px rgba(255, 71, 142, 0.45),
+                inset 0 3px 5px rgba(255, 255, 255, 0.8),
+                inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+            cursor: pointer;
+            z-index: 9999;
+            user-select: none;
+        }
+        .btn-heart {
+            position: absolute;
+            top: -8px;
+            right: -7px;
+            width: 24px;
+            height: 24px;
+            pointer-events: none;
+        }
+
+        /* Music button: hidden in editor, shown in preview */
+        #musicToggle {
+            display: none;
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 99999;
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.65);
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+        body.preview-mode #musicToggle {
+            display: flex;
+        }
+
+        /* Shared link viewer mode: hide back, editor, and action bar */
+        body.shared-mode #backBtn,
+        body.shared-mode #editor-container,
+        body.shared-mode #actionBar,
+        body.shared-mode #linkToast {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" preload="auto" loop>
+        <source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1798193213/Audio_2026_12_25_16_34_09.aac" type="audio/mpeg">
+    </audio>
+
+    <button id="musicToggle" type="button" onclick="toggleMusic(event)">🔊</button>
+
+    <!-- 🔙 Back Button (behavior changes by mode) -->
+    <a href="Love you.html" id="backBtn" class="back-btn" onclick="handleBackClick(event)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Back</span>
+        <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+    </a>
+
+    <!-- Input Section -->
+    <div id="editor-container">
+        <div class="form-box">
+            <h1>Edit your card ❤️</h1>
+
+            <label style="color:white; display:block; text-align:left; margin-left:10px;">Select Special Date:</label>
+            <input type="date" id="inputDate" value="2027-02-14">
+
+            <input type="text" class="msgInput" value="မင်းကိုအရမ်းချစ်တယ်">
+            <input type="text" class="msgInput" value="အမြဲတမ်းလက်တွဲသွားမယ်">
+            <input type="text" class="msgInput" value="ကျွန်တော့်ရဲ့ ကမ္ဘာငယ်လေး">
+            <input type="text" class="msgInput" value="Forever Together">
+            <input type="text" class="msgInput" value="My Queen">
+            <input type="text" class="msgInput" value="စက္ကန့်တိုင်းမှာ သတိရနေတယ်">
+
+            <h3>Your Photos</h3>
+            <div class="photos-grid">
+                <div class="upload-box"><span class="upload-status">Upload</span><input type="file" accept="image/*" onchange="preview(this)"><img></div>
+                <div class="upload-box"><span class="upload-status">Upload</span><input type="file" accept="image/*" onchange="preview(this)"><img></div>
+                <div class="upload-box"><span class="upload-status">Upload</span><input type="file" accept="image/*" onchange="preview(this)"><img></div>
+                <div class="upload-box"><span class="upload-status">Upload</span><input type="file" accept="image/*" onchange="preview(this)"><img></div>
+            </div>
+
+            <button id="startBtn" type="button" onclick="openPreview()">Start ❤️</button>
+        </div>
+    </div>
+
+    <!-- Preview / Display Section -->
+    <div id="display-container">
+        <div id="scene1" class="scene"></div>
+        <div id="scene2" class="scene"></div>
+        <div id="scene3" class="scene"></div>
+
+        <div id="startOverlay" onclick="handlePreviewTap()">
+            <div class="start-pill">
+                <div id="startMainText" class="start-main">👆 ဘယ်နေရာကိုမဆို နှိပ်ပါ</div>
+                <div id="startSubText" class="start-sub">Music loading ဖြစ်နေပါတယ်... ခဏစောင့်ပါ</div>
+            </div>
+        </div>
+
+        <div id="linkToast"></div>
+        <div id="actionBar">
+            <button id="claimWebsiteBtn" class="action-btn" type="button" onclick="claimWebsite()">Claim Website</button>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_PREFIX = "love_card_short_";
+        const CLOUDINARY_CLOUD_NAME = "ho26csck";
+        const CLOUDINARY_UPLOAD_PRESET = "Love website upload";
+
+        let userData = { date: "14.02.2027", messages: [], images: [] };
+        let previewTimers = [];
+        let previewStarted = false;
+        let waitingForMusic = false;
+        let isPreviewActive = false;
+        let isSharedViewer = false;
+        const pendingUploads = new Set();
+
+        const bgMusic = document.getElementById("bgMusic");
+        const musicToggle = document.getElementById("musicToggle");
+        const overlay = document.getElementById("startOverlay");
+        const startMainText = document.getElementById("startMainText");
+        const startSubText = document.getElementById("startSubText");
+        const actionBar = document.getElementById("actionBar");
+        const startBtn = document.getElementById("startBtn");
+
+        function clearPreviewTimers() {
+            previewTimers.forEach(id => clearTimeout(id));
+            previewTimers = [];
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("linkToast");
+            toast.textContent = msg;
+            toast.style.display = "block";
+            clearTimeout(toast._t);
+            toast._t = setTimeout(() => { toast.style.display = "none"; }, 4500);
+        }
+
+        // Compress image using Canvas before uploading
+        function compressImage(file, maxWidth = 1280, maxHeight = 1280, quality = 0.8) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                const objectUrl = URL.createObjectURL(file);
+
+                img.onload = () => {
+                    URL.revokeObjectURL(objectUrl);
+                    let { width, height } = img;
+
+                    if (width > maxWidth || height > maxHeight) {
+                        const ratio = Math.min(maxWidth / width, maxHeight / height);
+                        width = Math.round(width * ratio);
+                        height = Math.round(height * ratio);
+                    }
+
+                    const canvas = document.createElement("canvas");
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    canvas.toBlob(
+                        (blob) => {
+                            if (!blob) return reject(new Error("Image compression failed"));
+                            resolve(new File([blob], file.name.replace(/\.[^/.]+$/, "") + ".jpg", { type: "image/jpeg" }));
+                        },
+                        "image/jpeg",
+                        quality
+                    );
+                };
+
+                img.onerror = (err) => {
+                    URL.revokeObjectURL(objectUrl);
+                    reject(err);
+                };
+
+                img.src = objectUrl;
+            });
+        }
+
+        // Upload compressed image to Cloudinary
+        async function uploadToCloudinary(file) {
+            const compressedFile = await compressImage(file);
+            const formData = new FormData();
+            formData.append("file", compressedFile);
+            formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+            const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+                method: "POST",
+                body: formData
+            });
+
+            if (!res.ok) {
+                throw new Error(`Cloudinary upload failed (${res.status})`);
+            }
+
+            const data = await res.json();
+            if (!data.secure_url) {
+                throw new Error("Missing secure_url");
+            }
+            return data.secure_url;
+        }
+
+        async function preview(input) {
+            const file = input.files[0];
+            const box = input.closest(".upload-box");
+            const img = box.querySelector("img");
+            const status = box.querySelector(".upload-status");
+            if (!file) return;
+
+            const localUrl = URL.createObjectURL(file);
+            img.src = localUrl;
+            img.style.display = "block";
+            status.textContent = "Uploading...";
+            startBtn.disabled = true;
+
+            const uploadPromise = uploadToCloudinary(file)
+                .then((secureUrl) => {
+                    URL.revokeObjectURL(localUrl);
+                    img.src = secureUrl;
+                    img.dataset.cloudinaryUrl = secureUrl;
+                    status.textContent = "Uploaded ✓";
+                })
+                .catch((err) => {
+                    console.error(err);
+                    status.textContent = "Retry";
+                    alert("ဓာတ်ပုံ Cloudinary တင်ရာတွင် အမှားဖြစ်သွားပါသည်။");
+                })
+                .finally(() => {
+                    pendingUploads.delete(uploadPromise);
+                    if (pendingUploads.size === 0) {
+                        startBtn.disabled = false;
+                    }
+                });
+
+            pendingUploads.add(uploadPromise);
+        }
+
+        function collectUserData() {
+            const rawDate = document.getElementById("inputDate").value;
+            const date = rawDate ? rawDate.split("-").reverse().join(".") : "14.02.2027";
+            const messages = [];
+            document.querySelectorAll(".msgInput").forEach(input => {
+                if (input.value.trim()) messages.push(input.value.trim());
+            });
+            const images = [];
+            document.querySelectorAll(".upload-box img").forEach(img => {
+                const url = img.dataset.cloudinaryUrl || img.getAttribute("src");
+                if (img.style.display !== "none" && url && (url.startsWith("https://") || url.startsWith("data:"))) {
+                    images.push(url);
+                }
+            });
+            userData = { date, messages, images };
+        }
+
+        function buildSceneHtml(data, autoStart) {
+            const jsonMsgs = JSON.stringify(data.messages);
+            const jsonImgs = JSON.stringify(data.images);
+
+            const scene1 = `<iframe id="f1" srcdoc='
+                <style>
+                    body { margin: 0; background: #050112; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; font-family: "Arial Black"; }
+                    .heart { position: absolute; width: 120px; height: 120px; background-color: #ff0040; transform: rotate(-45deg); box-shadow: 0 0 30px #ff0040; }
+                    .heart::before, .heart::after { content: ""; position: absolute; width: 120px; height: 120px; background-color: #ff0040; border-radius: 50%; }
+                    .heart::before { top: -60px; left: 0; } .heart::after { left: 60px; top: 0; }
+                    .text { position: absolute; z-index: 100; color: white; font-size: 3rem; text-align: center; }
+                    .zoom-in { animation: zoomInHeart 2.5s forwards ease-in; }
+                    @keyframes zoomInHeart { 0% { transform: rotate(-45deg) scale(0.5); } 100% { transform: rotate(-45deg) scale(20); } }
+                    .layer-heart { border: 4px solid #ff0040; background-color: transparent; box-shadow: 0 0 15px #ff0040; opacity: 0; }
+                    .shrink-sequence { animation: shrinkBack 2.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.1); }
+                    @keyframes shrinkBack { 0% { transform: rotate(-45deg) scale(10); opacity: 0; } 10% { opacity: 1; } 100% { transform: rotate(-45deg) scale(var(--target-scale)); opacity: 1; } }
+                </style>
+                <div id="container" style="position:relative; width:100%; height:100%; display:flex; justify-content:center; align-items:center;">
+                    <div id="heart" class="heart"></div>
+                    <div id="text" class="text">I</div>
+                </div>
+                <script>
+                    let ran = false;
+                    function runS1() {
+                        if (ran) return; ran = true;
+                        setTimeout(() => {
+                            const h = document.getElementById("heart");
+                            if (!h) return;
+                            h.classList.add("zoom-in");
+                            setTimeout(() => {
+                                h.remove();
+                                document.getElementById("text").innerText = "Love you";
+                                for (let i = 0; i < 6; i++) {
+                                    const layer = document.createElement("div");
+                                    layer.className = "heart layer-heart shrink-sequence";
+                                    layer.style.setProperty("--target-scale", 1 - (i * 0.15));
+                                    layer.style.animationDelay = (i * 0.1) + "s";
+                                    if (i === 0) layer.style.backgroundColor = "#ff0040";
+                                    document.getElementById("container").appendChild(layer);
+                                }
+                            }, 1500);
+                        }, 500);
+                    }
+                    window.addEventListener("message", e => { if (e.data === "RUN_S1") runS1(); });
+                    ${autoStart ? "runS1();" : ""}
+                <\/script>
+            '></iframe>`;
+
+            const scene2 = `<iframe id="f2" srcdoc='
+                <style>
+                    body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background: radial-gradient(circle, #1b2735 0%, #090a0f 100%); overflow: hidden; font-family: sans-serif; }
+                    .heart-path { fill: none; stroke: #ff2d55; stroke-width: 4; stroke-dasharray: 1000; stroke-dashoffset: 1000; }
+                    .run-draw { animation: drawHeart 10s forwards; }
+                    @keyframes drawHeart { to { stroke-dashoffset: 0; } }
+                    .content { position: absolute; top: 55%; left: 50%; transform: translate(-50%, -50%); color: #ffd700; font-size: 24px; font-weight: bold; opacity: 0; text-shadow: 0 0 10px rgba(255,215,0,0.5); }
+                    .run-fade { animation: fadeIn 1s forwards 3.5s; }
+                    @keyframes fadeIn { to { opacity: 1; } }
+                </style>
+                <div style="text-align: center;">
+                    <svg viewBox="0 0 200 200" width="300"><path id="hp" class="heart-path" d="M100,180 C100,180 20,120 20,70 C20,40 50,20 80,40 C90,50 100,60 100,60 C100,60 110,50 120,40 C150,20 180,40 180,70 C180,120 100,180 100,180 Z" /></svg>
+                    <div id="sc" class="content">${data.date} ❤️</div>
+                </div>
+                <script>
+                    function runS2() {
+                        document.getElementById("hp").classList.add("run-draw");
+                        document.getElementById("sc").classList.add("run-fade");
+                    }
+                    window.addEventListener("message", e => { if (e.data === "RUN_S2") runS2(); });
+                    ${autoStart ? "runS2();" : ""}
+                <\/script>
+            '></iframe>`;
+
+            const scene3 = `<iframe id="f3" srcdoc='
+                <style>
+                    body { margin: 0; overflow: hidden; background: #000; font-family: Arial, sans-serif; }
+                    body::after { content: ""; position: fixed; inset: 0; background: rgba(0,0,30,0.5); z-index: 1; }
+                    .item { position: absolute; top: -150px; animation: fallZoom linear forwards; z-index: 2; text-align: center; font-weight: bold; }
+                    @keyframes fallZoom {
+                        0% { transform: translateY(0) scale(0.5); opacity: 0; }
+                        30% { transform: translateY(30vh) scale(1.2); opacity: 1; }
+                        70% { transform: translateY(70vh) scale(0.8); }
+                        100% { transform: translateY(110vh) scale(0.4); opacity: 0; }
+                    }
+                    .img { width: 120px; height: 120px; border-radius: 15px; object-fit: cover; border: 3px solid #fff; box-shadow: 0 0 15px rgba(255,255,255,0.3); }
+                    .text-msg { font-size: 24px; padding: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+                </style>
+                <body>
+                <script>
+                    const texts = ${jsonMsgs};
+                    const images = ${jsonImgs};
+                    let ran = false;
+                    function randomColor() { return "hsl(" + Math.random()*360 + ",80%,70%)"; }
+                    function createItem() {
+                        if (document.querySelectorAll(".item").length > 30) return;
+                        let el; const r = Math.random();
+                        if (r < 0.4 && texts.length > 0) {
+                            el = document.createElement("div"); el.className = "item text-msg";
+                            el.innerText = texts[Math.floor(Math.random()*texts.length)];
+                            el.style.color = randomColor();
+                        } else if (r < 0.7 && images.length > 0) {
+                            el = document.createElement("img"); el.className = "item img";
+                            el.src = images[Math.floor(Math.random()*images.length)];
+                        } else {
+                            el = document.createElement("div"); el.className = "item";
+                            el.style.fontSize = "40px";
+                            el.innerHTML = "❤️";
+                        }
+                        el.style.left = Math.random()*85 + "vw";
+                        el.style.animationDuration = (4 + Math.random()*4) + "s";
+                        document.body.appendChild(el);
+                        setTimeout(() => el.remove(), 8000);
+                    }
+                    function runS3() {
+                        if (ran) return; ran = true;
+                        createItem();
+                        setInterval(createItem, 500);
+                    }
+                    window.addEventListener("message", e => { if (e.data === "RUN_S3") runS3(); });
+                    ${autoStart ? "runS3();" : ""}
+                <\/script>
+                </body>
+            '></iframe>`;
+
+            return { scene1, scene2, scene3 };
+        }
+
+        function isMusicReady() {
+            return bgMusic.readyState >= 3;
+        }
+
+        function updateMusicHint() {
+            if (previewStarted) return;
+            if (isMusicReady()) {
+                startSubText.textContent = "Music အဆင်သင့်ဖြစ်ပါပြီ — နှိပ်ပြီး စတင်ပါ";
+            } else {
+                startSubText.textContent = "Music loading ဖြစ်နေပါတယ်... ခဏစောင့်ပါ";
+            }
+        }
+
+        bgMusic.addEventListener("canplay", updateMusicHint);
+        bgMusic.addEventListener("canplaythrough", () => {
+            updateMusicHint();
+            if (waitingForMusic && isPreviewActive && !previewStarted) {
+                startPreviewSequence();
+            }
+        });
+        bgMusic.addEventListener("error", () => {
+            startSubText.textContent = "Music load မရသေးပါ (နှိပ်ပြီး ဆက်သွားနိုင်ပါတယ်)";
+            if (waitingForMusic && isPreviewActive && !previewStarted) {
+                startPreviewSequence();
+            }
+        });
+
+        async function openPreview(fromShared = false) {
+            if (!fromShared && pendingUploads.size > 0) {
+                startBtn.disabled = true;
+                startBtn.textContent = "Uploading...";
+                await Promise.allSettled(Array.from(pendingUploads));
+                startBtn.disabled = false;
+                startBtn.textContent = "Start ❤️";
+            }
+
+            if (!fromShared) {
+                collectUserData();
+            }
+
+            clearPreviewTimers();
+            previewStarted = false;
+            waitingForMusic = false;
+            isPreviewActive = true;
+            isSharedViewer = Boolean(fromShared);
+
+            document.getElementById("editor-container").style.display = "none";
+            document.getElementById("display-container").style.display = "block";
+            document.body.classList.add("preview-mode");
+            if (isSharedViewer) {
+                document.body.classList.add("shared-mode");
+            } else {
+                document.body.classList.remove("shared-mode");
+            }
+            actionBar.style.display = "none";
+
+            const built = buildSceneHtml(userData, false);
+            const s1 = document.getElementById("scene1");
+            const s2 = document.getElementById("scene2");
+            const s3 = document.getElementById("scene3");
+            s1.innerHTML = built.scene1;
+            s2.innerHTML = built.scene2;
+            s3.innerHTML = built.scene3;
+
+            s1.classList.add("active");
+            s2.classList.remove("active");
+            s3.classList.remove("active");
+
+            startMainText.textContent = "👆 ဘယ်နေရာကိုမဆို နှိပ်ပါ";
+            updateMusicHint();
+            overlay.classList.add("show");
+            bgMusic.load();
+        }
+
+        function handlePreviewTap() {
+            if (!isPreviewActive || previewStarted) return;
+            if (isMusicReady()) {
+                startPreviewSequence();
+            } else {
+                waitingForMusic = true;
+                startMainText.textContent = "⏳ Music loading ပြီးအောင် စောင့်နေပါတယ်...";
+                startSubText.textContent = "ပြီးတာနဲ့ ဖိုင်ရော music ရော စပါမယ်";
+                bgMusic.load();
+            }
+        }
+
+        function startPreviewSequence() {
+            if (previewStarted) return;
+            previewStarted = true;
+            waitingForMusic = false;
+            overlay.classList.remove("show");
+
+            bgMusic.currentTime = 0;
+            bgMusic.play().then(() => {
+                musicToggle.innerHTML = "🔊";
+            }).catch(() => {
+                musicToggle.innerHTML = "🔇";
+            });
+
+            const s1 = document.getElementById("scene1");
+            const s2 = document.getElementById("scene2");
+            const s3 = document.getElementById("scene3");
+
+            document.getElementById("f1").contentWindow.postMessage("RUN_S1", "*");
+
+            const t1 = setTimeout(() => {
+                s1.classList.remove("active");
+                s2.classList.add("active");
+                document.getElementById("f2").contentWindow.postMessage("RUN_S2", "*");
+
+                const t2 = setTimeout(() => {
+                    s2.classList.remove("active");
+                    s3.classList.add("active");
+                    document.getElementById("f3").contentWindow.postMessage("RUN_S3", "*");
+
+                    if (!isSharedViewer) {
+                        const t3 = setTimeout(() => {
+                            actionBar.style.display = "flex";
+                        }, 5000);
+                        previewTimers.push(t3);
+                    }
+                }, 8000);
+                previewTimers.push(t2);
+            }, 4500);
+            previewTimers.push(t1);
+        }
+
+        function handleBackClick(event) {
+            if (isSharedViewer) {
+                event.preventDefault();
+                return;
+            }
+            if (isPreviewActive) {
+                event.preventDefault();
+                clearPreviewTimers();
+                previewStarted = false;
+                waitingForMusic = false;
+                isPreviewActive = false;
+                bgMusic.pause();
+                bgMusic.currentTime = 0;
+
+                overlay.classList.remove("show");
+                actionBar.style.display = "none";
+                document.body.classList.remove("preview-mode");
+                document.getElementById("display-container").style.display = "none";
+                document.getElementById("editor-container").style.display = "flex";
+            }
+        }
+
+        function toggleMusic(event) {
+            if (event) event.stopPropagation();
+            if (!isPreviewActive) return;
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicToggle.innerHTML = "🔊";
+            } else {
+                bgMusic.pause();
+                musicToggle.innerHTML = "🔇";
+            }
+        }
+
+        function generateShortCode() {
+            const chars = "abcdefghijkmnpqrstuvwxyz23456789";
+            let code = "";
+            for (let i = 0; i < 6; i++) {
+                code += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return code;
+        }
+
+        async function createShortLink(event) {
+            if (event) event.stopPropagation();
+            collectUserData();
+            const code = generateShortCode();
+            const payload = JSON.stringify(userData);
+
+            try {
+                localStorage.setItem(STORAGE_PREFIX + code, payload);
+            } catch (e) {
+                showToast("Storage limit ပြည့်သွားပါသည်။");
+            }
+
+            const baseUrl = `${window.location.origin}${window.location.pathname}`;
+            const shortUrl = `${baseUrl}?s=${code}`;
+
+            try {
+                await navigator.clipboard.writeText(shortUrl);
+            } catch {}
+            return shortUrl;
+        }
+
+        function buildStandaloneHtml() {
+            collectUserData();
+            const built = buildSceneHtml(userData, false);
+
+            return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Card - ${userData.date}</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #050112; overflow: hidden; font-family: sans-serif; }
+        .scene { display: none; width: 100%; height: 100%; position: absolute; inset: 0; }
+        .active { display: flex; justify-content: center; align-items: center; }
+        iframe { width: 100%; height: 100%; border: none; }
+        #overlay { position: fixed; inset: 0; z-index: 999; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 80px; background: rgba(5,1,18,0.6); color: #fff; cursor: pointer; }
+        .pill { padding: 14px 26px; border-radius: 999px; background: #ff0040; font-weight: bold; }
+        #musicToggle { position: fixed; top: 15px; right: 15px; z-index: 1000; width: 45px; height: 45px; border: none; border-radius: 50%; background: rgba(0,0,0,0.65); color: #fff; font-size: 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" preload="auto" loop>
+        <source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1798193213/Audio_2026_12_25_16_34_09.aac" type="audio/mpeg">
+    </audio>
+    <button id="musicToggle" onclick="toggleMusic()">🔊</button>
+    <div id="s1" class="scene active">${built.scene1}</div>
+    <div id="s2" class="scene">${built.scene2}</div>
+    <div id="s3" class="scene">${built.scene3}</div>
+    <div id="overlay" onclick="startCard()"><div class="pill">👆 နှိပ်ပြီး စတင်ပါ</div></div>
+    <script>
+        const audio = document.getElementById("bgMusic");
+        let started = false;
+        function startCard() {
+            if (started) return;
+            const run = () => {
+                started = true;
+                document.getElementById("overlay").remove();
+                audio.play().catch(() => {});
+                document.getElementById("f1").contentWindow.postMessage("RUN_S1", "*");
+                setTimeout(() => {
+                    document.getElementById("s1").classList.remove("active");
+                    document.getElementById("s2").classList.add("active");
+                    document.getElementById("f2").contentWindow.postMessage("RUN_S2", "*");
+                    setTimeout(() => {
+                        document.getElementById("s2").classList.remove("active");
+                        document.getElementById("s3").classList.add("active");
+                        document.getElementById("f3").contentWindow.postMessage("RUN_S3", "*");
+                    }, 8000);
+                }, 4500);
+            };
+            if (audio.readyState >= 3) run();
+            else {
+                document.querySelector(".pill").textContent = "⏳ Music loading...";
+                audio.addEventListener("canplaythrough", run, { once: true });
+                audio.load();
+            }
+        }
+        function toggleMusic() {
+            if (audio.paused) { audio.play(); document.getElementById("musicToggle").textContent = "🔊"; }
+            else { audio.pause(); document.getElementById("musicToggle").textContent = "🔇"; }
+        }
+    <\/script>
+</body>
+</html>`;
+        }
+
+        function downloadCardHtml(event) {
+            if (event) event.stopPropagation();
+            const standaloneHtml = buildStandaloneHtml();
+            const blob = new Blob([standaloneHtml], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `Love-Card-${userData.date.replace(/\./g, "-")}.html`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast("HTML ဖိုင် Download ပြီးပါပြီ။");
+        }
+
+        async function claimWebsite() {
+            const link = await createShortLink();
+            const file = buildStandaloneHtml();
+            sessionStorage.setItem("file", file);
+            sessionStorage.setItem("link", link);
+            window.location.href = "payment.html";
+        }
+
+        // Load short link (?s=code) if opened directly (without back/create/download buttons)
+        (function initFromShortLink() {
+            const params = new URLSearchParams(window.location.search);
+            const code = params.get("s");
+            if (!code) return;
+            const saved = localStorage.getItem(STORAGE_PREFIX + code);
+            if (!saved) return;
+            try {
+                userData = JSON.parse(saved);
+                openPreview(true);
+            } catch {}
+        })();
+    </script>
+</body>
+</html>
+```[cite: 2]

@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year — Memories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #5b1116;
+      --burgundy-dark: #2a0709;
+      --cream: #f6efe4;
+      --gold: #c9a25e;
+      --ink: #3d1414;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #140809;
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', 'Padauk', Georgia, serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      background: #efe6d8;
+    }
+
+    /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+    .back-btn {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 22px;
+      background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      box-shadow:
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+      cursor: pointer;
+      z-index: 9999;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+    .back-btn:hover { transform: scale(1.04); }
+    .back-btn:active { transform: scale(0.96); }
+    .btn-heart {
+      position: absolute;
+      top: -8px;
+      right: -7px;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+    }
+
+    /* ---------------- INPUT SECTION ---------------- */
+    #input-section {
+      min-height: 100vh;
+      padding: 78px 20px 40px;
+      background:
+        repeating-linear-gradient(45deg, rgba(160,130,100,0.06) 0 2px, transparent 2px 10px),
+        #f4ebe0;
+      color: var(--ink);
+    }
+
+    .input-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .input-header h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 40px;
+      color: var(--burgundy);
+      font-weight: 400;
+    }
+
+    .input-header p {
+      font-family: 'Padauk', sans-serif;
+      font-size: 14px;
+      color: #6b4340;
+      margin-top: 4px;
+    }
+
+    .form-card {
+      background: #fffaf2;
+      border: 1.5px solid #decbb0;
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(91,17,22,0.08);
+    }
+
+    .form-card label {
+      display: block;
+      font-family: 'Padauk', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--burgundy);
+      margin-bottom: 8px;
+    }
+
+    .form-card textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1.5px solid #d5bfa0;
+      background: #fff;
+      font-family: 'Padauk', sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink);
+      resize: vertical;
+      outline: none;
+    }
+
+    .form-card textarea:focus {
+      border-color: var(--burgundy);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .photo-upload-item {
+      background: #f8f1e6;
+      border: 1.5px dashed #cbb28a;
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .photo-upload-item:hover {
+      border-color: var(--burgundy);
+    }
+
+    .photo-upload-item span {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--burgundy);
+      margin-bottom: 6px;
+    }
+
+    .photo-upload-item img {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 6px;
+      background: #e9decb;
+    }
+
+    .photo-upload-item input[type="file"] {
+      display: none;
+    }
+
+    .upload-pill {
+      display: inline-block;
+      font-family: 'Padauk', sans-serif;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--burgundy);
+      color: #fff;
+    }
+
+    .start-btn {
+      width: 100%;
+      padding: 14px 20px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #6d141a, #42090d);
+      color: #fff5e6;
+      font-family: 'Padauk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(91,17,22,0.3);
+      transition: transform 0.15s ease;
+    }
+    .start-btn:active { transform: scale(0.98); }
+    .start-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    /* ---------------- LOCK SCREEN ---------------- */
+    #lock-screen {
+      display: none;
+      min-height: 100vh;
+      padding: 76px 24px 28px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #efe6d8;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(160,130,100,0.08) 0 2px, transparent 2px 10px),
+        repeating-linear-gradient(-45deg, rgba(160,130,100,0.08) 0 2px, transparent 2px 10px);
+    }
+
+    .badge-card {
+      width: 100%;
+      background: linear-gradient(145deg, #6d141a, #42090d);
+      border-radius: 18px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 12px 24px rgba(59,10,14,0.28);
+      border: 1px solid rgba(255,235,205,0.25);
+    }
+
+    .badge-card .title {
+      font-family: 'Great Vibes', cursive;
+      color: #fff5e6;
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .bear {
+      font-size: 44px;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
+    }
+
+    .lock-center {
+      width: 100%;
+      text-align: center;
+      margin: 24px 0;
+    }
+
+    .lock-center h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 46px;
+      color: var(--burgundy);
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .lock-center p.sub {
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      color: #7c4a46;
+      margin-bottom: 18px;
+    }
+
+    .pw-input {
+      width: 78%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #cbb28a;
+      background: rgba(255,250,242,0.92);
+      text-align: center;
+      font-size: 18px;
+      letter-spacing: 6px;
+      color: var(--burgundy);
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .unlock-btn {
+      display: block;
+      margin: 0 auto;
+      padding: 10px 34px;
+      border-radius: 999px;
+      border: 1px solid #b99457;
+      background: #fbf5ea;
+      color: var(--burgundy);
+      letter-spacing: 3px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .unlock-btn:active { transform: scale(0.97); }
+
+    .error-msg {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #9e1b24;
+      min-height: 20px;
+    }
+
+    .tree-art {
+      font-size: 110px;
+      line-height: 1;
+      text-align: center;
+      filter: drop-shadow(0 12px 16px rgba(0,0,0,0.22));
+    }
+
+    /* ---------------- MEMORIES VIEW ---------------- */
+    #memories-view {
+      display: none;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #3b0a0e 0px,
+          #4b0e13 3px,
+          #2c0609 6px
+        );
+      padding: 76px 18px 50px;
+    }
+
+    .lace-card {
+      background: var(--cream);
+      border-radius: 14px;
+      padding: 28px 22px;
+      text-align: center;
+      position: relative;
+      border: 8px dashed #e6d7c1;
+      outline: 3px solid var(--cream);
+      box-shadow: 0 16px 34px rgba(0,0,0,0.45);
+    }
+
+    .ribbon {
+      font-size: 42px;
+      margin-bottom: 4px;
+    }
+
+    .lace-card h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 44px;
+      color: var(--burgundy);
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .lace-card p {
+      font-family: 'Padauk', 'Cormorant Garamond', sans-serif;
+      font-size: 16px;
+      line-height: 1.85;
+      margin-bottom: 14px;
+      white-space: pre-wrap;
+    }
+
+    /* Vinyl */
+    .vinyl-section {
+      text-align: center;
+      margin: 44px 0 36px;
+    }
+
+    .vinyl-section h3 {
+      font-family: 'Great Vibes', cursive;
+      color: #f6e7d2;
+      font-size: 38px;
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    .vinyl {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #f3e5cf 0 54px, #581016 55px 58px, #2b0609 60px, #4d0d13 66px, #240507 72px, #571015 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.55);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .vinyl.spinning { animation: spin 6s linear infinite; }
+
+    .vinyl-label {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: #f5ebd9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--burgundy);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Timeline */
+    .month-block {
+      margin: 34px 0;
+      text-align: center;
+    }
+
+    .month-title {
+      font-family: 'Great Vibes', cursive;
+      color: #f8ebd8;
+      font-size: 34px;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .star-frame {
+      width: 270px;
+      margin: 0 auto;
+      padding: 16px;
+      background: #f4e6cf;
+      border: 4px dotted var(--burgundy);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.5);
+    }
+
+    .photo-box {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #231f20;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.1);
+    }
+
+    .photo-placeholder {
+      color: #e6d7c1;
+      font-size: 15px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    /* Secret Message */
+    .secret-section {
+      margin-top: 52px;
+      text-align: center;
+    }
+
+    .secret-section h3 {
+      font-family: 'Great Vibes', cursive;
+      color: #f8ebd8;
+      font-size: 38px;
+      font-weight: 400;
+      margin-bottom: 18px;
+    }
+
+    .gift-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: #f6e7d2;
+      letter-spacing: 2px;
+      font-size: 12px;
+    }
+
+    .gift-box {
+      font-size: 96px;
+      filter: drop-shadow(0 12px 18px rgba(0,0,0,0.45));
+      transition: transform 0.25s ease;
+    }
+
+    .gift-btn:hover .gift-box { transform: scale(1.06); }
+
+    .secret-card {
+      display: none;
+      margin: 24px auto 0;
+      max-width: 330px;
+      background: #f5ede0;
+      border-radius: 10px;
+      padding: 36px 22px 26px;
+      position: relative;
+      box-shadow: 0 16px 32px rgba(0,0,0,0.5);
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #a31c24, #5c0b10);
+      border: 3px solid #7d1319;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.35);
+    }
+
+    .secret-card p {
+      font-family: 'Padauk', 'Cormorant Garamond', sans-serif;
+      font-size: 16px;
+      line-height: 1.85;
+      white-space: pre-wrap;
+    }
+
+    /* Footer Actions (Claim Website) */
+    .action-footer {
+      margin-top: 52px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: rgba(246, 239, 228, 0.96);
+      color: var(--burgundy);
+      font-family: 'Padauk', 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(145deg, #c9a25e, #a87f39);
+      color: #fff;
+      border-color: #f3dfb5;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .action-btn:hover { transform: scale(1.03); }
+    .action-btn:active { transform: scale(0.97); }
+
+    /* Viewer Mode (Hide builder controls) */
+    body.viewer-mode #input-section,
+    body.viewer-mode .back-btn,
+    body.viewer-mode .action-footer {
+      display: none !important;
+    }
+    body.viewer-mode #lock-screen {
+      padding-top: 36px;
+    }
+    body.viewer-mode #memories-view {
+      padding-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🔙 Back Button -->
+  <button id="back-btn" class="back-btn" type="button">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+  </button>
+
+  <div class="phone-frame">
+    <!-- INPUT SECTION -->
+    <section id="input-section">
+      <div class="input-header">
+        <h1>Customize Memories</h1>
+        <p>စာသားနှင့် ဓာတ်ပုံ ၁၂ ပုံကို ပြင်ဆင်ပြီး Start နှိပ်ပါ</p>
+      </div>
+
+      <div class="form-card">
+        <label for="main-msg-input">၁။ ပထမစာသား (Greeting Card စာသား)</label>
+        <textarea id="main-msg-input"></textarea>
+      </div>
+
+      <div class="form-card">
+        <label for="secret-msg-input">၂။ စာအိတ်ထဲက စာသား (Secret Message)</label>
+        <textarea id="secret-msg-input"></textarea>
+      </div>
+
+      <div class="form-card">
+        <label>၃။ ဓာတ်ပုံ ၁၂ ပုံ ရွေးချယ်ရန် (January - December)</label>
+        <div id="photo-grid" class="photo-grid"></div>
+      </div>
+
+      <button id="start-btn" class="start-btn" type="button">Start Preview</button>
+    </section>
+
+    <!-- LOCK SCREEN -->
+    <section id="lock-screen">
+      <div class="badge-card">
+        <div class="title">New Year</div>
+        <div class="bear">🧸</div>
+      </div>
+
+      <div class="lock-center">
+        <h1>Happy New Year</h1>
+        <p class="sub">TYPE THE PASSWORD TO OPEN IT</p>
+        <input id="pw-input" class="pw-input" type="password" inputmode="numeric" placeholder="password '2027'" maxlength="10" />
+        <button id="unlock-btn" class="unlock-btn" type="button">UNLOCK</button>
+        <div id="error-msg" class="error-msg"></div>
+      </div>
+
+      <div class="tree-art">🎄</div>
+    </section>
+
+    <!-- MEMORIES VIEW -->
+    <main id="memories-view">
+      <article class="lace-card">
+        <div class="ribbon">🎀</div>
+        <h2>Happy New Year</h2>
+        <div id="main-msg-display"></div>
+      </article>
+
+      <section class="vinyl-section">
+        <h3>Play our song</h3>
+        <div id="vinyl" class="vinyl" title="Tap to play/pause">
+          <div class="vinyl-label">
+            <span>Christmas</span>
+            <span id="play-icon">▶</span>
+          </div>
+        </div>
+        <audio id="bg-music" loop>
+          <source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1798034942/Anniversary.mp3" type="audio/mpeg" />
+        </audio>
+      </section>
+
+      <section id="timeline"></section>
+
+      <section class="secret-section">
+        <h3>My secret message</h3>
+        <button id="gift-btn" class="gift-btn" type="button">
+          <span class="gift-box">🎁</span>
+          <span>TAP TO OPEN</span>
+        </button>
+
+        <div id="secret-card" class="secret-card">
+          <div class="wax-seal"></div>
+          <p id="secret-msg-display"></p>
+        </div>
+      </section>
+
+      <footer class="action-footer">
+        <button id="claim-website-btn" class="action-btn primary" type="button">Claim Website</button>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const PASSCODE = "2027";
+    const CLOUDINARY_CLOUD_NAME = "ho26csck";
+    const CLOUDINARY_UPLOAD_PRESET = "Love website upload";
+
+    const MONTHS = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+
+    const DEFAULT_MAIN_MSG = `အချစ်ရေ! ဒီနှစ်သစ်မှာ မင်းနဲ့ထိုက်တန်တဲ့ ပျော်ရွှင်မှုတွေအားလုံး ရရှိပါစေလို့ ဆုတောင်းပေးပါတယ်။
+
+ကိုယ့်ဘဝထဲမှာ မင်းရှိနေတာကို အရမ်းကျေးဇူးတင်မိပြီး အတူတူ လှပတဲ့အမှတ်တရတွေ အများကြီး ထပ်ဖန်တီးနိုင်ဖို့ မျှော်လင့်ပါတယ်။
+
+ဒီနှစ်မှာ ဘာတွေပဲကြုံလာပါစေ မင်းကို ကိုယ့်ဘေးနားမှာပဲ ရှိနေစေချင်တယ်။ မင်းကို အဆုံးမရှိ ချစ်ပါတယ်။
+
+ကိုယ်တို့နှစ်ယောက်အတွက်ရော နောင်နှစ်ပေါင်းများစွာ အတူတူရှိသွားဖို့အတွက်ပါ။`;
+
+    const DEFAULT_SECRET_MSG = `ဘဝတိုင်းမှာ လူတစ်ယောက်တည်းကိုပဲ ရွေးချယ်ခွင့်ရှိမယ်ဆိုရင် အမြဲတမ်း မင်းကိုပဲ ရွေးချယ်မှာပါ။
+မင်းဟာ နှစ်တိုင်းရဲ့ အကြိုက်ဆုံး အစိတ်အပိုင်းလေးဖြစ်သလို လာမယ့်နှစ်တိုင်းအတွက်လည်း ကိုယ့်ရဲ့ ဆုတောင်းလေးပါ။`;
+
+    const DEFAULT_PHOTOS = {
+      January: "",
+      February: "",
+      March: "",
+      April: "",
+      May: "",
+      June: "",
+      July: "",
+      August: "",
+      September: "",
+      October: "",
+      November: "",
+      December: ""
+    };
+
+    const state = {
+      mainMsg: DEFAULT_MAIN_MSG,
+      secretMsg: DEFAULT_SECRET_MSG,
+      photos: { ...DEFAULT_PHOTOS }
+    };
+
+    const pendingUploads = new Map();
+
+    const inputSection = document.getElementById("input-section");
+    const lockScreen = document.getElementById("lock-screen");
+    const memoriesView = document.getElementById("memories-view");
+    const backBtn = document.getElementById("back-btn");
+    const mainMsgInput = document.getElementById("main-msg-input");
+    const secretMsgInput = document.getElementById("secret-msg-input");
+    const mainMsgDisplay = document.getElementById("main-msg-display");
+    const secretMsgDisplay = document.getElementById("secret-msg-display");
+    const photoGrid = document.getElementById("photo-grid");
+    const timeline = document.getElementById("timeline");
+    const startBtn = document.getElementById("start-btn");
+
+    let currentView = "input"; // "input" | "lock" | "memories"
+
+    // UTF-8 safe Base64 helpers
+    function encodeData(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      bytes.forEach((b) => bin += String.fromCharCode(b));
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeData(str) {
+      const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      const bin = atob(b64);
+      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+      const json = new TextDecoder().decode(bytes);
+      return JSON.parse(json);
+    }
+
+    // Image compression using Canvas
+    function compressImage(file, maxWidth = 1280, maxHeight = 1280, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const objectUrl = URL.createObjectURL(file);
+
+        img.onload = () => {
+          URL.revokeObjectURL(objectUrl);
+          let { width, height } = img;
+
+          if (width > maxWidth || height > maxHeight) {
+            const ratio = Math.min(maxWidth / width, maxHeight / height);
+            width = Math.round(width * ratio);
+            height = Math.round(height * ratio);
+          }
+
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+
+          canvas.toBlob(
+            (blob) => {
+              if (!blob) return reject(new Error("Image compression failed"));
+              const compressedFile = new File(
+                [blob],
+                file.name.replace(/\.[^/.]+$/, "") + ".jpg",
+                { type: "image/jpeg" }
+              );
+              resolve(compressedFile);
+            },
+            "image/jpeg",
+            quality
+          );
+        };
+
+        img.onerror = (err) => {
+          URL.revokeObjectURL(objectUrl);
+          reject(err);
+        };
+
+        img.src = objectUrl;
+      });
+    }
+
+    // Upload compressed image to Cloudinary
+    async function uploadToCloudinary(file) {
+      const compressedFile = await compressImage(file);
+      const formData = new FormData();
+      formData.append("file", compressedFile);
+      formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+      const endpoint = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+      const response = await fetch(endpoint, {
+        method: "POST",
+        body: formData
+      });
+
+      if (!response.ok) {
+        throw new Error(`Cloudinary upload failed (${response.status})`);
+      }
+
+      const data = await response.json();
+      if (!data.secure_url) {
+        throw new Error("Missing secure_url from Cloudinary");
+      }
+      return data.secure_url;
+    }
+
+    // Check if opened via shared link or downloaded standalone file
+    const urlParams = new URLSearchParams(window.location.search);
+    const sharedHash = window.location.hash.startsWith("#v=")
+      ? window.location.hash.slice(3)
+      : urlParams.get("v");
+
+    let isViewerMode = document.body.classList.contains("viewer-mode") || Boolean(sharedHash);
+
+    if (sharedHash) {
+      try {
+        const parsed = decodeData(sharedHash);
+        if (parsed.m) state.mainMsg = parsed.m;
+        if (parsed.s) state.secretMsg = parsed.s;
+        if (parsed.p && typeof parsed.p === "object") {
+          state.photos = { ...DEFAULT_PHOTOS, ...parsed.p };
+        }
+      } catch (e) {
+        console.warn("Invalid share data", e);
+      }
+    }
+
+    // Auto-fill inputs
+    mainMsgInput.value = state.mainMsg;
+    secretMsgInput.value = state.secretMsg;
+
+    // Build 12 photo upload slots
+    MONTHS.forEach((month) => {
+      const label = document.createElement("label");
+      label.className = "photo-upload-item";
+      label.innerHTML = `
+        <span>${month}</span>
+        <img id="prev-${month}" src="${state.photos[month]}" alt="${month}" />
+        <div class="upload-pill" id="pill-${month}">ပုံရွေးရန်</div>
+        <input type="file" accept="image/*" data-month="${month}" />
+      `;
+      const fileInput = label.querySelector("input");
+      const pill = label.querySelector(`#pill-${month}`);
+
+      fileInput.addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const localPreviewUrl = URL.createObjectURL(file);
+        document.getElementById(`prev-${month}`).src = localPreviewUrl;
+        pill.textContent = "Uploading...";
+        startBtn.disabled = true;
+
+        const uploadPromise = uploadToCloudinary(file)
+          .then((secureUrl) => {
+            URL.revokeObjectURL(localPreviewUrl);
+            state.photos[month] = secureUrl;
+            document.getElementById(`prev-${month}`).src = secureUrl;
+            pill.textContent = "Uploaded ✓";
+            return secureUrl;
+          })
+          .catch((err) => {
+            console.error(err);
+            pill.textContent = "Retry";
+            alert(`${month} ဓာတ်ပုံ Cloudinary တင်ရာတွင် အမှားဖြစ်သွားပါသည်။`);
+            throw err;
+          })
+          .finally(() => {
+            pendingUploads.delete(month);
+            if (pendingUploads.size === 0) {
+              startBtn.disabled = false;
+            }
+          });
+
+        pendingUploads.set(month, uploadPromise);
+      });
+      photoGrid.appendChild(label);
+    });
+
+    function renderPreview() {
+      // Main message paragraphs
+      mainMsgDisplay.innerHTML = "";
+      state.mainMsg
+        .split(/\n\s*\n/)
+        .filter((p) => p.trim() !== "")
+        .forEach((para) => {
+          const p = document.createElement("p");
+          p.textContent = para.trim();
+          mainMsgDisplay.appendChild(p);
+        });
+
+      // Secret message
+      secretMsgDisplay.textContent = state.secretMsg;
+
+      // 12-month timeline
+      timeline.innerHTML = "";
+      MONTHS.forEach((month) => {
+        const block = document.createElement("div");
+        block.className = "month-block";
+        const url = state.photos[month];
+        const mediaHtml = url
+          ? `<img src="${url}" alt="${month} memory" />`
+          : `<div class="photo-placeholder">Add ${month} photo</div>`;
+        block.innerHTML = `
+          <div class="month-title">${month}</div>
+          <div class="star-frame">
+            <div class="photo-box">${mediaHtml}</div>
+          </div>
+        `;
+        timeline.appendChild(block);
+      });
+    }
+
+    function showView(view) {
+      currentView = view;
+      inputSection.style.display = view === "input" ? "block" : "none";
+      lockScreen.style.display = view === "lock" ? "flex" : "none";
+      memoriesView.style.display = view === "memories" ? "block" : "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Back button behavior
+    backBtn.addEventListener("click", () => {
+      if (currentView === "input") {
+        window.location.href = "newYear.html";
+      } else {
+        showView("input");
+      }
+    });
+
+    // Start preview button
+    startBtn.addEventListener("click", async () => {
+      if (pendingUploads.size > 0) {
+        startBtn.disabled = true;
+        startBtn.textContent = "Uploading photos...";
+        try {
+          await Promise.all(Array.from(pendingUploads.values()));
+        } catch (e) {
+          startBtn.disabled = false;
+          startBtn.textContent = "Start Preview";
+          return;
+        }
+        startBtn.disabled = false;
+        startBtn.textContent = "Start Preview";
+      }
+
+      state.mainMsg = mainMsgInput.value.trim() || DEFAULT_MAIN_MSG;
+      state.secretMsg = secretMsgInput.value.trim() || DEFAULT_SECRET_MSG;
+      renderPreview();
+      showView("lock");
+    });
+
+    // Password unlock
+    const pwInput = document.getElementById("pw-input");
+    const unlockBtn = document.getElementById("unlock-btn");
+    const errorMsg = document.getElementById("error-msg");
+
+    function unlock() {
+      if (pwInput.value.trim() === PASSCODE) {
+        errorMsg.textContent = "";
+        showView("memories");
+      } else {
+        errorMsg.textContent = "Wrong password. Try 2027 (or edit PASSCODE).";
+      }
+    }
+
+    unlockBtn.addEventListener("click", unlock);
+    pwInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlock();
+    });
+
+    // MP3 Music Player toggle
+    const vinyl = document.getElementById("vinyl");
+    const playIcon = document.getElementById("play-icon");
+    const bgMusic = document.getElementById("bg-music");
+    let isPlaying = false;
+
+    vinyl.addEventListener("click", () => {
+      if (!isPlaying) {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          vinyl.classList.add("spinning");
+          playIcon.textContent = "❚❚";
+        }).catch(() => {
+          alert('ကျေးဇူးပြု၍ MP3 link အစစ်ကို <source src="..."> နေရာမှာ ထည့်သွင်းပါ။');
+        });
+      } else {
+        bgMusic.pause();
+        isPlaying = false;
+        vinyl.classList.remove("spinning");
+        playIcon.textContent = "▶";
+      }
+    });
+
+    // Gift box toggle
+    const giftBtn = document.getElementById("gift-btn");
+    const secretCard = document.getElementById("secret-card");
+    giftBtn.addEventListener("click", () => {
+      secretCard.style.display = secretCard.style.display === "block" ? "none" : "block";
+    });
+
+    // Kept functions: buildShareLink & buildStandaloneHtml
+    function buildShareLink() {
+      const payload = encodeData({
+        m: state.mainMsg,
+        s: state.secretMsg,
+        p: state.photos
+      });
+      const baseUrl = window.location.href.split("#")[0].split("?")[0];
+      return `${baseUrl}#v=${payload}`;
+    }
+
+    function buildStandaloneHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector("body").classList.add("viewer-mode");
+
+      // Remove builder elements completely
+      ["input-section", "back-btn", "link-box"].forEach((id) => {
+        clone.querySelector(`#${id}`)?.remove();
+      });
+      clone.querySelector(".action-footer")?.remove();
+
+      // Embed current text & Cloudinary URLs into DEFAULT constants
+      const scriptEl = clone.querySelector("script");
+      let code = scriptEl.textContent;
+      code = code.replace(
+        /const DEFAULT_MAIN_MSG = `[\s\S]*?`;/,
+        `const DEFAULT_MAIN_MSG = ${JSON.stringify(state.mainMsg)};`
+      );
+      code = code.replace(
+        /const DEFAULT_SECRET_MSG = `[\s\S]*?`;/,
+        `const DEFAULT_SECRET_MSG = ${JSON.stringify(state.secretMsg)};`
+      );
+      code = code.replace(
+        /const DEFAULT_PHOTOS = \{[\s\S]*?\};/,
+        `const DEFAULT_PHOTOS = ${JSON.stringify(state.photos)};`
+      );
+      scriptEl.textContent = code;
+
+      return "<!DOCTYPE html>\n" + clone.outerHTML;
+    }
+
+    function saveGeneratedWebsiteToSession() {
+      const shareUrl = buildShareLink();
+      const htmlString = buildStandaloneHtml();
+      sessionStorage.setItem("file", htmlString);
+      sessionStorage.setItem("link", shareUrl);
+      return { htmlString, shareUrl };
+    }
+
+    // Claim Website button -> save file & link to sessionStorage, then go to success.html
+    document.getElementById("claim-website-btn").addEventListener("click", () => {
+      saveGeneratedWebsiteToSession();
+      window.location.href = "payment.html";
+    });
+
+    // Initial view
+    renderPreview();
+    if (isViewerMode) {
+      document.body.classList.add("viewer-mode");
+      showView("lock");
+    } else {
+      showView("input");
+    }
+  </script>
+</body>
+</html>
+```[cite: 1]

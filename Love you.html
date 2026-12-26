@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together Sequence</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #050112;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .scene {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .active {
+            display: block;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Start Overlay */
+        #startOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 75px;
+            background: radial-gradient(circle at center, rgba(5, 1, 18, 0.12) 0%, rgba(5, 1, 18, 0.72) 100%);
+            cursor: pointer;
+            user-select: none;
+            transition: opacity 0.45s ease;
+        }
+
+        #startOverlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .start-pill {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            background: rgba(20, 8, 36, 0.85);
+            border: 1.5px solid rgba(255, 92, 157, 0.8);
+            color: #fff;
+            box-shadow: 0 0 24px rgba(255, 0, 64, 0.45);
+            animation: pulseHint 1.6s ease-in-out infinite;
+        }
+
+        .start-main {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        .start-sub {
+            font-size: 12px;
+            color: #ffc2dc;
+        }
+
+        @keyframes pulseHint {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        #customizeBtn {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 25px;
+            background: #ff0040;
+            color: white;
+            font-family: sans-serif;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 25px;
+            box-shadow: 0 0 15px #ff0040;
+            z-index: 10000;
+            font-size: 14px;
+        }
+
+        /* 🔙 Back Button */
+        .back-btn {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 22px;
+            background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            box-shadow:
+                0 6px 15px rgba(255, 71, 142, 0.45),
+                inset 0 3px 5px rgba(255, 255, 255, 0.8),
+                inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+            cursor: pointer;
+            z-index: 9999;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            user-select: none;
+        }
+        .back-btn:hover {
+            transform: scale(1.04);
+        }
+        .back-btn:active {
+            transform: scale(0.96);
+        }
+        .btn-heart {
+            position: absolute;
+            top: -8px;
+            right: -7px;
+            width: 24px;
+            height: 24px;
+            pointer-events: none;
+            filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+        }
+
+        #musicToggle {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 99999;
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.65);
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" preload="auto" loop>
+        <source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1798193213/Audio_2026_12_25_16_34_09.aac" type="audio/mpeg">
+    </audio>
+
+    <button id="musicToggle" type="button" onclick="toggleMusic(event)">
+        🔊
+    </button>
+
+    <!-- 🔙 Back -->
+    <a href="index.html" class="back-btn" onclick="event.stopPropagation()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Back</span>
+        <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+    </a>
+
+    <!-- Click Prompt Overlay -->
+    <div id="startOverlay" role="button" aria-label="Tap anywhere to start">
+        <div class="start-pill">
+            <div id="startMainText" class="start-main">👆 ဘယ်နေရာကိုမဆို နှိပ်ပါ</div>
+            <div id="startSubText" class="start-sub">Music loading ဖြစ်နေပါတယ်... ခဏစောင့်ပါ</div>
+        </div>
+    </div>
+
+    <div id="scene1" class="scene active">
+        <iframe id="scene1Frame" srcdoc='
+            <style>
+                body { margin: 0; background: #050112; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; font-family: "Arial Black"; }
+                .heart { position: absolute; width: 120px; height: 120px; background-color: #ff0040; transform: rotate(-45deg); box-shadow: 0 0 30px #ff0040; }
+                .heart::before, .heart::after { content: ""; position: absolute; width: 120px; height: 120px; background-color: #ff0040; border-radius: 50%; }
+                .heart::before { top: -60px; left: 0; } .heart::after { left: 60px; top: 0; }
+                .text { position: absolute; z-index: 100; color: white; font-size: 3rem; text-align: center; }
+                .zoom-in { animation: zoomInHeart 2.5s forwards ease-in; }
+                @keyframes zoomInHeart { 0% { transform: rotate(-45deg) scale(0.5); } 100% { transform: rotate(-45deg) scale(20); } }
+                .layer-heart { border: 4px solid #ff0040; background-color: transparent; box-shadow: 0 0 15px #ff0040; opacity: 0; }
+                .shrink-sequence { animation: shrinkBack 2.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.1); }
+                @keyframes shrinkBack { 0% { transform: rotate(-45deg) scale(10); opacity: 0; } 10% { opacity: 1; } 100% { transform: rotate(-45deg) scale(var(--target-scale)); opacity: 1; } }
+            </style>
+            <div id="container" style="position:relative; width:100%; height:100%; display:flex; justify-content:center; align-items:center;">
+                <div id="heart" class="heart"></div>
+                <div id="text" class="text">I</div>
+            </div>
+            <script>
+                let started = false;
+                function startScene1() {
+                    if (started) return;
+                    started = true;
+                    setTimeout(() => {
+                        const heart = document.getElementById("heart");
+                        if (!heart) return;
+                        heart.classList.add("zoom-in");
+                        setTimeout(() => {
+                            heart.remove();
+                            const txt = document.getElementById("text");
+                            txt.innerText = "Love you";
+                            for (let i = 0; i < 6; i++) {
+                                const layer = document.createElement("div");
+                                layer.className = "heart layer-heart shrink-sequence";
+                                layer.style.setProperty("--target-scale", 1 - (i * 0.15));
+                                layer.style.animationDelay = (i * 0.1) + "s";
+                                if (i === 0) layer.style.backgroundColor = "#ff0040";
+                                document.getElementById("container").appendChild(layer);
+                            }
+                        }, 1500);
+                    }, 500);
+                }
+
+                window.addEventListener("message", (event) => {
+                    if (event.data === "START_SCENE_1") {
+                        startScene1();
+                    }
+                });
+            </script>
+        '></iframe>
+    </div>
+
+    <div id="scene2" class="scene">
+        <iframe id="scene2Frame" srcdoc='
+            <style>
+                body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background: radial-gradient(circle, #1b2735 0%, #090a0f 100%); overflow: hidden; font-family: sans-serif; }
+                .heart-path { fill: none; stroke: #ff2d55; stroke-width: 4; stroke-dasharray: 1000; stroke-dashoffset: 1000; }
+                .draw-active { animation: drawHeart 10s forwards; }
+                @keyframes drawHeart { to { stroke-dashoffset: 0; } }
+                .content { position: absolute; justify-content:center; align-items:center; top: 55%; left: 50%; transform: translate(-50%, -50%); color: #ffd700; font-size: 20px; font-weight: bold; opacity: 0; }
+                .fade-active { animation: fadeIn 1s forwards 3.5s; }
+                @keyframes fadeIn { to { opacity: 1; } }
+            </style>
+            <div style="text-align: center;">
+                <svg viewBox="0 0 200 200" width="280"><path id="heartPath" class="heart-path" d="M100,180 C100,180 20,120 20,70 C20,40 50,20 80,40 C90,50 100,60 100,60 C100,60 110,50 120,40 C150,20 180,40 180,70 C180,120 100,180 100,180 Z" /></svg>
+                <div id="scene2Content" class="content">14.2.2027 🌹❤️</div>
+            </div>
+            <script>
+                window.addEventListener("message", (event) => {
+                    if (event.data === "START_SCENE_2") {
+                        document.getElementById("heartPath").classList.add("draw-active");
+                        document.getElementById("scene2Content").classList.add("fade-active");
+                    }
+                });
+            </script>
+        '></iframe>
+    </div>
+
+    <div id="scene3" class="scene">
+        <iframe id="scene3Frame" srcdoc='
+            <style>
+                body { margin: 0; overflow: hidden; background: #000; font-family: Arial, sans-serif; }
+                body::after { content: ""; position: fixed; inset: 0; background: rgba(0,0,30,0.6); z-index: 1; }
+                .item { position: absolute; top: -100px; animation: fallZoom linear forwards; z-index: 2; }
+                @keyframes fallZoom {
+                    0% { transform: translateY(0) scale(0.5); opacity: 0; }
+                    30% { transform: translateY(30vh) scale(1.3); opacity: 1; }
+                    70% { transform: translateY(70vh) scale(0.9); }
+                    100% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+                }
+                .heart { font-size: 22px; }
+                .img { width: 50px; height: 50px; border-radius: 8px; object-fit: cover; border: 1px solid #fff; }
+            </style>
+            <body>
+            <script>
+                const texts = ["Chit sone","My Love","I Love You","Forever","my queen","always love"];
+                const images = ["1.jpg", "2.jpg", "3.jpg","4.jpg"];
+                let started = false;
+
+                function randomColor() { return "hsl(" + Math.random()*360 + ",80%,65%)"; }
+                function createItem() {
+                    if (document.querySelectorAll(".item").length > 35) return;
+                    let el;
+                    const r = Math.random();
+                    if (r < 0.5) {
+                        el = document.createElement("div");
+                        el.className = "item";
+                        el.innerText = texts[Math.floor(Math.random()*texts.length)];
+                        el.style.color = randomColor();
+                    } else if (r < 0.8) {
+                        el = document.createElement("div");
+                        el.className = "item heart";
+                        el.innerHTML = "❤️";
+                    } else {
+                        el = document.createElement("img");
+                        el.className = "item img";
+                        el.src = images[Math.floor(Math.random()*images.length)];
+                        el.onerror = function() { this.src="https://cdn-icons-png.flaticon.com/512/833/833472.png"; };
+                    }
+                    el.style.left = Math.random()*90 + "vw";
+                    el.style.animationDuration = (5 + Math.random()*4) + "s";
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 9000);
+                }
+
+                window.addEventListener("message", (event) => {
+                    if (event.data === "START_SCENE_3" && !started) {
+                        started = true;
+                        createItem();
+                        setInterval(createItem, 400);
+                    }
+                });
+            </script>
+            </body>
+        '></iframe>
+    </div>
+
+    <a href="Love you1.html" id="customizeBtn" onclick="event.stopPropagation()">CUSTOMIZE</a>
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Relationship";
+  const MINI_TITLE = "Surprise Gift ";
+  const TEMPLATE_NO = 5; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+  </script>
+    <script>
+        const scenes = [
+            document.getElementById('scene1'),
+            document.getElementById('scene2'),
+            document.getElementById('scene3')
+        ];
+        const scene1Frame = document.getElementById('scene1Frame');
+        const scene2Frame = document.getElementById('scene2Frame');
+        const scene3Frame = document.getElementById('scene3Frame');
+        const btn = document.getElementById('customizeBtn');
+        const overlay = document.getElementById('startOverlay');
+        const startMainText = document.getElementById('startMainText');
+        const startSubText = document.getElementById('startSubText');
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+
+        let hasStarted = false;
+        let waitingForAudio = false;
+
+        function isMusicReady() {
+            return bgMusic.readyState >= 3; // HAVE_FUTURE_DATA or HAVE_ENOUGH_DATA
+        }
+
+        function updateAudioStatus() {
+            if (hasStarted) return;
+            if (isMusicReady()) {
+                startSubText.textContent = "Music အဆင်သင့်ဖြစ်ပါပြီ — နှိပ်ပြီး စတင်ပါ";
+            } else {
+                startSubText.textContent = "Music loading ဖြစ်နေပါတယ်... ခဏစောင့်ပါ";
+            }
+        }
+
+        bgMusic.addEventListener('canplaythrough', () => {
+            updateAudioStatus();
+            if (waitingForAudio && !hasStarted) {
+                beginSequence();
+            }
+        });
+
+        bgMusic.addEventListener('canplay', updateAudioStatus);
+        bgMusic.addEventListener('error', () => {
+            startSubText.textContent = "Music load မရသေးပါ (နှိပ်ပြီး ဆက်သွားနိုင်ပါတယ်)";
+            if (waitingForAudio && !hasStarted) {
+                beginSequence();
+            }
+        });
+
+        function beginSequence() {
+            if (hasStarted) return;
+            hasStarted = true;
+            waitingForAudio = false;
+
+            overlay.classList.add('hidden');
+            setTimeout(() => overlay.remove(), 500);
+
+            bgMusic.currentTime = 0;
+            bgMusic.play().then(() => {
+                musicToggle.innerHTML = "🔊";
+            }).catch(() => {
+                musicToggle.innerHTML = "🔇";
+            });
+
+            scene1Frame.contentWindow.postMessage("START_SCENE_1", "*");
+
+            setTimeout(() => {
+                scenes[0].classList.remove('active');
+                scenes[1].classList.add('active');
+                scene2Frame.contentWindow.postMessage("START_SCENE_2", "*");
+
+                setTimeout(() => {
+                    scenes[1].classList.remove('active');
+                    scenes[2].classList.add('active');
+                    scene3Frame.contentWindow.postMessage("START_SCENE_3", "*");
+
+                    setTimeout(() => {
+                        btn.style.display = 'block';
+                    }, 5000);
+                }, 6000);
+            }, 4500);
+        }
+
+        function handleScreenClick() {
+            if (hasStarted) return;
+
+            if (isMusicReady()) {
+                beginSequence();
+            } else {
+                waitingForAudio = true;
+                startMainText.textContent = "⏳ Music loading ပြီးအောင် စောင့်နေပါတယ်...";
+                startSubText.textContent = "ပြီးတာနဲ့ ဖိုင်ရော music ရော အလိုအလျောက် စပါမယ်";
+                bgMusic.load();
+            }
+        }
+
+        document.addEventListener('click', handleScreenClick);
+
+        function toggleMusic(event) {
+            if (event) event.stopPropagation();
+            if (!hasStarted) return;
+
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicToggle.innerHTML = "🔊";
+            } else {
+                bgMusic.pause();
+                musicToggle.innerHTML = "🔇";
+            }
+        }
+
+        updateAudioStatus();
+    </script>
+</body>
+</html>
