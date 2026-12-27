@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ပျော်ရွှင်ဖွယ် တန်ဆောင်တိုင်ပါ ချစ်ရသူ</title>
+    <!-- Google Fonts: Padauk & Noto Sans Myanmar for crisp Burmese typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@300;400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --sky-top: #120b29;
+            --sky-mid: #2b1d52;
+            --sky-horizon: #5a386b;
+            --water-top: #3e2856;
+            --water-bottom: #0d081d;
+            --gold-glow: #ffd166;
+            --lantern-orange: #ff9f1c;
+            --text-glow: 0 0 12px rgba(255, 224, 150, 0.8), 0 0 24px rgba(255, 160, 50, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--sky-top);
+            font-family: 'Padauk', 'Noto Sans Myanmar', sans-serif;
+            color: #fff;
+        }
+
+        /* Main Stage Container */
+        #stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* Canvas for Sky, Stars, Moon, Water, Fireworks & Released Lanterns */
+        #sceneCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 1;
+        }
+
+        /* Subtle Top Floating Instruction / Wish Text */
+        #top-message {
+            position: absolute;
+            top: 7%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 700px;
+            text-align: center;
+            z-index: 20;
+            font-size: clamp(1rem, 3.8vw, 1.45rem);
+            font-weight: 400;
+            line-height: 1.7;
+            letter-spacing: 0.02em;
+            color: #fff8e7;
+            text-shadow: var(--text-glow);
+            pointer-events: none;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            opacity: 1;
+        }
+
+        #top-message.fade-out {
+            opacity: 0;
+            transform: translateX(-50%) translateY(-10px);
+        }
+
+        /* Center Sky Greeting / Countdown */
+        #center-display {
+            position: absolute;
+            top: 28%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 800px;
+            text-align: center;
+            z-index: 15;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #center-display.visible {
+            opacity: 1;
+        }
+
+        .countdown-num {
+            font-size: clamp(4.5rem, 18vw, 8.5rem);
+            font-weight: 700;
+            color: #fff3c4;
+            text-shadow: 0 0 25px rgba(255, 209, 102, 0.9), 0 0 50px rgba(255, 140, 0, 0.6);
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .greeting-text {
+            font-size: clamp(1.5rem, 5.5vw, 2.8rem);
+            font-weight: 700;
+            line-height: 1.5;
+            color: #fff5d6;
+            text-shadow: 0 0 18px rgba(255, 209, 102, 0.95), 0 0 38px rgba(255, 120, 150, 0.65);
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+
+        .finale-text {
+            font-size: clamp(1.25rem, 4.5vw, 2.1rem);
+            font-weight: 600;
+            color: #ffd6e0;
+            text-shadow: 0 0 15px rgba(255, 105, 155, 0.9), 0 0 30px rgba(255, 200, 100, 0.6);
+            margin-top: 12px;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.4); opacity: 0; }
+            60% { transform: scale(1.12); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        /* Foreground Wooden Pier & Bears Layer */
+        #foreground-layer {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        #pier-svg {
+            width: min(100%, 500px);
+            height: auto;
+            display: block;
+            overflow: visible;
+        }
+
+        /* Interactive Pier Lanterns — Centered Flex Container directly in front of the bears */
+        #pier-lanterns-container {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: clamp(135px, 23vh, 210px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 28px;
+            z-index: 16;
+            pointer-events: none;
+        }
+
+        .pier-lantern-btn {
+            width: 64px;
+            height: 78px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            pointer-events: auto;
+            cursor: pointer;
+            transform-origin: center bottom;
+            transition: opacity 0.4s ease, filter 0.3s ease;
+            animation: bobPulse 2.8s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pier-lantern-btn svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .pier-lantern-btn:hover {
+            filter: brightness(1.18) drop-shadow(0 0 16px rgba(255, 190, 80, 0.95));
+        }
+
+        #lantern-right {
+            animation-delay: 0.7s;
+        }
+
+        .pier-lantern-btn.released {
+            pointer-events: none;
+            opacity: 0;
+            animation: none;
+        }
+
+        @keyframes bobPulse {
+            0%, 100% {
+                transform: translateY(0px) scale(1);
+                filter: drop-shadow(0 0 10px rgba(255, 165, 50, 0.65));
+            }
+            50% {
+                transform: translateY(-6px) scale(1.04);
+                filter: drop-shadow(0 0 20px rgba(255, 200, 90, 0.95));
+            }
+        }
+
+        /* Floating Love Letter Lantern Container */
+        #letter-lantern-wrapper {
+            position: absolute;
+            top: -180px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 25;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: top 5.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease, transform 0.6s ease;
+            pointer-events: none;
+        }
+
+        #letter-lantern-wrapper.descend {
+            top: 24%;
+            pointer-events: auto;
+            animation: swayEnvelope 4s ease-in-out infinite;
+        }
+
+        #letter-lantern-wrapper.hidden-lantern {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(-50%) scale(0.8);
+        }
+
+        @keyframes swayEnvelope {
+            0%, 100% { transform: translateX(-50%) rotate(-2deg); }
+            50% { transform: translateX(-50%) rotate(2deg); }
+        }
+
+        .mini-lantern {
+            width: 46px;
+            height: 58px;
+            margin-bottom: -6px;
+            filter: drop-shadow(0 0 18px rgba(255, 180, 70, 0.9));
+        }
+
+        .hanging-envelope {
+            width: 68px;
+            height: 46px;
+            background: linear-gradient(145deg, #fff6e0, #ecd5a7);
+            border-radius: 5px;
+            position: relative;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 215, 130, 0.55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(190, 145, 80, 0.5);
+        }
+
+        .hanging-envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 34px solid transparent;
+            border-right: 34px solid transparent;
+            border-top: 24px solid #f3dfb5;
+        }
+
+        .mini-wax-seal {
+            width: 14px;
+            height: 14px;
+            background: #d6304c;
+            border-radius: 50%;
+            z-index: 2;
+            margin-top: 6px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 8px;
+            color: #ffccd5;
+        }
+
+        /* Full 3D Envelope & Love Letter Overlay */
+        #letter-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(12, 7, 26, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            overflow-y: auto;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+
+        #letter-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .envelope-scene {
+            position: relative;
+            width: min(92vw, 400px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            perspective: 1200px;
+            transform: scale(0.75);
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), margin-top 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            margin-top: 0;
+        }
+
+        #letter-modal.active .envelope-scene {
+            transform: scale(1);
+        }
+
+        .envelope-scene.open {
+            margin-top: min(18dvh, 140px);
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 230px;
+            background: #e9d2a6;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            overflow: visible;
+            cursor: pointer;
+        }
+
+        /* Inner Letter Paper */
+        .letter-paper {
+            position: absolute;
+            left: 5%;
+            width: 90%;
+            bottom: 12px;
+            height: 195px;
+            background: linear-gradient(180deg, #fffdf6 0%, #f9edd3 100%);
+            border-radius: 8px;
+            padding: 20px 18px 18px;
+            color: #4a2f1d;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+            z-index: 3;
+            overflow-y: auto;
+            transition: height 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.9s ease;
+            border: 1px solid #e6cfa3;
+            scrollbar-width: thin;
+            scrollbar-color: #d6b888 transparent;
+        }
+
+        .letter-paper::-webkit-scrollbar {
+            width: 4px;
+        }
+        .letter-paper::-webkit-scrollbar-thumb {
+            background-color: #d6b888;
+            border-radius: 4px;
+        }
+
+        .envelope-scene.open .letter-paper {
+            height: min(56dvh, 410px);
+            max-height: 56dvh;
+            transform: translateY(-62px);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+            z-index: 8;
+        }
+
+        .letter-title {
+            font-size: clamp(1.15rem, 4vw, 1.35rem);
+            font-weight: 700;
+            color: #a62639;
+            margin-bottom: 14px;
+            text-align: center;
+            border-bottom: 1px dashed rgba(166, 38, 57, 0.35);
+            padding-bottom: 10px;
+        }
+
+        .letter-body {
+            font-size: clamp(0.95rem, 3.4vw, 1.05rem);
+            line-height: 2;
+            text-align: left;
+            color: #3d2616;
+            font-weight: 400;
+            white-space: pre-line;
+        }
+
+        .letter-signoff {
+            margin-top: 20px;
+            text-align: right;
+            font-weight: 700;
+            color: #a62639;
+            font-size: clamp(0.95rem, 3.4vw, 1.08rem);
+            line-height: 1.7;
+        }
+
+        .letter-heart-divider {
+            text-align: center;
+            color: #d6304c;
+            margin: 12px 0 6px;
+            font-size: 1.1rem;
+            letter-spacing: 6px;
+        }
+
+        /* Envelope Front Pocket Flaps */
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            pointer-events: none;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .envelope-front::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-left: 200px solid #dfbe89;
+            border-top: 115px solid transparent;
+            border-bottom: 115px solid transparent;
+        }
+
+        .envelope-front::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-right: 200px solid #d9b57d;
+            border-top: 115px solid transparent;
+            border-bottom: 115px solid transparent;
+        }
+
+        .envelope-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            border-left: 200px solid transparent;
+            border-right: 200px solid transparent;
+            border-bottom: 125px solid #e7cba0;
+            z-index: 6;
+            pointer-events: none;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        /* 3D Top Flap */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            border-left: 200px solid transparent;
+            border-right: 200px solid transparent;
+            border-top: 128px solid #f4e1bb;
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s ease;
+            z-index: 7;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+            pointer-events: none;
+        }
+
+        .envelope-scene.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 2;
+        }
+
+        /* Wax Seal Button */
+        .wax-seal-btn {
+            position: absolute;
+            top: 104px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 2px solid #f8b4be;
+            background: radial-gradient(circle at 35% 35%, #ef476f, #b51f3b);
+            color: #ffe5ec;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 9;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 12px rgba(239, 71, 111, 0.5);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .wax-seal-btn:hover {
+            transform: translateX(-50%) scale(1.08);
+        }
+
+        .envelope-scene.open .wax-seal-btn {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(-50%) scale(0.75);
+        }
+
+        /* Action Buttons Container below the envelope */
+        .envelope-actions {
+            margin-top: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            z-index: 12;
+        }
+
+        /* Replay & Customize Buttons — stay visible once shown */
+        #replay-btn,
+        #customize-btn {
+            min-width: 170px;
+            padding: 10px 26px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 224, 150, 0.6);
+            background: rgba(255, 224, 150, 0.14);
+            color: #fff3d1;
+            font-family: 'Padauk', 'Noto Sans Myanmar', sans-serif;
+            font-size: 0.95rem;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.5s ease;
+            pointer-events: none;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        #customize-btn {
+            border-color: rgba(255, 165, 195, 0.65);
+            background: rgba(255, 107, 157, 0.18);
+            color: #ffe8f0;
+        }
+
+        .envelope-scene.buttons-visible #replay-btn,
+        .envelope-scene.buttons-visible #customize-btn {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        #replay-btn:hover {
+            background: rgba(255, 224, 150, 0.28);
+            box-shadow: 0 0 16px rgba(255, 210, 120, 0.5);
+        }
+
+        #customize-btn:hover {
+            background: rgba(255, 107, 157, 0.32);
+            box-shadow: 0 0 16px rgba(255, 120, 170, 0.55);
+        }
+
+        /* Adjust CSS border-based envelope triangles for narrow screens */
+        @media (max-width: 430px) {
+            .envelope-body { height: 210px; }
+            .envelope-front::before { border-left-width: 46vw; border-top-width: 105px; border-bottom-width: 105px; }
+            .envelope-front::after { border-right-width: 46vw; border-top-width: 105px; border-bottom-width: 105px; }
+            .envelope-bottom { border-left-width: 46vw; border-right-width: 46vw; border-bottom-width: 112px; }
+            .envelope-flap { border-left-width: 46vw; border-right-width: 46vw; border-top-width: 116px; }
+            .wax-seal-btn { top: 92px; }
+            .envelope-scene.open { margin-top: min(14dvh, 100px); }
+            .envelope-scene.open .letter-paper {
+                height: min(52dvh, 360px);
+                max-height: 52dvh;
+                transform: translateY(-48px);
+                padding: 16px 14px 14px;
+            }
+        }
+        /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+#musicToggle {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 99999;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" autoplay loop>
+    <source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1798366794/Thadingut.aac" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" onclick="toggleMusic()">
+    🔊
+</button>
+<!-- 🔙 Back -->
+<a href="ATitleFestival.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+    <div id="stage">
+        <!-- Main Canvas Layer -->
+        <canvas id="sceneCanvas"></canvas>
+
+        <!-- Top Floating Burmese Instructions / Wishes -->
+        <div id="top-message">မီးပုံးပျံလေးတွေကို နှိပ်ပြီး လွှတ်တင်လိုက်ပါ...</div>
+
+        <!-- Center Sky Display for Countdown & Greeting -->
+        <div id="center-display"></div>
+
+        <!-- Foreground Wooden Pier, Bears & Interactive Lanterns (Crisp Inline SVG) -->
+        <div id="foreground-layer">
+            <svg id="pier-svg" viewBox="0 0 500 320" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="woodTop" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#6e5046"/>
+                        <stop offset="100%" stop-color="#3c2a29"/>
+                    </linearGradient>
+                    <linearGradient id="postGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#5c4038"/>
+                        <stop offset="50%" stop-color="#7c5b4f"/>
+                        <stop offset="100%" stop-color="#362423"/>
+                    </linearGradient>
+                    <radialGradient id="lanternGlowGrad" cx="50%" cy="55%" r="55%">
+                        <stop offset="0%" stop-color="#fff9d6"/>
+                        <stop offset="45%" stop-color="#ffbb4a"/>
+                        <stop offset="100%" stop-color="#e86a17"/>
+                    </radialGradient>
+                    <radialGradient id="lanternAura" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="rgba(255, 200, 90, 0.55)"/>
+                        <stop offset="100%" stop-color="rgba(255, 140, 30, 0)"/>
+                    </radialGradient>
+                    <linearGradient id="brownFur" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#9e623f"/>
+                        <stop offset="100%" stop-color="#704026"/>
+                    </linearGradient>
+                    <linearGradient id="creamFur" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#f7ebd5"/>
+                        <stop offset="100%" stop-color="#d7c2a3"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Wooden Pier Deck extending from bottom -->
+                <polygon points="188,165 312,165 390,320 110,320" fill="url(#woodTop)" stroke="#2c1d1c" stroke-width="2"/>
+                
+                <!-- Horizontal Plank Lines -->
+                <line x1="178" y1="184" x2="322" y2="184" stroke="#2c1d1c" stroke-width="2" opacity="0.65"/>
+                <line x1="168" y1="205" x2="332" y2="205" stroke="#2c1d1c" stroke-width="2" opacity="0.65"/>
+                <line x1="156" y1="228" x2="344" y2="228" stroke="#2c1d1c" stroke-width="2.2" opacity="0.65"/>
+                <line x1="143" y1="254" x2="357" y2="254" stroke="#2c1d1c" stroke-width="2.5" opacity="0.65"/>
+                <line x1="128" y1="284" x2="372" y2="284" stroke="#2c1d1c" stroke-width="3" opacity="0.65"/>
+
+                <!-- Pier Posts -->
+                <g>
+                    <!-- Left back post -->
+                    <rect x="172" y="136" width="16" height="44" rx="4" fill="url(#postGrad)"/>
+                    <ellipse cx="180" cy="138" rx="8" ry="3" fill="#9c7b6f"/>
+                    <!-- Right back post -->
+                    <rect x="312" y="136" width="16" height="44" rx="4" fill="url(#postGrad)"/>
+                    <ellipse cx="320" cy="138" rx="8" ry="3" fill="#9c7b6f"/>
+                    <!-- Left front post -->
+                    <rect x="128" y="218" width="22" height="102" rx="4" fill="url(#postGrad)"/>
+                    <ellipse cx="139" cy="220" rx="11" ry="4" fill="#9c7b6f"/>
+                    <!-- Right front post -->
+                    <rect x="350" y="218" width="22" height="102" rx="4" fill="url(#postGrad)"/>
+                    <ellipse cx="361" cy="220" rx="11" ry="4" fill="#9c7b6f"/>
+                </g>
+
+                <!-- Left Bear (Warm Brown with Red Scarf) sitting from behind -->
+                <g id="bear-left" transform="translate(182, 132)">
+                    <!-- Soft ground shadow -->
+                    <ellipse cx="32" cy="96" rx="28" ry="8" fill="rgba(0,0,0,0.35)"/>
+                    <!-- Body -->
+                    <ellipse cx="32" cy="70" rx="24" ry="26" fill="url(#brownFur)"/>
+                    <!-- Tail -->
+                    <circle cx="32" cy="86" r="8" fill="#b37550"/>
+                    <!-- Ears -->
+                    <circle cx="14" cy="14" r="9" fill="#824d30"/>
+                    <circle cx="50" cy="14" r="9" fill="#824d30"/>
+                    <!-- Head -->
+                    <ellipse cx="32" cy="28" rx="23" ry="20" fill="url(#brownFur)"/>
+                    <!-- Cozy Red Scarf -->
+                    <path d="M12,44 Q32,54 52,44 L50,53 Q32,62 14,53 Z" fill="#d93848"/>
+                    <!-- Scarf tails -->
+                    <path d="M22,52 L17,76 Q22,78 27,76 L30,54 Z" fill="#bf2c3b"/>
+                    <path d="M31,54 L33,73 Q37,75 41,72 L38,53 Z" fill="#e64555"/>
+                </g>
+
+                <!-- Right Bear (Cream White with Gold Scarf) sitting from behind -->
+                <g id="bear-right" transform="translate(254, 134)">
+                    <!-- Soft ground shadow -->
+                    <ellipse cx="32" cy="94" rx="27" ry="8" fill="rgba(0,0,0,0.35)"/>
+                    <!-- Body -->
+                    <ellipse cx="32" cy="68" rx="23" ry="25" fill="url(#creamFur)"/>
+                    <!-- Tail -->
+                    <circle cx="32" cy="84" r="8" fill="#fff6e6"/>
+                    <!-- Ears -->
+                    <circle cx="15" cy="14" r="8.5" fill="#d7c2a3"/>
+                    <circle cx="49" cy="14" r="8.5" fill="#d7c2a3"/>
+                    <!-- Head -->
+                    <ellipse cx="32" cy="28" rx="22" ry="19.5" fill="url(#creamFur)"/>
+                    <!-- Cozy Gold Scarf -->
+                    <path d="M13,44 Q32,53 51,44 L49,53 Q32,61 15,53 Z" fill="#f0b429"/>
+                    <!-- Scarf tails -->
+                    <path d="M22,52 L18,74 Q23,76 27,74 L30,54 Z" fill="#d69815"/>
+                    <path d="M32,54 L34,71 Q38,73 42,70 L39,53 Z" fill="#ffca4b"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Centered Interactive Sky Lanterns directly in front of the two bears -->
+        <div id="pier-lanterns-container">
+            <button id="lantern-left" class="pier-lantern-btn" type="button" aria-label="Release left lantern">
+                <svg viewBox="0 0 48 64" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="30" r="34" fill="url(#lanternAura)"/>
+                    <path d="M10,54 C4,40 2,20 12,8 C18,2 30,2 36,8 C46,20 44,40 38,54 Z" fill="url(#lanternGlowGrad)"/>
+                    <path d="M24,4 L24,54" stroke="rgba(220,110,20,0.28)" stroke-width="1.2"/>
+                    <path d="M15,6 Q11,30 16,54" stroke="rgba(220,110,20,0.24)" stroke-width="1" fill="none"/>
+                    <path d="M33,6 Q37,30 32,54" stroke="rgba(220,110,20,0.24)" stroke-width="1" fill="none"/>
+                    <ellipse cx="24" cy="54" rx="14" ry="3.5" fill="#9c420e"/>
+                    <circle cx="24" cy="51" r="4.5" fill="#fffdf0"/>
+                </svg>
+            </button>
+            <button id="lantern-right" class="pier-lantern-btn" type="button" aria-label="Release right lantern">
+                <svg viewBox="0 0 48 64" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="30" r="34" fill="url(#lanternAura)"/>
+                    <path d="M10,54 C4,40 2,20 12,8 C18,2 30,2 36,8 C46,20 44,40 38,54 Z" fill="url(#lanternGlowGrad)"/>
+                    <path d="M24,4 L24,54" stroke="rgba(220,110,20,0.28)" stroke-width="1.2"/>
+                    <path d="M15,6 Q11,30 16,54" stroke="rgba(220,110,20,0.24)" stroke-width="1" fill="none"/>
+                    <path d="M33,6 Q37,30 32,54" stroke="rgba(220,110,20,0.24)" stroke-width="1" fill="none"/>
+                    <ellipse cx="24" cy="54" rx="14" ry="3.5" fill="#9c420e"/>
+                    <circle cx="24" cy="51" r="4.5" fill="#fffdf0"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Floating Love Letter Lantern (Drops down after Heart Finale) -->
+        <div id="letter-lantern-wrapper">
+            <svg class="mini-lantern" viewBox="0 0 48 60">
+                <path d="M12,50 C6,36 4,18 14,8 C19,3 29,3 34,8 C44,18 42,36 36,50 Z" fill="url(#lanternGlowGrad)"/>
+                <ellipse cx="24" cy="50" rx="12" ry="3" fill="#9c420e"/>
+                <circle cx="24" cy="47" r="3.5" fill="#fffdf0"/>
+            </svg>
+            <div style="width:1px; height:16px; background:rgba(255,220,150,0.75);"></div>
+            <div class="hanging-envelope">
+                <div class="mini-wax-seal">❤</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D Opening Love Letter Modal -->
+    <div id="letter-modal">
+        <div class="envelope-scene" id="envelope-scene">
+            <div class="envelope-body">
+                <!-- Scrollable Burmese Tazaungdaing Letter -->
+                <div class="letter-paper">
+                    <div class="letter-title">ချစ်ရတဲ့ သူလေးဆီသို့...</div>
+                    <div class="letter-body">ပျော်ရွှင်ဖွယ် တန်ဆောင်တိုင် လပြည့်ညလေးပါနော်။
+
+ကောင်းကင်ယံမှာ တောက်ပနေတဲ့ မီးပုံးပျံလေးတွေလိုပဲ တို့ရဲ့ဘဝထဲမှာ အမြဲတမ်း လင်းလက်တောက်ပပေးနေတဲ့ မင်းကို အရမ်းကျေးဇူးတင်ပြီး အရမ်းချစ်ပါတယ်။ တန်ဆောင်မုန်းလပြည့်ညရဲ့ အေးချမ်းလှပမှုတွေနဲ့အတူ မင်းရဲ့နေ့ရက်တိုင်းဟာ အပြုံးတွေ၊ ကျန်းမာခြင်းတွေနဲ့ ပျော်ရွှင်မှုတွေ ပြည့်နှက်နေပါစေ။
+
+ဘယ်အချိန်ပဲဖြစ်ဖြစ် မင်းလက်ကို တွဲပြီး အတူတူ လျှောက်လှမ်းချင်ပါတယ်။ ဒီတန်ဆောင်တိုင်မှာတင် မကဘဲ နောင်နှစ်ပေါင်းများစွာ အတူတူ မီးပုံးပျံလွှတ်ရင်း ချစ်သွားကြမယ်နော်။</div>
+                    <div class="letter-heart-divider">♥ ♥ ♥</div>
+                    <div class="letter-signoff">အမြဲတမ်း ချစ်နေမယ့်<br>မင်းရဲ့ ချစ်သူ</div>
+                </div>
+
+                <!-- Envelope Flaps -->
+                <div class="envelope-front"></div>
+                <div class="envelope-bottom"></div>
+                <div class="envelope-flap"></div>
+                <button class="wax-seal-btn" id="open-seal-btn" aria-label="Open Letter">❤</button>
+            </div>
+
+            <!-- Action Buttons (Remain visible even after toggling the envelope closed) -->
+            <div class="envelope-actions">
+                <button id="replay-btn">ပြန်ကြည့်မည်</button>
+                <a id="customize-btn" href="Tazaungdaing_Love_Lanterns1.html">Customize</a>
+            </div>
+        </div>
+    </div>
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Festival";
+  const MINI_TITLE = "Tazaungdaing";
+  const TEMPLATE_NO = 1; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+  </script>
+    <script>
+        (function() {
+            const canvas = document.getElementById('sceneCanvas');
+            const ctx = canvas.getContext('2d');
+            const topMessage = document.getElementById('top-message');
+            const centerDisplay = document.getElementById('center-display');
+            const lanternLeft = document.getElementById('lantern-left');
+            const lanternRight = document.getElementById('lantern-right');
+            const letterLanternWrapper = document.getElementById('letter-lantern-wrapper');
+            const letterModal = document.getElementById('letter-modal');
+            const envelopeScene = document.getElementById('envelope-scene');
+            const openSealBtn = document.getElementById('open-seal-btn');
+            const replayBtn = document.getElementById('replay-btn');
+
+            let width = 0;
+            let height = 0;
+            let horizonY = 0;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            // Scene State Machine
+            let releasedCount = 0;
+            let fireworksEnabled = false;
+            let fireworkTaps = 0;
+            let heartFinaleTriggered = false;
+            let letterDescended = false;
+            let animationTime = 0;
+
+            // Entities
+            let stars = [];
+            let townWindows = [];
+            let flyingLanterns = [];
+            let fireworks = [];
+            let particles = [];
+            let waterRipples = [];
+
+            const WISH_1 = "တို့နှစ်ယောက်ရဲ့ အချစ်တွေ မီးပုံးပျံလေးလို အမြင့်ဆုံးထိ ပျံသန်းနိုင်ပါစေ...";
+            const WISH_2 = "တန်ဆောင်တိုင် လပြည့်ညလိုပဲ နှလုံးသားချင်း အမြဲ လင်းလက်နေပါစေ...";
+
+            function resize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                horizonY = height * 0.56;
+
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                initBackgroundElements();
+            }
+
+            function initBackgroundElements() {
+                // Twinkling Stars (balanced count for smooth 60fps on mobile)
+                stars = [];
+                const starCount = Math.min(90, Math.floor((width * height) / 9000));
+                for (let i = 0; i < starCount; i++) {
+                    stars.push({
+                        x: Math.random() * width,
+                        y: Math.random() * (horizonY * 0.88),
+                        r: Math.random() * 1.6 + 0.5,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: 0.015 + Math.random() * 0.03
+                    });
+                }
+
+                // Distant Town Windows along the horizon
+                townWindows = [];
+                const buildingCount = width < 600 ? 10 : 18;
+                for (let i = 0; i < buildingCount; i++) {
+                    const bx = (i / buildingCount) * width + (Math.random() - 0.5) * 20;
+                    const bw = 18 + Math.random() * 20;
+                    const bh = 16 + Math.random() * 22;
+                    const wins = [];
+                    const rows = Math.random() > 0.5 ? 2 : 1;
+                    for (let r = 0; r < rows; r++) {
+                        wins.push({
+                            ox: bw * 0.28,
+                            oy: bh - 9 - r * 9,
+                            lit: Math.random() > 0.15
+                        });
+                        if (bw > 24) {
+                            wins.push({
+                                ox: bw * 0.62,
+                                oy: bh - 9 - r * 9,
+                                lit: Math.random() > 0.25
+                            });
+                        }
+                    }
+                    townWindows.push({ x: bx, w: bw, h: bh, wins });
+                }
+
+                // Subtle shimmering water lines
+                waterRipples = [];
+                for (let i = 0; i < 28; i++) {
+                    waterRipples.push({
+                        x: Math.random() * width,
+                        y: horizonY + 12 + Math.random() * (height - horizonY - 24),
+                        len: 20 + Math.random() * 55,
+                        speed: 0.15 + Math.random() * 0.3,
+                        alpha: 0.06 + Math.random() * 0.12
+                    });
+                }
+            }
+
+            function setTopMessage(text) {
+                topMessage.classList.add('fade-out');
+                setTimeout(() => {
+                    topMessage.textContent = text;
+                    topMessage.classList.remove('fade-out');
+                }, 400);
+            }
+
+            function drawSkyAndMoon() {
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+                skyGrad.addColorStop(0, '#120b29');
+                skyGrad.addColorStop(0.45, '#2b1d52');
+                skyGrad.addColorStop(0.85, '#4e3163');
+                skyGrad.addColorStop(1, '#68406e');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, width, horizonY + 2);
+
+                // Stars
+                for (let s of stars) {
+                    const twinkle = 0.4 + 0.6 * Math.sin(animationTime * s.speed * 60 + s.phase);
+                    ctx.fillStyle = `rgba(255, 248, 220, ${twinkle})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Glowing Full Moon (တန်ဆောင်မုန်းလပြည့်)
+                const moonX = width * 0.76;
+                const moonY = height * 0.17;
+                const moonR = Math.min(width, height) * 0.062;
+
+                const halo = ctx.createRadialGradient(moonX, moonY, moonR * 0.6, moonX, moonY, moonR * 4.2);
+                halo.addColorStop(0, 'rgba(255, 244, 198, 0.48)');
+                halo.addColorStop(0.35, 'rgba(255, 215, 130, 0.16)');
+                halo.addColorStop(1, 'rgba(255, 200, 120, 0)');
+                ctx.fillStyle = halo;
+                ctx.beginPath();
+                ctx.arc(moonX, moonY, moonR * 4.2, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#fff6d6';
+                ctx.beginPath();
+                ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            function drawHillsAndSkyline() {
+                // Distant rolling hills
+                ctx.fillStyle = '#33204a';
+                ctx.beginPath();
+                ctx.moveTo(0, horizonY);
+                ctx.quadraticCurveTo(width * 0.18, horizonY - height * 0.13, width * 0.42, horizonY - height * 0.04);
+                ctx.quadraticCurveTo(width * 0.72, horizonY - height * 0.16, width, horizonY - height * 0.03);
+                ctx.lineTo(width, horizonY + 2);
+                ctx.lineTo(0, horizonY + 2);
+                ctx.closePath();
+                ctx.fill();
+
+                // Closer hills silhouette
+                ctx.fillStyle = '#201336';
+                ctx.beginPath();
+                ctx.moveTo(0, horizonY);
+                ctx.quadraticCurveTo(width * 0.25, horizonY - height * 0.055, width * 0.55, horizonY - height * 0.015);
+                ctx.quadraticCurveTo(width * 0.82, horizonY - height * 0.08, width, horizonY - height * 0.02);
+                ctx.lineTo(width, horizonY + 2);
+                ctx.lineTo(0, horizonY + 2);
+                ctx.closePath();
+                ctx.fill();
+
+                // Charming town buildings with glowing yellow windows
+                for (let b of townWindows) {
+                    ctx.fillStyle = '#180f2b';
+                    ctx.fillRect(b.x, horizonY - b.h, b.w, b.h + 2);
+                    // Roof
+                    ctx.beginPath();
+                    ctx.moveTo(b.x - 2, horizonY - b.h);
+                    ctx.lineTo(b.x + b.w / 2, horizonY - b.h - 9);
+                    ctx.lineTo(b.x + b.w + 2, horizonY - b.h);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Warm glowing windows
+                    for (let w of b.wins) {
+                        if (w.lit) {
+                            ctx.fillStyle = 'rgba(255, 224, 130, 0.88)';
+                            ctx.fillRect(b.x + w.ox, horizonY - w.oy, 4, 5);
+                        }
+                    }
+                }
+
+                // Subtle Myanmar-inspired Pagoda Spire Silhouette on the horizon
+                const px = width * 0.61;
+                const py = horizonY;
+                ctx.fillStyle = '#160d29';
+                ctx.beginPath();
+                ctx.moveTo(px - 28, py);
+                ctx.lineTo(px - 22, py - 14);
+                ctx.lineTo(px - 16, py - 18);
+                ctx.lineTo(px - 12, py - 34);
+                ctx.lineTo(px - 5, py - 56);
+                ctx.lineTo(px, py - 78); // Spire peak (Hti)
+                ctx.lineTo(px + 5, py - 56);
+                ctx.lineTo(px + 12, py - 34);
+                ctx.lineTo(px + 16, py - 18);
+                ctx.lineTo(px + 22, py - 14);
+                ctx.lineTo(px + 28, py);
+                ctx.closePath();
+                ctx.fill();
+
+                // Soft warm glow on pagoda spire tip
+                ctx.fillStyle = 'rgba(255, 220, 120, 0.75)';
+                ctx.beginPath();
+                ctx.arc(px, py - 78, 2.2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            function drawLake() {
+                const waterGrad = ctx.createLinearGradient(0, horizonY, 0, height);
+                waterGrad.addColorStop(0, '#4d3163');
+                waterGrad.addColorStop(0.28, '#2d1c48');
+                waterGrad.addColorStop(1, '#0c071b');
+                ctx.fillStyle = waterGrad;
+                ctx.fillRect(0, horizonY, width, height - horizonY);
+
+                // Moon reflection on water
+                const moonX = width * 0.76;
+                for (let i = 0; i < 14; i++) {
+                    const ry = horizonY + 10 + i * ((height - horizonY) * 0.042);
+                    const rw = 26 + i * 3 + Math.sin(animationTime * 2 + i) * 10;
+                    const alpha = Math.max(0.03, 0.24 - i * 0.015);
+                    ctx.fillStyle = `rgba(255, 238, 180, ${alpha})`;
+                    ctx.fillRect(moonX - rw / 2, ry, rw, 2.5);
+                }
+
+                // Shimmering ripples
+                for (let r of waterRipples) {
+                    r.x += r.speed;
+                    if (r.x > width + 20) r.x = -r.len;
+                    ctx.fillStyle = `rgba(255, 210, 240, ${r.alpha})`;
+                    ctx.fillRect(r.x, r.y, r.len, 1.4);
+                }
+
+                // Distant window reflections
+                for (let b of townWindows) {
+                    if (b.wins.some(w => w.lit)) {
+                        ctx.fillStyle = 'rgba(255, 215, 110, 0.14)';
+                        ctx.fillRect(b.x + 4, horizonY + 4, b.w * 0.5, 16);
+                    }
+                }
+            }
+
+            // Flying Sky Lanterns + Water Reflections
+            function spawnFlyingLantern(startX, startY) {
+                flyingLanterns.push({
+                    x: startX,
+                    y: startY,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: -(0.7 + Math.random() * 0.25),
+                    scale: 1,
+                    swayPhase: Math.random() * Math.PI * 2,
+                    alpha: 1
+                });
+            }
+
+            function updateAndDrawFlyingLanterns() {
+                for (let i = flyingLanterns.length - 1; i >= 0; i--) {
+                    const l = flyingLanterns[i];
+                    l.swayPhase += 0.025;
+                    l.x += l.vx + Math.sin(l.swayPhase) * 0.32;
+                    l.y += l.vy;
+                    l.scale = Math.max(0.28, l.scale * 0.9976);
+                    if (l.y < height * 0.08) l.alpha -= 0.008;
+
+                    if (l.alpha <= 0 || l.y < -60) {
+                        flyingLanterns.splice(i, 1);
+                        continue;
+                    }
+
+                    // Draw lantern glow
+                    const gr = 32 * l.scale;
+                    const grad = ctx.createRadialGradient(l.x, l.y, gr * 0.15, l.x, l.y, gr * 1.4);
+                    grad.addColorStop(0, `rgba(255, 240, 175, ${0.7 * l.alpha})`);
+                    grad.addColorStop(1, 'rgba(255, 150, 30, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(l.x, l.y, gr * 1.4, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Lantern body
+                    ctx.save();
+                    ctx.translate(l.x, l.y);
+                    ctx.scale(l.scale, l.scale);
+                    ctx.globalAlpha = l.alpha;
+                    ctx.fillStyle = '#ffbc42';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, 14, 18, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#fff9d6';
+                    ctx.beginPath();
+                    ctx.arc(0, 11, 4.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+
+                    // Water reflection below horizon
+                    if (l.y < horizonY) {
+                        const dist = horizonY - l.y;
+                        const ry = horizonY + dist * 0.42;
+                        if (ry < height) {
+                            ctx.fillStyle = `rgba(255, 195, 85, ${0.22 * l.alpha * l.scale})`;
+                            ctx.beginPath();
+                            ctx.ellipse(l.x, ry, 18 * l.scale, 4.5 * l.scale, 0, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+                }
+            }
+
+            // Fireworks System
+            const FIREWORK_COLORS = ['#ffd166', '#ff6b9d', '#c77dff', '#72efdd', '#ffe599', '#ff9f1c'];
+
+            function launchFirework(targetX, targetY, isHeart = false) {
+                const startX = targetX + (Math.random() - 0.5) * 60;
+                const color = FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)];
+                fireworks.push({
+                    x: startX,
+                    y: horizonY,
+                    tx: targetX,
+                    ty: targetY,
+                    vx: (targetX - startX) / 28,
+                    vy: (targetY - horizonY) / 28,
+                    color,
+                    isHeart
+                });
+            }
+
+            function createBurst(x, y, color, isHeart = false) {
+                if (isHeart) {
+                    const count = 90;
+                    const heartScale = Math.min(width, height) * 0.011;
+                    for (let i = 0; i < count; i++) {
+                        const t = (i / count) * Math.PI * 2;
+                        const hx = 16 * Math.pow(Math.sin(t), 3);
+                        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                        particles.push({
+                            x,
+                            y,
+                            vx: hx * heartScale * 0.42,
+                            vy: hy * heartScale * 0.42,
+                            alpha: 1,
+                            decay: 0.0085 + Math.random() * 0.004,
+                            color: i % 2 === 0 ? '#ff6b9d' : '#ffd166',
+                            size: 2.6 + Math.random() * 1.4
+                        });
+                    }
+                } else {
+                    const count = 42;
+                    for (let i = 0; i < count; i++) {
+                        const angle = (i / count) * Math.PI * 2 + Math.random() * 0.15;
+                        const speed = 1.6 + Math.random() * 3.4;
+                        particles.push({
+                            x,
+                            y,
+                            vx: Math.cos(angle) * speed,
+                            vy: Math.sin(angle) * speed,
+                            alpha: 1,
+                            decay: 0.014 + Math.random() * 0.012,
+                            color,
+                            size: 1.8 + Math.random() * 1.5
+                        });
+                    }
+                }
+            }
+
+            function updateAndDrawFireworks() {
+                for (let i = fireworks.length - 1; i >= 0; i--) {
+                    const fw = fireworks[i];
+                    fw.x += fw.vx;
+                    fw.y += fw.vy;
+
+                    ctx.fillStyle = '#fff8dc';
+                    ctx.beginPath();
+                    ctx.arc(fw.x, fw.y, 2.5, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    if (Math.hypot(fw.tx - fw.x, fw.ty - fw.y) < 12) {
+                        createBurst(fw.tx, fw.ty, fw.color, fw.isHeart);
+                        fireworks.splice(i, 1);
+                    }
+                }
+
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.032; // gentle gravity
+                    p.vx *= 0.985;
+                    p.alpha -= p.decay;
+
+                    if (p.alpha <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Soft reflection on the water
+                    if (p.y < horizonY) {
+                        const ry = horizonY + (horizonY - p.y) * 0.36;
+                        if (ry < height) {
+                            ctx.globalAlpha = Math.max(0, p.alpha * 0.22);
+                            ctx.beginPath();
+                            ctx.arc(p.x, ry, p.size * 1.3, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+                    ctx.restore();
+                }
+            }
+
+            function loop() {
+                animationTime += 0.016;
+                drawSkyAndMoon();
+                drawHillsAndSkyline();
+                drawLake();
+                updateAndDrawFlyingLanterns();
+                updateAndDrawFireworks();
+                requestAnimationFrame(loop);
+            }
+
+            // Interactive Flow Handlers
+            function handleLanternRelease(el, wishText) {
+                if (el.classList.contains('released')) return;
+                const rect = el.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+
+                el.classList.add('released');
+                spawnFlyingLantern(cx, cy);
+                releasedCount++;
+                setTopMessage(wishText);
+
+                if (releasedCount === 2) {
+                    setTimeout(startCountdownSequence, 2400);
+                }
+            }
+
+            lanternLeft.addEventListener('click', (e) => {
+                e.stopPropagation();
+                handleLanternRelease(lanternLeft, WISH_1);
+            });
+
+            lanternRight.addEventListener('click', (e) => {
+                e.stopPropagation();
+                handleLanternRelease(lanternRight, WISH_2);
+            });
+
+            function startCountdownSequence() {
+                setTopMessage('');
+                const nums = [3, 2, 1];
+                let idx = 0;
+
+                function showNext() {
+                    if (idx < nums.length) {
+                        centerDisplay.innerHTML = `<div class="countdown-num">${nums[idx]}</div>`;
+                        centerDisplay.classList.add('visible');
+                        idx++;
+                        setTimeout(showNext, 1000);
+                    } else {
+                        centerDisplay.innerHTML = `<div class="greeting-text">ပျော်ရွှင်ဖွယ် တန်ဆောင်တိုင်ပါ ချစ်ရသူ</div>`;
+                        centerDisplay.classList.add('visible');
+                        launchFirework(width * 0.3, height * 0.24);
+                        launchFirework(width * 0.72, height * 0.22);
+
+                        setTimeout(() => {
+                            fireworksEnabled = true;
+                            setTopMessage("ကောင်းကင်ကို နှိပ်ပြီး မီးရှူးမီးပန်းလေးတွေ ဖောက်ကြည့်ပါ...");
+                        }, 1800);
+                    }
+                }
+                showNext();
+            }
+
+            // Sky tap for fireworks
+            canvas.addEventListener('click', (e) => {
+                if (!fireworksEnabled) return;
+                const rect = canvas.getBoundingClientRect();
+                const tx = e.clientX - rect.left;
+                const ty = e.clientY - rect.top;
+                if (ty > horizonY + 10) return;
+
+                launchFirework(tx, ty);
+                fireworkTaps++;
+
+                if (fireworkTaps >= 4 && !heartFinaleTriggered) {
+                    heartFinaleTriggered = true;
+                    setTimeout(triggerHeartFinale, 700);
+                }
+            });
+
+            function triggerHeartFinale() {
+                launchFirework(width * 0.5, height * 0.28, true);
+                centerDisplay.innerHTML = `<div class="finale-text">ထာဝရ အချစ်များစွာဖြင့်...</div>`;
+                centerDisplay.classList.add('visible');
+
+                setTimeout(() => {
+                    letterDescended = true;
+                    letterLanternWrapper.classList.add('descend');
+                    setTopMessage("စာအိတ်လေးကို နှိပ်ပြီး ဖွင့်ကြည့်ပါ...");
+                }, 2600);
+            }
+
+            // Open full 3D Love Letter Modal when clicking the floating letter lantern
+            letterLanternWrapper.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!letterDescended) return;
+                letterLanternWrapper.classList.add('hidden-lantern');
+                letterModal.classList.add('active');
+                envelopeScene.classList.add('buttons-visible');
+                setTopMessage('');
+            });
+
+            // Open / Toggle envelope with 3D flap animation
+            function toggleEnvelope() {
+                const isOpen = envelopeScene.classList.contains('open');
+                if (!isOpen) {
+                    envelopeScene.classList.add('open');
+                    envelopeScene.classList.add('buttons-visible');
+                } else {
+                    envelopeScene.classList.remove('open');
+                    // Keep both buttons visible by NOT removing 'buttons-visible'
+                }
+            }
+
+            openSealBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleEnvelope();
+            });
+
+            // Allow tapping anywhere on envelope body (or opened letter) to toggle open/close
+            document.querySelector('.envelope-body').addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleEnvelope();
+            });
+
+            // Replay Experience
+            replayBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                envelopeScene.classList.remove('open', 'buttons-visible');
+                letterModal.classList.remove('active');
+
+                releasedCount = 0;
+                fireworksEnabled = false;
+                fireworkTaps = 0;
+                heartFinaleTriggered = false;
+                letterDescended = false;
+                flyingLanterns = [];
+                fireworks = [];
+                particles = [];
+
+                lanternLeft.classList.remove('released');
+                lanternRight.classList.remove('released');
+                letterLanternWrapper.classList.remove('descend', 'hidden-lantern');
+                centerDisplay.classList.remove('visible');
+                centerDisplay.innerHTML = '';
+
+                setTimeout(() => {
+                    setTopMessage("မီးပုံးပျံလေးတွေကို နှိပ်ပြီး လွှတ်တင်လိုက်ပါ...");
+                }, 400);
+            });
+
+            window.addEventListener('resize', resize);
+            resize();
+            loop();
+        })();
+        const bgMusic = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+function toggleMusic() {
+
+    if (bgMusic.paused) {
+        bgMusic.play();
+        musicToggle.innerHTML = "🔊";
+    } else {
+        bgMusic.pause();
+        musicToggle.innerHTML = "🔇";
+    }
+
+}
+    </script>
+</body>
+</html>

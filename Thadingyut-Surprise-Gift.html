@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>သီတင်းကျွတ် အမှတ်တရ - ချစ်ရသူလေးအတွက်</title>
+  <!-- Load Burmese Fonts: Noto Serif Myanmar & Padauk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #140824;
+      font-family: 'Noto Serif Myanmar', 'Padauk', serif;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    /* Smooth text fade transitions */
+    .poetic-text {
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75), 0 0 24px rgba(255, 183, 77, 0.35);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .text-hidden {
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+    }
+
+    .text-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Vintage Parchment Letter Styling */
+    .parchment-card {
+      background: radial-gradient(circle at center, #fdf7eb 0%, #f7ead2 72%, #ead2ac 100%);
+      box-shadow:
+        0 0 60px rgba(255, 210, 125, 0.65),
+        inset 0 0 38px rgba(186, 122, 56, 0.25);
+      border: 1px solid rgba(212, 163, 98, 0.55);
+    }
+
+    /* Subtle floating animation for prompt */
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+    .pulse-soft {
+      animation: gentlePulse 2.6s infinite ease-in-out;
+    }
+
+    /* Golden flash overlay when opening the final lantern */
+    #flashOverlay {
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+  </style>
+</head>
+<body class="relative w-full h-full">
+<!-- 🔙 Back -->
+<a href="ATitleFestival.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+  <!-- Main Interactive Sky & Water Canvas -->
+  <canvas id="sceneCanvas"></canvas>
+
+  <!-- Top-Right Minimal Controls (Audio & Fullscreen) -->
+  <div class="fixed top-4 right-4 z-30 flex items-center gap-2.5">
+    <button id="soundToggleBtn" aria-label="Toggle Music"
+      class="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 backdrop-blur-md border border-amber-200/30 flex items-center justify-center text-amber-100 shadow-lg transition">
+      <!-- Speaker Icon (Unmuted by default, starts on first touch) -->
+      <svg id="iconSoundOn" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+      </svg>
+      <svg id="iconSoundOff" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+      </svg>
+    </button>
+
+    <button id="fullscreenBtn" aria-label="Toggle Fullscreen"
+      class="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 backdrop-blur-md border border-amber-200/30 flex items-center justify-center text-amber-100 shadow-lg transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Top Narrative Prompt Overlay -->
+  <div class="fixed top-14 sm:top-16 inset-x-0 z-20 flex flex-col items-center justify-center px-6 pointer-events-none text-center">
+    <h1 id="mainPrompt"
+      class="poetic-text text-visible text-amber-50 text-2xl sm:text-3xl md:text-4xl font-semibold leading-relaxed tracking-wide max-w-xl">
+      မီးထွန်းဖို့ ဖိထားပေးပါ
+    </h1>
+    <p id="subPrompt"
+      class="poetic-text text-visible mt-2 text-amber-200/80 text-xs sm:text-sm tracking-wider">
+      (မီးပုံးလေးပေါ်တွင် ဖိထားပေးပါ)
+    </p>
+  </div>
+
+  <!-- Stage 3 Bottom Interactive Message Pill & "Look at the sky" Button -->
+  <div id="bottomControls"
+    class="fixed bottom-7 sm:bottom-10 inset-x-0 z-20 flex flex-col items-center justify-center px-5 gap-3.5 pointer-events-none transition-opacity duration-500 opacity-0">
+    
+    <!-- Romantic Quote Pill when tapping lanterns -->
+    <div id="quotePill"
+      class="text-hidden max-w-md w-full rounded-2xl bg-[#1c0b2e]/75 backdrop-blur-md border border-amber-300/30 px-5 py-3.5 text-center shadow-2xl">
+      <p id="quoteText" class="text-amber-50 text-sm sm:text-base leading-relaxed font-normal">
+        ကောင်းကင်ပေါ်က မီးပုံးလေးတွေထက် မင်းအပြုံးလေးက ပိုပြီးလင်းလက်နေလို့...
+      </p>
+    </div>
+
+    <!-- Action Button to Form Heart & Sky Text -->
+    <button id="lookSkyBtn"
+      class="pointer-events-auto rounded-full bg-gradient-to-r from-amber-300 via-amber-200 to-yellow-300 text-[#2b1238] font-bold text-sm sm:text-base px-7 py-3 shadow-[0_0_25px_rgba(252,211,77,0.5)] hover:shadow-[0_0_35px_rgba(252,211,77,0.8)] active:scale-95 transition transform">
+      ကောင်းကင်ကြီးကို ကြည့်မယ်
+    </button>
+  </div>
+
+  <!-- Golden Light Flash Overlay -->
+  <div id="flashOverlay" class="fixed inset-0 z-30 bg-amber-100 pointer-events-none opacity-0"></div>
+
+  <!-- Final Vintage Love Letter Modal -->
+  <div id="letterModal"
+    class="fixed inset-0 z-40 flex items-center justify-center p-4 sm:p-6 pb-20 bg-black/45 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-700">
+    <div id="letterCard"
+      class="parchment-card relative w-full max-w-md max-h-[82vh] overflow-y-auto rounded-2xl px-6 py-8 sm:px-9 sm:py-10 text-[#4a2511] transform scale-95 transition-transform duration-700">
+      
+      <!-- Decorative Corner Flourishes -->
+      <div class="text-center mb-4">
+        <span class="inline-block text-xs tracking-[0.25em] uppercase text-[#8c4a27]/80 font-semibold">
+          သို့
+        </span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-[#9c3d18] tracking-wide">
+          ချစ်ရသူလေး
+        </h2>
+        <div class="w-16 h-[1.5px] bg-gradient-to-r from-transparent via-[#b85d2b]/60 to-transparent mx-auto mt-3"></div>
+      </div>
+
+      <!-- Heartfelt Burmese Thadingyut Letter Body -->
+      <div class="space-y-4 text-sm sm:text-[15.5px] leading-[1.95] text-[#3d1e0d] text-left sm:text-justify font-normal">
+        <p>
+          ကောင်းကင်ပေါ်တက်သွားတဲ့ မီးပုံးလေးတိုင်းမှာ ဆုတောင်းတစ်ခုစီ ပါသွားတယ်လို့ ပြောကြတယ်။ ကိုယ့်မှာတော့ ဆုတောင်းတစ်ခုတည်းပဲ ရှိလို့ အကြိမ်ပေါင်းထောင်ချီ ထပ်ခါထပ်ခါ ဆုတောင်းလိုက်ပါတယ်။
+        </p>
+        <p>
+          ဆုတောင်းအားလုံးက အတူတူပါပဲ... မင်း ကိုယ့်အနားမှာ အမြဲရှိနေပေးဖို့၊ တို့နှစ်ယောက် အတူတူ ရှေ့ဆက်နိုင်ဖို့နဲ့ မင်းရောက်လာတိုင်း ခံစားရတဲ့ ဒီနွေးထွေးမှုလေး ဘယ်တော့မှ ပျောက်ပျက်မသွားဖို့ပါပဲ။
+        </p>
+        <p>
+          ကိုယ့်ဘဝမှာ မင်း ဘယ်လောက်အရေးပါလဲဆိုတာ သံသယဝင်မိတဲ့အခါတိုင်း ကောင်းကင်ကြီးကို မော့ကြည့်လိုက်ပါနော်။
+        </p>
+      </div>
+
+      <!-- Sign-off -->
+      <div class="mt-7 text-right">
+        <p class="text-base sm:text-lg font-bold text-[#9c3d18] italic">
+          မင်းကို အချစ်ဆုံးသူ
+        </p>
+      </div>
+
+      <!-- Return to Sky Button -->
+      <div class="mt-7 pt-3 border-t border-[#b85d2b]/20 text-center">
+        <button id="returnSkyBtn"
+          class="inline-flex items-center justify-center rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold text-[#7a3314] hover:text-[#4a1c08] bg-[#e8cfa6]/60 hover:bg-[#e2c28e] active:scale-95 transition">
+          ကောင်းကင်ဆီ ပြန်သွားမယ်
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Customize Button (Appears outside bottom of letter & stays when returning to sky) -->
+  <div id="customizeBtnWrapper"
+    class="fixed bottom-5 inset-x-0 z-50 hidden justify-center pointer-events-none opacity-0 transition-opacity duration-700">
+    <a id="customizeBtn" href="Thadingyut-Surprise-Gift1.html"
+      class="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-300 via-amber-200 to-yellow-300 text-[#2b1238] font-bold text-sm sm:text-base px-7 py-2.5 shadow-[0_0_25px_rgba(252,211,77,0.55)] hover:shadow-[0_0_35px_rgba(252,211,77,0.85)] active:scale-95 transition transform border border-amber-100/80">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+      </svg>
+      <span>Customize</span>
+    </a>
+  </div>
+<script type="module">
+  import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ";
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // Dashboard groups နဲ့ စာလုံးပေါင်း တူပါစေ
+  const CATEGORY = "Festival";
+  const MINI_TITLE = "Tazaungdaing"; // Tazaungdaing အစား လိုအပ်သလို ပြောင်းပါ
+  const TEMPLATE_NO = 2;
+
+  function getVisitorId() {
+    try {
+      let id = localStorage.getItem("vt_visitor_id");
+      if (!id) {
+        id = (typeof crypto !== "undefined" && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : "v_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+        localStorage.setItem("vt_visitor_id", id);
+      }
+      return id;
+    } catch {
+      return "v_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+    }
+  }
+
+  async function trackTemplateView() {
+    try {
+      const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+      if (sessionStorage.getItem(guardKey)) return;
+
+      const { error } = await supabase.from("template_views").insert({
+        visitor_id: getVisitorId(),
+        category: CATEGORY,
+        mini_title: MINI_TITLE,
+        template_no: TEMPLATE_NO,
+      });
+
+      if (error) {
+        console.error("template_views error:", error.message);
+      } else {
+        sessionStorage.setItem(guardKey, "1");
+      }
+    } catch (err) {
+      console.error("Tracking failed:", err);
+    }
+  }
+
+  trackTemplateView();
+</script>
+  <script>
+    /**
+     * ============================================================================
+     * 1. LOUD ROMANTIC WEB AUDIO ENGINE (Synthesized Music Box, Piano & Warm Pad)
+     * ============================================================================
+     */
+    class RomanticAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.compressor = null;
+        this.isMuted = false;
+        this.isPlaying = false;
+        this.loopTimer = null;
+        this.stepIndex = 0;
+
+        // Lush romantic chord progression in F Major / D Minor (Fmaj7 -> C/E -> Dm7 -> Bbmaj7)
+        this.progression = [
+          {
+            pad: [174.61, 220.00, 261.63, 329.63], // Fmaj7
+            melody: [523.25, 659.25, 587.33, 523.25, 440.00, 523.25, 659.25, 783.99]
+          },
+          {
+            pad: [164.81, 196.00, 261.63, 392.00], // C/E
+            melody: [783.99, 659.25, 587.33, 523.25, 587.33, 659.25, 523.25, 392.00]
+          },
+          {
+            pad: [146.83, 220.00, 261.63, 349.23], // Dm7
+            melody: [440.00, 523.25, 587.33, 659.25, 698.46, 659.25, 587.33, 523.25]
+          },
+          {
+            pad: [116.54, 174.61, 220.00, 293.66], // Bbmaj7
+            melody: [587.33, 523.25, 440.00, 392.00, 440.00, 523.25, 587.33, 659.25]
+          }
+        ];
+      }
+
+      initAndStart() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+
+          this.compressor = this.ctx.createDynamicsCompressor();
+          this.compressor.threshold.setValueAtTime(-14, this.ctx.currentTime);
+          this.compressor.knee.setValueAtTime(18, this.ctx.currentTime);
+          this.compressor.ratio.setValueAtTime(6, this.ctx.currentTime);
+          this.compressor.attack.setValueAtTime(0.01, this.ctx.currentTime);
+          this.compressor.release.setValueAtTime(0.2, this.ctx.currentTime);
+
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.setValueAtTime(this.isMuted ? 0 : 0.92, this.ctx.currentTime);
+
+          this.compressor.connect(this.masterGain);
+          this.masterGain.connect(this.ctx.destination);
+        }
+
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+
+        if (!this.isPlaying) {
+          this.isPlaying = true;
+          this.scheduleMusicLoop();
+        }
+      }
+
+      toggleMute() {
+        this.isMuted = !this.isMuted;
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
+          this.masterGain.gain.setTargetAtTime(this.isMuted ? 0 : 0.92, this.ctx.currentTime, 0.08);
+        }
+        return this.isMuted;
+      }
+
+      playPadChord(freqs, duration) {
+        if (!this.ctx || this.isMuted) return;
+        const now = this.ctx.currentTime;
+
+        freqs.forEach((freq) => {
+          const osc1 = this.ctx.createOscillator();
+          const osc2 = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
+          const gain = this.ctx.createGain();
+
+          osc1.type = 'triangle';
+          osc2.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, now);
+          osc2.frequency.setValueAtTime(freq * 1.003, now);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(950, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.14, now + 0.45);
+          gain.gain.setValueAtTime(0.13, now + duration - 0.5);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+          osc1.connect(filter);
+          osc2.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.compressor);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + duration + 0.05);
+          osc2.stop(now + duration + 0.05);
+        });
+      }
+
+      playMelodyNote(freq, duration = 1.1, volume = 0.28) {
+        if (!this.ctx || this.isMuted) return;
+        const now = this.ctx.currentTime;
+
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const overtoneGain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        overtone.type = 'triangle';
+        overtone.frequency.setValueAtTime(freq * 2, now);
+        overtoneGain.gain.setValueAtTime(0.05, now);
+        overtoneGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.35);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        overtone.connect(overtoneGain);
+        overtoneGain.connect(gain);
+        gain.connect(this.compressor);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + duration + 0.05);
+        overtone.stop(now + duration + 0.05);
+      }
+
+      scheduleMusicLoop() {
+        const beatMs = 460;
+
+        const tick = () => {
+          if (!this.isPlaying) return;
+
+          const barIndex = Math.floor(this.stepIndex / 8) % this.progression.length;
+          const noteInBar = this.stepIndex % 8;
+          const currentBar = this.progression[barIndex];
+
+          if (noteInBar === 0) {
+            this.playPadChord(currentBar.pad, (beatMs * 8) / 1000);
+          }
+
+          const noteFreq = currentBar.melody[noteInBar];
+          if (noteFreq) {
+            const accent = (noteInBar === 0 || noteInBar === 4) ? 0.34 : 0.24;
+            this.playMelodyNote(noteFreq, 1.35, accent);
+          }
+
+          this.stepIndex++;
+          this.loopTimer = setTimeout(tick, beatMs);
+        };
+
+        tick();
+      }
+
+      playChime(baseFreq = 880) {
+        if (!this.ctx || this.isMuted) return;
+        const notes = [baseFreq, baseFreq * 1.25, baseFreq * 1.5];
+        notes.forEach((f, idx) => {
+          setTimeout(() => {
+            this.playMelodyNote(f, 0.9, 0.22);
+          }, idx * 65);
+        });
+      }
+    }
+
+    const audio = new RomanticAudioEngine();
+
+    /**
+     * ============================================================================
+     * 2. STATE & ROMANTIC BURMESE CONTENT (Upgraded 5 Poetic Quotes)
+     * ============================================================================
+     */
+    const STAGES = {
+      HOLD_TO_LIGHT: 0,
+      READY_TO_RELEASE: 1,
+      FIRST_LANTERN_RISING: 2,
+      SKY_FILLING: 3,
+      TAP_LANTERNS: 4,
+      FORMING_HEART: 5,
+      FORMING_TEXT: 6,
+      FINAL_LANTERN_READY: 7,
+      LETTER_OPEN: 8
+    };
+
+    const ROMANTIC_QUOTES = [
+      "ကောင်းကင်ပေါ်က မီးပုံးလေးတွေထက် မင်းအပြုံးလေးက ပိုပြီးလင်းလက်နေလို့...",
+      "မင်းဘေးမှာ ရှိနေတဲ့ အချိန်တိုင်းက ကိုယ့်ဘဝရဲ့ အလှပဆုံး ညချမ်းလေးတွေပါပဲ...",
+      "ဘယ်နှစ်ကြိမ်ပဲ မီးပုံးလွှတ်လွှတ် ကိုယ့်ဆုတောင်းကတော့ မင်းတစ်ယောက်တည်းပါပဲ...",
+      "လမင်းကြီးက ကောင်းကင်ကို အလှဆင်သလို မင်းကလည်း ကိုယ့်ကမ္ဘာလေးကို ပြည့်စုံစေလို့...",
+      "နောင်နှစ်သီတင်းကျွတ်တိုင်းလည်း ဒီလိုပဲ မင်းလက်ကို တွဲပြီး အတူတူ ရှိချင်ပါသေးတယ်..."
+    ];
+
+    let currentStage = STAGES.HOLD_TO_LIGHT;
+    let isHolding = false;
+    let holdProgress = 0;
+    let quoteIndex = 0;
+    let stageTimer = 0;
+    let timeElapsed = 0;
+
+    // UI Elements
+    const canvas = document.getElementById('sceneCanvas');
+    const ctx = canvas.getContext('2d');
+    const mainPrompt = document.getElementById('mainPrompt');
+    const subPrompt = document.getElementById('subPrompt');
+    const bottomControls = document.getElementById('bottomControls');
+    const quotePill = document.getElementById('quotePill');
+    const quoteText = document.getElementById('quoteText');
+    const lookSkyBtn = document.getElementById('lookSkyBtn');
+    const flashOverlay = document.getElementById('flashOverlay');
+    const letterModal = document.getElementById('letterModal');
+    const letterCard = document.getElementById('letterCard');
+    const returnSkyBtn = document.getElementById('returnSkyBtn');
+    const customizeBtnWrapper = document.getElementById('customizeBtnWrapper');
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const iconSoundOn = document.getElementById('iconSoundOn');
+    const iconSoundOff = document.getElementById('iconSoundOff');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+    function setPrompt(title, subtitle = '') {
+      mainPrompt.classList.remove('text-visible');
+      mainPrompt.classList.add('text-hidden');
+      subPrompt.classList.remove('text-visible');
+      subPrompt.classList.add('text-hidden');
+
+      setTimeout(() => {
+        mainPrompt.textContent = title;
+        subPrompt.textContent = subtitle;
+        if (title) {
+          mainPrompt.classList.remove('text-hidden');
+          mainPrompt.classList.add('text-visible');
+        }
+        if (subtitle) {
+          subPrompt.classList.remove('text-hidden');
+          subPrompt.classList.add('text-visible');
+        }
+      }, 240);
+    }
+
+    /**
+     * ============================================================================
+     * 3. CANVAS SCENE ENTITIES (Stars, Mountains, Sky Lanterns, Boat, Reflections)
+     * ============================================================================
+     */
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let horizonY = 0;
+
+    let stars = [];
+    let lanterns = [];
+    let ripples = [];
+    let heartTargets = [];
+    let textTargets = [];
+
+    const heroLantern = {
+      x: 0,
+      y: 0,
+      baseY: 0,
+      width: 34,
+      height: 46,
+      glow: 0,
+      vy: 0,
+      swayPhase: 0,
+      active: true
+    };
+
+    const finalLantern = {
+      x: 0,
+      y: 0,
+      targetY: 0,
+      width: 44,
+      height: 60,
+      alpha: 0,
+      pulse: 0,
+      active: false
+    };
+
+    function resizeCanvas() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      horizonY = height * 0.64;
+
+      if (currentStage <= STAGES.READY_TO_RELEASE) {
+        heroLantern.x = width * 0.5;
+        heroLantern.baseY = horizonY - height * 0.14;
+        heroLantern.y = heroLantern.baseY;
+      }
+
+      generateStars();
+
+      if (currentStage >= STAGES.FORMING_HEART) {
+        computeHeartTargets();
+        computeBurmeseTextTargets();
+        assignFormationTargets(currentStage === STAGES.FORMING_HEART ? heartTargets : textTargets);
+      }
+
+      finalLantern.x = width * 0.5;
+      finalLantern.targetY = Math.max(120, horizonY - height * 0.12);
+      if (finalLantern.active) {
+        finalLantern.y = finalLantern.targetY;
+      }
+    }
+
+    function generateStars() {
+      const count = Math.floor((width * horizonY) / 4200);
+      stars = [];
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * (horizonY * 0.85),
+          r: Math.random() * 1.4 + 0.4,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.8 + Math.random() * 1.8
+        });
+      }
+    }
+
+    function spawnSkyLanterns(count = 165) {
+      lanterns = [];
+      for (let i = 0; i < count; i++) {
+        const depth = Math.random();
+        const sizeScale = 0.28 + depth * 0.85;
+        lanterns.push({
+          x: Math.random() * width,
+          y: horizonY + 10 + Math.random() * (height * 0.35),
+          targetY: Math.random() * (horizonY * 0.88),
+          w: 22 * sizeScale,
+          h: 30 * sizeScale,
+          depth,
+          speedY: 16 + depth * 28 + Math.random() * 14,
+          swayAmp: 8 + Math.random() * 16,
+          swayFreq: 0.6 + Math.random() * 1.1,
+          phase: Math.random() * Math.PI * 2,
+          glowBoost: 0,
+          tx: null,
+          ty: null,
+          inFormation: false
+        });
+      }
+      lanterns.sort((a, b) => a.depth - b.depth);
+    }
+
+    function computeHeartTargets() {
+      heartTargets = [];
+      const cx = width * 0.5;
+      const cy = horizonY * 0.46;
+      const scale = Math.min(width * 0.023, horizonY * 0.032, 13.5);
+      const numPoints = 150;
+
+      for (let i = 0; i < numPoints; i++) {
+        const t = (i / numPoints) * Math.PI * 2;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        const jitterX = (Math.random() - 0.5) * 6;
+        const jitterY = (Math.random() - 0.5) * 6;
+        heartTargets.push({
+          x: cx + hx * scale + jitterX,
+          y: cy + hy * scale + jitterY
+        });
+      }
+    }
+
+    function computeBurmeseTextTargets() {
+      textTargets = [];
+      const offCanvas = document.createElement('canvas');
+      const offCtx = offCanvas.getContext('2d');
+      const boxW = Math.min(width * 0.92, 680);
+      const boxH = 200;
+      offCanvas.width = boxW;
+      offCanvas.height = boxH;
+
+      const fontSize = Math.max(44, Math.min(Math.floor(width * 0.13), 86));
+      offCtx.clearRect(0, 0, boxW, boxH);
+      offCtx.fillStyle = '#ffffff';
+      offCtx.textAlign = 'center';
+      offCtx.textBaseline = 'middle';
+      offCtx.font = `700 ${fontSize}px "Noto Serif Myanmar", "Padauk", serif`;
+      offCtx.fillText('ချစ်ရသူလေး', boxW / 2, boxH / 2);
+
+      const imgData = offCtx.getImageData(0, 0, boxW, boxH).data;
+      const step = width < 480 ? 4 : 5;
+      const offsetX = (width - boxW) / 2;
+      const offsetY = horizonY * 0.44 - boxH / 2;
+
+      for (let y = 0; y < boxH; y += step) {
+        for (let x = 0; x < boxW; x += step) {
+          const idx = (y * boxW + x) * 4 + 3;
+          if (imgData[idx] > 140) {
+            textTargets.push({
+              x: offsetX + x + (Math.random() - 0.5) * 1.8,
+              y: offsetY + y + (Math.random() - 0.5) * 1.8
+            });
+          }
+        }
+      }
+
+      while (lanterns.length < textTargets.length) {
+        lanterns.push({
+          x: width * 0.5 + (Math.random() - 0.5) * width * 0.7,
+          y: Math.random() * horizonY * 0.8,
+          w: 7,
+          h: 9,
+          depth: 0.7,
+          speedY: 15,
+          swayAmp: 3,
+          swayFreq: 1,
+          phase: Math.random() * Math.PI * 2,
+          glowBoost: 0,
+          tx: null,
+          ty: null,
+          inFormation: true
+        });
+      }
+    }
+
+    function assignFormationTargets(targets) {
+      const shuffled = [...targets].sort(() => Math.random() - 0.5);
+      lanterns.forEach((l, idx) => {
+        if (idx < shuffled.length) {
+          l.tx = shuffled[idx].x;
+          l.ty = shuffled[idx].y;
+          l.inFormation = true;
+        } else {
+          l.tx = null;
+          l.ty = null;
+          l.inFormation = false;
+        }
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 4. DRAWING HELPERS
+     * ============================================================================
+     */
+    function drawSkyAndMountains(t) {
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+      skyGrad.addColorStop(0, '#130724');
+      skyGrad.addColorStop(0.38, '#281042');
+      skyGrad.addColorStop(0.75, '#4c1854');
+      skyGrad.addColorStop(1, '#782458');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, width, horizonY + 2);
+
+      stars.forEach((s) => {
+        const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+        ctx.fillStyle = `rgba(255, 245, 225, ${twinkle * 0.85})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.fillStyle = '#240c38';
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY);
+      for (let x = 0; x <= width; x += 25) {
+        const mh = Math.sin(x * 0.0045 + 1.2) * 26 + Math.cos(x * 0.011) * 14 + 34;
+        ctx.lineTo(x, horizonY - mh);
+      }
+      ctx.lineTo(width, horizonY);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#170726';
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY);
+      for (let x = 0; x <= width; x += 20) {
+        const mh = Math.sin(x * 0.0065 + 3.5) * 18 + Math.cos(x * 0.015 + 0.7) * 10 + 18;
+        ctx.lineTo(x, horizonY - mh);
+      }
+      ctx.lineTo(width, horizonY);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawLantern(x, y, w, h, glowIntensity, isHero = false, alpha = 1) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(x, y);
+
+      if (glowIntensity > 0.05) {
+        const auraRadius = Math.max(w, h) * (isHero ? 2.4 : 1.85);
+        const aura = ctx.createRadialGradient(0, 0, w * 0.1, 0, 0, auraRadius);
+        aura.addColorStop(0, `rgba(255, 210, 110, ${0.42 * glowIntensity})`);
+        aura.addColorStop(0.5, `rgba(255, 130, 40, ${0.18 * glowIntensity})`);
+        aura.addColorStop(1, 'rgba(255, 100, 20, 0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(0, 0, auraRadius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const topW = w * 0.44;
+      const midW = w * 0.56;
+      const botW = w * 0.34;
+      const halfH = h * 0.5;
+
+      ctx.beginPath();
+      ctx.moveTo(-topW, -halfH);
+      ctx.quadraticCurveTo(-midW, -halfH * 0.1, -botW, halfH);
+      ctx.lineTo(botW, halfH);
+      ctx.quadraticCurveTo(midW, -halfH * 0.1, topW, -halfH);
+      ctx.closePath();
+
+      if (glowIntensity <= 0.05) {
+        ctx.fillStyle = 'rgba(24, 10, 36, 0.85)';
+        ctx.strokeStyle = 'rgba(130, 80, 140, 0.35)';
+        ctx.lineWidth = 1.2;
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        const bodyGrad = ctx.createRadialGradient(0, halfH * 0.25, w * 0.05, 0, 0, h * 0.72);
+        bodyGrad.addColorStop(0, `rgba(255, 252, 215, ${0.5 + 0.5 * glowIntensity})`);
+        bodyGrad.addColorStop(0.45, `rgba(255, 182, 66, ${0.45 + 0.55 * glowIntensity})`);
+        bodyGrad.addColorStop(0.85, `rgba(235, 92, 24, ${0.4 + 0.55 * glowIntensity})`);
+        bodyGrad.addColorStop(1, `rgba(170, 45, 15, ${0.35 + 0.55 * glowIntensity})`);
+        ctx.fillStyle = bodyGrad;
+        ctx.fill();
+
+        if (w > 18) {
+          ctx.strokeStyle = `rgba(140, 45, 10, ${0.25 * glowIntensity})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = `rgba(255, 255, 240, ${0.85 * glowIntensity})`;
+        ctx.beginPath();
+        ctx.arc(0, halfH * 0.78, w * 0.13, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    function drawCoupleBoat(cx, cy, t) {
+      const bobY = Math.sin(t * 1.6) * 2.5;
+      const tilt = Math.sin(t * 1.2) * 0.025;
+
+      ctx.save();
+      ctx.translate(cx, cy + bobY);
+      ctx.rotate(tilt);
+
+      ctx.fillStyle = '#0c0414';
+
+      ctx.beginPath();
+      ctx.moveTo(-64, -4);
+      ctx.quadraticCurveTo(0, 14, 64, -4);
+      ctx.quadraticCurveTo(54, 15, 0, 16);
+      ctx.quadraticCurveTo(-54, 15, -64, -4);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(-11, -24, 7.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-25, 2);
+      ctx.quadraticCurveTo(-23, -16, -11, -16);
+      ctx.quadraticCurveTo(-1, -16, 1, 2);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(9, -21, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(15, -22, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-2, 2);
+      ctx.quadraticCurveTo(0, -14, 10, -14);
+      ctx.quadraticCurveTo(22, -14, 24, 2);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawWaterAndReflections(t) {
+      const waterH = height - horizonY;
+
+      const waterGrad = ctx.createLinearGradient(0, horizonY, 0, height);
+      waterGrad.addColorStop(0, '#5e1c4a');
+      waterGrad.addColorStop(0.35, '#361042');
+      waterGrad.addColorStop(1, '#120621');
+      ctx.fillStyle = waterGrad;
+      ctx.fillRect(0, horizonY, width, waterH);
+
+      if (heroLantern.active && heroLantern.glow > 0.05) {
+        const distFromHorizon = horizonY - heroLantern.y;
+        const refY = horizonY + distFromHorizon * 0.85;
+        if (refY < height + 60) {
+          drawWaterGlowReflection(heroLantern.x, refY, heroLantern.width * 1.4, heroLantern.glow * 0.55, t);
+        }
+      }
+
+      lanterns.forEach((l, i) => {
+        if (i % 2 !== 0 && lanterns.length > 140) return;
+        const dist = horizonY - l.y;
+        if (dist > 0 && dist < horizonY * 0.95) {
+          const refY = horizonY + dist * 0.78;
+          const intensity = (0.18 + l.depth * 0.25) * (1 + l.glowBoost * 0.8);
+          drawWaterGlowReflection(l.x, refY, l.w * 1.25, intensity, t + l.phase);
+        }
+      });
+
+      if (finalLantern.active && finalLantern.alpha > 0.05) {
+        const dist = horizonY - finalLantern.y;
+        const refY = horizonY + dist * 0.85;
+        drawWaterGlowReflection(finalLantern.x, refY, finalLantern.width * 1.5, finalLantern.alpha * 0.6, t);
+      }
+
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 24; i++) {
+        const ry = horizonY + (i / 24) * waterH;
+        const waveOffset = Math.sin(t * 1.4 + i * 0.9) * 18;
+        const rx = ((i * 137) % width) + waveOffset;
+        const rw = 35 + (i % 5) * 18;
+        ctx.strokeStyle = 'rgba(255, 195, 225, 0.06)';
+        ctx.beginPath();
+        ctx.moveTo(rx - rw * 0.5, ry);
+        ctx.lineTo(rx + rw * 0.5, ry);
+        ctx.stroke();
+      }
+
+      ripples.forEach((r) => {
+        ctx.strokeStyle = `rgba(255, 215, 130, ${r.alpha * 0.5})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(r.x, r.y, r.radius, r.radius * 0.28, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      const boatX = width * 0.5;
+      const boatY = horizonY + waterH * 0.34;
+      drawCoupleBoat(boatX, boatY, t);
+
+      ctx.fillStyle = 'rgba(8, 2, 14, 0.38)';
+      ctx.beginPath();
+      ctx.ellipse(boatX, boatY + 22, 56, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawWaterGlowReflection(x, y, radius, alpha, t) {
+      const shimmerX = Math.sin(t * 3.2 + y * 0.08) * 4;
+      const grad = ctx.createRadialGradient(x + shimmerX, y, 1, x + shimmerX, y, radius * 1.6);
+      grad.addColorStop(0, `rgba(255, 190, 85, ${alpha})`);
+      grad.addColorStop(0.5, `rgba(255, 120, 45, ${alpha * 0.45})`);
+      grad.addColorStop(1, 'rgba(255, 100, 30, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.ellipse(x + shimmerX, y, radius * 1.5, radius * 0.65, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    /**
+     * ============================================================================
+     * 5. UPDATE LOOP & STAGE CHOREOGRAPHY
+     * ============================================================================
+     */
+    let lastTimestamp = 0;
+
+    function update(dt, t) {
+      timeElapsed = t;
+      stageTimer += dt;
+
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        ripples[i].radius += dt * 65;
+        ripples[i].alpha -= dt * 0.85;
+        if (ripples[i].alpha <= 0) ripples.splice(i, 1);
+      }
+
+      if (currentStage === STAGES.HOLD_TO_LIGHT || currentStage === STAGES.READY_TO_RELEASE) {
+        if (isHolding) {
+          holdProgress = Math.min(1, holdProgress + dt * 0.85);
+          heroLantern.glow = holdProgress;
+          if (holdProgress >= 1 && currentStage === STAGES.HOLD_TO_LIGHT) {
+            currentStage = STAGES.READY_TO_RELEASE;
+            audio.playChime(660);
+            setPrompt('အခု လွှတ်လိုက်ပါတော့', '(လက်ကို လွှတ်လိုက်ပါ)');
+          }
+        } else if (currentStage === STAGES.HOLD_TO_LIGHT && holdProgress > 0) {
+          holdProgress = Math.max(0, holdProgress - dt * 0.6);
+          heroLantern.glow = holdProgress;
+        }
+        heroLantern.y = heroLantern.baseY + Math.sin(t * 2.2) * 4;
+      }
+
+      if (currentStage === STAGES.FIRST_LANTERN_RISING) {
+        heroLantern.y -= dt * 68;
+        heroLantern.x = width * 0.5 + Math.sin(t * 1.5) * 10;
+        if (stageTimer > 2.4) {
+          currentStage = STAGES.SKY_FILLING;
+          stageTimer = 0;
+          setPrompt('ဒီမီးပုံးလေးတွေအားလုံးလည်း မင်းအတွက်ပါပဲ');
+          spawnSkyLanterns(175);
+          audio.playChime(784);
+        }
+      }
+
+      if (currentStage === STAGES.SKY_FILLING) {
+        heroLantern.y -= dt * 75;
+        if (heroLantern.y < -80) heroLantern.active = false;
+
+        if (stageTimer > 3.6) {
+          currentStage = STAGES.TAP_LANTERNS;
+          stageTimer = 0;
+          setPrompt('မီးပုံးလေးတစ်လုံးကို ထိကြည့်ပါ', '(ကောင်းကင်ပေါ်က မီးပုံးလေးတွေကို တို့ထိကြည့်ပါ)');
+          bottomControls.classList.remove('opacity-0', 'pointer-events-none');
+        }
+      }
+
+      const isHeartStage = currentStage === STAGES.FORMING_HEART;
+      const isTextStage = currentStage >= STAGES.FORMING_TEXT;
+
+      lanterns.forEach((l, idx) => {
+        if (l.glowBoost > 0) {
+          l.glowBoost = Math.max(0, l.glowBoost - dt * 1.2);
+        }
+
+        if ((isHeartStage || isTextStage) && l.inFormation && l.tx !== null) {
+          let targetX = l.tx;
+          let targetY = l.ty;
+
+          if (isHeartStage) {
+            const cx = width * 0.5;
+            const cy = horizonY * 0.46;
+            const beat = 1 + 0.045 * Math.sin(t * 4.2);
+            targetX = cx + (l.tx - cx) * beat;
+            targetY = cy + (l.ty - cy) * beat;
+          } else {
+            targetX += Math.sin(t * 2.2 + idx) * 1.1;
+            targetY += Math.cos(t * 2.0 + idx) * 1.1;
+          }
+
+          l.x += (targetX - l.x) * Math.min(1, dt * 3.4);
+          l.y += (targetY - l.y) * Math.min(1, dt * 3.4);
+
+          const desiredW = isTextStage ? (width < 480 ? 6.2 : 7.5) : (width < 480 ? 8.5 : 10.5);
+          const desiredH = desiredW * 1.3;
+          l.w += (desiredW - l.w) * dt * 4;
+          l.h += (desiredH - l.h) * dt * 4;
+        } else {
+          l.y -= l.speedY * dt;
+          l.x += Math.cos(t * l.swayFreq + l.phase) * (l.swayAmp * 0.35) * dt;
+
+          if (l.y < -40) {
+            l.y = horizonY + 15 + Math.random() * 25;
+            l.x = Math.random() * width;
+          }
+        }
+      });
+
+      if (currentStage === STAGES.FORMING_HEART && stageTimer > 3.8) {
+        currentStage = STAGES.FORMING_TEXT;
+        stageTimer = 0;
+        computeBurmeseTextTargets();
+        assignFormationTargets(textTargets);
+        audio.playChime(880);
+      }
+
+      if (currentStage === STAGES.FORMING_TEXT && stageTimer > 2.5) {
+        currentStage = STAGES.FINAL_LANTERN_READY;
+        stageTimer = 0;
+        finalLantern.active = true;
+        finalLantern.x = width * 0.5;
+        finalLantern.y = horizonY * 0.56;
+        finalLantern.targetY = Math.max(120, horizonY - height * 0.12);
+      }
+
+      if (finalLantern.active) {
+        finalLantern.alpha = Math.min(1, finalLantern.alpha + dt * 0.9);
+        finalLantern.y += (finalLantern.targetY - finalLantern.y) * Math.min(1, dt * 2.2);
+        finalLantern.pulse = 0.85 + 0.15 * Math.sin(t * 3.5);
+      }
+    }
+
+    function render(t) {
+      ctx.clearRect(0, 0, width, height);
+
+      drawSkyAndMountains(t);
+      drawWaterAndReflections(t);
+
+      lanterns.forEach((l) => {
+        drawLantern(l.x, l.y, l.w, l.h, 0.88 + l.glowBoost * 0.5, false, 0.95);
+      });
+
+      if (heroLantern.active) {
+        drawLantern(heroLantern.x, heroLantern.y, heroLantern.width, heroLantern.height, heroLantern.glow, true, 1);
+      }
+
+      if (finalLantern.active) {
+        const hoverY = finalLantern.y + Math.sin(t * 2.5) * 4;
+        drawLantern(
+          finalLantern.x,
+          hoverY,
+          finalLantern.width * finalLantern.pulse,
+          finalLantern.height * finalLantern.pulse,
+          1.15,
+          true,
+          finalLantern.alpha
+        );
+
+        ctx.save();
+        ctx.globalAlpha = finalLantern.alpha * (0.75 + 0.25 * Math.sin(t * 3));
+        ctx.fillStyle = '#fff5d6';
+        ctx.font = 'italic 600 17px "Noto Serif Myanmar", "Padauk", serif';
+        ctx.textAlign = 'center';
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+        ctx.shadowBlur = 10;
+        ctx.fillText('ဖွင့်ကြည့်ပါ', finalLantern.x, hoverY + finalLantern.height * 0.85);
+        ctx.restore();
+      }
+    }
+
+    function loop(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.05);
+      lastTimestamp = timestamp;
+      const t = timestamp / 1000;
+
+      update(dt, t);
+      render(t);
+
+      requestAnimationFrame(loop);
+    }
+
+    /**
+     * ============================================================================
+     * 6. INTERACTION HANDLERS
+     * ============================================================================
+     */
+    function handlePointerDown(clientX, clientY) {
+      audio.initAndStart();
+
+      if (clientY > horizonY) {
+        ripples.push({ x: clientX, y: clientY, radius: 6, alpha: 0.9 });
+      }
+
+      if (currentStage === STAGES.HOLD_TO_LIGHT || currentStage === STAGES.READY_TO_RELEASE) {
+        isHolding = true;
+      } else if (currentStage === STAGES.TAP_LANTERNS) {
+        let nearest = null;
+        let minDist = 90;
+        lanterns.forEach((l) => {
+          const d = Math.hypot(l.x - clientX, l.y - clientY);
+          if (d < minDist) {
+            minDist = d;
+            nearest = l;
+          }
+        });
+
+        if (nearest || clientY < horizonY) {
+          if (nearest) nearest.glowBoost = 1.4;
+          audio.playChime(740 + (quoteIndex % 4) * 80);
+
+          quoteText.textContent = ROMANTIC_QUOTES[quoteIndex % ROMANTIC_QUOTES.length];
+          quoteIndex++;
+          quotePill.classList.remove('text-hidden');
+          quotePill.classList.add('text-visible');
+        }
+      } else if (currentStage === STAGES.FINAL_LANTERN_READY) {
+        const dist = Math.hypot(clientX - finalLantern.x, clientY - finalLantern.y);
+        if (dist < 110) {
+          openLoveLetter();
+        }
+      }
+    }
+
+    function handlePointerUp() {
+      if (!isHolding) return;
+      isHolding = false;
+
+      if (currentStage === STAGES.READY_TO_RELEASE) {
+        currentStage = STAGES.FIRST_LANTERN_RISING;
+        stageTimer = 0;
+        audio.playChime(587.33);
+        setPrompt('ဒီမီးပုံးလေးက မင်းအတွက်ပါ');
+      }
+    }
+
+    function openLoveLetter() {
+      currentStage = STAGES.LETTER_OPEN;
+      audio.playChime(987.77);
+
+      flashOverlay.style.opacity = '0.92';
+      setTimeout(() => {
+        flashOverlay.style.opacity = '0';
+        letterModal.classList.remove('opacity-0', 'pointer-events-none');
+        letterCard.classList.remove('scale-95');
+        letterCard.classList.add('scale-100');
+        // Show the persistent Customize button outside the bottom of the letter
+        customizeBtnWrapper.classList.remove('hidden');
+        customizeBtnWrapper.classList.add('flex');
+        requestAnimationFrame(() => {
+          customizeBtnWrapper.classList.remove('opacity-0');
+        });
+      }, 280);
+    }
+
+    function closeLoveLetter() {
+      // Only hide the letter modal; keep customizeBtnWrapper visible in the sky view
+      letterModal.classList.add('opacity-0', 'pointer-events-none');
+      letterCard.classList.remove('scale-100');
+      letterCard.classList.add('scale-95');
+      currentStage = STAGES.FINAL_LANTERN_READY;
+    }
+
+    canvas.addEventListener('mousedown', (e) => handlePointerDown(e.clientX, e.clientY));
+    window.addEventListener('mouseup', handlePointerUp);
+
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 0) {
+        const touch = e.touches[0];
+        handlePointerDown(touch.clientX, touch.clientY);
+      }
+    }, { passive: true });
+    window.addEventListener('touchend', handlePointerUp);
+
+    lookSkyBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      audio.initAndStart();
+      audio.playChime(659.25);
+
+      currentStage = STAGES.FORMING_HEART;
+      stageTimer = 0;
+
+      setPrompt('', '');
+      bottomControls.classList.add('opacity-0', 'pointer-events-none');
+
+      computeHeartTargets();
+      assignFormationTargets(heartTargets);
+    });
+
+    returnSkyBtn.addEventListener('click', () => {
+      closeLoveLetter();
+    });
+
+    soundToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!audio.ctx) {
+        audio.initAndStart();
+        return;
+      }
+      const muted = audio.toggleMute();
+      iconSoundOn.classList.toggle('hidden', muted);
+      iconSoundOff.classList.toggle('hidden', !muted);
+    });
+
+    fullscreenBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = () => {
+      resizeCanvas();
+      requestAnimationFrame(loop);
+    };
+  </script>
+
+</body>
+</html>
