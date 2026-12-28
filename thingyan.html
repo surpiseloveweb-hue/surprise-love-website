@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Thingyan Surprise 💖</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:sans-serif;
+}
+
+/* PAGE SYSTEM */
+.page{
+  position:fixed;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  display:none;
+}
+.active{ display:block; }
+
+/* ⚙️ CUSTOM (နောက်ဆုံးစာသားမှ ပေါ်အောင် ဖျောက်ထားသည်) */
+.custom-btn{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:999;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff80ab;
+  color:white;
+  cursor:pointer;
+  display:none;
+  box-shadow: 0 4px 12px rgba(255, 128, 171, 0.5);
+}
+
+/* ================= PAGE1 ================= */
+#page1{
+  color:white;
+  text-align:center;
+  background:black;
+}
+
+#page1 video{
+  position:fixed;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-1;
+}
+
+.water{
+  position:absolute;
+  width:3px;
+  height:15px;
+  background:rgba(255,255,255,0.5);
+  animation:rain linear infinite;
+}
+@keyframes rain{
+  0%{transform:translateY(-100vh);}
+  100%{transform:translateY(100vh);}
+}
+
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:float 4s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+
+.container{
+  position:relative;
+  top:30vh;
+}
+
+h1{
+  font-size:35px;
+  text-shadow:0 0 15px pink;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  font-size:18px;
+  background:pink;
+  cursor:pointer;
+}
+
+/* ================= PAGE2 ================= */
+#page2{
+  background: linear-gradient(270deg,#ff6ec4,#7873f5,#42e695);
+  background-size:600% 600%;
+  animation:bgMove 10s infinite alternate;
+}
+@keyframes bgMove{
+  0%{background-position:0%}
+  100%{background-position:100%}
+}
+
+#effects-layer{
+  position:fixed;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+.container2{
+  background:white;
+  width:90%;
+  max-width:350px;
+  min-height:420px;
+  border-radius:20px;
+  text-align:center;
+  padding:20px;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  z-index:2;
+}
+
+.sticker-box{
+  width:90px;
+  height:90px;
+  margin:auto;
+  border-radius:50%;
+  overflow:hidden;
+  animation:bounce 2s infinite;
+}
+.sticker-box img{ width:100%; }
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+.btn{
+  padding:12px 20px;
+  border-radius:20px;
+  border:none;
+  margin:10px;
+  cursor:pointer;
+}
+.yes{ background:hotpink; color:white;}
+.no{ background:lightgray; position:absolute; }
+
+.heart-box{
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  display:none;
+}
+
+.final{ display:none; }
+
+#second-part{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content: center;
+  height: 100vh;
+}
+
+#envelope{
+  position:relative;
+  width:320px;
+  height:200px;
+  background:#ff80ab;
+  border-radius:10px;
+}
+
+#flap{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#f06292;
+  clip-path:polygon(0 0,100% 0,50% 60%);
+  transform-origin:top;
+  transition:1s;
+}
+
+#envelope.open #flap{
+  transform:rotateX(180deg);
+}
+
+#message-box{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  width:260px;
+  position:absolute;
+  top:30px;
+  left:50%;
+  transform:translateX(-50%) scale(0);
+  transition:0.6s;
+  text-align:center;
+}
+
+#envelope.open #message-box{
+  transform:translateX(-50%) scale(1);
+}
+
+.nav-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:#ff80ab;
+  color:white;
+  border:none;
+  width: 40px;
+  height:40px;
+  border-radius:50%;
+  cursor:pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+}
+#prevBtn{ left:-15px; }
+#nextBtn{ right:-15px; }
+
+.hidden-btn{ visibility:hidden; }
+
+#ending{
+  margin-top:15px;
+  font-weight:bold;
+  color:#fff;
+  text-shadow: 0 2px 6px rgba(233,30,99,0.8);
+  display:none;
+  font-size:18px;
+}
+
+.floating-heart{
+  position:absolute;
+  font-size:22px;
+  animation:floatMix linear infinite;
+}
+.floating-heart-final{
+  position:absolute;
+  font-size:24px;
+  color:#ff4081;
+  animation:floatUp 6s linear infinite;
+  text-shadow:0 0 10px #ff80ab, 0 0 20px #ff4081;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(100vh) scale(0.5);
+    opacity:0;
+  }
+  50%{
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-10vh) scale(1.2);
+    opacity:0;
+  }
+}
+@keyframes floatMix{
+  0%{transform:translateY(100vh);opacity:0;}
+  50%{opacity:1;}
+  100%{transform:translateY(-20vh);opacity:0;}
+}
+
+.random-img{
+  position:absolute;
+  width:70px;
+  border-radius:12px;
+  animation:fadeZoom 5s infinite;
+}
+@keyframes fadeZoom{
+  0%,100%{opacity:0; transform:scale(0.6);}
+  50%{opacity:1; transform:scale(1.1);}
+}
+
+/* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+</style>
+</head>
+
+<body>
+<!-- 🔙 Back -->
+<a href="ATitleFestival.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+
+<!-- ⚙️ Customize Button (နောက်ဆုံးအပိုင်းမှ ပေါ်မည်) -->
+<button class="custom-btn" id="customBtn" onclick="goCustom()">Customize</button>
+
+<!-- 🎵 MUSIC (ဖိုင်ထဲဝင်တာနဲ့ တန်းပွင့်အောင် autoplay ထည့်ထားသည်) -->
+<audio id="bgMusic" autoplay loop>
+  <source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1798456221/Audio_2026_04_06_15_40_57.aac" type="audio/aac">
+</audio>
+
+<!-- PAGE1 -->
+<div id="page1" class="page active">
+<video autoplay muted loop>
+<source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1798456221/Video_2026_04_06_15_40_28.mp4">
+</video>
+
+<div class="container">
+<h1>💦 Happy Thingyan 💦</h1>
+<p>ပိတောက်ပန်းတွေပွင့်တဲ့ သင်္ကြန်မှာ မင်းအတွက် Surprise လေး 🌼❤️</p>
+<button onclick="goPage2()">Click Me 💖</button>
+</div>
+</div>
+
+<!-- PAGE2 -->
+<div id="page2" class="page">
+
+<div id="effects-layer"></div>
+
+<div class="container2" id="lovee">
+<div id="first">
+<div class="sticker-box"><img src="https://res.cloudinary.com/qlyp20qb/image/upload/v1798456220/sticker1.gif"></div>
+<h2>🌼 ဒီနှစ်သင်္ကြန်ကနေ နောင်နှစ်ပေါင်းများစွာထိ အတူတူရေပက်ကြမလား?</h2>
+<button class="btn yes" onclick="yesClick()">Yes 😘</button>
+<button class="btn no" id="noBtn">No 🤪</button>
+</div>
+
+<div class="heart-box" id="heart">
+<div class="sticker-box"><img src="https://res.cloudinary.com/qlyp20qb/image/upload/v1798456221/sticker2.gif"></div>
+</div>
+
+<div class="final" id="final">
+<div class="sticker-box"><img src="https://res.cloudinary.com/qlyp20qb/image/upload/v1798456223/sticker3.gif"></div>
+<h2>ပျော်ရွှင်စရာ သင်္ကြန်ပါချစ်ရသူ🥰<br>အရမ်းချစ်တယ် အာဘွား 😘💦</h2>
+</div>
+</div>
+
+<div id="second-part">
+<div id="envelope">
+<div id="flap"></div>
+
+<div id="message-box">
+<button id="prevBtn" class="nav-btn hidden-btn">❮</button>
+<button id="nextBtn" class="nav-btn">❯</button>
+<p id="message-text"></p>
+<div id="page-num"></div>
+</div>
+</div>
+
+<div id="ending">Happy Thingyan & Happy Ending 🌼💦💖</div>
+</div>
+
+</div>
+<script type="module">
+  import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ";
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // Dashboard groups နဲ့ စာလုံးပေါင်း တူပါစေ
+  const CATEGORY = "Festival";
+  const MINI_TITLE = "Thingyan"; // Tazaungdaing အစား လိုအပ်သလို ပြောင်းပါ
+  const TEMPLATE_NO = 1;
+
+  function getVisitorId() {
+    try {
+      let id = localStorage.getItem("vt_visitor_id");
+      if (!id) {
+        id = (typeof crypto !== "undefined" && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : "v_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+        localStorage.setItem("vt_visitor_id", id);
+      }
+      return id;
+    } catch {
+      return "v_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+    }
+  }
+
+  async function trackTemplateView() {
+    try {
+      const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+      if (sessionStorage.getItem(guardKey)) return;
+
+      const { error } = await supabase.from("template_views").insert({
+        visitor_id: getVisitorId(),
+        category: CATEGORY,
+        mini_title: MINI_TITLE,
+        template_no: TEMPLATE_NO,
+      });
+
+      if (error) {
+        console.error("template_views error:", error.message);
+      } else {
+        sessionStorage.setItem(guardKey, "1");
+      }
+    } catch (err) {
+      console.error("Tracking failed:", err);
+    }
+  }
+
+  trackTemplateView();
+</script>
+<script>
+const music = document.getElementById("bgMusic");
+
+/* ဖိုင်ထဲဝင်တာနဲ့ သီချင်းချက်ချင်းပွင့်စေရန် */
+window.addEventListener("load", () => {
+  music.play().catch(() => {
+    // Browser autoplay ကန့်သတ်ထားပါက ပထမဆုံးတစ်ချက် ထိလိုက်တာနဲ့ ချက်ချင်းဖွင့်ပေးမည်
+    document.addEventListener("click", () => {
+      music.play();
+    }, { once: true });
+    document.addEventListener("touchstart", () => {
+      music.play();
+    }, { once: true });
+  });
+});
+
+/* PAGE SWITCH */
+function goPage2(){
+  music.play().catch(()=>{});
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+}
+function goBack(){
+  document.getElementById("page2").classList.remove("active");
+  document.getElementById("page1").classList.add("active");
+}
+function goCustom(){
+  window.location.href="thingyan1.html";
+}
+
+/* PAGE1 EFFECT */
+for(let i=0;i<100;i++){
+ let d=document.createElement("div");
+ d.className="water";
+ d.style.left=Math.random()*100+"vw";
+ d.style.animationDuration=(Math.random()*2+1)+"s";
+ document.body.appendChild(d);
+}
+
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"vw";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),4000);
+},300);
+
+/* PAGE2 EFFECT */
+const layer=document.getElementById("effects-layer");
+const imgs=["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"];
+
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="floating-heart";
+ h.innerHTML="💖";
+ h.style.left=Math.random()*100+"vw";
+ layer.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+
+ let img=document.createElement("img");
+ img.src=imgs[Math.floor(Math.random()*imgs.length)];
+ img.className="random-img";
+ img.style.top=Math.random()*100+"vh";
+ img.style.left=Math.random()*100+"vw";
+ layer.appendChild(img);
+ setTimeout(()=>img.remove(),5000);
+},300);
+
+/* LOGIC */
+let noBtn=document.getElementById("noBtn");
+
+document.addEventListener("mousemove", e=>{
+ let rect=noBtn.getBoundingClientRect();
+ if(Math.abs(e.clientX-rect.left)<70 && Math.abs(e.clientY-rect.top)<70){
+   noBtn.style.left=Math.random()*200+"px";
+   noBtn.style.top=Math.random()*250+"px";
+ }
+});
+
+function yesClick(){
+ music.play().catch(()=>{});
+ document.getElementById("first").style.display="none";
+
+ let heart=document.getElementById("heart");
+ heart.style.display="block";
+
+ setTimeout(()=>{
+   heart.style.display="none";
+   document.getElementById("final").style.display="block";
+   setTimeout(showSecond,3000);
+ },2000);
+}
+
+function showSecond(){
+ document.getElementById("lovee").style.display="none";
+ document.getElementById("second-part").style.display="flex";
+
+ setTimeout(()=>{
+   document.getElementById("envelope").classList.add("open");
+   typeText();
+ },800);
+}
+
+/* သင်္ကြန်နှင့်လိုက်ဖက်သည့် စာသားလေးများ */
+const messages=[
+"ပိတောက်ပန်းလေးတွေ ပွင့်လာသလိုပဲ မင်းရဲ့အပြုံးက ငါ့ဘဝကို အလှဆင်ပေးတယ် 🌼💖",
+"သင်္ကြန်ရေစက်လေးတွေလိုပဲ နှစ်ဟောင်းက အညစ်အကြေးတွေ အားလုံးဆေးကြောပြီး ပျော်ရွှင်မှုတွေပဲ ရောက်လာပါစေ 💦❤️",
+"ဒီနှစ်သင်္ကြန်ကနေစပြီး နောင်နှစ်ပေါင်းများစွာထိ မင်းနဲ့အတူတူ လက်တွဲပြီး ပျော်ချင်တယ် 😊",
+"ရေစိုပေမယ့် မအေးစေတဲ့ နွေးထွေးမှုက မင်းအနားမှာ ရှိနေတာပါပဲ 💕",
+"နှစ်သစ်ကူးမှာ ဆုတောင်းချင်တာ တစ်ခုတည်းပါ... အမြဲတမ်း အတူတူရှိပြီး တကယ်ချစ်သွားမယ်နော် 💘🌼"
+];
+
+let index=0;
+
+function typeText(){
+ let text=messages[index];
+ let box=document.getElementById("message-text");
+ box.innerHTML="";
+ let i=0;
+
+ let t=setInterval(()=>{
+   box.innerHTML+=text.charAt(i);
+   i++;
+   if(i>=text.length){
+     clearInterval(t);
+     updateUI();
+   }
+ },40);
+}
+
+function updateUI(){
+ document.getElementById("page-num").innerText=(index+1)+" / "+messages.length;
+ document.getElementById("prevBtn").classList.toggle("hidden-btn",index===0);
+ document.getElementById("nextBtn").classList.toggle("hidden-btn",index===messages.length-1);
+ document.getElementById("customBtn").style.display="block";
+
+ /* နောက်ဆုံးစာသားရောက်မှ Ending နှင့် Customize Button ကို ဖော်ပြမည် */
+ if(index===messages.length-1){
+   document.getElementById("ending").style.display="block";
+ }
+}
+
+const nextBtn = document.getElementById("nextBtn");
+const prevBtn = document.getElementById("prevBtn");
+
+nextBtn.onclick=()=>{
+ if(index<messages.length-1){
+   index++;
+   typeText();
+ }
+};
+
+prevBtn.onclick=()=>{
+ if(index>0){
+   index--;
+   typeText();
+ }
+};
+
+
+
+startFinalHearts();
+function startFinalHearts(){
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="floating-heart-final";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize = (20 + Math.random()*20) + "px";
+    h.style.animationDuration = (4 + Math.random()*3) + "s";
+
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),6000);
+  },300);
+}
+</script>
+
+</body>
+</html>
