@@ -188,9 +188,32 @@
 
     box-shadow: 0 3px 10px rgba(0,0,0,0.3);
     }
+    .floating-brand {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(139, 30, 63, 0.85);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    text-decoration: none;
+    pointer-events: auto;
+    transition: 0.3s;
+}
+.floating-brand:hover {
+    background: rgba(139, 30, 63, 1);
+    transform: scale(1.05);
+}
   </style>
 </head>
 <body>
+  <a href="https://surprise-love-website.vercel.app/" target="_blank" class="floating-brand">
+    @surpriseloveweb
+</a>
   <audio id="bgMusic" loop preload="none">
     <source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1798034942/Anniversary.mp3" type="audio/mpeg">
 </audio>
@@ -317,6 +340,58 @@
       </div>
     </section>
   </div>
+  <script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  function getVisitorId() {
+    const key = "vt_visitor_id";
+    let id = localStorage.getItem(key);
+    if (!id) {
+      id = crypto.randomUUID();
+      localStorage.setItem(key, id);
+    }
+    return id;
+  }
+
+  function detectDevice() {
+    const ua = navigator.userAgent;
+    if (/ipad|tablet/i.test(ua)) return "tablet";
+    if (/mobi|android|iphone/i.test(ua)) return "mobile";
+    return "desktop";
+  }
+
+  function detectBrowser() {
+    const ua = navigator.userAgent;
+    if (/edg/i.test(ua)) return "Edge";
+    if (/chrome|crios/i.test(ua)) return "Chrome";
+    if (/safari/i.test(ua) && !/chrome|crios/i.test(ua)) return "Safari";
+    return "Other";
+  }
+
+  function detectOS() {
+    const ua = navigator.userAgent;
+    if (/android/i.test(ua)) return "Android";
+    if (/iphone|ipad|ipod/i.test(ua)) return "iOS";
+    if (/windows/i.test(ua)) return "Windows";
+    if (/mac os x/i.test(ua)) return "macOS";
+    return "Other";
+  }
+
+  window.trackSuccessEvent = async function (eventType) {
+    const { error } = await supabase.from("website_events").insert({
+      visitor_id: getVisitorId(),
+      device_type: detectDevice(),
+      browser: detectBrowser(),
+      os: detectOS(),
+      event_type: eventType, // 'create_link' | 'download_file'
+    });
+    if (error) console.error("website_events error:", error.message);
+  };
+</script>
 <script type="module">
   import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -717,6 +792,7 @@
     const createLinkBtn = document.getElementById('createLinkBtn');
     const shareStatus = document.getElementById('shareStatus');
     createLinkBtn.addEventListener('click', async () => {
+      window.trackSuccessEvent?.('create_link');
       if (!uploadedPhotoUrl) {
         shareStatus.textContent = 'အရင်ဆုံး ကိုယ်ပိုင်ဓာတ်ပုံ ထည့်ပြီး Cloudinary ပေါ် Upload လုပ်ပေးပါ။';
         return;
@@ -749,6 +825,7 @@
 
     // Download a personalized standalone HTML copy with the uploaded image URL embedded.
     document.getElementById('downloadBtn').addEventListener('click', () => {
+      window.trackSuccessEvent?.('download_file');
       const clone = document.documentElement.cloneNode(true);
       const cloneImg = clone.querySelector('#memoryImg');
       if (cloneImg && uploadedPhotoUrl) cloneImg.setAttribute('src', uploadedPhotoUrl);

@@ -341,9 +341,62 @@
   <p class="final-text" id="outFinalText"></p>
   <p class="signature" id="outSignature">— ချစ်တဲ့ သားသမီး —</p>
 </div>
-<a href="https://surpriseloveweb.netlify.app/" target="_blank" class="floating-brand">
+<a href="https://surprise-love-website.vercel.app/" target="_blank" class="floating-brand">
     @surpriseloveweb
 </a>
+
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  function getVisitorId() {
+    const key = "vt_visitor_id";
+    let id = localStorage.getItem(key);
+    if (!id) {
+      id = crypto.randomUUID();
+      localStorage.setItem(key, id);
+    }
+    return id;
+  }
+
+  function detectDevice() {
+    const ua = navigator.userAgent;
+    if (/ipad|tablet/i.test(ua)) return "tablet";
+    if (/mobi|android|iphone/i.test(ua)) return "mobile";
+    return "desktop";
+  }
+
+  function detectBrowser() {
+    const ua = navigator.userAgent;
+    if (/edg/i.test(ua)) return "Edge";
+    if (/chrome|crios/i.test(ua)) return "Chrome";
+    if (/safari/i.test(ua) && !/chrome|crios/i.test(ua)) return "Safari";
+    return "Other";
+  }
+
+  function detectOS() {
+    const ua = navigator.userAgent;
+    if (/android/i.test(ua)) return "Android";
+    if (/iphone|ipad|ipod/i.test(ua)) return "iOS";
+    if (/windows/i.test(ua)) return "Windows";
+    if (/mac os x/i.test(ua)) return "macOS";
+    return "Other";
+  }
+
+  window.trackSuccessEvent = async function (eventType) {
+    const { error } = await supabase.from("website_events").insert({
+      visitor_id: getVisitorId(),
+      device_type: detectDevice(),
+      browser: detectBrowser(),
+      os: detectOS(),
+      event_type: eventType, // 'create_link' | 'download_file'
+    });
+    if (error) console.error("website_events error:", error.message);
+  };
+</script>
 <script>
   function collectFormData() {
     return {
@@ -388,6 +441,7 @@
   }
 
   function createLink() {
+    window.trackSuccessEvent?.('create_link');
     const data = collectFormData();
     applyDataToCard(data);
 
