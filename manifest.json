@@ -7,13 +7,13 @@
   "theme_color": "#ff4081",
   "icons": [
     {
-      "src": "https://surprise-love-website.vercel.app/logo.jpg",
-      "sizes": "192x192",
+      "src": "https://res.cloudinary.com/qlyp20qb/image/upload/v1798640455/surprise_love_web_logo.png",
+      "sizes": "1254x1254",
       "type": "image/jpg"
     },
     {
-      "src": "https://surprise-love-website.vercel.app/logo.jpg",
-      "sizes": "512x512",
+      "src": "https://res.cloudinary.com/qlyp20qb/image/upload/v1798640455/surprise_love_web_logo.png",
+      "sizes": "1254x1254",
       "type": "image/jpg"
     }
   ]
