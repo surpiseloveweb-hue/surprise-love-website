@@ -552,7 +552,49 @@ h1 {
     </div>
     <div class="credit">Created by K.Z.Shein</div>
 </footer>
+<!-- အပေါ်ကနေ ပေါ်လာမယ့် Install Banner -->
+<div id="install-banner" style="display: none; position: fixed; top: 0; left: 0; right: 0; background: #ff4d6d; color: white; padding: 12px 15px; justify-content: space-between; align-items: center; z-index: 9999; box-shadow: 0 2px 10px rgba(0,0,0,0.2); font-family: sans-serif;">
+  <span>ဒီ Surprise လေးကို App အဖြစ် Install လုပ်မလား?</span>
+  <div>
+    <button id="install-btn" style="background: white; color: #ff4d6d; border: none; padding: 6px 14px; border-radius: 20px; font-weight: bold; cursor: pointer;">Install</button>
+    <button id="close-btn" style="background: transparent; color: white; border: none; margin-left: 8px; font-size: 16px; cursor: pointer;">✕</button>
+  </div>
+</div>
 
+<script>
+  // Service Worker ကို Register လုပ်ခြင်း
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => console.log('Service Worker Registered'));
+  }
+
+  // Install Banner ပြသရန်
+  let deferredPrompt;
+  const installBanner = document.getElementById('install-banner');
+  const installBtn = document.getElementById('install-btn');
+  const closeBtn = document.getElementById('close-btn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBanner.style.display = 'flex'; // Banner ကို ပေါ်စေမယ်
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        installBanner.style.display = 'none';
+      }
+      deferredPrompt = null;
+    }
+  });
+
+  closeBtn.addEventListener('click', () => {
+    installBanner.style.display = 'none';
+  });
+</script>
 <script type="module">
   import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -658,10 +700,6 @@ document.getElementById('nextBtn').addEventListener('click', () => {
 });
 
 </script>
-<script>
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/service-worker.js");
-}
-</script>
+
 </body>
 </html>
