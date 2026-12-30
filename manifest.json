@@ -1,0 +1,20 @@
+{
+  "name": "Surprise Love Website",
+  "short_name": "SurpriseLoveWeb",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff4081",
+  "icons": [
+    {
+      "src": "https://surprise-love-website.vercel.app/logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpg"
+    },
+    {
+      "src": "https://surprise-love-website.vercel.app/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpg"
+    }
+  ]
+}

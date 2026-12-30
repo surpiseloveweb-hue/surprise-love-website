@@ -22,7 +22,12 @@
   <meta name="twitter:title" content="💓 Surprise Love Web ❤️" />
   <meta name="twitter:description" content="မင်းအတွက်ပဲ သီးသန့် ပြင်ဆင်ထားတဲ့ လက်ဆောင်လေးတစ်ခု ရှိတယ်… အခုပဲ ဖွင့်ကြည့်လိုက်ပါနော် ✨" />
   <meta name="twitter:image" content="https://res.cloudinary.com/qlyp20qb/image/upload/v1798465062/surprise_love_web.jpg" />
+    <link rel="manifest" href="/manifest.json">
 
+<meta name="theme-color" content="#ff4081">
+
+<meta name="apple-mobile-web-app-capable"
+      content="yes">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Surprise Love Web</title>
@@ -652,6 +657,11 @@ document.getElementById('nextBtn').addEventListener('click', () => {
     miniSlider.scrollBy({ left: 130, behavior: 'smooth' });
 });
 
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js");
+}
 </script>
 </body>
 </html>
