@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Golden Surprise For You - Happy Birthday!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0e0d12;
+      --bg-card: rgba(28, 25, 34, 0.78);
+      --gold-light: #ffe799;
+      --gold-main: #f4c95d;
+      --gold-dark: #c9972c;
+      --gold-border: rgba(244, 201, 93, 0.35);
+      --text-main: #f5f2eb;
+      --text-muted: #b8b2a6;
+      --pink-accent: #ff69b4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 20% 25%, rgba(244, 201, 93, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(255, 105, 180, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #17151f 0%, #0b0a0e 100%);
+      color: var(--text-main);
+      font-family: 'Poppins', 'Noto Sans Myanmar', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Floating Sparkles Background */
+    #sparkles-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      color: var(--gold-main);
+      opacity: 0.4;
+      animation: floatSparkle linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatSparkle {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0.2; }
+      50% { opacity: 0.85; transform: translateY(-25px) rotate(180deg) scale(1.1); }
+      100% { transform: translateY(-50px) rotate(360deg) scale(0.8); opacity: 0.2; }
+    }
+
+
+
+ 
+
+    /* Main Mobile-First Container */
+    .app-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      padding: 24px 18px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Screen Transitions */
+    .screen {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeInScreen 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeInScreen {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Typography Helpers */
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold-main);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .gold-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff3c4 0%, #f4c95d 50%, #d49b27 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 20px rgba(244, 201, 93, 0.2);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    /* ================= SCREEN 1: PASSCODE ================= */
+    .passcode-card {
+      position: relative;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 28px;
+      padding: 32px 22px 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 24px rgba(244, 201, 93, 0.05);
+      backdrop-filter: blur(12px);
+    }
+
+    .ribbon-badge {
+      position: absolute;
+      top: -14px;
+      right: 16px;
+      font-size: 30px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+      transform: rotate(12deg);
+    }
+
+    .cute-bears {
+      width: 96px;
+      height: 76px;
+      margin: 0 auto 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      position: relative;
+      border: 1px solid rgba(244, 201, 93, 0.15);
+    }
+
+    .dots-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+
+    .dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-main);
+      background: transparent;
+      transition: all 0.2s ease;
+    }
+
+    .dot.filled {
+      background: var(--gold-main);
+      box-shadow: 0 0 10px var(--gold-main);
+      transform: scale(1.15);
+    }
+
+    .dots-row.shake {
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 280px;
+      margin: 0 auto 20px;
+    }
+
+    .key-btn {
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(38, 34, 46, 0.9);
+      border: 1px solid rgba(244, 201, 93, 0.25);
+      color: var(--gold-light);
+      font-size: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .key-btn:active {
+      transform: scale(0.94);
+    }
+
+    .key-btn:hover {
+      border-color: var(--gold-main);
+      background: rgba(52, 46, 62, 0.95);
+    }
+
+    .key-btn.submit-key {
+      background: linear-gradient(135deg, #ffe38e 0%, #e6b33d 100%);
+      color: #1c1810;
+      border: none;
+      box-shadow: 0 4px 15px rgba(244, 201, 93, 0.35);
+    }
+
+    .passcode-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .passcode-hint span {
+      color: var(--gold-main);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* ================= SCREEN 2: BIRTHDAY CAKE ================= */
+    .cake-stage {
+      position: relative;
+      width: 260px;
+      height: 230px;
+      margin: 24px auto 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .candles-row {
+      display: flex;
+      gap: 22px;
+      margin-bottom: -4px;
+      z-index: 3;
+    }
+
+    .candle {
+      position: relative;
+      width: 10px;
+      height: 46px;
+      border-radius: 4px 4px 0 0;
+      background: repeating-linear-gradient(
+        45deg,
+        #fff9e6,
+        #fff9e6 5px,
+        #d8a136 5px,
+        #d8a136 10px
+      );
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    .candle::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 6px;
+      background: #333;
+    }
+
+    .flame {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 20px;
+      background: radial-gradient(ellipse at bottom, #ffffff 10%, #ffea75 45%, #ff8c00 85%, transparent 100%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 0 18px #ffcf40, 0 0 35px #ff9900;
+      animation: flicker 0.8s infinite alternate ease-in-out;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.1);
+      animation: none;
+    }
+
+    .smoke {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(220, 220, 220, 0.6);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke.puff {
+      animation: smokeRise 1.4s ease-out forwards;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      50% { transform: translateX(-50%) scale(1.08, 0.94) rotate(2deg); }
+      100% { transform: translateX(-50%) scale(0.96, 1.05) rotate(-1deg); }
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.8; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-30%, -35px) scale(2.8); }
+    }
+
+    .cake-top-tier {
+      width: 176px;
+      height: 54px;
+      background: linear-gradient(180deg, #f6d372 0%, #c89128 100%);
+      border-radius: 14px 14px 4px 4px;
+      border: 1px solid #ffe9a6;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 16px;
+      box-shadow: inset 0 6px 10px rgba(255, 255, 255, 0.35), 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .cake-heart {
+      color: #fff5d6;
+      font-size: 13px;
+      opacity: 0.85;
+    }
+
+    .cake-bottom-tier {
+      width: 224px;
+      height: 68px;
+      background: linear-gradient(180deg, #e5b749 0%, #9e6d14 100%);
+      border-radius: 12px 12px 8px 8px;
+      border: 1px solid #f4c95d;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: inset 0 6px 12px rgba(255, 255, 255, 0.25), 0 10px 25px rgba(0,0,0,0.6);
+    }
+
+    .cake-bow {
+      font-size: 28px;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+    }
+
+    .cake-plate {
+      width: 254px;
+      height: 12px;
+      background: linear-gradient(90deg, #6e5423, #f4c95d, #6e5423);
+      border-radius: 999px;
+      margin-top: 2px;
+      box-shadow: 0 6px 20px rgba(244, 201, 93, 0.25);
+    }
+
+    /* Buttons */
+    .btn-gold {
+      width: 100%;
+      max-width: 290px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ffe699 0%, #eab643 100%);
+      color: #1d170c;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 22px rgba(244, 201, 93, 0.35);
+      transition: all 0.25s ease;
+      margin-top: 12px;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(244, 201, 93, 0.5);
+    }
+
+    .btn-outline {
+      width: 100%;
+      max-width: 290px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: rgba(28, 25, 34, 0.7);
+      color: var(--gold-light);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-outline:not(:disabled):hover {
+      border-color: var(--gold-main);
+      background: rgba(244, 201, 93, 0.12);
+    }
+
+    /* ================= SCREEN 3: SWEET BOY CARD ================= */
+    .portrait-frame {
+      position: relative;
+      width: 230px;
+      height: 265px;
+      margin: 14px auto 22px;
+      padding: 6px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #ffe799, #b88422, #ffe799);
+      box-shadow: 0 12px 35px rgba(244, 201, 93, 0.25);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 17px;
+      display: block;
+      background: #221f29;
+    }
+
+    .portrait-flower {
+      position: absolute;
+      bottom: -10px;
+      right: -10px;
+      font-size: 28px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+    }
+
+    .message-box {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 22px;
+      padding: 22px 18px;
+      margin-bottom: 14px;
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #f3efe6;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+
+    .message-box p {
+      margin-bottom: 12px;
+    }
+
+    .message-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ================= SCREEN 4: BEAUTIFUL MOMENTS ================= */
+    .moments-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      width: 100%;
+      margin: 10px 0 18px;
+    }
+
+    .moment-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 8px 8px 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      transition: transform 0.25s ease;
+    }
+
+    .moment-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-main);
+    }
+
+    .moment-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1.08;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      display: block;
+      background: #25222d;
+    }
+
+    .moment-caption {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gold-light);
+    }
+
+    /* ================= SCREEN 5: ENVELOPE LETTER ================= */
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 215px;
+      margin: 18px auto 16px;
+      cursor: pointer;
+      perspective: 1000px;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #d6a43a 0%, #9e6e18 100%);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(244, 201, 93, 0.2);
+      overflow: hidden;
+      border: 1px solid #ffe28a;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-wrapper:hover .envelope-body {
+      transform: scale(1.02);
+    }
+
+    /* Envelope Flap Lines */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: linear-gradient(180deg, #eac05b 0%, #be8b24 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      z-index: 3;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .envelope-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 60%;
+      background: linear-gradient(0deg, #b88422 0%, #d4a137 100%);
+      clip-path: polygon(0 100%, 50% 0, 100% 100%);
+      z-index: 2;
+    }
+
+    .envelope-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 32px;
+      background: #fff;
+      border-radius: 6px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      animation: pulseSeal 1.8s infinite;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.12); }
+    }
+
+    /* Letter Modal Overlay */
+    .letter-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(8, 7, 11, 0.82);
+      backdrop-filter: blur(8px);
+      padding: 20px;
+      justify-content: center;
+      align-items: center;
+      animation: fadeInModal 0.35s ease forwards;
+    }
+
+    .letter-modal.open {
+      display: flex;
+    }
+
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .letter-paper {
+      width: 100%;
+      max-width: 400px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #1f1c26 0%, #16141c 100%);
+      border: 1.5px solid var(--gold-main);
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(244, 201, 93, 0.2);
+      position: relative;
+    }
+
+    .letter-sticker {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 12px;
+      background: #fff;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    }
+
+    .letter-paper h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .letter-text {
+      font-size: 14px;
+      line-height: 1.85;
+      color: #ede8dd;
+      text-align: center;
+    }
+
+    .letter-text p {
+      margin-bottom: 14px;
+    }
+
+    .close-letter-btn {
+      margin-top: 10px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-main);
+      background: rgba(244, 201, 93, 0.15);
+      color: var(--gold-light);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ================= SCREEN 6: WISHES CHEST ================= */
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      width: 100%;
+      margin: 12px 0 16px;
+    }
+
+    .wish-box {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    }
+
+    .wish-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .wish-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .wish-desc {
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .final-banner {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 22px;
+      padding: 22px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+
+    .final-bear {
+      font-size: 46px;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: bounceBear 2s infinite ease-in-out;
+    }
+
+    @keyframes bounceBear {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .gift-box-btn {
+      font-size: 38px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0 4px 12px rgba(244, 201, 93, 0.4));
+    }
+
+    .gift-box-btn:hover {
+      transform: scale(1.2) rotate(6deg);
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 300;
+    }
+    /* 🔙 Back Button (အသည်းပုံပါ ဒီဇိုင်း) */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: linear-gradient(180deg, #ff96c5 0%, #ff5c9d 48%, #ff478e 100%);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 6px 15px rgba(255, 71, 142, 0.45),
+        inset 0 3px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.back-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 
+        0 8px 18px rgba(255, 71, 142, 0.55),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(214, 36, 108, 0.4);
+}
+.back-btn:active {
+    transform: scale(0.96);
+}
+.btn-heart {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(255, 71, 142, 0.3));
+}
+#musicToggle {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 99999;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" autoplay loop>
+    <source src="https://res.cloudinary.com/qlyp20qb/video/upload/v1798804446/Happy_birthday.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" onclick="toggleMusic()">
+    🔊
+</button>
+<!-- 🔙 Back -->
+<a href="ATitleBirthday.html" class="back-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    <span>Back</span>
+    <svg class="btn-heart" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+</a>
+  <!-- Floating Sparkles -->
+  <div id="sparkles-container"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+
+  <main class="app-wrapper">
+
+    <!-- ==================== SCREEN 1: PASSCODE ==================== -->
+    <section class="screen active" id="screen-1">
+      <div class="passcode-card">
+        <div class="ribbon-badge">🎀</div>
+        <div class="cute-bears">🧸👑🐼</div>
+        <div class="eyebrow">A GOLDEN SURPRISE FOR YOU</div>
+        <h1 class="gold-title">Hello, Birthday Boy!</h1>
+        <p class="subtitle">A little surprise is waiting for you. Enter your secret number to unlock it.</p>
+
+        <div class="dots-row" id="dotsRow">
+          <div class="dot" id="dot-0"></div>
+          <div class="dot" id="dot-1"></div>
+          <div class="dot" id="dot-2"></div>
+          <div class="dot" id="dot-3"></div>
+        </div>
+
+        <div class="keypad">
+          <button class="key-btn" onclick="pressKey('1')">1</button>
+          <button class="key-btn" onclick="pressKey('2')">2</button>
+          <button class="key-btn" onclick="pressKey('3')">3</button>
+          <button class="key-btn" onclick="pressKey('4')">4</button>
+          <button class="key-btn" onclick="pressKey('5')">5</button>
+          <button class="key-btn" onclick="pressKey('6')">6</button>
+          <button class="key-btn" onclick="pressKey('7')">7</button>
+          <button class="key-btn" onclick="pressKey('8')">8</button>
+          <button class="key-btn" onclick="pressKey('9')">9</button>
+          <button class="key-btn" onclick="backspaceKey()">⌫</button>
+          <button class="key-btn" onclick="pressKey('0')">0</button>
+          <button class="key-btn submit-key" onclick="checkPasscode()">✔</button>
+          <div></div>
+          <button class="key-btn" onclick="clearKey()">C</button>
+          <div></div>
+        </div>
+
+        <p style="font-size: 12px; color: var(--text-muted);">Made with love just for you ♡</p>
+        <p class="passcode-hint">(Default code: <span>1234</span> or any 4 digits)</p>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: CAKE & CANDLES ==================== -->
+    <section class="screen" id="screen-2">
+      <div class="eyebrow">TONIGHT IS ALL ABOUT YOU</div>
+      <h1 class="gold-title">Happy Birthday! 🎂</h1>
+      <p class="subtitle" style="color: #f3efe6; font-size: 15px;">ဖယောင်းတိုင်မီးလေးတွေငြိမ်းလိုက်ပါဦး 🩷</p>
+
+      <div class="cake-stage">
+        <div class="candles-row" id="candlesRow">
+          <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+          <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+          <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+          <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+          <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+        </div>
+        <div class="cake-top-tier">
+          <span class="cake-heart">♡</span>
+          <span class="cake-heart">♡</span>
+          <span class="cake-heart">♡</span>
+        </div>
+        <div class="cake-bottom-tier">
+          <span class="cake-bow">🎀</span>
+        </div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <p id="candleStatus" style="font-size: 14px; color: var(--gold-light); margin-bottom: 6px;">
+        Your candles are glowing ✨
+      </p>
+
+      <button class="btn-gold" id="blowBtn" onclick="toggleCandles()">
+        ✨ Blow Out Candles
+      </button>
+
+      <button class="btn-outline" id="toScreen3Btn" disabled onclick="goToScreen(3)">
+        ♡ Continue to Your Surprise →
+      </button>
+    </section>
+
+    <!-- ==================== SCREEN 3: BIRTHDAY CARD ==================== -->
+    <section class="screen" id="screen-3">
+      <div class="eyebrow">HAPPY BIRTHDAY TO YOU</div>
+      <h1 class="gold-title">Happy Birthday,<br>My Sweet Boy!</h1>
+
+      <div class="portrait-frame">
+        <!-- စိတ်ကြိုက်ပုံပြောင်းရန် src နေရာတွင် ပုံလင့်ခ် သို့မဟုတ် ဖိုင်အမည် ထည့်ပါ -->
+        <img src="https://res.cloudinary.com/qlyp20qb/image/upload/v1798806937/Ronaldo1.jpg" alt="Birthday Boy" />
+        <span class="portrait-flower">🌸</span>
+      </div>
+
+      <div class="message-box">
+        <p>Happy Birthday ပါ ချစ်ရသူလေးရေ 🩷</p>
+        <p>ဒီနေ့လေးကစပြီး ပျော်ရွှင်မှုတွေ၊<br>အောင်မြင်မှုတွေနဲ့ ပြည့်စုံတဲ့နေ့ရက်လေးတွေ<br>ပိုင်ဆိုင်နိုင်ပါစေ။</p>
+        <p>မင်းရဲ့ အပြုံးလေးတွေ အမြဲလှပနေပါစေ။</p>
+      </div>
+
+      <button class="btn-gold" onclick="goToScreen(4)">
+        Let's See Your Memories 📸 →
+      </button>
+    </section>
+
+    <!-- ==================== SCREEN 4: BEAUTIFUL MOMENTS ==================== -->
+    <section class="screen" id="screen-4">
+      <div class="eyebrow">GOLDEN MOMENTS • FOREVER</div>
+      <h1 class="gold-title">Your Beautiful Moments</h1>
+      <p class="subtitle">Every picture tells a little story. 🩷</p>
+
+      <div class="moments-grid">
+        <div class="moment-card">
+          <img src="https://res.cloudinary.com/qlyp20qb/image/upload/v1798806934/Ronaldo4.jpg" alt="Beautiful Moment" />
+          <div class="moment-caption">Beautiful Moment 🌷</div>
+        </div>
+        <div class="moment-card">
+          <img src="https://res.cloudinary.com/qlyp20qb/image/upload/v1798806933/Ronaldo5.jpg" alt="Sweet Memories" />
+          <div class="moment-caption">Sweet Memories 🩷</div>
+        </div>
+        <div class="moment-card">
+          <img src="https://res.cloudinary.com/qlyp20qb/image/upload/v1798806932/Ronaldo2.jpg" alt="My Favorite Picture" />
+          <div class="moment-caption">My Favorite Picture 🦋</div>
+        </div>
+        <div class="moment-card">
+          <img src="https://res.cloudinary.com/qlyp20qb/image/upload/v1798806941/Ronaldo3.jpg" alt="Always Special" />
+          <div class="moment-caption">Always Special 🌸</div>
+        </div>
+      </div>
+
+      <button class="btn-gold" onclick="goToScreen(5)">
+        One More Surprise 💌 →
+      </button>
+    </section>
+
+    <!-- ==================== SCREEN 5: OPEN YOUR LETTER ==================== -->
+    <section class="screen" id="screen-5">
+      <div class="eyebrow">A LETTER WRAPPED IN GOLD</div>
+      <h1 class="gold-title">Open Your Letter 🩷</h1>
+      <p class="subtitle">There are some words waiting inside. ♡</p>
+
+      <div class="envelope-wrapper" onclick="openLetter()">
+        <div class="envelope-body">
+          <div class="envelope-flap"></div>
+          <div class="envelope-bottom"></div>
+          <div class="envelope-seal">💌</div>
+        </div>
+      </div>
+
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">
+        Tap the envelope to open your letter ♡
+      </p>
+
+      <button class="btn-gold" onclick="goToScreen(6)">
+        Your Final Surprise ✨ →
+      </button>
+    </section>
+
+    <!-- ==================== SCREEN 6: WISHES CHEST ==================== -->
+    <section class="screen" id="screen-6">
+      <div class="eyebrow">A TREASURE CHEST OF WISHES</div>
+      <h1 class="gold-title">My Wishes For You 🌷</h1>
+      <p class="subtitle">May your life be filled with beautiful things.</p>
+
+      <div class="wishes-grid">
+        <div class="wish-box">
+          <div class="wish-icon">🌷</div>
+          <div class="wish-title">Happiness</div>
+          <div class="wish-desc">နေ့ရက်တိုင်း ပျော်ရွှင်မှုတွေနဲ့ ပြည့်စုံပါစေ။</div>
+        </div>
+        <div class="wish-box">
+          <div class="wish-icon">🦋</div>
+          <div class="wish-title">Success</div>
+          <div class="wish-desc">ရည်မှန်းချက်တိုင်း အောင်မြင်ပါစေ။</div>
+        </div>
+        <div class="wish-box">
+          <div class="wish-icon">🌸</div>
+          <div class="wish-title">Good Health</div>
+          <div class="wish-desc">ကျန်းမာပျော်ရွှင်တဲ့ ဘဝလေးကို ပိုင်ဆိုင်ပါစေ။</div>
+        </div>
+        <div class="wish-box">
+          <div class="wish-icon">🩷</div>
+          <div class="wish-title">Love</div>
+          <div class="wish-desc">ချစ်ခြင်းမေတ္တာတွေနဲ့ အမြဲပြည့်နေပါစေ။</div>
+        </div>
+      </div>
+
+      <div class="final-banner">
+        <div class="final-bear">🐼🎂</div>
+        <h2 style="font-family: 'Playfair Display', serif; color: var(--gold-light); font-size: 22px; margin-bottom: 8px;">
+          Once Again, Happy Birthday! 🎂
+        </h2>
+        <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
+          You deserve all the beautiful things this world has to offer. 🩷
+        </p>
+        <button class="gift-box-btn" onclick="launchConfetti()" title="Tap for Birthday Confetti!">🎁</button>
+      </div>
+
+      <button class="btn-outline" onclick="window.location.href='birthday-surprise(1).html'">
+        Cusomize
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Letter Popup Modal -->
+  <div class="letter-modal" id="letterModal" onclick="closeLetterOnOutside(event)">
+    <div class="letter-paper">
+      <div class="letter-sticker">🐱✍️</div>
+      <h3>Dear My Sweet Boy</h3>
+      <div class="letter-text">
+        <p style="color: var(--gold-main); font-weight: 600;">Dear My Special Person,</p>
+        <p>ဒီနေ့လေးမှာ မင်းအတွက်<br>အကောင်းဆုံးဆုတောင်းလေးတွေ ပေးချင်ပါတယ်။</p>
+        <p>ဘယ်လိုအချိန်မျိုးမှာပဲဖြစ်ဖြစ်<br>ကိုယ့်ကိုယ်ကို ယုံကြည်မှုမပျောက်ဘဲ<br>အိပ်မက်တွေကို အကောင်အထည်ဖော်နိုင်ပါစေ။</p>
+        <p>မင်းရဲ့ နေ့ရက်တိုင်းမှာ ပျော်ရွှင်မှုတွေ၊<br>ချစ်ခြင်းမေတ္တာတွေနဲ့ ပြည့်နေပါစေ။</p>
+        <p style="font-weight: 600; color: var(--gold-light);">Happy Birthday! 🩷</p>
+        <p style="font-style: italic; color: var(--text-muted);">With Love,<br>Someone Special ♡</p>
+      </div>
+      <button class="close-letter-btn" onclick="closeLetter()">Close Letter ♡</button>
+    </div>
+  </div>
+ <script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://mqvyzjsooymweznbdoci.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gqsgc4jATZBiayE2vsrUPQ_35b6YfKQ"; // sb_publishable_... ထည့်ပါ
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ဒီ template ဖိုင်အတွက် ပြောင်းရမယ့် ၃ ခု (Dashboard groups နဲ့ စာလုံးပေါင်း ၁၀၀% တူပါစေ)
+  const CATEGORY = "Birthday";
+  const MINI_TITLE = "For Girlfriend";
+  const TEMPLATE_NO = 2; // 1, 2, 3, သို့မဟုတ် 4
+
+  const visitorId =
+    localStorage.getItem("vt_visitor_id") ||
+    (() => {
+      const id = crypto.randomUUID();
+      localStorage.setItem("vt_visitor_id", id);
+      return id;
+    })();
+
+  const guardKey = `tv_sent_${CATEGORY}_${MINI_TITLE}_${TEMPLATE_NO}`;
+  if (!sessionStorage.getItem(guardKey)) {
+    sessionStorage.setItem(guardKey, "1");
+    const { error } = await supabase.from("template_views").insert({
+      visitor_id: visitorId,
+      category: CATEGORY,
+      mini_title: MINI_TITLE,
+      template_no: TEMPLATE_NO,
+    });
+    if (error) console.error("template_views error:", error.message);
+  }
+</script>
+  <script>
+    /* ================= SPARKLES GENERATOR ================= */
+    const sparklesContainer = document.getElementById('sparkles-container');
+    const sparkleSymbols = ['✦', '✧', '◇', '♡', '⋆'];
+    for (let i = 0; i < 32; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'sparkle';
+      sp.textContent = sparkleSymbols[Math.floor(Math.random() * sparkleSymbols.length)];
+      sp.style.left = Math.random() * 100 + 'vw';
+      sp.style.top = Math.random() * 100 + 'vh';
+      sp.style.fontSize = (10 + Math.random() * 14) + 'px';
+      sp.style.animationDuration = (4 + Math.random() * 6) + 's';
+      sp.style.animationDelay = (Math.random() * 5) + 's';
+      sparklesContainer.appendChild(sp);
+    }
+
+    /* ================= WEB AUDIO HAPPY BIRTHDAY MELODY ================= */
+    let audioCtx = null;
+    let melodyTimer = null;
+
+    // Happy Birthday notes (Hz, duration in ms)
+    const melody = [
+      [261.63, 300], [261.63, 150], [293.66, 450], [261.63, 450], [349.23, 450], [329.63, 850],
+      [261.63, 300], [261.63, 150], [293.66, 450], [261.63, 450], [392.00, 450], [349.23, 850],
+      [261.63, 300], [261.63, 150], [523.25, 450], [440.00, 450], [349.23, 450], [329.63, 450], [293.66, 850],
+      [466.16, 300], [466.16, 150], [440.00, 450], [349.23, 450], [392.00, 450], [349.23, 950]
+    ];
+    let noteIndex = 0;
+
+    function playNextNote() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      
+      const [freq, dur] = melody[noteIndex];
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur / 1000);
+      
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur / 1000);
+      
+      noteIndex = (noteIndex + 1) % melody.length;
+      melodyTimer = setTimeout(playNextNote, dur + 40);
+    }
+
+
+
+    /* ================= SCREEN 1: PASSCODE LOGIC ================= */
+    let enteredCode = '';
+    // စိတ်ကြိုက် Passcode ပြောင်းလိုပါက အောက်ပါ SECRET_CODE ကို ပြင်နိုင်ပါသည် (ဥပမာ "0712")
+    const SECRET_CODE = '1234'; 
+    const ALLOW_ANY_4_DIGITS = true; // true ထားပါက ဂဏန်း ၄ လုံး ဘာရိုက်ရိုက် ဝင်နိုင်ပါမည်
+
+    function updateDots() {
+      for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById('dot-' + i);
+        dot.classList.toggle('filled', i < enteredCode.length);
+      }
+    }
+
+    function pressKey(num) {
+      if (enteredCode.length < 4) {
+        enteredCode += num;
+        updateDots();
+        if (enteredCode.length === 4) {
+          setTimeout(checkPasscode, 220);
+        }
+      }
+    }
+
+    function backspaceKey() {
+      enteredCode = enteredCode.slice(0, -1);
+      updateDots();
+    }
+
+    function clearKey() {
+      enteredCode = '';
+      updateDots();
+    }
+
+    function checkPasscode() {
+      if (enteredCode.length === 4 && (ALLOW_ANY_4_DIGITS || enteredCode === SECRET_CODE)) {
+        goToScreen(2);
+      } else {
+        const dotsRow = document.getElementById('dotsRow');
+        dotsRow.classList.add('shake');
+        setTimeout(() => {
+          dotsRow.classList.remove('shake');
+          clearKey();
+        }, 420);
+      }
+    }
+
+    /* ================= NAVIGATION ================= */
+    function goToScreen(num) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('screen-' + num);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      if (num === 6) {
+        launchConfetti();
+      }
+    }
+
+    /* ================= SCREEN 2: CANDLES LOGIC ================= */
+    let candlesBlown = false;
+
+    function toggleCandles() {
+      const flames = document.querySelectorAll('.flame');
+      const smokes = document.querySelectorAll('.smoke');
+      const statusText = document.getElementById('candleStatus');
+      const blowBtn = document.getElementById('blowBtn');
+      const nextBtn = document.getElementById('toScreen3Btn');
+
+      candlesBlown = !candlesBlown;
+
+      if (candlesBlown) {
+        flames.forEach(f => f.classList.add('out'));
+        smokes.forEach(s => {
+          s.classList.remove('puff');
+          void s.offsetWidth; // reflow
+          s.classList.add('puff');
+        });
+        statusText.innerHTML = 'Your wish is in the universe 🩷';
+        blowBtn.innerHTML = '🕯️ Light Candles Again';
+        nextBtn.disabled = false;
+        launchConfetti();
+      } else {
+        flames.forEach(f => f.classList.remove('out'));
+        statusText.innerHTML = 'Your candles are glowing ✨';
+        blowBtn.innerHTML = '✨ Blow Out Candles';
+      }
+    }
+
+    /* ================= SCREEN 5: LETTER MODAL ================= */
+    function openLetter() {
+      document.getElementById('letterModal').classList.add('open');
+    }
+
+    function closeLetter() {
+      document.getElementById('letterModal').classList.remove('open');
+    }
+
+    function closeLetterOnOutside(e) {
+      if (e.target.id === 'letterModal') {
+        closeLetter();
+      }
+    }
+
+    /* ================= CONFETTI CELEBRATION ================= */
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ['#ffe799', '#f4c95d', '#ff69b4', '#ffffff', '#ffb6c1'];
+      for (let i = 0; i < 85; i++) {
+        confettiPieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * canvas.height * 0.4,
+          w: 6 + Math.random() * 6,
+          h: 8 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 2.5 + Math.random() * 3.5,
+          vx: -1.5 + Math.random() * 3,
+          rot: Math.random() * 360,
+          vRot: -4 + Math.random() * 8
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiPieces.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+
+        if (p.y > canvas.height + 20) {
+          confettiPieces.splice(idx, 1);
+        }
+      });
+
+      if (confettiPieces.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+const bgMusic = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+function toggleMusic() {
+    if (bgMusic.paused) {
+        bgMusic.play();
+        musicToggle.innerHTML = "🔊";
+    } else {
+        bgMusic.pause();
+        musicToggle.innerHTML = "🔇";
+    }
+}
+
+// Auto Play ကြိုးစားခြင်း
+window.addEventListener("load", () => {
+    bgMusic.play()
+        .then(() => {
+            musicToggle.innerHTML = "🔊";
+        })
+        .catch(() => {
+            musicToggle.innerHTML = "🔇";
+        });
+});
+
+// Screen တစ်ချက်နှိပ်ရုံနဲ့ Music ဖွင့်ခြင်း
+document.addEventListener("click", function autoStartMusic() {
+    if (bgMusic.paused) {
+        bgMusic.play()
+            .then(() => {
+                musicToggle.innerHTML = "🔊";
+            })
+            .catch(() => {});
+    }
+
+    document.removeEventListener("click", autoStartMusic);
+}, { once: true });
+  </script>
+</body>
+</html>
